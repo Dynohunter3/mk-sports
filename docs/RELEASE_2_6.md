@@ -76,4 +76,11 @@ Full details of both iPhone routes and the owner's steps: [IOS.md](IOS.md).
   - Settings;
   - the privacy page.
 - **Chromium:** the offline start.
+- **On the live site** (dynohunter3.github.io/mk-sports/app), after a fix:
+  - **The problem:** the first publish left out the app's fonts. The repository ignores folders named `node_modules` and `build`, and the web build puts its fonts in such folders. Icons showed as empty boxes, and the offline cache couldn't install.
+  - **Fixed:**
+    - those files are committed now;
+    - the build script refuses to finish if git would leave any file out;
+    - the offline cache now installs even if a single file is missing.
+  - **Re-checked live:** all 23 asset files load. In WebKit, all four fonts load, the service worker is active with 60 files cached, and the app opens offline (Chromium).
 - **Not tested:** on a real iPhone, including Add to Home Screen, which can't be automated. Worth a try in Safari on your phone.
