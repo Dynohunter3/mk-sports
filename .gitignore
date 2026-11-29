@@ -26,3 +26,7 @@ mobile/android/
 audit/data/
 audit/results/*.records.json
 audit/results/*.preds.json
+
+# the published web app is committed as built (its bundler makes folders named node_modules and build)
+!/pages/app/**/
+!/pages/app/**

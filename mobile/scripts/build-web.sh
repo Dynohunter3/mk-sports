@@ -28,4 +28,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT"
 cp -r "$TMP/." "$OUT/"
 rm -rf "$TMP"
+# every file must be committable (a node_modules rule once kept the fonts out of the published site)
+ignored=$(cd .. && git ls-files --others --ignored --exclude-standard pages/app | head -5)
+if [ -n "$ignored" ]; then echo "ERROR: git ignores these web app files:"; echo "$ignored"; exit 1; fi
 echo "==> Web app built into pages/app ($(du -sh "$OUT" | cut -f1), build $hash)"

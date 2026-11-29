@@ -8,7 +8,8 @@ const PRECACHE = __PRECACHE__;
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([SCOPE, ...PRECACHE])));
+  // one by one: a single missing file must not stop the worker from installing (addAll fails on any error)
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled([SCOPE, ...PRECACHE].map((u) => c.add(u)))));
 });
 
 self.addEventListener('activate', (e) => {
