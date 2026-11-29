@@ -21,6 +21,10 @@
   .lead { color: var(--dim); font-size: 18px; max-width: 620px; }
   .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 16px 26px; border-radius: 999px; background: linear-gradient(135deg, var(--green), var(--cyan)); color: #04120B; font-weight: 900; font-size: 18px; text-decoration: none; text-transform: uppercase; letter-spacing: .5px; box-shadow: 0 10px 30px rgba(44,245,154,.25); }
   .small { color: var(--dim); font-size: 13px; margin-top: 10px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: flex-start; }
+  .ctas > div { display: flex; flex-direction: column; }
+  .cta.alt { background: transparent; color: var(--text); border: 2px solid rgba(255,255,255,.28); box-shadow: none; }
+  h3.sub { font-size: 16px; text-transform: uppercase; letter-spacing: .5px; margin: 18px 0 4px; }
   h2 { font-size: 22px; text-transform: uppercase; letter-spacing: 1px; margin: 40px 0 12px; font-weight: 900; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
@@ -40,8 +44,12 @@
 
   <h1>Call it.<span>Beat the AI.</span></h1>
   <p class="lead">Live scores, line-ups and stats for the world's favourite sports, AI football predictions that show their working, and a free game where your calls take on the machine.</p>
-  <a class="cta" href="https://github.com/Dynohunter3/mk-sports/releases/latest/download/MKSports.apk">⬇ Download for Android</a>
-  <div class="small">Free · Android 7 or newer · about 55 MB</div>
+  <div class="ctas" id="ctas">
+    <div id="android"><a class="cta" href="https://github.com/Dynohunter3/mk-sports/releases/latest/download/MKSports.apk">⬇ Download for Android</a>
+    <div class="small">Free · Android 7 or newer · about 55 MB</div></div>
+    <div id="iphone"><a class="cta alt" href="app/"> Open on iPhone</a>
+    <div class="small">Free · runs in Safari, add it to your home screen</div></div>
+  </div>
 
   <h2>What's inside</h2>
   <div class="grid">
@@ -52,6 +60,14 @@
   </div>
 
   <h2>How to install</h2>
+  <h3 class="sub">iPhone</h3>
+  <ol>
+    <li>In <b>Safari</b>, tap <b>Open on iPhone</b> above (or go to <b>dynohunter3.github.io/mk-sports/app</b>).</li>
+    <li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</li>
+    <li>Open MK Sports from your home screen. It runs full screen, opens without a connection with your last data, and keeps your picks on your phone: no account needed.</li>
+    <li>For now the iPhone version has no match alerts and no home-screen widget. A full iPhone app is on the way.</li>
+  </ol>
+  <h3 class="sub">Android</h3>
   <ol>
     <li>Tap <b>Download for Android</b> above.</li>
     <li>Open the downloaded file. If Android asks, allow your browser to <b>install unknown apps</b> (this is how apps from outside the Play Store are installed).</li>
@@ -66,7 +82,16 @@
     <div>💬 WhatsApp: <a href="https://wa.me/260760508803">+260 76 050 8803</a></div>
   </div>
 
+  <p class="small"><a href="privacy.html" style="color:var(--green)">Privacy policy</a> · <a href="photo-credits.html" style="color:var(--green)">Photo credits</a> · <a href="record.html" style="color:var(--green)">Public record of predictions</a></p>
+
   <div class="note">Predictions are for information and entertainment only and are not betting advice. The game is free to play: no real-money stakes, entry fees or prizes. If gambling is affecting you or someone you know, seek support from a local responsible-gambling organisation.</div>
 </div>
+<script>
+  // iPhone and iPad visitors see their button first
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    var c = document.getElementById('ctas'); c.insertBefore(document.getElementById('iphone'), c.firstChild);
+    document.querySelector('#iphone .cta').classList.remove('alt'); document.querySelector('#android .cta').classList.add('alt');
+  }
+</script>
 </body>
 </html>

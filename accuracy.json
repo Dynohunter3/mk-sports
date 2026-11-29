@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T07:44:14+00:00",
+ "generated_at": "2026-11-29T18:47:15+00:00",
  "model_version": "fb-2026-11-8beba951",
  "live": {
   "overall": {
@@ -1146,15 +1146,15 @@
   ],
   "last_7_days": {
    "matches": {
-    "n": 44,
-    "hit_rate": 0.5454545454545454
+    "n": 22,
+    "hit_rate": 0.4090909090909091
    },
    "safer_call": {
-    "n": 44,
-    "hit_rate": 0.7272727272727273
+    "n": 22,
+    "hit_rate": 0.5909090909090909
    },
    "strong": {
-    "n": 7,
+    "n": 1,
     "hit_rate": 1.0
    }
   },
