@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MK Sports</title>
+<script>
+  // the web app is a single page: a link into it (/mk-sports/app/match/123) is sent to the app with its path,
+  // and the app restores it (see mobile/public/index.html)
+  (function () {
+    var base = '/mk-sports/app';
+    var p = location.pathname;
+    if (p.indexOf(base + '/') === 0) location.replace(base + '/?p=' + encodeURIComponent(p.slice(base.length) + location.search) + location.hash);
+  })();
+</script>
+<style>body{font-family:system-ui,sans-serif;background:#060a16;color:#eef3fa;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}a{color:#2cf59a}</style>
+</head>
+<body>
+<p>Page not found. <a href="/mk-sports/">Go to MK Sports</a></p>
+</body>
+</html>

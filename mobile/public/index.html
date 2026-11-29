@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="Live scores, AI predictions and a free game where you try to beat the AI." />
+    <!-- installable on iPhone (Share, then Add to Home Screen) and Android -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MK Sports" />
+    <!-- "default": the status bar takes the theme colour (updated by the app for light and dark) and picks readable text -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="apple-touch-icon" href="/mk-sports/app/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/mk-sports/app/icons/icon-192.png" />
+    <link rel="manifest" href="/mk-sports/app/manifest.webmanifest" />
+    <script>
+      // a deep link that GitHub Pages sent through 404.html (/mk-sports/app/?p=/match/123) gets its real path back
+      (function () {
+        var p = new URLSearchParams(location.search).get('p');
+        if (p && p.charAt(0) === '/') history.replaceState(null, '', '/mk-sports/app' + p);
+      })();
+    </script>
+    <style id="expo-reset">
+      html, body { height: 100%; background: #060a16; }
+      body { margin: 0; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* the first frame of the app's opening animation, shown while the app loads */
+      #mk-splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #060a16; }
+      #mk-splash > div { width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; }
+    </style>
+  </head>
+  <body>
+    <noscript>MK Sports needs JavaScript turned on.</noscript>
+    <div id="root"><div id="mk-splash" role="img" aria-label="MK Sports"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="144" height="144" aria-hidden="true"><defs><linearGradient id="mkgs" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2CF59A"/><stop offset="1" stop-color="#16C6FF"/></linearGradient></defs><g transform="translate(9 10) scale(0.78)"><g transform="translate(13 0) skewX(-10)" fill="url(#mkgs)"><path d="M8 74 L8 28 L19.5 28 L30 45 L40.5 28 L52 28 L52 74 L41 74 L41 47.5 L30 64 L19 47.5 L19 74 Z"/><path d="M58 74 L58 28 L69 28 L69 46 L81 28 L94 28 L77.5 51 L95 74 L82 74 L69 56.5 L69 74 Z"/></g><path d="M2 88 C 34 99, 72 96, 100 76 C 76 92, 38 94, 2 88 Z" fill="url(#mkgs)"/><circle cx="104" cy="16" r="7.5" fill="#FFFFFF"/></g></svg></div></div></div>
+    <script>
+      // offline start: the app shell is cached by sw.js (data is cached by the app itself)
+      if ('serviceWorker' in navigator && location.pathname.indexOf('/mk-sports/app') === 0) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/mk-sports/app/sw.js', { scope: '/mk-sports/app/' }).catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>

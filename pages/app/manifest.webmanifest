@@ -1,0 +1,18 @@
+{
+  "name": "MK Sports",
+  "short_name": "MK Sports",
+  "description": "Live scores, AI predictions and a free game where you try to beat the AI.",
+  "id": "/mk-sports/app/",
+  "start_url": "/mk-sports/app/",
+  "scope": "/mk-sports/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060A16",
+  "theme_color": "#060A16",
+  "categories": ["sports"],
+  "icons": [
+    { "src": "/mk-sports/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/mk-sports/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/mk-sports/app/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -3,7 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/auth/auth';
@@ -32,6 +32,13 @@ function Navigator() {
   }, [ready]);
   const [introDone, setIntroDone] = useState(false);
   const endIntro = useCallback(() => setIntroDone(true), []);
+  // web app: the iPhone status bar and the page behind the app follow the theme (navy during the intro)
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    const colour = introDone ? t.bg : '#060A16';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colour);
+    document.body.style.backgroundColor = colour;
+  }, [introDone, t.bg]);
 
   const navTheme = useMemo(() => {
     const base = t.mode === 'dark' ? DarkTheme : DefaultTheme;

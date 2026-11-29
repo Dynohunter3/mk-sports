@@ -91,3 +91,10 @@ export function shareReminderAt(picks: { kickoff: string; status: string }[], no
   return at > now ? at : null;
 }
 
+
+/** iOS keeps at most 64 scheduled notifications per app (the soonest; the rest are dropped without telling us).
+ * Each kind gets a share of 60, soonest first, so nothing is silently lost and each run doesn't re-add them. */
+export const IOS_SCHEDULE_BUDGET: Record<string, number> = { 'ko:': 30, 'kick:': 28, 'plshare:': 2 };
+export function soonestWithin<T extends { at: number }>(want: T[], max: number): T[] {
+  return want.length <= max ? want : [...want].sort((a, b) => a.at - b.at).slice(0, max);
+}

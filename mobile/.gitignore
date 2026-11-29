@@ -42,5 +42,6 @@ yarn-error.*
 
 # release builds
 dist-apk/
+dist-web/
 *.keystore
 *.jks

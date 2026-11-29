@@ -61,7 +61,7 @@ export function CardFrame({ children, accent = GREEN, kicker }: { children: Reac
         <QR text={DOWNLOAD_URL} size={92} />
         <View style={{ flex: 1 }}>
           <Text style={st.footTitle}>Call it. Beat the AI.</Text>
-          <Text style={st.footText}>Free on Android: scan to get MK Sports</Text>
+          <Text style={st.footText}>Free on Android and iPhone: scan to get MK Sports</Text>
           <Text style={st.footUrl}>dynohunter3.github.io/mk-sports</Text>
         </View>
       </View>
@@ -119,7 +119,7 @@ export function ShareSheet({ visible, onClose, title, children }: { visible: boo
     setMsg(null);
     const r = await shareCardImage(ref, title);
     setBusy(false);
-    if (r === 'unsupported') setMsg('Sharing images works in the Android app.');
+    if (r === 'unsupported') setMsg(Platform.OS === 'web' ? "The web app can't share images yet: take a screenshot of the card instead." : 'Sharing images is not available on this device.');
     else if (r === 'failed') setMsg('Could not make the image. Try again.');
   };
   return (

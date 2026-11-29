@@ -165,7 +165,10 @@ export default function Settings() {
         {NOTIFY_SUPPORTED ? (
           <>
             <Text v="small" dim>
-              For {prefs.favoriteTeam ? prefs.favoriteTeam.name : 'your team'}, matches you've picked and matches you follow with the bell. Reminders and kick-off alerts are scheduled for the exact time. During your matches, live tracking checks every 30 seconds for goals and full time.
+              For {prefs.favoriteTeam ? prefs.favoriteTeam.name : 'your team'}, matches you've picked and matches you follow with the bell. Reminders and kick-off alerts are scheduled for the exact time.{' '}
+              {Platform.OS === 'android'
+                ? 'During your matches, live tracking checks every 30 seconds for goals and full time.'
+                : 'Goals and full time are checked while MK Sports is open, and in the background when your iPhone allows it, so they can arrive late.'}
             </Text>
             <Item icon="soccer" title="Goals, kick-off & full time" right={<Switch value={prefs.notify.matchAlerts} onValueChange={(v) => setNotify({ matchAlerts: v })} accessibilityLabel="Goal and result alerts" />} />
             {Platform.OS === 'android' ? (
@@ -223,7 +226,9 @@ export default function Settings() {
           </>
         ) : (
           <Text v="small" dim>
-            Notifications are available in the Android app.
+            {Platform.OS === 'web'
+              ? "Match alerts need the phone app: they're in the Android app now, and will be in the iPhone app when it's out. The web app can't send them."
+              : 'Notifications are not available on this device.'}
           </Text>
         )}
       </Card>
@@ -308,6 +313,7 @@ export default function Settings() {
 
           <SectionHeader title="Privacy" />
           <Card style={{ paddingVertical: 4 }}>
+            <Item icon="shield-lock-outline" title="Privacy policy" sub="No accounts, no ads, no tracking: your data stays on this phone" onPress={() => Linking.openURL(`${SITE}/privacy.html`).catch(() => undefined)} />
             <Item icon="download-outline" title={auth.mode === 'device' ? 'Back up my data' : 'Export my data'} sub={auth.mode === 'device' ? 'Picks, points, badges, leagues and settings, as a file you keep' : 'Everything we hold about you, as JSON'} onPress={exportData} />
             {auth.mode === 'device' ? <Item icon="upload-outline" title="Restore from a backup" sub="On a new phone, or after reinstalling" onPress={importData} /> : null}
             {auth.mode === 'device' ? (
@@ -318,7 +324,11 @@ export default function Settings() {
           </Card>
           {auth.mode === 'device' ? (
             <Text v="tiny" muted style={{ marginTop: space.sm, marginHorizontal: space.xs }}>
-              Android also backs up MK Sports to your Google account when backup is on in your phone's settings, and restores it when you reinstall or set up a new phone. A backup file is the sure way to move your picks and leagues yourself.
+              {Platform.OS === 'android'
+                ? "Android also backs up MK Sports to your Google account when backup is on in your phone's settings, and restores it when you reinstall or set up a new phone. A backup file is the sure way to move your picks and leagues yourself."
+                : Platform.OS === 'ios'
+                  ? 'Your iPhone also backs up MK Sports with iCloud Backup when it is on. A backup file is the sure way to move your picks and leagues yourself.'
+                  : 'In the web app your picks and leagues are kept in this browser (on iPhone, in the home-screen app), so a backup file now and then keeps them safe.'}
             </Text>
           ) : null}
         </>
@@ -346,8 +356,8 @@ export default function Settings() {
         <Item
           icon="share-variant"
           title="Share MK Sports"
-          sub="Send friends the download link"
-          onPress={() => Share.share({ message: `Join me on MK Sports: live scores, AI predictions and a free game where you try to beat the AI. Download for Android: ${SITE}/` }).catch(() => undefined)}
+          sub="Send friends the link (Android and iPhone)"
+          onPress={() => Share.share({ message: `Join me on MK Sports: live scores, AI predictions and a free game where you try to beat the AI. Free for Android and iPhone: ${SITE}/` }).catch(() => undefined)}
         />
       </Card>
       <Card style={{ marginTop: space.sm }}>

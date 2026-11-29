@@ -2,15 +2,19 @@
   "expo": {
     "name": "MK Sports",
     "slug": "mk-sports",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "mksports",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#060A16",
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "app.predictpro.mobile"
+      "supportsTablet": false,
+      "bundleIdentifier": "app.predictpro.mobile",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "app.predictpro.mobile",
@@ -21,7 +25,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 18,
+      "versionCode": 19,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.ACCESS_NETWORK_STATE"

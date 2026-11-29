@@ -1,4 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from './asyncstore'; // AsyncStorage on phones, IndexedDB on the web
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 

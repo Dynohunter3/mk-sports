@@ -18,8 +18,9 @@ Every competition appears in its own colours and every team with its real crest.
 | | |
 |---|---|
 | **Download page** | https://dynohunter3.github.io/mk-sports/ |
-| **Current version** | 2.5.0 (Android 7.0 or newer, about 55 MB) |
+| **Current version** | 2.6.0 (Android 7.0 or newer, about 55 MB; iPhone web app at dynohunter3.github.io/mk-sports/app) |
 | **Player photo credits** | https://dynohunter3.github.io/mk-sports/photo-credits.html |
+| **Privacy policy** | https://dynohunter3.github.io/mk-sports/privacy.html |
 | **Contact** | [Mksportz26@gmail.com](mailto:Mksportz26@gmail.com) · call +260 97 322 0276 · WhatsApp +260 76 050 8803 |
 
 ---
@@ -47,7 +48,18 @@ Every competition appears in its own colours and every team with its real crest.
 
 ## 1. Get the app
 
-**Install:**
+**iPhone (web app, since 2.6):**
+1. In Safari, open https://dynohunter3.github.io/mk-sports/app/ (or tap **Open on iPhone** on the download page).
+2. Tap **Share**, then **Add to Home Screen**, and open MK Sports from there.
+
+It's the same app, built for the browser:
+- **Same:** live scores, predictions, Quick Picks, leagues, light and dark mode;
+- **Offline:** it opens with your last data;
+- **Missing for now:** match alerts and the widget.
+
+A native iPhone app is ready to build once the owner joins the Apple Developer Program: see [docs/IOS.md](docs/IOS.md).
+
+**Android, install:**
 1. Open the [download page](https://dynohunter3.github.io/mk-sports/) on an Android phone and tap **Download for Android**.
 2. Open the downloaded file. If Android asks, allow your browser to **install unknown apps**. This is how apps from outside the Play Store are installed.
 3. Tap **Install**, then open MK Sports.
@@ -57,15 +69,15 @@ Every competition appears in its own colours and every team with its real crest.
 **Requirements:**
 - Android 7.0 or newer.
 - A 32- or 64-bit ARM phone, which covers practically every real phone.
-- There is no iPhone version.
+- iPhone: the web app above (iOS 16.4 or newer recommended).
 
 **Sharing with friends:**
-- Send them the download page. In the app, use Settings > Contact us > **Share MK Sports**.
+- Send them the download page, which has both Android and iPhone. In the app, use Settings > Contact us > **Share MK Sports**.
 - Each phone has its own profile, picks and leagues. No account is needed.
 
 **Publishing a new version (owner).** The download button points to `releases/latest/download/MKSports.apk` on GitHub, so it works only once a release with that file is published:
 1. On GitHub, open the repository, then **Releases** > **Draft a new release**.
-2. Create a tag such as `v2.5.0` and add the release notes.
+2. Create a tag such as `v2.6.0` and add the release notes.
 3. Attach the APK, named exactly `MKSports.apk`, and click **Publish**.
 
 No release has been published yet; until one is, the download button returns "not found".
@@ -597,6 +609,12 @@ npx expo export --platform web      # a web build, handy for previews at phone s
 
 By default the app runs in **device mode**: no server, account or key.
 
+### Build the iPhone web app
+
+```bash
+cd mobile && ./scripts/build-web.sh   # writes pages/app; commit it, and the next pipeline run publishes it
+```
+
 ### Build the Android APK
 
 ```bash
@@ -627,7 +645,7 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 27 Nov 2026:
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 107 tests
+cd mobile   && npm test && npx tsc --noEmit   # 108 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd pipeline && python -m pytest -q            # 81 tests
 cd engine   && python -m pytest -q            # 37 tests
@@ -670,19 +688,20 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.0.0 "Matchday" | 24 Nov 2026 | New design; Quick Picks; you vs the AI; levels, badges, celebrations; My game |
 | 2.1.0 | 24–25 Nov 2026 | Private leagues; profiles with avatars; reliable alerts (exact alarms, live tracking); line-ups on a full pitch; goals outlook; player photos from Wikimedia Commons; pulsing favourite-team row; Contact us; download page; fixes (match score cut-off, finished matches failing to open) |
 | 2.2.0 | 25 Nov 2026 | Live win probability; player xG; search; My team home-screen widget; back up and restore, and Android Auto Backup that actually includes the data; weekly banker and season archive; league share reminder; contrast-aware text and TalkBack in Quick Picks; RPS, calibration and the live record band on the accuracy page; nine more leagues on the published model |
+| 2.6.0 | 29 Nov 2026 | iPhone web app on GitHub Pages: installable from Safari, IndexedDB storage, works offline, deep links, league invites; native iOS app configured and ready to build (EAS); privacy policy page; Android and iPhone wording throughout |
 | 2.5.0 | 27 Nov 2026 | Opening animation; light mode redone (white cards with soft shadows, deep headers that keep white text readable, AA contrast for all text, crisp tinted backdrops); a visible line at the bottom of screen backdrops removed in both themes |
 | 2.4.0 | 27 Nov 2026 | Player pages redesigned, with height, place of birth, career and national team from Wikidata; stats in plain words; news images that fail to load show the competition's colours, and repeated headline prefixes are removed; error screens so one broken screen can't crash the app; ESLint |
 | 2.3.2 | 27 Nov 2026 | Line-ups redesigned: both teams on one pitch with full markings; player cards with photo or kit shirt in the colours actually worn, number, goals, assists, cards, substitution minute, saves and each player's xG; substitutes side by side with who they replaced |
 | 2.3.1 | 27 Nov 2026 | NBA predictions: opponent-adjusted ratings (Step 12); 90% weight on bookmaker lines when listed for NBA, NHL and NFL |
 | 2.3.0 | 26 Nov 2026 | Season simulator (title, top four, promotion, relegation chances, with the weekly change); xG table and deserved results; team strength history; public record of every prediction with commit links and a track record page; probability picks (Brier score); F1 podium and tennis picks; share cards with QR code; season recap; matchweek awards in private leagues |
 
-Release notes: [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md), [docs/RELEASE_2_4.md](docs/RELEASE_2_4.md), [docs/RELEASE_2_3.md](docs/RELEASE_2_3.md), [docs/RELEASE_2_2.md](docs/RELEASE_2_2.md), [docs/RELEASE_2_1.md](docs/RELEASE_2_1.md), [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md), and the Step reports in [docs/audit](docs/audit/).
+Release notes: [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md), [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md), [docs/RELEASE_2_4.md](docs/RELEASE_2_4.md), [docs/RELEASE_2_3.md](docs/RELEASE_2_3.md), [docs/RELEASE_2_2.md](docs/RELEASE_2_2.md), [docs/RELEASE_2_1.md](docs/RELEASE_2_1.md), [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md), and the Step reports in [docs/audit](docs/audit/).
 
 ---
 
 ## 15. Known limitations
 
-- **No iPhone version.**
+- **iPhone is a web app for now:** no match alerts or widget. A native iPhone app needs the Apple Developer Program ($99 a year); everything else for it is ready ([docs/IOS.md](docs/IOS.md)).
 - **Not on the Play Store.** The app is installed from the download page.
 - **Live data comes from ESPN's unofficial feed.** It is fine for a free app; a commercial launch needs a licensed provider.
 - **Alerts:** instant alerts for matches during which the app was never opened would need a push server.
@@ -705,6 +724,8 @@ Release notes: [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md), [docs/RELEASE_2_4.md]
 
 | Document | What's in it |
 |---|---|
+| [docs/IOS.md](docs/IOS.md) | iPhone: the web app, and the steps to the App Store |
+| [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md) | 2.6: the iPhone web app and the native iOS set-up |
 | [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md) | 2.5: the opening animation and the light mode redesign |
 | [docs/RELEASE_2_4.md](docs/RELEASE_2_4.md) | Everything new in 2.4: player pages with Wikidata facts, news fixes, error screens, lint; also 2.3.1 and 2.3.2 |
 | [docs/RELEASE_2_3.md](docs/RELEASE_2_3.md) | Everything new in 2.3: season simulator, xG table, team strength, public record, probability picks, F1 and tennis, share cards, recap, awards |

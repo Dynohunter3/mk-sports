@@ -17,6 +17,11 @@ const jobs = [
   { file: 'splash-icon.png', size: 1024, scale: 0.9, bg: null },
   { file: 'favicon.png', size: 48, scale: 0.96, bg: BG },
   { file: 'notification-icon.png', size: 96, scale: 0.92, bg: null, svg: mono },
+  // the web app (iPhone home screen, Android install): no transparency on iPhone; maskable keeps the mark in the safe zone
+  { file: 'icons/apple-touch-icon.png', size: 180, scale: 0.8, bg: BG, dir: 'public' },
+  { file: 'icons/icon-192.png', size: 192, scale: 0.84, bg: BG, dir: 'public' },
+  { file: 'icons/icon-512.png', size: 512, scale: 0.84, bg: BG, dir: 'public' },
+  { file: 'icons/icon-maskable-512.png', size: 512, scale: 0.62, bg: BG, dir: 'public' },
 ];
 
 (async () => {
@@ -27,7 +32,7 @@ const jobs = [
     await page.setContent(
       `<html><body style="margin:0;width:${j.size}px;height:${j.size}px;display:flex;align-items:center;justify-content:center;background:${j.bg ?? 'transparent'}">${inner}</body></html>`,
     );
-    await page.screenshot({ path: path.join(root, 'assets', j.file), omitBackground: !j.bg });
+    await page.screenshot({ path: path.join(root, j.dir ?? 'assets', j.file), omitBackground: !j.bg });
     await page.close();
     console.log('wrote', j.file);
   }

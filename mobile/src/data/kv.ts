@@ -1,4 +1,4 @@
-/** Key-value persistence (AsyncStorage on devices; tests inject an in-memory store). */
+/** Key-value persistence (AsyncStorage on devices, IndexedDB on the web; tests inject an in-memory store). */
 export interface KV {
   get(key: string): Promise<string | null>;
   set(key: string, value: string): Promise<void>;
@@ -25,7 +25,7 @@ export function memoryKV(): KV {
 function kv(): KV {
   if (!impl) {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const AS = require('@react-native-async-storage/async-storage').default;
+    const AS = require('@/lib/asyncstore').default;
     impl = {
       get: (k) => AS.getItem(k),
       set: (k, v) => AS.setItem(k, v),

@@ -74,3 +74,13 @@ test('league share reminder: after the last pick of this week, never for past ti
   assert.equal(shareReminderAt([{ kickoff: '2030-06-12T15:00:00Z', status: 'pending' }], now), null);
   assert.equal(shareReminderAt([{ kickoff: '2030-06-05T06:00:00Z', status: 'won' }], now), null); // already passed
 });
+
+test('iOS: at most 60 scheduled alerts in all, the soonest of each kind kept', async () => {
+  const { IOS_SCHEDULE_BUDGET, soonestWithin } = await import('./alerts');
+  assert.ok(Object.values(IOS_SCHEDULE_BUDGET).reduce((a, b) => a + b, 0) <= 60);
+  const want = Array.from({ length: 50 }, (_, i) => ({ id: `ko:${i}`, at: 1_000_000 - i * 1000 }));
+  const kept = soonestWithin(want, IOS_SCHEDULE_BUDGET['ko:']);
+  assert.equal(kept.length, 30);
+  assert.ok(kept.every((k) => k.at <= Math.min(...want.filter((w) => !kept.includes(w)).map((w) => w.at))));
+  assert.equal(soonestWithin(want.slice(0, 5), 30).length, 5);
+});

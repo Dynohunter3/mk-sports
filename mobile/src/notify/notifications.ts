@@ -21,7 +21,7 @@ import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { readJSON, writeJSON } from '@/lib/storage';
 import type { Prefs } from '@/state/prefs';
 
-import { diffMatches, reminders, Seen, shareReminderAt } from './alerts';
+import { diffMatches, IOS_SCHEDULE_BUDGET, reminders, Seen, shareReminderAt, soonestWithin } from './alerts';
 
 export const ALERT_TASK = 'mk-sports-alerts';
 export const NOTIFY_SUPPORTED = Platform.OS === 'android' || Platform.OS === 'ios';
@@ -78,7 +78,8 @@ export function runAlertCheck(fresh = false): Promise<number> {
 }
 
 /** Keep the scheduled notifications with this prefix exactly matching `want` (exact alarms). */
-async function syncScheduled(prefix: string, want: { id: string; matchId: string; at: number; title: string; body: string; url?: string }[], channel: 'match' | 'reminders') {
+async function syncScheduled(prefix: string, all: { id: string; matchId: string; at: number; title: string; body: string; url?: string }[], channel: 'match' | 'reminders') {
+  const want = Platform.OS === 'ios' ? soonestWithin(all, IOS_SCHEDULE_BUDGET[prefix] ?? 10) : all;
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
   const have = new Map(scheduled.filter((x) => x.identifier.startsWith(prefix)).map((x) => [x.identifier, x]));
   for (const r of want) {
