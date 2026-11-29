@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T18:44:48+00:00",
+ "generated_at": "2026-11-29T19:01:57+00:00",
  "model_version": "fb-2026-11-8beba951",
  "data_version": "f98d6a4073be",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,185 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "gre.1/2026-27/fb-gre-aek~fb-gre-paok",
-   "competition": "gre.1",
-   "kickoff": "2026-11-29T19:00:00+00:00",
-   "home_id": "fb-gre-aek",
-   "away_id": "fb-gre-paok",
-   "p": {
-    "home": 0.537,
-    "draw": 0.2445,
-    "away": 0.2185
-   },
-   "expected_goals": [
-    1.6404,
-    0.9638
-   ],
-   "elo": [
-    1709.8187,
-    1665.9859
-   ],
-   "components": {
-    "elo": [
-     0.4891,
-     0.2708,
-     0.2401
-    ],
-    "dc": [
-     0.5118,
-     0.287,
-     0.2011
-    ],
-    "dcx": [
-     0.4845,
-     0.294,
-     0.2215
-    ],
-    "gbm_nomkt": [
-     0.5219,
-     0.285,
-     0.1931
-    ],
-    "market": [
-     0.5329,
-     0.247,
-     0.2201
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.537,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7815
-    }
-   },
-   "goals": {
-    "over25": 0.505,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-11-27T21:28:48+00:00",
-   "last_change": "first prediction",
-   "versions": 1,
-   "home": {
-    "id": "fb-gre-aek",
-    "name": "AEK",
-    "aliases": [
-     "AEK"
-    ]
-   },
-   "away": {
-    "id": "fb-gre-paok",
-    "name": "PAOK",
-    "aliases": [
-     "PAOK"
-    ]
-   }
-  },
-  {
-   "match_id": "ned.1/2026-27/fb-ned-nec~fb-ned-twente",
-   "competition": "ned.1",
-   "kickoff": "2026-11-29T19:00:00+00:00",
-   "home_id": "fb-ned-nec",
-   "away_id": "fb-ned-twente",
-   "p": {
-    "home": 0.2495,
-    "draw": 0.2361,
-    "away": 0.5144
-   },
-   "expected_goals": [
-    1.4484,
-    1.7377
-   ],
-   "elo": [
-    1449.3425,
-    1560.5054
-   ],
-   "components": {
-    "elo": [
-     0.2913,
-     0.2847,
-     0.424
-    ],
-    "dc": [
-     0.3169,
-     0.2427,
-     0.4404
-    ],
-    "dcx": [
-     0.3102,
-     0.2468,
-     0.443
-    ],
-    "gbm_nomkt": [
-     0.2569,
-     0.2707,
-     0.4724
-    ],
-    "market": [
-     0.2534,
-     0.2342,
-     0.5124
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.5144,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7639
-    }
-   },
-   "goals": {
-    "over25": 0.6497,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 0.85,
-   "confidence_label": "high",
-   "confidence_reasons": [
-    "latest league results not confirmed yet"
-   ],
-   "made_at": "2026-11-27T21:28:48+00:00",
-   "last_change": "bookmaker odds published",
-   "versions": 6,
-   "previous": {
-    "p": {
-     "home": 0.2204,
-     "draw": 0.2695,
-     "away": 0.51
-    },
-    "pick": "away",
-    "made_at": "2026-11-26T12:51:27+00:00"
-   },
-   "home": {
-    "id": "fb-ned-nec",
-    "name": "Nijmegen",
-    "aliases": [
-     "NEC",
-     "NEC Nijmegen",
-     "Nijmegen"
-    ]
-   },
-   "away": {
-    "id": "fb-ned-twente",
-    "name": "Twente",
-    "aliases": [
-     "FC Twente",
-     "FC Twente '65",
-     "Twente"
-    ]
-   }
-  },
   {
    "match_id": "fra.1/2026-27/fb-fra-lyon~fb-fra-monaco",
    "competition": "fra.1",
@@ -24645,6 +24466,95 @@
      "Ajax"
     ]
    }
+  },
+  {
+   "match_id": "ned.1/2026-27/fb-ned-psv-eindhoven~fb-ned-zwolle",
+   "competition": "ned.1",
+   "kickoff": "2026-12-20T19:00:00+00:00",
+   "home_id": "fb-ned-psv-eindhoven",
+   "away_id": "fb-ned-zwolle",
+   "p": {
+    "home": 0.8563,
+    "draw": 0.0978,
+    "away": 0.0458
+   },
+   "expected_goals": [
+    3.7587,
+    0.9236
+   ],
+   "elo": [
+    1683.9734,
+    1362.2091
+   ],
+   "components": {
+    "elo": [
+     0.8135,
+     0.1216,
+     0.0649
+    ],
+    "dc": [
+     0.8661,
+     0.0861,
+     0.0478
+    ],
+    "dcx": [
+     0.7739,
+     0.1391,
+     0.087
+    ],
+    "gbm_nomkt": [
+     0.7536,
+     0.2034,
+     0.0429
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.8563,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.9542
+    }
+   },
+   "goals": {
+    "over25": 0.7811,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.68,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
+   ],
+   "made_at": "2026-11-29T19:01:57+00:00",
+   "last_change": "first prediction",
+   "versions": 1,
+   "home": {
+    "id": "fb-ned-psv-eindhoven",
+    "name": "PSV Eindhoven",
+    "aliases": [
+     "PSV",
+     "PSV (NED)",
+     "PSV Eindhoven",
+     "PSV Eindhoven (NED)"
+    ]
+   },
+   "away": {
+    "id": "fb-ned-zwolle",
+    "name": "Zwolle",
+    "aliases": [
+     "PEC Zwolle",
+     "Zwolle"
+    ]
+   }
   }
  ],
  "recent": [
@@ -33151,6 +33061,108 @@
      "AC Pisa 1909",
      "Pisa",
      "Pisa SC"
+    ]
+   }
+  },
+  {
+   "match_id": "gre.1/2026-27/fb-gre-aek~fb-gre-paok",
+   "competition": "gre.1",
+   "kickoff": "2026-11-29T19:00:00+00:00",
+   "home_id": "fb-gre-aek",
+   "away_id": "fb-gre-paok",
+   "p": {
+    "home": 0.537,
+    "draw": 0.2445,
+    "away": 0.2185
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-11-8beba951",
+   "made_at": "2026-11-27T21:28:48+00:00",
+   "last_change": "first prediction",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.537,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7815
+    }
+   },
+   "goals": {
+    "over25": 0.505,
+    "btts": null
+   },
+   "home": {
+    "id": "fb-gre-aek",
+    "name": "AEK",
+    "aliases": [
+     "AEK"
+    ]
+   },
+   "away": {
+    "id": "fb-gre-paok",
+    "name": "PAOK",
+    "aliases": [
+     "PAOK"
+    ]
+   }
+  },
+  {
+   "match_id": "ned.1/2026-27/fb-ned-nec~fb-ned-twente",
+   "competition": "ned.1",
+   "kickoff": "2026-11-29T19:00:00+00:00",
+   "home_id": "fb-ned-nec",
+   "away_id": "fb-ned-twente",
+   "p": {
+    "home": 0.2495,
+    "draw": 0.2361,
+    "away": 0.5144
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-11-8beba951",
+   "made_at": "2026-11-27T21:28:48+00:00",
+   "last_change": "bookmaker odds published",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.5144,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7639
+    }
+   },
+   "goals": {
+    "over25": 0.6497,
+    "btts": null
+   },
+   "home": {
+    "id": "fb-ned-nec",
+    "name": "Nijmegen",
+    "aliases": [
+     "NEC",
+     "NEC Nijmegen",
+     "Nijmegen"
+    ]
+   },
+   "away": {
+    "id": "fb-ned-twente",
+    "name": "Twente",
+    "aliases": [
+     "FC Twente",
+     "FC Twente '65",
+     "Twente"
     ]
    }
   }
