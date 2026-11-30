@@ -49,6 +49,12 @@
 ## Checks
 
 - **App tests:** 116 passed (8 new); type check passes; lint 0 errors.
+- **On GitHub, first runs (30 Nov 2026):**
+  - `app-checks` passed, all three jobs: app, Python and the web app rebuild.
+  - GitHub's web app build matched the local build exactly (build `1fa3e486de0f`), so it had nothing to commit. Builds are reproducible.
+  - A `release` **dry run** built the 2.7.0 APK on GitHub in 18 minutes, and the version check passed.
+    - It was signed with the throwaway debug key, as a dry run should be, and nothing was published.
+    - **Not yet tested:** a real publish. It needs the signing-key secrets.
 - **In a browser:**
   - the update card, with a stand-in newer release;
   - the Settings row;
