@@ -8,6 +8,7 @@ import { BackupError, makeBackup, parseBackup, restoreBackup, summary as backupS
 import { CONTACT } from '@/data/contact';
 import { PHOTO_CREDITS_URL } from '@/data/photos';
 import { SITE } from '@/data/pleagues';
+import { openUpdate, UPDATES_SUPPORTED, useUpdateState } from '@/components/update';
 
 import { invalidate } from '@/api/cache';
 import { api, API_URL } from '@/api/client';
@@ -19,6 +20,24 @@ import { startLiveTracking } from '@/notify/live';
 import { NOTIFY_SUPPORTED, requestPermission, sendTestAlerts } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
 import { space, TAP, useTheme } from '@/theme/theme';
+
+/** App version, and the newest release when there is one (Android: installed from the download page). */
+function UpdateRow() {
+  const { state, checking, check, current } = useUpdateState();
+  const latest = state?.available ? state.latest : null;
+  const sub = checking
+    ? 'Checking for a new version…'
+    : latest
+      ? `${latest.version} is out: tap to download it`
+      : state?.checkedAt
+        ? `Up to date · checked ${new Date(state.checkedAt).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · tap to check again`
+        : 'Tap to check for a new version';
+  return (
+    <Card style={{ marginTop: space.sm, paddingVertical: 4 }}>
+      <Item icon={latest ? 'download-circle-outline' : 'update'} title={`App version ${current}`} sub={sub} onPress={() => (latest ? openUpdate(latest.apkUrl) : check(true))} />
+    </Card>
+  );
+}
 
 function Item({ icon, title, sub, right, onPress, danger }: { icon: string; title: string; sub?: string; right?: ReactNode; onPress?: () => void; danger?: boolean }) {
   const t = useTheme();
@@ -360,6 +379,7 @@ export default function Settings() {
           onPress={() => Share.share({ message: `Join me on MK Sports: live scores, AI predictions and a free game where you try to beat the AI. Free for Android and iPhone: ${SITE}/` }).catch(() => undefined)}
         />
       </Card>
+      {UPDATES_SUPPORTED ? <UpdateRow /> : null}
       <Card style={{ marginTop: space.sm }}>
         <Text v="tiny" muted>
           MK Sports {Constants.expoConfig?.version ?? ''} · {auth.mode === 'device' ? 'on-device data mode' : `API ${API_URL}`}

@@ -1,0 +1,151 @@
+# Builds the Android APK for the version in mobile/app.json and publishes it as a GitHub release, with the notes in
+# docs/github-release/<version>.md and the APK's SHA-256. The app's update notice and the download page then
+# offer it. Start it from Actions › release › Run workflow (or `gh workflow run release.yml`), or push a v* tag.
+#
+# Signing: the APK must be signed with the same key as every earlier version, or phones refuse the update. Add the
+# key as repository secrets (Settings › Secrets and variables › Actions):
+#   ANDROID_KEYSTORE_BASE64   the keystore file, base64-encoded
+#   ANDROID_KEYSTORE_PASSWORD
+#   ANDROID_KEY_ALIAS
+#   ANDROID_KEY_PASSWORD
+# The workflow checks the finished APK's certificate against the release key's fingerprint below before publishing.
+# "Dry run" builds and checks everything with a throwaway debug key and publishes nothing (no secrets needed).
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build and check only, publish nothing (no signing key needed)"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # SHA-256 of the release key's certificate (public information, printed by apksigner)
+  EXPECTED_CERT_SHA256: 560728f447a0d605e7d7165467e360eeded36a85ee892e0238206b9a4a086fa8
+  DRY_RUN: ${{ inputs.dry_run == true }}
+
+jobs:
+  apk:
+    name: Build and publish the APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: v
+        run: |
+          v=$(node -p "require('./mobile/app.json').expo.version")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$v" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match the app's version ($v in mobile/app.json)"; exit 1
+          fi
+          echo "Version $v (dry run: $DRY_RUN)"
+
+      - name: Already released?
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::${{ steps.v.outputs.tag }} is already published."
+          else
+            echo "yes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Signing key
+        if: env.DRY_RUN != 'true' && steps.exists.outputs.yes != 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::The signing key isn't set up: add the four ANDROID_* repository secrets (see the top of this file), or run a dry run."; exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          mkdir -p ~/.gradle
+          {
+            echo "PREDICTPRO_UPLOAD_STORE_FILE=$RUNNER_TEMP/upload.keystore"
+            echo "PREDICTPRO_UPLOAD_STORE_PASSWORD=$STORE_PASSWORD"
+            echo "PREDICTPRO_UPLOAD_KEY_ALIAS=$KEY_ALIAS"
+            echo "PREDICTPRO_UPLOAD_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> ~/.gradle/gradle.properties
+
+      - uses: actions/setup-java@v4
+        if: steps.exists.outputs.yes != 'true' || env.DRY_RUN == 'true'
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v4
+        if: steps.exists.outputs.yes != 'true' || env.DRY_RUN == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Build
+        if: steps.exists.outputs.yes != 'true' || env.DRY_RUN == 'true'
+        working-directory: mobile
+        env:
+          EXPO_NO_TELEMETRY: "1"
+          CI: "1"
+        run: |
+          npm ci --no-audit --no-fund
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
+          npx expo prebuild --platform android --no-install
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
+
+      - name: Check the APK
+        id: apk
+        if: steps.exists.outputs.yes != 'true' || env.DRY_RUN == 'true'
+        run: |
+          BT="$ANDROID_HOME/build-tools/37.0.0"
+          APK=mobile/android/app/build/outputs/apk/release/app-release.apk
+          cert=$("$BT/apksigner" verify --print-certs "$APK" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          vname=$("$BT/aapt" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+          echo "versionName $vname, certificate $cert"
+          [ "$vname" = "${{ steps.v.outputs.version }}" ] || { echo "::error::The APK says version $vname"; exit 1; }
+          if [ "$DRY_RUN" != "true" ] && [ "$cert" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "::error::The APK isn't signed with the release key (phones would refuse it as an update)"; exit 1
+          fi
+          cp "$APK" MKSports.apk
+          echo "sha256=$(sha256sum MKSports.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "size=$(du -h MKSports.apk | cut -f1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.apk.outcome == 'success'
+        with:
+          name: MKSports-${{ steps.v.outputs.version }}${{ env.DRY_RUN == 'true' && '-dry-run' || '' }}
+          path: MKSports.apk
+          retention-days: 14
+
+      - name: Publish the release
+        if: env.DRY_RUN != 'true' && steps.exists.outputs.yes != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          notes="docs/github-release/$v.md"
+          if [ -f "$notes" ]; then cp "$notes" notes.md; else
+            printf '**Download:** `MKSports.apk` below (Android 7.0 or newer). It installs over earlier versions and keeps your picks, points and leagues.\n\nFull notes: [docs](https://github.com/%s/tree/main/docs).\n' "$GITHUB_REPOSITORY" > notes.md
+          fi
+          printf '\nAPK SHA-256: `%s`\n' "${{ steps.apk.outputs.sha256 }}" >> notes.md
+          gh release create "v$v" MKSports.apk --title "MK Sports $v" --notes-file notes.md --target "$GITHUB_SHA"
+          echo "::notice::Published v$v (${{ steps.apk.outputs.size }})"

@@ -12,6 +12,8 @@ import { Crest } from '@/components/crest';
 import { ArticleRow, MatchStrip } from '@/components/feed';
 import { Backdrop, Glass } from '@/components/glass';
 import { GameChips, PlayHero, ResultsCelebration } from '@/components/game';
+import { FeedHealthBanner } from '@/components/feedhealth';
+import { UpdateCard } from '@/components/update';
 import { Confetti, FadeIn, PressableScale, Skeleton, stagger } from '@/components/motion';
 import { MatchRow, StatusChip, TeamBadge } from '@/components/match';
 import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
@@ -254,6 +256,7 @@ function Home() {
           </Row>
         </Pressable>
       ) : null}
+      {!league ? <UpdateCard /> : null}
       {!league ? <ResultsCelebration game={gameData} onCelebrate={celebrate} /> : null}
       {!league ? <PlayHero game={gameData} next={callable} /> : null}
       {!league ? (
@@ -275,6 +278,7 @@ function Home() {
       ) : null}
       {!league ? <MyTeamCard fav={fav} items={myTeamItems} /> : null}
       <StatusBanner error={feed.error} offline={feed.offline} updatedAt={feed.updatedAt} onRetry={feed.refresh} />
+      <FeedHealthBanner />
       {feed.data?.predictions_loading ? (
         <Glass style={{ marginTop: space.md }}>
           <Row>

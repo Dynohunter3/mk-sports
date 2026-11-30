@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { beforeEach, test } from 'node:test';
+
+import { scoreboardCurrent, standings, summary, teams } from './espn';
+import { feedProblems, reportEmail, resetFeedHealth } from './feedhealth';
+import { setFetch } from './http';
+
+// real ESPN responses saved once from a developer machine (29 Nov 2026), trimmed: the app's parsers must keep
+// reading them, and a response in a different shape must be flagged
+const fx = (name: string) => JSON.parse(readFileSync(join(__dirname, '__fixtures__', name), 'utf8'));
+let served: Record<string, unknown> = {};
+const serve = (byPath: Record<string, unknown>) => {
+  served = byPath;
+  setFetch((async (url: string) => {
+    const key = Object.keys(served).find((k) => url.includes(k));
+    if (!key) return new Response('{}', { status: 404 });
+    return new Response(JSON.stringify(served[key]), { status: 200, headers: { 'content-type': 'application/json' } });
+  }) as typeof fetch);
+};
+const strip = (sb: any) => ({ ...sb, events: sb.events.map((e: any) => ({ ...e, competitions: undefined })) });
+
+beforeEach(() => resetFeedHealth());
+
+const BOARDS: [string, string, string][] = [
+  ['eng.1', 'soccer/eng.1/scoreboard', 'scoreboard-soccer-eng.1.json'],
+  ['nba', 'basketball/nba/scoreboard', 'scoreboard-basketball-nba.json'],
+  ['nfl', 'football/nfl/scoreboard', 'scoreboard-football-nfl.json'],
+  ['nhl', 'hockey/nhl/scoreboard', 'scoreboard-hockey-nhl.json'],
+];
+
+test('real scoreboards from four sports are read, with no problem flagged', async () => {
+  for (const [slug, path, file] of BOARDS) {
+    const raw = fx(`espn/${file}`);
+    serve({ [path]: raw });
+    const sb = await scoreboardCurrent(slug, 0);
+    assert.equal(sb.events.length, raw.events.length, slug);
+    assert.ok(sb.events.every((e) => e.home.name && e.away.name && e.start), slug);
+  }
+  assert.deepEqual(feedProblems(), []);
+});
+
+test('a scoreboard in a new shape is flagged, and clears when the old shape returns', async () => {
+  const raw = fx('espn/scoreboard-soccer-eng.1.json');
+  serve({ 'soccer/eng.1/scoreboard': strip(raw) });
+  assert.equal((await scoreboardCurrent('eng.1', 0)).events.length, 0);
+  assert.match(feedProblems()[0].detail, /none of 3 matches could be read/);
+  serve({ 'soccer/eng.1/scoreboard': { leagues: raw.leagues } });
+  await scoreboardCurrent('eng.1', 0);
+  assert.match(feedProblems()[0].detail, /no "events" list/);
+  serve({ 'soccer/eng.1/scoreboard': raw });
+  await scoreboardCurrent('eng.1', 0);
+  assert.deepEqual(feedProblems(), []);
+});
+
+test('tables, team lists and match summaries are checked too', async () => {
+  serve({ 'soccer/eng.1/standings': fx('espn/standings-soccer-eng.1.json'), 'soccer/eng.1/teams': fx('espn/teams-soccer-eng.1.json'), 'summary?event=': fx('summary-gal-stu.json') });
+  assert.ok((await standings('eng.1')).length >= 18);
+  assert.ok((await teams('eng.1')).length >= 18);
+  assert.ok((await summary('uefa.champions~1', 0)).event);
+  assert.deepEqual(feedProblems(), []);
+
+  serve({ 'soccer/eng.1/standings': { children: [{ standings: {} }] }, 'soccer/eng.1/teams': { sports: [] }, 'summary?event=': { header: { competitions: [{}] } } });
+  await standings('eng.1');
+  await teams('eng.1');
+  await summary('uefa.champions~1', 0);
+  const found = feedProblems().map((p) => `${p.feed}: ${p.detail}`).sort();
+  assert.deepEqual(found, ['standings: no table entries', 'summary: the match header has no teams', 'teams: no teams list']);
+});
+
+test('the problem report holds the app version and the checks, nothing else', () => {
+  const r = reportEmail([{ feed: 'scoreboard', where: 'eng.1', detail: 'none of 3 matches could be read', at: Date.UTC(2026, 10, 30, 12, 5) }], '2.7.0', 'android');
+  assert.equal(r.subject, 'MK Sports 2.7.0: live data problem');
+  assert.match(r.body, /- scoreboard eng\.1: none of 3 matches could be read \(2026-11-30 12:05 UTC\)/);
+});

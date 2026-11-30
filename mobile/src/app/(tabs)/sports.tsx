@@ -10,6 +10,7 @@ import type { CricketMatch, F1Board, League, MatchCard, Sport, Team, TennisBoard
 import { Backdrop } from '@/components/glass';
 import { MatchRow } from '@/components/match';
 import { CricketView, F1View, TennisView } from '@/components/sportviews';
+import { FeedHealthBanner } from '@/components/feedhealth';
 import { Chip, ChipRow, EmptyState, Icon, Loading, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
 import { addDays, dateKey, dayLabel, deviceTimeZone } from '@/lib/format';
 import { usePrefs } from '@/state/prefs';
@@ -173,6 +174,7 @@ function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueI
         </Text>
       )}
       <StatusBanner error={matches.error} offline={matches.offline} updatedAt={matches.updatedAt} onRetry={matches.refresh} />
+      <FeedHealthBanner />
       <View style={{ height: space.sm }} />
       </>
       ) : null}

@@ -5,6 +5,7 @@
  */
 import { americanToDecimal, impliedFromDecimal, Probs } from '@/engine';
 
+import { CHECKED_SPORTS, checkScoreboard, checkStandings, checkSummary, checkTeams, reportFeed } from './feedhealth';
 import { get } from './http';
 import { LEAGUE_BY_SLUG, LeagueDef, sportOf, SportSlug } from './leagues';
 
@@ -204,6 +205,7 @@ async function scoreboardQuery(slug: string, dates: string | null, ttl: number):
   const q = dates ? `?dates=${dates}&limit=1000` : '';
   const data: any = await get(`${BASE}/${lg.espnSport}/${slug}/scoreboard${q}`, { ttl });
   const events = (data?.events ?? []).map((e: any) => parseEvent(e, lg)).filter(Boolean) as SEvent[];
+  if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('scoreboard', slug, checkScoreboard(data, events.length));
   const s = data?.leagues?.[0]?.season;
   if (s?.year) seasonInfo.set(slug, { year: Number(s.year), type: String(s?.type?.id ?? s?.type?.type ?? '1'), start: s?.startDate ?? null, name: s?.displayName ?? String(s.year) });
   return { events, season: s?.displayName ?? (s?.year ? String(s.year) : null) };
@@ -259,6 +261,7 @@ export async function summary(eventId: string, ttl: number): Promise<SummaryExtr
   const data: any = await get(`${BASE}/${lg.espnSport}/${lg.slug}/summary?event=${ids.espnId}`, { ttl });
   const header = data?.header;
   const event = header ? parseEvent({ id: header.id ?? ids.espnId, competitions: header.competitions, season: header.season }, lg) : null;
+  if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('summary', lg.slug, checkSummary(data, !!event));
   if (event && !event.market) event.market = parseMarket(data?.pickcenter, !!sportOf(lg.sport)?.hasDraws);
   if (event && !event.venue) event.venue = data?.gameInfo?.venue?.fullName ?? null;
   const homeId = event?.home.espnId;
@@ -379,6 +382,7 @@ export async function standings(slug: string): Promise<StandingRowRaw[]> {
     rows.forEach((r, i) => (r.position = i + 1));
     out.push(...rows);
   }
+  if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('standings', slug, checkStandings(data, out.length));
   return out;
 }
 
@@ -386,5 +390,7 @@ export async function teams(slug: string): Promise<TeamInfo[]> {
   const lg = LEAGUE_BY_SLUG[slug];
   const data: any = await get(`${BASE}/${lg.espnSport}/${slug}/teams`, { ttl: 7 * 86400 });
   const list: any[] = data?.sports?.[0]?.leagues?.[0]?.teams ?? [];
-  return list.map((t) => team(lg.sport as SportSlug, t?.team ?? t));
+  const out = list.map((t) => team(lg.sport as SportSlug, t?.team ?? t));
+  if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('teams', slug, checkTeams(data, out));
+  return out;
 }

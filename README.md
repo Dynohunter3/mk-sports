@@ -18,7 +18,7 @@ Every competition appears in its own colours and every team with its real crest.
 | | |
 |---|---|
 | **Download page** | https://dynohunter3.github.io/mk-sports/ |
-| **Current version** | 2.6.0 (Android 7.0 or newer, about 55 MB; iPhone web app at dynohunter3.github.io/mk-sports/app) |
+| **Current version** | 2.7.0 (Android 7.0 or newer, about 55 MB; iPhone web app at dynohunter3.github.io/mk-sports/app) |
 | **Player photo credits** | https://dynohunter3.github.io/mk-sports/photo-credits.html |
 | **Privacy policy** | https://dynohunter3.github.io/mk-sports/privacy.html |
 | **Contact** | [Mksportz26@gmail.com](mailto:Mksportz26@gmail.com) · call +260 97 322 0276 · WhatsApp +260 76 050 8803 |
@@ -75,12 +75,16 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 - Send them the download page, which has both Android and iPhone. In the app, use Settings > Contact us > **Share MK Sports**.
 - Each phone has its own profile, picks and leagues. No account is needed.
 
-**Publishing a new version (owner).** The download button points to `releases/latest/download/MKSports.apk` on GitHub, so it works only once a release with that file is published:
-1. On GitHub, open the repository, then **Releases** > **Draft a new release**.
-2. Create a tag such as `v2.6.0` and add the release notes.
-3. Attach the APK, named exactly `MKSports.apk`, and click **Publish**.
-
-No release has been published yet; until one is, the download button returns "not found".
+**Publishing a new version (owner).** The download button points to `releases/latest/download/MKSports.apk` on GitHub, so it works only once a release with that file is published. Since 2.7 the app's update notice also reads the latest release.
+- **Automatic (since 2.7):** GitHub › Actions › **release** › Run workflow.
+  - It builds the APK for the version in `mobile/app.json` and checks that it carries the release key's certificate.
+  - It publishes the release with the notes in `docs/github-release/<version>.md`, and adds the APK's SHA-256.
+  - It needs the signing key as four repository secrets, listed at the top of `.github/workflows/release.yml`.
+  - Without the secrets, **Dry run** builds and checks everything and publishes nothing.
+- **By hand:**
+  1. On GitHub, open the repository, then **Releases** > **Draft a new release**.
+  2. Create a tag such as `v2.7.0` and add the release notes.
+  3. Attach the APK, named exactly `MKSports.apk`, and click **Publish**.
 
 ---
 
@@ -133,7 +137,9 @@ No release has been published yet; until one is, the download button returns "no
 | **Season recap** | Best pick, longest streak, the team you call best, and your season against the AI, with a share card. |
 | **F1 podium / tennis pick** | Pick the top three for a race, or a tennis winner and the number of sets. |
 | **Private leagues** | Create, join and share leagues with friends (see [section 4](#4-private-leagues)). |
-| **Settings** | Profile (name and avatar), favourite team, sports and competitions; notifications; dark or light theme; animations and vibration; data saver; data sources; player photo credits; the My team widget; contact us; privacy (back up, restore or delete your data). |
+| **Settings** | Profile (name and avatar), favourite team, sports and competitions; notifications; dark or light theme; animations and vibration; data saver; data sources; player photo credits; the My team widget; contact us; privacy (back up, restore or delete your data; privacy policy); the app version, with a tap to check for a new one (Android). |
+| **Update notice** (Android, since 2.7) | When a newer version is published on GitHub, Home shows "MK Sports 2.8.0 is out" with **Update** (downloads the APK) and **Later** (hides that version). The app checks at most twice a day. |
+| **Live data check** (since 2.7) | If ESPN's data arrives in a shape the app can't read, Home and Scores say so, with **Report it**, which writes an email the user can send. |
 | **Home-screen widget** | "My team": your team's live score, or its next match and last result. Updated every 30 minutes, and every 30 seconds while live tracking runs during your matches. |
 
 ### Design
@@ -609,10 +615,31 @@ npx expo export --platform web      # a web build, handy for previews at phone s
 
 By default the app runs in **device mode**: no server, account or key.
 
+### Automatic checks (GitHub Actions)
+
+- **`app-checks`** runs on every change to `mobile/`, `pipeline/` or `engine/`:
+  - the app's tests, type check and lint;
+  - the pipeline and engine tests.
+
+  After a change to the app on `main`, it also rebuilds the iPhone web app into `pages/app` and commits it, so the next pipeline run publishes it.
+- **`release`** builds, checks and publishes the Android APK (see [Get the app](#1-get-the-app)).
+- **`data-pipeline`** is unchanged: every 6 hours, and it publishes `pages/`.
+
+### Check ESPN's feeds before a release
+
+```bash
+cd mobile && npm run espn-check   # about a dozen requests; exits with an error if a feed changed shape
+```
+
+It runs the app's own parsers and format checks on live responses (scoreboards for seven competitions, tables, team lists, a match summary).
+- **Run it by hand only:** a scheduled server check would mean the project fetching ESPN automatically, which ESPN's terms rule out.
+- **On phones:** the same checks run on what each user's app receives.
+- **In this cloud environment:** run it as `NODE_USE_ENV_PROXY=1 npm run espn-check`.
+
 ### Build the iPhone web app
 
 ```bash
-cd mobile && ./scripts/build-web.sh   # writes pages/app; commit it, and the next pipeline run publishes it
+cd mobile && ./scripts/build-web.sh   # writes pages/app (app-checks also does this on main)
 ```
 
 ### Build the Android APK
@@ -642,17 +669,17 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 
 ### Tests
 
-Counts measured on 27 Nov 2026:
+Counts measured on 30 Nov 2026 (the app and Python tests also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 108 tests
+cd mobile   && npm test && npx tsc --noEmit   # 116 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd pipeline && python -m pytest -q            # 81 tests
 cd engine   && python -m pytest -q            # 37 tests
 cd backend  && python -m pytest -q            # 71 passed, 2 skipped (Redis tests skip without a local Redis)
 ```
 
-- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), private leagues, player photo matching, notifications, scorelines, published predictions, win probability, player xG, search, backup and restore, colour contrast, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table and the season forecast.
+- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), private leagues, player photo matching, notifications, scorelines, published predictions, win probability, player xG, search, backup and restore, colour contrast, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
 - **Pipeline tests:** adapters, the HTTP client's politeness rules, linking, models, picks, production (including RPS and the live record check), the season simulator, the Elo history and the proof index, photos, and player facts (Wikidata cleaning).
 
 ### Server mode (optional)
@@ -688,6 +715,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.0.0 "Matchday" | 24 Nov 2026 | New design; Quick Picks; you vs the AI; levels, badges, celebrations; My game |
 | 2.1.0 | 24–25 Nov 2026 | Private leagues; profiles with avatars; reliable alerts (exact alarms, live tracking); line-ups on a full pitch; goals outlook; player photos from Wikimedia Commons; pulsing favourite-team row; Contact us; download page; fixes (match score cut-off, finished matches failing to open) |
 | 2.2.0 | 25 Nov 2026 | Live win probability; player xG; search; My team home-screen widget; back up and restore, and Android Auto Backup that actually includes the data; weekly banker and season archive; league share reminder; contrast-aware text and TalkBack in Quick Picks; RPS, calibration and the live record band on the accuracy page; nine more leagues on the published model |
+| 2.7.0 | 30 Nov 2026 | Update notice in the Android app; a warning (with a report button) when ESPN's data changes shape, plus `npm run espn-check`; GitHub Actions for tests on every change, web app rebuilds and one-click signed releases |
 | 2.6.0 | 29 Nov 2026 | iPhone web app on GitHub Pages: installable from Safari, IndexedDB storage, works offline, deep links, league invites; native iOS app configured and ready to build (EAS); privacy policy page; Android and iPhone wording throughout |
 | 2.5.0 | 27 Nov 2026 | Opening animation; light mode redone (white cards with soft shadows, deep headers that keep white text readable, AA contrast for all text, crisp tinted backdrops); a visible line at the bottom of screen backdrops removed in both themes |
 | 2.4.0 | 27 Nov 2026 | Player pages redesigned, with height, place of birth, career and national team from Wikidata; stats in plain words; news images that fail to load show the competition's colours, and repeated headline prefixes are removed; error screens so one broken screen can't crash the app; ESLint |
@@ -695,7 +723,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.3.1 | 27 Nov 2026 | NBA predictions: opponent-adjusted ratings (Step 12); 90% weight on bookmaker lines when listed for NBA, NHL and NFL |
 | 2.3.0 | 26 Nov 2026 | Season simulator (title, top four, promotion, relegation chances, with the weekly change); xG table and deserved results; team strength history; public record of every prediction with commit links and a track record page; probability picks (Brier score); F1 podium and tennis picks; share cards with QR code; season recap; matchweek awards in private leagues |
 
-Release notes: [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md), [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md), [docs/RELEASE_2_4.md](docs/RELEASE_2_4.md), [docs/RELEASE_2_3.md](docs/RELEASE_2_3.md), [docs/RELEASE_2_2.md](docs/RELEASE_2_2.md), [docs/RELEASE_2_1.md](docs/RELEASE_2_1.md), [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md), and the Step reports in [docs/audit](docs/audit/).
+Release notes: [docs/RELEASE_2_7.md](docs/RELEASE_2_7.md), [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md), [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md), [docs/RELEASE_2_4.md](docs/RELEASE_2_4.md), [docs/RELEASE_2_3.md](docs/RELEASE_2_3.md), [docs/RELEASE_2_2.md](docs/RELEASE_2_2.md), [docs/RELEASE_2_1.md](docs/RELEASE_2_1.md), [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md), and the Step reports in [docs/audit](docs/audit/).
 
 ---
 
@@ -725,6 +753,7 @@ Release notes: [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md), [docs/RELEASE_2_5.md]
 | Document | What's in it |
 |---|---|
 | [docs/IOS.md](docs/IOS.md) | iPhone: the web app, and the steps to the App Store |
+| [docs/RELEASE_2_7.md](docs/RELEASE_2_7.md) | 2.7: update notice, ESPN format checks, GitHub Actions |
 | [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md) | 2.6: the iPhone web app and the native iOS set-up |
 | [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md) | 2.5: the opening animation and the light mode redesign |
 | [docs/RELEASE_2_4.md](docs/RELEASE_2_4.md) | Everything new in 2.4: player pages with Wikidata facts, news fixes, error screens, lint; also 2.3.1 and 2.3.2 |
