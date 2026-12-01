@@ -12,6 +12,9 @@ import { readKV, writeKV } from './kv';
 import { SITE } from './pleagues';
 
 export const RELEASES_API = 'https://api.github.com/repos/Dynohunter3/mk-sports/releases/latest';
+/** The same JSON, copied to GitHub Pages by the data pipeline every 6 hours. Read first: GitHub's API allows 60
+ * requests an hour per address, and many mobile users share one. */
+export const RELEASE_COPY = `${SITE}/latest-release.json`;
 const CACHE_KEY = 'update:v1';
 const DISMISSED_KEY = 'update:dismissed';
 const MAX_AGE = 12 * 3600 * 1000;
@@ -39,7 +42,9 @@ export function parseRelease(json: any): Release | null {
   if (!json || json.draft || json.prerelease) return null;
   const parts = versionParts(json.tag_name);
   if (!parts) return null;
-  const apk = (json.assets ?? []).find((a: any) => a?.name === 'MKSports.apk' && typeof a.browser_download_url === 'string');
+  // MKSports.apk normally; any APK if it was uploaded under another name (v2.7.0 went up as MKSports.2.apk)
+  const assets = ((json.assets ?? []) as any[]).filter((a) => typeof a?.name === 'string' && typeof a.browser_download_url === 'string');
+  const apk = assets.find((a) => a.name === 'MKSports.apk') ?? assets.find((a) => /\.apk$/i.test(a.name));
   return {
     version: parts.join('.'),
     // without the APK attached, the download page is the safe place to send people
@@ -55,13 +60,17 @@ export async function checkForUpdate(current: string, force = false, now = Date.
   let latest = saved?.release ?? null;
   let checkedAt = saved?.at ?? null;
   if (force || !saved || now - saved.at > MAX_AGE) {
-    try {
-      const json = await get<any>(RELEASES_API, { ttl: 60, retries: 1, timeoutMs: 10000 });
-      latest = parseRelease(json);
-      checkedAt = now;
-      await writeKV(CACHE_KEY, { at: now, release: latest });
-    } catch {
-      // offline, or GitHub's hourly limit for this network: keep what we knew
+    for (const url of [RELEASE_COPY, RELEASES_API]) {
+      try {
+        const found = parseRelease(await get<any>(url, { ttl: 60, retries: 1, timeoutMs: 10000 }));
+        if (!found) continue;
+        latest = found;
+        checkedAt = now;
+        await writeKV(CACHE_KEY, { at: now, release: latest });
+        break;
+      } catch {
+        // not there, offline, or GitHub's hourly limit for this network: try the next, else keep what we knew
+      }
     }
   }
   const dismissed = (await readKV<string>(DISMISSED_KEY)) === latest?.version;

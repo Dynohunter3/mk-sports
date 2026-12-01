@@ -95,6 +95,11 @@ jobs:
             mkdir -p ../site/photos && cp -r var/photos/public/. ../site/photos/
             if [ -d var/photos/i ]; then cp -r var/photos/i ../site/photos/; fi
           fi
+          # the latest app release, for the download page and the app's update notice: phones read this copy
+          # instead of GitHub's API, which allows 60 requests an hour per address (shared by many mobile users)
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > ../site/latest-release.json 2>/dev/null || rm -f ../site/latest-release.json
+        env:
+          GH_TOKEN: ${{ github.token }}
       # The predictions branch is the public, timestamped record: one commit per run on top of the last one, never
       # force-pushed, so every published prediction stays in its history. proof.json maps each prediction to the
       # first commit that published it (a second commit, since a commit cannot contain its own id).
