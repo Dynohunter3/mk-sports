@@ -87,6 +87,21 @@
   <div class="note">Predictions are for information and entertainment only and are not betting advice. The game is free to play: no real-money stakes, entry fees or prizes. If gambling is affecting you or someone you know, seek support from a local responsible-gambling organisation.</div>
 </div>
 <script>
+  // the newest release's APK, whatever it was uploaded as (the fixed link above needs it named exactly MKSports.apk):
+  // the copy the data pipeline saves on this site first, then GitHub's API
+  (function () {
+    function use(d) {
+      if (!d || !d.assets) return false;
+      var a = d.assets.filter(function (x) { return x.name === 'MKSports.apk'; })[0] || d.assets.filter(function (x) { return /\.apk$/i.test(x.name); })[0];
+      if (!a) return false;
+      document.querySelector('#android .cta').href = a.browser_download_url;
+      var v = String(d.tag_name || '').replace(/^v/, '');
+      if (v) document.querySelector('#android .small').textContent = 'Free · version ' + v + ' · Android 7 or newer · about ' + Math.round(a.size / 1048576) + ' MB';
+      return true;
+    }
+    function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    get('latest-release.json').then(function (d) { if (!use(d)) get('https://api.github.com/repos/Dynohunter3/mk-sports/releases/latest').then(use); });
+  })();
   // iPhone and iPad visitors see their button first
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
     var c = document.getElementById('ctas'); c.insertBefore(document.getElementById('iphone'), c.firstChild);
