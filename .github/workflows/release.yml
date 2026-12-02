@@ -9,7 +9,8 @@
 #   ANDROID_KEY_ALIAS
 #   ANDROID_KEY_PASSWORD
 # The workflow checks the finished APK's certificate against the release key's fingerprint below before publishing.
-# "Dry run" builds and checks everything with a throwaway debug key and publishes nothing (no secrets needed).
+# "Dry run" builds and checks everything and publishes nothing: with the secrets it signs with the release key (a
+# test that they work; that APK is not kept), without them it uses a throwaway debug key (that APK is kept 14 days).
 name: release
 
 on:
@@ -66,7 +67,8 @@ jobs:
           fi
 
       - name: Signing key
-        if: env.DRY_RUN != 'true' && steps.exists.outputs.yes != 'true'
+        id: key
+        if: steps.exists.outputs.yes != 'true' || env.DRY_RUN == 'true'
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -74,9 +76,11 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_B64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            if [ "$DRY_RUN" = "true" ]; then echo "No signing key secrets: this dry run uses the debug key."; echo "signed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "::error::The signing key isn't set up: add the four ANDROID_* repository secrets (see the top of this file), or run a dry run."; exit 1
           fi
-          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          # spaces or line breaks picked up when pasting the secret are ignored
+          printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/upload.keystore"
           mkdir -p ~/.gradle
           {
             echo "PREDICTPRO_UPLOAD_STORE_FILE=$RUNNER_TEMP/upload.keystore"
@@ -84,6 +88,7 @@ jobs:
             echo "PREDICTPRO_UPLOAD_KEY_ALIAS=$KEY_ALIAS"
             echo "PREDICTPRO_UPLOAD_KEY_PASSWORD=$KEY_PASSWORD"
           } >> ~/.gradle/gradle.properties
+          echo "signed=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-java@v4
         if: steps.exists.outputs.yes != 'true' || env.DRY_RUN == 'true'
@@ -122,15 +127,19 @@ jobs:
           vname=$("$BT/aapt" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
           echo "versionName $vname, certificate $cert"
           [ "$vname" = "${{ steps.v.outputs.version }}" ] || { echo "::error::The APK says version $vname"; exit 1; }
-          if [ "$DRY_RUN" != "true" ] && [ "$cert" != "$EXPECTED_CERT_SHA256" ]; then
-            echo "::error::The APK isn't signed with the release key (phones would refuse it as an update)"; exit 1
+          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then
+            if [ "$cert" != "$EXPECTED_CERT_SHA256" ]; then
+              echo "::error::The APK isn't signed with the release key (phones would refuse it as an update)"; exit 1
+            fi
+            echo "::notice::Signed with the release key (certificate matches)."
           fi
           cp "$APK" MKSports.apk
           echo "sha256=$(sha256sum MKSports.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "size=$(du -h MKSports.apk | cut -f1)" >> "$GITHUB_OUTPUT"
 
+      # only a debug-signed dry run is kept; a release-signed APK leaves the workflow only as a published release
       - uses: actions/upload-artifact@v4
-        if: steps.apk.outcome == 'success'
+        if: steps.apk.outcome == 'success' && steps.key.outputs.signed != 'true'
         with:
           name: MKSports-${{ steps.v.outputs.version }}${{ env.DRY_RUN == 'true' && '-dry-run' || '' }}
           path: MKSports.apk
