@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T09:59:02+00:00",
+ "generated_at": "2026-12-02T03:06:26+00:00",
  "model_version": "fb-2026-12-ab8d5de9",
  "live": {
   "overall": {
@@ -2950,16 +2950,16 @@
   ],
   "last_7_days": {
    "matches": {
-    "n": 173,
-    "hit_rate": 0.4797687861271676
+    "n": 165,
+    "hit_rate": 0.4909090909090909
    },
    "safer_call": {
-    "n": 173,
-    "hit_rate": 0.7572254335260116
+    "n": 165,
+    "hit_rate": 0.7757575757575758
    },
    "strong": {
-    "n": 17,
-    "hit_rate": 0.7647058823529411
+    "n": 16,
+    "hit_rate": 0.75
    }
   },
   "last_30_days": {

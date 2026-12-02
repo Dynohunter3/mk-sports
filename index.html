@@ -96,7 +96,7 @@
       if (!a) return false;
       document.querySelector('#android .cta').href = a.browser_download_url;
       var v = String(d.tag_name || '').replace(/^v/, '');
-      if (v) document.querySelector('#android .small').textContent = 'Free · version ' + v + ' · Android 7 or newer · about ' + Math.round(a.size / 1048576) + ' MB';
+      if (v) document.querySelector('#android .small').textContent = 'Free · version ' + v + ' · Android 7 or newer · about ' + Math.round(a.size / 1e6) + ' MB';
       return true;
     }
     function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
