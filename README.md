@@ -463,10 +463,20 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
 **Where they come from:** player photos come from **Wikimedia Commons**, found through **Wikidata**. Both are free to reuse with credit, and neither needs a key.
 
 **How the photos are made:**
-1. The data pipeline matches footballers by date of birth and name, or by ESPN ID where Wikidata has one.
-2. It downloads each player's newest freely licensed photo and finds the face (OpenCV).
+1. The data pipeline finds footballers born in 1986 or later who have played for a club in one of 22 leagues. These are the app's 20 leagues plus Egypt's and Zambia's; cup players are covered through their clubs.
+2. It downloads each player's newest freely licensed photo and finds the face with YuNet, a small face-detection network (MIT licence) run by OpenCV.
+   - If the face is too small in the 500 px thumbnail, it tries the 960 px one.
 3. It saves a 160 px square crop and hosts it on GitHub Pages.
-4. A second, independent face detector must confirm every crop. On the first 128 crops, checked by eye, it rejected exactly the 7 that showed grass, legs or a shirt, and kept all 121 real faces.
+4. The face must be found again in the finished crop, or the next photo is tried.
+5. The phone matches players by date of birth and name, or by ESPN ID where Wikidata has one.
+
+**The detector change (Dec 2026):** the first detector (OpenCV's Haar cascade) found no usable face in 4,334 of 11,514 candidates' photos. YuNet was tried on a random sample of 320 of those photos, and every crop was checked by eye:
+- **Crops:** YuNet cropped 281. The two checks above reject 10 of them, including all 6 that weren't usable faces (a torso, blurs, the back of a head). None of the other 271 was wrong.
+- **The production job on the same sample:** 268 of the 320 players got a photo, all real faces.
+  - About 5 are poor: dark, pixelated or blurred in the original.
+  - 48 were cut from the 960 px thumbnail.
+  - The rest were refused: 32 group photos, 8 with no face found, 6 faces too small, 5 not freely licensed and 1 failed check.
+- **Rollout:** photos the old detector rejected are tried again once. A player with a crop can get a newer photo this way, because the newest usable photo always wins.
 
 **How the phone uses them:**
 - It matches each player with the squad data it already loads.
@@ -474,17 +484,29 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
 - Each photo is credited on the player page and on the [credits page](https://dynohunter3.github.io/mk-sports/photo-credits.html).
 - Only CC0, public domain, CC BY and CC BY-SA photos are used.
 
-**Coverage (measured):**
-- **Premier League squads:** 64% have a Wikimedia photo, against 6% with ESPN photos.
-- **Liverpool v Manchester United squads:** 36 of 40, against 2 with ESPN photos.
-- **Published so far:** 7,046 players as of 25 Nov 2026, out of 11,323 candidates. The rest are added over the next pipeline runs, apart from photos with no usable face.
+**Coverage before the detector change (measured 3 Dec 2026):**
+- **Scope:** the current squads of 14 leagues, 8,597 players, matched the way the phone matches them.
+- **Wikimedia photos:** 17% overall:
+  - Premier League 45%;
+  - LaLiga 26%, Serie A 27%, Bundesliga 28%, Ligue 1 20%;
+  - Championship 22%, Scottish Premiership 13%;
+  - Greece 11%, and 5 to 12% in the lower divisions.
+- **ESPN photos:** 3%.
+- **Published:** 7,406 players, out of 11,514 candidates.
+- **Correction:** the 64% figure for Premier League squads given here before could not be reproduced with this method.
 
 **How current they are (measured on all 7,046):**
 - 21% were taken in 2024 or later, and 30% in 2022 or later;
 - half were taken in 2018 or earlier;
 - 182 photos are undated.
 
-Photos are only as current as Wikimedia's, so many are years old even though the newest photo of each player is always chosen. Uniform, current "face cards" for nearly every player would need a paid provider (for example TheSportsDB, $9 a month, whose free key does not allow published apps).
+Photos are only as current as Wikimedia's, so many are years old even though the newest photo of each player is always chosen.
+
+**Paid providers don't solve photos:** sports data APIs don't license their player pictures for publishing:
+- Sportmonks' terms (read 3 Dec 2026) say the rights to profile pictures must be arranged with the rights holders.
+- TheSportsDB's free key does not allow published apps; its paid plan is $9 a month.
+
+See `docs/SOURCE_REGISTRY.md`.
 
 Code: `pipeline/mkdata/photos.py`, `mobile/src/data/photos.ts`.
 

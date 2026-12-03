@@ -20,6 +20,7 @@ Keys are never stored in the app, the repository or logs.
 | Understat (football xG) | advanced_stats | football | free website | n/a | Excluded | 0.00 | Off |
 | FBref | advanced_stats | football | free website | n/a | Excluded | 0.00 | Off |
 | API-Football (api-sports.io) | fixtures_results, lineups_injuries, advanced_stats, odds_current | football | free tier advertised (100 requests/day); not confirmed | not confirmed | Unverified: not used | 0.00 | Off |
+| Sportmonks Football API | player_profiles, lineups_injuries, advanced_stats, fixtures_results, standings | football | free plan; Starter EUR 29/month (5 leagues), Growth EUR 99/month (30 leagues), Pro EUR 249/month (120 leagues); 20% less paid yearly; prices exclude VAT | 2,000-3,000 calls per entity per hour, by plan | Restricted: not used | 0.00 | Off |
 
 ## What the terms say (as read)
 
@@ -109,6 +110,12 @@ Keys are never stored in the app, the repository or logs.
 - **Terms status:** Unverified: not used ([source](https://www.api-football.com/terms))
 - **What we read:** Not verified: the terms and pricing pages returned HTTP 403 (bot protection) from this environment.
 - **Notes:** The only candidate found for free football lineups/injuries. Needs a manual terms check before any sign-up.
+
+### Sportmonks Football API
+
+- **Terms status:** Restricted: not used ([source](https://www.sportmonks.com/terms-of-service/))
+- **What we read:** General Terms art. 6: "Reproduction, transfer, distribution, or storage of Sportmonks' services or data is prohibited without prior written consent", including making the data available to third parties through any technical interface, platform or distribution method. Art. 5: use for a single domain only; reselling needs consent. Profile pictures and logos are not Sportmonks' to license: the user must arrange the rights.
+- **Notes:** Player profiles (height, position, career, season stats) are in every plan. Our design stores derived data and publishes it as files on GitHub Pages for the app and web app, which art. 6 forbids without written consent; usable only if Sportmonks agrees to that in writing. Its player photos could not be used either way.
 
 ## Measured reliability (cross-check of the two free football sources)
 

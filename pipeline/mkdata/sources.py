@@ -21,6 +21,7 @@ SCHEDULE = "schedule_context"
 ODDS_HIST = "odds_historical"
 ODDS_LIVE = "odds_current"
 PHOTOS = "player_photos"
+PROFILES = "player_profiles"
 
 # Terms status
 PERMITTED = "permitted"  # terms read; our use is allowed
@@ -363,6 +364,30 @@ REGISTRY: dict[str, SourceSpec] = {
             terms_checked=CHECKED,
             reliability=0.0,
             notes="The only candidate found for free football lineups/injuries. Needs a manual terms check before any sign-up.",
+        ),
+        SourceSpec(
+            name="sportmonks",
+            title="Sportmonks Football API",
+            homepage="https://www.sportmonks.com/football-api/",
+            provides=(PROFILES, LINEUPS, ADV_STATS, RESULTS, STANDINGS),
+            sports=("football",),
+            cost="free plan; Starter EUR 29/month (5 leagues), Growth EUR 99/month (30 leagues), Pro EUR 249/month (120 leagues); 20% less paid yearly; prices exclude VAT",
+            rate_limit="2,000-3,000 calls per entity per hour, by plan",
+            terms=(
+                "General Terms art. 6: \"Reproduction, transfer, distribution, or storage of Sportmonks' services or data is "
+                "prohibited without prior written consent\", including making the data available to third parties through any "
+                "technical interface, platform or distribution method. Art. 5: use for a single domain only; reselling needs "
+                "consent. Profile pictures and logos are not Sportmonks' to license: the user must arrange the rights."
+            ),
+            terms_status=RESTRICTED,
+            terms_url="https://www.sportmonks.com/terms-of-service/",
+            terms_checked="2026-12-03",
+            reliability=0.0,
+            notes=(
+                "Player profiles (height, position, career, season stats) are in every plan. Our design stores derived data "
+                "and publishes it as files on GitHub Pages for the app and web app, which art. 6 forbids without written "
+                "consent; usable only if Sportmonks agrees to that in writing. Its player photos could not be used either way."
+            ),
         ),
     ]
 }
