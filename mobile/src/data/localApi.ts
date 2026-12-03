@@ -5,6 +5,7 @@
  */
 import { ApiError, OfflineError } from '@/api/errors';
 import { argmax, Outcome, Probs, SOURCE_INFO, XG_MODEL } from '@/engine';
+import { nbaZone, zoneOf } from './tables';
 
 import { clubEloFixtures } from './clubelo';
 import * as espn from './espn';
@@ -507,6 +508,8 @@ async function standingsRows(slug: string) {
     games_behind: r.gamesBehind,
     streak: r.streak,
     note: r.note,
+    zone: zoneOf(r.note, r.noteColor) ?? (slug === 'nba' ? nbaZone(r.position) : null),
+    deduction: r.deductions,
     form: entry ? entry.book.teamState(r.team.id).recent.slice(0, 5).map((x) => x.result).join('') : '',
   }));
 }

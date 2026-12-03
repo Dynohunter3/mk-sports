@@ -7,9 +7,10 @@ import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import { usePaged } from '@/api/paged';
 import type { F1Board, F1Standing, Leaders, MatchCard, RankRow, StandingRow } from '@/api/types';
-import { Backdrop, Glass, Hero } from '@/components/glass';
+import { Backdrop } from '@/components/glass';
+import { FixtureList } from '@/components/fixtures';
+import { CompetitionBanner, LeagueTableView } from '@/components/leaguetable';
 import { ForecastTable } from '@/components/forecast';
-import { MatchRow, StandingsTable } from '@/components/match';
 import { F1StandingsView, F1View, LeadersView, RankingsView } from '@/components/sportviews';
 import { XgTableView } from '@/components/xgtable';
 import { Chip, ChipRow, EmptyState, Row, Segmented, StatusBanner, Text } from '@/components/ui';
@@ -80,9 +81,7 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
     if (loading && !list.items.length && tab !== 'forecast') return <ActivityIndicator color={t.brand} style={{ marginTop: space.xl }} />;
     if (tab === 'table')
       return table.data?.length ? (
-        <Glass>
-          <StandingsTable rows={table.data} sport={lg.sport} highlight={prefs.favoriteTeam ? [prefs.favoriteTeam.id] : []} onTeam={(tm) => router.push({ pathname: '/team/[id]', params: { id: tm.id, league } })} />
-        </Glass>
+        <LeagueTableView league={league} rows={table.data} highlight={prefs.favoriteTeam ? [prefs.favoriteTeam.id] : []} onTeam={(tm) => router.push({ pathname: '/team/[id]', params: { id: tm.id, league } })} />
       ) : (
         <EmptyState icon="table-large" title="No table" body={lg.kind === 'cup' ? 'Knockout competitions have no league table; see Fixtures and Results.' : 'Standings appear once matches have been played.'} />
       );
@@ -91,9 +90,7 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
     if (tab === 'fixtures' || tab === 'results')
       return list.items.length ? (
         <View>
-          {list.items.map((m) => (
-            <MatchRow key={m.id} m={m} showLeague={false} />
-          ))}
+          <FixtureList items={list.items} />
           {list.hasMore ? <Chip label={list.loadingMore ? 'Loading…' : 'Load more'} onPress={list.loadMore} /> : null}
         </View>
       ) : (
@@ -137,18 +134,10 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
               );
             })}
           </ChipRow>
-          <Hero style={{ marginTop: space.md }}>
-            <Text v="label" color="rgba(255,255,255,0.8)">
-              {lg.region}
-              {lg.country ? ` · ${lg.country}` : ''}
-            </Text>
-            <Text v="h2" color="#FFFFFF" style={{ marginTop: 2 }}>
-              {lg.name}
-            </Text>
-            <View style={{ marginTop: space.md }}>
-              <Segmented scroll options={tabs} value={tab} onChange={setTab} />
-            </View>
-          </Hero>
+          <CompetitionBanner league={league} />
+          <View style={{ marginTop: space.md }}>
+            <Segmented scroll options={tabs} value={tab} onChange={setTab} />
+          </View>
           <StatusBanner error={err} onRetry={() => active.refresh()} />
           <View style={{ marginTop: space.md }}>{body()}</View>
         </ScrollView>

@@ -18,7 +18,7 @@ Every competition appears in its own colours and every team with its real crest.
 | | |
 |---|---|
 | **Download page** | https://dynohunter3.github.io/mk-sports/ |
-| **Current version** | 2.7.0 (Android 7.0 or newer, about 55 MB; iPhone web app at dynohunter3.github.io/mk-sports/app) |
+| **Current version** | 2.8.0 (Android 7.0 or newer, about 55 MB; iPhone web app at dynohunter3.github.io/mk-sports/app) |
 | **Player photo credits** | https://dynohunter3.github.io/mk-sports/photo-credits.html |
 | **Privacy policy** | https://dynohunter3.github.io/mk-sports/privacy.html |
 | **Contact** | [Mksportz26@gmail.com](mailto:Mksportz26@gmail.com) · call +260 97 322 0276 · WhatsApp +260 76 050 8803 |
@@ -98,7 +98,7 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 | **Scores** | Any day, any sport: football, basketball, American football, ice hockey and baseball. Tennis (ATP and WTA draws with set scores), Formula 1 (race weekends with session results) and cricket (live, results and upcoming). |
 | **My Team** | The favourite-team hub: next match with prediction, results, form, table position, top players, squad and team news. |
 | **News** | Live matches across the top, then the latest headlines from your competitions and your team. Articles open in the in-app browser. |
-| **Stats** | Pick a competition. **Football:** full table, **Forecast** (the season simulator: title, top four, promotion and relegation chances), **xG table** (who deserved what), fixtures, results and player stats (goals, assists, shots, cards, fouls, passes, saves, plus team clean sheets). **US sports:** standings and leaders. **F1:** drivers' and constructors' standings. **Tennis:** rankings. |
+| **Stats** | Pick a competition: a banner in its colours with the season, then tabs. **Tables (since 2.8):** each competition's own places as coloured bars (Champions League, Europa, Conference, promotion, play-offs, relegation, from ESPN's notes; NBA play-off and play-in lines), places gained or lost in the last 7 days, **Short / Full / Form** views, **home and away** tables, and points deductions explained. Movement, home/away and form are worked out from the season's results on the phone and shown only when they agree with the official table. **Fixtures and results** grouped by day, one centred line per match with the AI's call. **Football:** also **Forecast** (the season simulator: title, top four, promotion and relegation chances), **xG table** (who deserved what), fixtures, results and player stats (goals, assists, shots, cards, fouls, passes, saves, plus team clean sheets). **US sports:** standings and leaders. **F1:** drivers' and constructors' standings. **Tennis:** rankings. |
 
 ### Match centre
 
@@ -114,9 +114,12 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
   - Worked out on the phone from the model's pre-match expected goals, scaled to the minutes left, adjusted for red cards (×0.70 for the side down to ten players, ×1.25 for its opponent) and started from the score.
   - It is a transparent estimate: tactics and injuries are not modelled.
 - **Line-ups:**
-  - Both teams on one pitch, home attacking down and away attacking up, with each side's formation at the halfway line.
-  - Each player card shows the photo, or a shirt in the colours actually worn in that match, with the shirt number, goals, assists, cards and the substitution minute.
-  - Below the name: the goalkeeper's saves, and the player's own xG from his shots.
+  - Both teams on one pitch (redesigned in 2.8):
+    - **Pitch:** a clean, flat surface in the competition's colour with thin markings.
+    - **Clubs:** the home club and its formation above the pitch, the away club below.
+  - **Each player:** a photo, or a shirt in the colours actually worn in that match, then "number Name".
+    - Small markers show the minute he went off, a card, goals and assists.
+    - **Player xG** switches on each player's xG from his shots.
   - Substitutes for both sides, with who each one replaced, and the referee.
   - Tap any player for their match, season and last five games.
   - There are no 0-10 player ratings: the free data has none, and the app doesn't invent them.
@@ -672,7 +675,7 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026 (the app and Python tests also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 116 tests
+cd mobile   && npm test && npx tsc --noEmit   # 122 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd pipeline && python -m pytest -q            # 81 tests
 cd engine   && python -m pytest -q            # 37 tests
@@ -715,6 +718,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.0.0 "Matchday" | 24 Nov 2026 | New design; Quick Picks; you vs the AI; levels, badges, celebrations; My game |
 | 2.1.0 | 24–25 Nov 2026 | Private leagues; profiles with avatars; reliable alerts (exact alarms, live tracking); line-ups on a full pitch; goals outlook; player photos from Wikimedia Commons; pulsing favourite-team row; Contact us; download page; fixes (match score cut-off, finished matches failing to open) |
 | 2.2.0 | 25 Nov 2026 | Live win probability; player xG; search; My team home-screen widget; back up and restore, and Android Auto Backup that actually includes the data; weekly banker and season archive; league share reminder; contrast-aware text and TalkBack in Quick Picks; RPS, calibration and the live record band on the accuracy page; nine more leagues on the published model |
+| 2.8.0 | 3 Dec 2026 | Tables with each competition's places, weekly movement, Short/Full/Form and home/away views; fixtures and results grouped by day; competition banners with the season; line-ups redesigned on a clean pitch in the competition's colours. First release published by the release workflow |
 | 2.7.0 | 30 Nov 2026 | Update notice in the Android app; a warning (with a report button) when ESPN's data changes shape, plus `npm run espn-check`; GitHub Actions for tests on every change, web app rebuilds and one-click signed releases |
 | 2.6.0 | 29 Nov 2026 | iPhone web app on GitHub Pages: installable from Safari, IndexedDB storage, works offline, deep links, league invites; native iOS app configured and ready to build (EAS); privacy policy page; Android and iPhone wording throughout |
 | 2.5.0 | 27 Nov 2026 | Opening animation; light mode redone (white cards with soft shadows, deep headers that keep white text readable, AA contrast for all text, crisp tinted backdrops); a visible line at the bottom of screen backdrops removed in both themes |
@@ -723,7 +727,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.3.1 | 27 Nov 2026 | NBA predictions: opponent-adjusted ratings (Step 12); 90% weight on bookmaker lines when listed for NBA, NHL and NFL |
 | 2.3.0 | 26 Nov 2026 | Season simulator (title, top four, promotion, relegation chances, with the weekly change); xG table and deserved results; team strength history; public record of every prediction with commit links and a track record page; probability picks (Brier score); F1 podium and tennis picks; share cards with QR code; season recap; matchweek awards in private leagues |
 
-Release notes: [docs/RELEASE_2_7.md](docs/RELEASE_2_7.md), [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md), [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md), [docs/RELEASE_2_4.md](docs/RELEASE_2_4.md), [docs/RELEASE_2_3.md](docs/RELEASE_2_3.md), [docs/RELEASE_2_2.md](docs/RELEASE_2_2.md), [docs/RELEASE_2_1.md](docs/RELEASE_2_1.md), [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md), and the Step reports in [docs/audit](docs/audit/).
+Release notes: [docs/RELEASE_2_8.md](docs/RELEASE_2_8.md), [docs/RELEASE_2_7.md](docs/RELEASE_2_7.md), [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md), [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md), [docs/RELEASE_2_4.md](docs/RELEASE_2_4.md), [docs/RELEASE_2_3.md](docs/RELEASE_2_3.md), [docs/RELEASE_2_2.md](docs/RELEASE_2_2.md), [docs/RELEASE_2_1.md](docs/RELEASE_2_1.md), [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md), and the Step reports in [docs/audit](docs/audit/).
 
 ---
 
@@ -753,6 +757,7 @@ Release notes: [docs/RELEASE_2_7.md](docs/RELEASE_2_7.md), [docs/RELEASE_2_6.md]
 | Document | What's in it |
 |---|---|
 | [docs/IOS.md](docs/IOS.md) | iPhone: the web app, and the steps to the App Store |
+| [docs/RELEASE_2_8.md](docs/RELEASE_2_8.md) | 2.8: tables, fixtures and line-ups redesigned |
 | [docs/RELEASE_2_7.md](docs/RELEASE_2_7.md) | 2.7: update notice, ESPN format checks, GitHub Actions |
 | [docs/RELEASE_2_6.md](docs/RELEASE_2_6.md) | 2.6: the iPhone web app and the native iOS set-up |
 | [docs/RELEASE_2_5.md](docs/RELEASE_2_5.md) | 2.5: the opening animation and the light mode redesign |

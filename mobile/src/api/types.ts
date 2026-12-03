@@ -157,6 +157,10 @@ export type StandingRow = {
   games_behind?: string | null;
   streak?: string | null;
   note?: string | null;
+  /** qualification or relegation place, from the competition's own rules (data/tables.ts) */
+  zone?: { key: string; label: string; color: string } | null;
+  /** points deducted by the competition */
+  deduction?: number | null;
 };
 
 export type MatchDetail = MatchCard & {

@@ -6,10 +6,11 @@ import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import { usePaged } from '@/api/paged';
 import type { League, Leaders, MatchCard, StandingRow } from '@/api/types';
-import { Backdrop, Glass, Hero } from '@/components/glass';
-import { MatchRow, StandingsTable } from '@/components/match';
+import { FixtureItem } from '@/components/fixtures';
+import { Backdrop } from '@/components/glass';
+import { CompetitionBanner, LeagueTableView } from '@/components/leaguetable';
 import { LeadersView } from '@/components/sportviews';
-import { EmptyState, Loading, Segmented, StatusBanner, Text } from '@/components/ui';
+import { EmptyState, Loading, Segmented, StatusBanner } from '@/components/ui';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { usePrefs } from '@/state/prefs';
 import { LeagueTheme, space, useTheme } from '@/theme/theme';
@@ -48,14 +49,7 @@ function LeagueView({ id }: { id: string }) {
   const header = (
     <View style={{ gap: space.md, marginBottom: space.md }}>
       <Stack.Screen options={{ title: lg?.short_name ?? 'League', headerTransparent: false }} />
-      <Hero>
-        <Text v="label" color="rgba(255,255,255,0.8)">
-          {[lg?.country ?? lg?.region, lg?.season ? `Season ${lg.season}` : null].filter(Boolean).join(' · ')}
-        </Text>
-        <Text v="h2" color="#FFFFFF" style={{ marginTop: 2 }}>
-          {lg?.name}
-        </Text>
-      </Hero>
+      <CompetitionBanner league={id} />
       <Segmented
         options={[
           { value: 'table', label: 'Table' },
@@ -81,9 +75,7 @@ function LeagueView({ id }: { id: string }) {
           ) : table.loading ? (
             <ActivityIndicator color={t.brand} />
           ) : table.data?.length ? (
-            <Glass>
-              <StandingsTable rows={table.data} sport={sport} highlight={prefs.favoriteTeam ? [prefs.favoriteTeam.id] : []} onTeam={(tm) => router.push({ pathname: '/team/[id]', params: { id: tm.id, league: id } })} />
-            </Glass>
+            <LeagueTableView league={id} rows={table.data} highlight={prefs.favoriteTeam ? [prefs.favoriteTeam.id] : []} onTeam={(tm) => router.push({ pathname: '/team/[id]', params: { id: tm.id, league: id } })} />
           ) : (
             <EmptyState icon="table-large" title="No table" body={def?.kind === 'cup' ? 'Knockout competitions have no league table; see Fixtures and Results.' : 'Standings appear once matches have been played.'} />
           )}
@@ -97,7 +89,7 @@ function LeagueView({ id }: { id: string }) {
       <FlatList
         data={matches.items}
         keyExtractor={(m) => String(m.id)}
-        renderItem={({ item }) => <MatchRow m={item} showLeague={false} />}
+        renderItem={({ item, index }) => <FixtureItem m={item} prev={matches.items[index - 1]} index={index} />}
         ListHeaderComponent={header}
         ListEmptyComponent={matches.loading ? <ActivityIndicator color={t.brand} /> : <EmptyState title={tab === 'fixtures' ? 'No upcoming fixtures' : 'No results yet'} body={tab === 'fixtures' ? 'This competition may be between seasons or rounds.' : undefined} />}
         ListFooterComponent={matches.loadingMore ? <ActivityIndicator color={t.brand} style={{ margin: space.md }} /> : undefined}

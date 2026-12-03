@@ -360,7 +360,59 @@ export function columnsFor(sport: string | undefined, compact = false): Col[] {
   }
 }
 
-export function StandingsTable({ rows, highlight = [], sport = 'football', compact = false, onTeam }: { rows: StandingRow[]; highlight?: string[]; sport?: string; compact?: boolean; hasDraws?: boolean; onTeam?: (team: TeamMini) => void }) {
+export type TableView = 'short' | 'full' | 'form';
+
+/** Football columns for each view (the reference: short = P W GD Pts; full adds D L GF GA; form shows the last five). */
+function footballColumns(view: TableView): Col[] {
+  if (view === 'full')
+    return [
+      { label: 'P', value: (r) => r.played, width: 22 },
+      { label: 'W', value: (r) => r.won, width: 22 },
+      { label: 'D', value: (r) => r.drawn, width: 22 },
+      { label: 'L', value: (r) => r.lost, width: 22 },
+      { label: 'GF', value: (r) => r.points_for, width: 24 },
+      { label: 'GA', value: (r) => r.points_against, width: 24 },
+      { label: 'GD', value: signedDiff, width: 28 },
+      { label: 'Pts', value: (r) => `${r.points}${r.deduction ? '*' : ''}`, bold: true, width: 30 },
+    ];
+  if (view === 'form') return [{ label: 'Pts', value: (r) => `${r.points}${r.deduction ? '*' : ''}`, bold: true, width: 30 }];
+  return [
+    { label: 'P', value: (r) => r.played, width: 26 },
+    { label: 'W', value: (r) => r.won, width: 26 },
+    { label: 'GD', value: signedDiff, width: 32 },
+    { label: 'Pts', value: (r) => `${r.points}${r.deduction ? '*' : ''}`, bold: true, width: 34 },
+  ];
+}
+
+const FORM_OF = (r: StandingRow, form?: Record<string, string[]>): string[] => form?.[r.team.id] ?? (r.form ? r.form.split('').reverse() : []);
+
+/**
+ * A league table: the competition's places as a coloured bar beside each position (ESPN's own rules, see
+ * data/tables.ts), the change in position over the last week, the club, and the columns for the view. Your team's
+ * row breathes in its colour.
+ */
+export function StandingsTable({
+  rows,
+  highlight = [],
+  sport = 'football',
+  compact = false,
+  onTeam,
+  view = 'short',
+  movement,
+  form,
+  zones = true,
+}: {
+  rows: StandingRow[];
+  highlight?: string[];
+  sport?: string;
+  compact?: boolean;
+  hasDraws?: boolean;
+  onTeam?: (team: TeamMini) => void;
+  view?: TableView;
+  movement?: Map<string, number> | null;
+  form?: Record<string, string[]>;
+  zones?: boolean;
+}) {
   const t = useTheme();
   let shown = rows;
   if (compact && highlight.length) {
@@ -370,52 +422,87 @@ export function StandingsTable({ rows, highlight = [], sport = 'football', compa
     });
     shown = rows.filter((_, i) => keep.has(i));
   }
-  const cols = columnsFor(sport, compact);
+  const football = sport === 'football';
+  const v: TableView = compact ? 'short' : view;
+  const cols = football ? footballColumns(v) : columnsFor(sport, compact);
+  const showForm = football && v === 'form';
+  const moves = !compact && movement ? movement : null;
   return (
     <View>
-      <Row style={s.tableHead} gap={2}>
-        <Text v="tiny" muted style={{ width: 24 }}>#</Text>
-        <Text v="tiny" muted style={{ flex: 1 }}>Team</Text>
+      <Row style={s.tableHead} gap={0}>
+        <Text v="tiny" muted style={{ width: moves ? 42 : 30, paddingLeft: 9 }}>
+          Pos
+        </Text>
+        <Text v="tiny" muted style={{ flex: 1, paddingLeft: 32 }}>
+          Club
+        </Text>
         {cols.map((c) => (
           <Text key={c.label} v="tiny" muted style={[s.tableCell, c.width ? { width: c.width } : null]}>
             {c.label}
           </Text>
         ))}
+        {showForm ? (
+          <Text v="tiny" muted style={{ width: 5 * 19, textAlign: 'center' }}>
+            Last 5
+          </Text>
+        ) : null}
       </Row>
       {shown.map((r, idx) => {
         const on = highlight.includes(r.team.id);
         const glow = on ? readable(r.team.color, t, t.brand) : null;
+        const zone = zones ? r.zone : null;
+        const mv = moves?.get(r.team.id);
         const rowBody = (
-          <Row style={[s.tableRow, { borderColor: t.glassBorder }, on && { borderRadius: 10, overflow: 'hidden', borderTopWidth: 0 }]} gap={2}>
-            {/* your team's row breathes in its own colour instead of a flat highlight */}
+          <Row style={[s.tableRow, { borderColor: t.glassBorder }, (idx === 0 || (r.group && shown[idx - 1]?.group !== r.group)) && { borderTopWidth: 0 }, on && { borderRadius: 10, overflow: 'hidden' }]} gap={0}>
             {glow ? <PulseGlow color={glow} /> : null}
-            <Text v="small" dim style={{ width: 24, fontWeight: '700' }}>
+            {/* the competition's place for this position: Champions League, promotion, relegation... */}
+            <View style={{ width: 4, height: 26, borderRadius: 2, marginRight: 5, backgroundColor: zone?.color ?? 'transparent' }} accessibilityElementsHidden />
+            <Text v="small" style={{ width: 21, textAlign: 'center', fontWeight: '800' }}>
               {r.position}
             </Text>
-            <Row style={{ flex: 1 }} gap={8}>
-              <TeamBadge team={r.team} size={22} />
-              <Text v="small" numberOfLines={1} style={{ flexShrink: 1, fontWeight: on ? '900' : '600' }}>
-                {r.team.short_name}
+            {moves ? (
+              <View style={{ width: 12, alignItems: 'center' }} accessibilityLabel={mv ? `${mv > 0 ? 'up' : 'down'} ${Math.abs(mv)} this week` : undefined}>
+                {mv ? <Icon name={mv > 0 ? 'chevron-up' : 'chevron-down'} size={15} color={mv > 0 ? t.win : t.loss} /> : <View style={{ width: 7, height: 2, borderRadius: 1, backgroundColor: alpha(t.text, 0.3) }} />}
+              </View>
+            ) : null}
+            <Row style={{ flex: 1, marginLeft: 8 }} gap={8}>
+              <TeamBadge team={r.team} size={24} />
+              <Text v="small" numberOfLines={1} style={{ flexShrink: 1, fontWeight: on ? '900' : '700' }}>
+                {/* the full view's eight columns leave room for the three-letter code only */}
+                {football && v === 'full' ? r.team.code : r.team.short_name}
               </Text>
               {glow ? <PulseDot color={glow} size={6} /> : null}
               <View style={{ flex: 1 }} />
             </Row>
             {cols.map((c) => (
-              <Text key={c.label} v="small" style={[s.tableCell, c.width ? { width: c.width } : null, c.bold ? { fontWeight: '800' } : null]}>
+              <Text key={c.label} v="small" style={[s.tableCell, c.width ? { width: c.width } : null, c.bold ? { fontWeight: '900' } : { color: t.textDim }]}>
                 {String(c.value(r))}
               </Text>
             ))}
+            {showForm ? (
+              <Row gap={3} style={{ width: 5 * 19, justifyContent: 'flex-end' }}>
+                {FORM_OF(r, form)
+                  .slice(-5)
+                  .map((x, i) => (
+                    <View key={i} style={[s.formPill, { backgroundColor: x === 'W' ? t.win : x === 'L' ? t.loss : t.draw }]}>
+                      <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '900', fontSize: 9, lineHeight: 11 }}>
+                        {x}
+                      </Text>
+                    </View>
+                  ))}
+              </Row>
+            ) : null}
           </Row>
         );
         return (
           <Fragment key={r.team.id}>
             {r.group && (idx === 0 || shown[idx - 1].group !== r.group) ? (
-              <Text v="label" dim style={{ marginTop: idx ? space.md : 0, marginBottom: 4 }}>
+              <Text v="label" dim style={{ marginTop: idx ? space.lg : 2, marginBottom: 4 }}>
                 {r.group}
               </Text>
             ) : null}
             {onTeam ? (
-              <Pressable onPress={() => onTeam(r.team)} accessibilityRole="button" accessibilityLabel={`${r.team.name}, position ${r.position}`}>
+              <Pressable onPress={() => onTeam(r.team)} accessibilityRole="button" accessibilityLabel={`${r.team.name}, position ${r.position}${zone ? `, ${zone.label}` : ''}`}>
                 {rowBody}
               </Pressable>
             ) : (
@@ -428,12 +515,52 @@ export function StandingsTable({ rows, highlight = [], sport = 'football', compa
   );
 }
 
+/** Under a table: what each colour means, the arrows, and any points deductions. */
+export function TableLegend({ rows, movement }: { rows: StandingRow[]; movement?: boolean }) {
+  const t = useTheme();
+  const zones: { label: string; color: string }[] = [];
+  for (const r of rows) if (r.zone && !zones.some((z) => z.label.toLowerCase() === r.zone!.label.toLowerCase())) zones.push(r.zone);
+  const docked = rows.filter((r) => r.deduction);
+  if (!zones.length && !movement && !docked.length) return null;
+  return (
+    <View style={{ marginTop: space.md, gap: 6, paddingHorizontal: space.xs }}>
+      {zones.length ? (
+        <Row style={{ flexWrap: 'wrap', columnGap: space.md, rowGap: 6 }} gap={0}>
+          {zones.map((z) => (
+            <Row key={z.label} gap={6}>
+              <View style={{ width: 4, height: 14, borderRadius: 2, backgroundColor: z.color }} />
+              <Text v="tiny" dim>
+                {z.label}
+              </Text>
+            </Row>
+          ))}
+        </Row>
+      ) : null}
+      {movement ? (
+        <Row gap={4}>
+          <Icon name="chevron-up" size={14} color={t.win} />
+          <Icon name="chevron-down" size={14} color={t.loss} />
+          <Text v="tiny" muted>
+            places gained or lost in the last 7 days
+          </Text>
+        </Row>
+      ) : null}
+      {docked.map((r) => (
+        <Text key={r.team.id} v="tiny" muted>
+          * {r.team.short_name}: {r.deduction} point{r.deduction === 1 ? '' : 's'} deducted
+        </Text>
+      ))}
+    </View>
+  );
+}
+
 const s = StyleSheet.create({
   row: { borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth * 2, padding: space.md, marginBottom: space.sm, minHeight: TAP + 24, overflow: 'hidden' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 7, paddingVertical: 3, borderRadius: radius.pill, borderWidth: 1 },
   pickTag: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: space.sm, paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.pill, borderWidth: 1 },
   form: { width: 20, height: 20, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
-  tableHead: { paddingVertical: 6 },
-  tableRow: { paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth, minHeight: 40 },
+  tableHead: { paddingVertical: 8 },
+  tableRow: { paddingVertical: 9, borderTopWidth: StyleSheet.hairlineWidth, minHeight: 46 },
   tableCell: { width: 26, textAlign: 'center' },
+  formPill: { width: 16, height: 16, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
 });

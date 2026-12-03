@@ -334,6 +334,9 @@ export type StandingRowRaw = {
   gamesBehind: string | null;
   streak: string | null;
   note: string | null;
+  noteColor: string | null;
+  /** points taken off by the competition (shown under the table) */
+  deductions: number | null;
 };
 
 export async function standings(slug: string): Promise<StandingRowRaw[]> {
@@ -374,6 +377,8 @@ export async function standings(slug: string): Promise<StandingRowRaw[]> {
         gamesBehind: txt.gamesBehind && txt.gamesBehind !== '' ? txt.gamesBehind : null,
         streak: txt.streak ?? null,
         note: e?.note?.description ?? null,
+        noteColor: typeof e?.note?.color === 'string' ? e.note.color : null,
+        deductions: s.deductions ? s.deductions : null,
       };
     });
     const byRecord = (x: StandingRowRaw, y: StandingRowRaw) =>

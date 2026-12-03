@@ -1,8 +1,7 @@
 /** Line-ups (both teams on one pitch) and a shot map. */
-import { LinearGradient } from 'expo-linear-gradient';
 import { memo, useState } from 'react';
 import { LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Circle, Defs, G, Line, LinearGradient as SvgGradient, Path, RadialGradient, Rect, Stop, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Defs, G, Line, LinearGradient as SvgGradient, Path, Rect, Stop, Text as SvgText } from 'react-native-svg';
 
 import type { Lineup, LineupPlayer, Shot } from '@/api/types';
 import { xgFor } from '@/engine/xg';
@@ -59,13 +58,12 @@ const lastName = (p: LineupPlayer) => {
   return parts.length > 1 && parts[0].endsWith('.') ? parts.slice(1).join(' ') : p.short;
 };
 
-/** One player on the pitch: photo (or the kit shirt), ring in the kit colour, and what happened to him. */
-const PlayerToken = memo(function PlayerToken({ p, kit, trim, size, width, team, league, onPress }: { p: LineupPlayer; kit: string; trim: string; size: number; width: number; team: string; league?: string; onPress: (p: LineupPlayer) => void }) {
-  const saves = p.position === 'G' ? p.stats.SV ?? 0 : 0;
-  const chips: { text: string; tone: 'stat' | 'assist' }[] = [];
-  if (p.xg !== undefined && p.xg >= 0.01) chips.push({ text: `${p.xg.toFixed(2)} xG`, tone: 'stat' });
-  if (saves > 0) chips.push({ text: `${saves} save${saves === 1 ? '' : 's'}`, tone: 'stat' });
-  if (p.assists) chips.push({ text: p.assists > 1 ? `${p.assists} A` : 'A', tone: 'assist' });
+/**
+ * One player: photo (or a shirt in the kit's colours), then "number Name" on one line. What happened to him sits
+ * small around the picture: the minute he went off, a card, goals and assists. His xG shows only when asked.
+ */
+const PlayerToken = memo(function PlayerToken({ p, kit, trim, size, width, team, league, showXg, onPress }: { p: LineupPlayer; kit: string; trim: string; size: number; width: number; team: string; league?: string; showXg: boolean; onPress: (p: LineupPlayer) => void }) {
+  const t = useTheme();
   const label = [
     p.name,
     p.jersey ? `number ${p.jersey}` : '',
@@ -78,63 +76,65 @@ const PlayerToken = memo(function PlayerToken({ p, kit, trim, size, width, team,
   ]
     .filter(Boolean)
     .join(', ');
+  const markBg = t.mode === 'dark' ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.92)';
   return (
     <Pressable onPress={() => onPress(p)} accessibilityRole="button" accessibilityLabel={label} style={{ alignItems: 'center', width }} hitSlop={4}>
       <View style={{ width: size, height: size }}>
-        <View style={[st.halo, { width: size + 8, height: size + 8, borderRadius: (size + 8) / 2, backgroundColor: alpha(kit, 0.2) }]} />
         <PlayerPhoto
           url={p.headshot}
           jersey={p.jersey}
           color={kit}
           size={size}
-          ring={kit}
-          ringWidth={2.5}
-          badge
+          ring={alpha(t.text, 0.14)}
+          ringWidth={1}
           who={{ id: p.id, name: p.name, team, league }}
-          fallback={
-            <View style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 2.5, borderColor: kit, backgroundColor: '#0B1430', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <KitShirt size={size * 0.86} color={kit} trim={trim} number={p.jersey} />
-            </View>
-          }
+          fallback={<KitShirt size={size} color={kit} trim={trim} number={null} />}
         />
-        {p.yellow || p.red ? <View style={[st.card, { backgroundColor: p.red ? '#EF4444' : '#FACC15' }]} /> : null}
         {p.subbedOut !== null ? (
-          <View style={st.subOut}>
-            <Icon name="arrow-down-bold" size={10} color="#FFFFFF" />
-            {p.subbedOut ? <Text style={st.subText}>{p.subbedOut}</Text> : null}
+          <View style={[ps.sub, { backgroundColor: markBg }]}>
+            <Text style={ps.subText} color={t.text}>
+              {p.subbedOut || 'off'}
+            </Text>
+            <Icon name="arrow-left" size={11} color="#EF4444" />
           </View>
         ) : null}
-        {p.goals || p.ownGoals ? (
-          <View style={st.goals}>
-            <Icon name="soccer" size={13} color={p.goals ? '#0B1430' : '#EF4444'} />
-            {p.goals > 1 ? <Text style={st.goalCount}>{p.goals}</Text> : null}
-          </View>
-        ) : null}
+        {p.yellow || p.red ? <View style={[ps.card, { backgroundColor: p.red ? '#EF4444' : '#FACC15' }]} /> : null}
+        <View style={ps.events}>
+          {p.goals || p.ownGoals ? (
+            <View style={[ps.event, { backgroundColor: markBg }]}>
+              <Icon name="soccer" size={12} color={p.goals ? t.text : '#EF4444'} />
+              {(p.goals || p.ownGoals) > 1 ? <Text style={ps.count} color={t.text}>{p.goals || p.ownGoals}</Text> : null}
+            </View>
+          ) : null}
+          {p.assists ? (
+            <View style={[ps.event, { backgroundColor: markBg }]}>
+              <Icon name="shoe-cleat" size={12} color={t.text} />
+              {p.assists > 1 ? <Text style={ps.count} color={t.text}>{p.assists}</Text> : null}
+            </View>
+          ) : null}
+        </View>
       </View>
-      <Text style={st.name} color="#FFFFFF" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+      {/* long names in a row of four shrink a little to fit rather than being cut off (phones; the web cuts) */}
+      <Text style={ps.name} color={t.text} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.78}>
+        {p.jersey ? <Text style={ps.number} color={t.textDim}>{p.jersey} </Text> : null}
         {lastName(p)}
       </Text>
-      {chips.length ? (
-        <View style={{ flexDirection: 'row', gap: 3, marginTop: 3 }}>
-          {chips.map((c) => (
-            <View key={c.text} style={[st.chip, c.tone === 'assist' ? { backgroundColor: 'rgba(16,185,129,0.85)' } : null]}>
-              <Text style={st.chipText}>{c.text}</Text>
-            </View>
-          ))}
-        </View>
+      {showXg && p.xg !== undefined && p.xg >= 0.01 ? (
+        <Text style={ps.xg} color={t.textDim}>
+          {p.xg.toFixed(2)} xG
+        </Text>
       ) : null}
     </Pressable>
   );
 });
 
 // ------------------------------------------------------------------ the pitch
-/** Full markings at real proportions (a 68 x 105 m pitch), scaled to the width; the length stretches to fit. */
-function PitchSvg({ w, h }: { w: number; h: number }) {
-  const m = 10; // inset of the touchlines
+/** Full markings at real proportions (a 68 x 105 m pitch) in thin lines, on a flat surface in the competition's colour. */
+function PitchSvg({ w, h, line }: { w: number; h: number; line: string }) {
+  const m = 2; // the touchlines run along the card's edge
   const W = w - 2 * m;
   const u = W / 68; // one metre
-  const line = 'rgba(255,255,255,0.55)';
-  const sw = 1.6;
+  const sw = 1.2;
   const cx = w / 2;
   const box = (top: boolean) => {
     const y0 = top ? m : h - m;
@@ -142,124 +142,101 @@ function PitchSvg({ w, h }: { w: number; h: number }) {
     const pa = { w: 40.32 * u, d: 16.5 * u };
     const ga = { w: 18.32 * u, d: 5.5 * u };
     const spot = y0 + dir * 11 * u;
-    // the "D": the part of the 9.15 m circle around the spot outside the penalty area
     const r = 9.15 * u;
     const edge = y0 + dir * pa.d;
     const dy = Math.abs(edge - spot);
     const dx = Math.sqrt(Math.max(0, r * r - dy * dy));
     return (
       <G key={top ? 't' : 'b'}>
-        <Rect x={cx - pa.w / 2} y={top ? y0 : y0 - pa.d} width={pa.w} height={pa.d} stroke={line} strokeWidth={sw} fill="rgba(255,255,255,0.03)" />
+        <Rect x={cx - pa.w / 2} y={top ? y0 : y0 - pa.d} width={pa.w} height={pa.d} stroke={line} strokeWidth={sw} fill="none" />
         <Rect x={cx - ga.w / 2} y={top ? y0 : y0 - ga.d} width={ga.w} height={ga.d} stroke={line} strokeWidth={sw} fill="none" />
-        <Circle cx={cx} cy={spot} r={2} fill={line} />
         <Path d={`M ${cx - dx} ${edge} A ${r} ${r} 0 0 ${top ? 0 : 1} ${cx + dx} ${edge}`} stroke={line} strokeWidth={sw} fill="none" />
-        {/* the goal, just outside the line */}
-        <Rect x={cx - 3.66 * u} y={top ? y0 - 6 : y0} width={7.32 * u} height={6} stroke={line} strokeWidth={sw} fill="rgba(255,255,255,0.12)" />
       </G>
     );
   };
-  const corner = 1.2 * u + 4;
   return (
     <Svg width={w} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Defs>
-        <RadialGradient id="light" cx="50%" cy="50%" r="75%">
-          <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.1} />
-          <Stop offset="1" stopColor="#000000" stopOpacity={0.32} />
-        </RadialGradient>
-      </Defs>
-      {/* mown stripes */}
-      {Array.from({ length: 16 }).map((_, i) => (
-        <Rect key={i} x={0} y={(h / 16) * i} width={w} height={h / 16 + 0.5} fill={i % 2 ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.035)'} />
-      ))}
-      <Rect x={0} y={0} width={w} height={h} fill="url(#light)" />
-      <Rect x={m} y={m} width={W} height={h - 2 * m} stroke={line} strokeWidth={sw} fill="none" rx={2} />
+      <Rect x={m} y={m} width={W} height={h - 2 * m} stroke={line} strokeWidth={sw} fill="none" rx={14} />
       <Line x1={m} x2={w - m} y1={h / 2} y2={h / 2} stroke={line} strokeWidth={sw} />
       <Circle cx={cx} cy={h / 2} r={9.15 * u} stroke={line} strokeWidth={sw} fill="none" />
-      <Circle cx={cx} cy={h / 2} r={2.4} fill={line} />
+      <Circle cx={cx} cy={h / 2} r={2.2} fill={line} />
       {box(true)}
       {box(false)}
-      {[
-        [m, m, 0],
-        [w - m, m, 1],
-        [m, h - m, 2],
-        [w - m, h - m, 3],
-      ].map(([x, y, k]) => (
-        <Path
-          key={k}
-          d={k === 0 ? `M ${x} ${y + corner} A ${corner} ${corner} 0 0 0 ${x + corner} ${y}` : k === 1 ? `M ${x - corner} ${y} A ${corner} ${corner} 0 0 0 ${x} ${y + corner}` : k === 2 ? `M ${x + corner} ${y} A ${corner} ${corner} 0 0 0 ${x} ${y - corner}` : `M ${x} ${y - corner} A ${corner} ${corner} 0 0 0 ${x - corner} ${y}`}
-          stroke={line}
-          strokeWidth={sw}
-          fill="none"
-        />
-      ))}
     </Svg>
   );
 }
 
 type Side = { lineup: Lineup; team: { short_name: string; code: string; color: string; logo?: string | null }; kit: string; trim: string };
 
-/** The team's name and formation on a strip at the halfway line. */
-function TeamStrip({ s, top }: { s: Side; top: boolean }) {
+/** Above or below the pitch: the club, its kit colour and its formation. */
+function TeamHeader({ s }: { s: Side }) {
+  const t = useTheme();
   return (
-    <View style={[st.strip, top ? { bottom: 6 } : { top: 6 }]}>
-      <View style={[st.kitDot, { backgroundColor: s.kit, borderColor: s.trim }]} />
-      <Crest team={s.team} size={20} />
-      <Text style={st.stripName} color="#FFFFFF" numberOfLines={1}>
-        {s.team.short_name.toUpperCase()}
+    <Row gap={10} style={{ paddingVertical: 10, paddingHorizontal: 4 }}>
+      <Crest team={s.team} size={26} />
+      <Text v="h3" numberOfLines={1} style={{ flexShrink: 1 }}>
+        {s.team.short_name}
       </Text>
-      {s.lineup.formation ? <Text style={st.stripFormation}>{s.lineup.formation}</Text> : null}
-    </View>
+      <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: s.kit, borderWidth: 1.5, borderColor: alpha(t.text, 0.25) }} accessibilityLabel="kit colour" />
+      <View style={{ flex: 1 }} />
+      {s.lineup.formation ? (
+        <Text v="h3" color={t.textDim} style={{ fontVariant: ['tabular-nums'] }}>
+          {s.lineup.formation}
+        </Text>
+      ) : null}
+    </Row>
   );
 }
 
 /**
- * Both line-ups on one pitch: the home side attacks downwards from the top goal, the away side upwards from the
- * bottom, each player in his formation line, with his photo or kit shirt, goals, cards, substitution and xG.
+ * Both line-ups on one pitch: the home side from the top goal, the away side from the bottom, each player in his
+ * formation line. The pitch takes the competition's colour, and the clubs' names and formations sit above and below.
  */
-export function MatchPitch({ home, away, onPlayer, league }: { home: Side; away: Side; onPlayer: (p: LineupPlayer) => void; league?: string }) {
+export function MatchPitch({ home, away, onPlayer, league, showXg = false }: { home: Side; away: Side; onPlayer: (p: LineupPlayer) => void; league?: string; showXg?: boolean }) {
   const t = useTheme();
   const [w, setW] = useState(0);
-  const size = w < 360 ? 42 : 48;
-  const block = size + 46; // photo, name, chip
+  const size = w < 360 ? 46 : 54;
+  const block = size + 26 + (showXg ? 14 : 0); // picture, name line, xG line
+  const gap = 16;
   const pad = 22; // from the goal line to the keeper
-  const strip = 40; // the team strips at the halfway line
+  const mid = 30; // room either side of the halfway line
   const rows = Math.max(home.lineup.rows.length, away.lineup.rows.length, 4);
-  const halfH = pad + strip + (rows - 1) * (block + 4) + block;
+  const halfH = pad + rows * block + (rows - 1) * gap + mid;
   const h = 2 * halfH;
-  const place = (s: Side, i: number, n: number, top: boolean) => {
+  const place = (i: number, n: number, top: boolean) => {
     const frac = n > 1 ? i / (n - 1) : 0;
-    const span = halfH - pad - strip - block;
+    const span = halfH - pad - mid - block;
     return top ? pad + frac * span : h - pad - block - frac * span;
   };
   const renderSide = (s: Side, top: boolean) => {
     const n = s.lineup.rows.length;
     const most = Math.max(1, ...s.lineup.rows.map((r) => r.length));
-    const width = Math.min(size + 40, (w - 20) / most);
+    const width = Math.min(size + 48, (w - 12) / most);
     return s.lineup.rows.map((row, i) => (
-      <View key={`${s.lineup.side}-${i}`} style={{ position: 'absolute', left: 10, right: 10, top: place(s, i, n, top), flexDirection: 'row', justifyContent: 'space-evenly' }}>
+      <View key={`${s.lineup.side}-${i}`} style={{ position: 'absolute', left: 6, right: 6, top: place(i, n, top), flexDirection: 'row', justifyContent: 'space-evenly' }}>
         {/* the home side faces the viewer, so its left is on the right */}
         {(top ? [...row].reverse() : row).map((p) => (
-          <PlayerToken key={p.id || p.name} p={p} kit={s.kit} trim={s.trim} size={size} width={width} team={s.lineup.teamId} league={league} onPress={onPlayer} />
+          <PlayerToken key={p.id || p.name} p={p} kit={s.kit} trim={s.trim} size={size} width={width} team={s.lineup.teamId} league={league} showXg={showXg} onPress={onPlayer} />
         ))}
       </View>
     ));
   };
+  // a flat surface in the competition's colour: deep in dark mode, a pale tint in light mode
+  const surface = t.mode === 'dark' ? mix(t.heroFrom, '#05070F', 0.62) : mix(t.heroFrom, '#FFFFFF', 0.9);
+  const line = t.mode === 'dark' ? 'rgba(255,255,255,0.13)' : alpha(t.heroFrom, 0.22);
   return (
-    <View onLayout={(e: LayoutChangeEvent) => setW(e.nativeEvent.layout.width)} style={{ borderRadius: 22, overflow: 'hidden', height: w ? h : 640, borderWidth: 1, borderColor: t.glassBorder }}>
-      <LinearGradient colors={['#1F6B3F', '#2A8A50', '#1F6B3F']} style={StyleSheet.absoluteFill} />
-      {w ? <PitchSvg w={w} h={h} /> : null}
-      {w ? (
-        <>
-          <View style={{ position: 'absolute', left: 0, right: 0, top: halfH - strip, height: strip }}>
-            <TeamStrip s={home} top />
-          </View>
-          <View style={{ position: 'absolute', left: 0, right: 0, top: halfH, height: strip }}>
-            <TeamStrip s={away} top={false} />
-          </View>
-          {renderSide(home, true)}
-          {renderSide(away, false)}
-        </>
-      ) : null}
+    <View>
+      <TeamHeader s={home} />
+      <View onLayout={(e: LayoutChangeEvent) => setW(e.nativeEvent.layout.width)} style={{ borderRadius: 16, overflow: 'hidden', height: w ? h : 640, backgroundColor: surface }}>
+        {w ? <PitchSvg w={w} h={h} line={line} /> : null}
+        {w ? (
+          <>
+            {renderSide(home, true)}
+            {renderSide(away, false)}
+          </>
+        ) : null}
+      </View>
+      <TeamHeader s={away} />
     </View>
   );
 }
@@ -325,18 +302,14 @@ export function ShotMap({ shots, homeColor, awayColor, homeName, awayName }: { s
   );
 }
 
-const st = StyleSheet.create({
-  halo: { position: 'absolute', left: -4, top: -4 },
-  card: { position: 'absolute', left: -3, top: -2, width: 10, height: 13, borderRadius: 2, borderWidth: 1, borderColor: '#FFFFFF', transform: [{ rotate: '-12deg' }] },
-  subOut: { position: 'absolute', right: -14, top: -6, flexDirection: 'row', alignItems: 'center', gap: 1, paddingHorizontal: 4, height: 17, borderRadius: 9, backgroundColor: '#E5484D', borderWidth: 1, borderColor: '#FFFFFF' },
-  subText: { color: '#FFFFFF', fontSize: 9.5, fontWeight: '900' },
-  goals: { position: 'absolute', left: -6, bottom: -3, flexDirection: 'row', alignItems: 'center', gap: 1, paddingHorizontal: 2, height: 18, minWidth: 18, borderRadius: 9, backgroundColor: '#FFFFFF', justifyContent: 'center' },
-  goalCount: { color: '#0B1430', fontSize: 10, fontWeight: '900', marginRight: 1 },
-  name: { fontSize: 12.5, fontWeight: '800', marginTop: 6, textAlign: 'center', lineHeight: 15, textShadowColor: 'rgba(0,0,0,0.75)', textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 }, alignSelf: 'stretch' },
-  chip: { paddingHorizontal: 6, height: 18, borderRadius: 5, backgroundColor: 'rgba(8,14,30,0.78)', alignItems: 'center', justifyContent: 'center' },
-  chipText: { color: '#FFFFFF', fontSize: 10.5, fontWeight: '900', fontVariant: ['tabular-nums'] },
-  strip: { position: 'absolute', left: 14, right: 14, height: 28, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 10, borderRadius: 14, backgroundColor: 'rgba(5,12,24,0.42)' },
-  kitDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 2 },
-  stripName: { fontSize: 13, fontWeight: '900', letterSpacing: 0.6, flexShrink: 1 },
-  stripFormation: { marginLeft: 'auto', color: 'rgba(255,255,255,0.85)', fontSize: 13, fontWeight: '900', fontVariant: ['tabular-nums'] },
+const ps = StyleSheet.create({
+  sub: { position: 'absolute', left: -16, top: -6, flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 5, height: 17, borderRadius: 9 },
+  subText: { fontSize: 10, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  card: { position: 'absolute', left: -2, bottom: 2, width: 9, height: 12, borderRadius: 2 },
+  events: { position: 'absolute', right: -12, bottom: -2, gap: 2, alignItems: 'flex-start' },
+  event: { flexDirection: 'row', alignItems: 'center', gap: 1, height: 18, minWidth: 18, paddingHorizontal: 3, borderRadius: 9, justifyContent: 'center' },
+  count: { fontSize: 10, fontWeight: '900' },
+  name: { fontSize: 12.5, fontWeight: '800', marginTop: 6, textAlign: 'center', lineHeight: 16, alignSelf: 'stretch' },
+  number: { fontSize: 12, fontWeight: '600' },
+  xg: { fontSize: 10.5, fontWeight: '700', marginTop: 1, fontVariant: ['tabular-nums'] },
 });

@@ -18,7 +18,7 @@ import { xgFor } from '@/engine/xg';
 import { chancesVerdict, Deserved, deservedLine, deservedResult } from '@/engine/xgresult';
 import { commitUrl, proofFor, RECORD_PAGE, useProof } from '@/data/published';
 import { WinProbabilityCard } from '@/components/winprob';
-import { Button, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { Chip, Button, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { confirm, notify } from '@/lib/dialogs';
 import { dayLabel, kickoffTime, outcomeLabel, relative, rulesText } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
@@ -621,10 +621,12 @@ function kitOf(l: { kit?: { color: string; alt: string | null } | null; color: s
 
 function Lineups({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined; loading: boolean }) {
   const t = useTheme();
+  const [showXg, setShowXg] = useState(false); // the pitch stays uncluttered unless asked
   if (!c?.lineups) {
     return <EmptyState icon="tshirt-crew-outline" title={loading ? 'Loading line-ups…' : 'Line-ups not announced yet'} body={loading ? undefined : 'Teams usually publish them about an hour before kick-off.'} />;
   }
   const { home, away } = c.lineups;
+  const hasXg = [...home.rows.flat(), ...away.rows.flat()].some((p) => p.xg !== undefined && p.xg >= 0.01);
   const [hk0, ht] = kitOf(home, m.home.color);
   const [ak0, at] = kitOf(away, m.away.color);
   const [hk, ak] = kitColors(hk0, ak0);
@@ -654,7 +656,8 @@ function Lineups({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined
                   jersey={p.jersey}
                   color={kit}
                   size={32}
-                  ring={kit}
+                  ring={alpha(t.text, 0.14)}
+                  ringWidth={1}
                   who={{ id: p.id, name: p.name, team: l.teamId, league: m.league.id }}
                   fallback={
                     <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: kit, borderWidth: 2, borderColor: trim, alignItems: 'center', justifyContent: 'center' }}>
@@ -689,7 +692,12 @@ function Lineups({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined
   };
   return (
     <View style={{ marginTop: space.md }}>
-      <MatchPitch home={{ lineup: home, team: m.home, kit: hk, trim: ht }} away={{ lineup: away, team: m.away, kit: ak, trim: at }} onPlayer={open} league={m.league.id} />
+      {hasXg ? (
+        <Row style={{ justifyContent: 'flex-end' }}>
+          <Chip label="Player xG" icon="target" selected={showXg} onPress={() => setShowXg((v) => !v)} />
+        </Row>
+      ) : null}
+      <MatchPitch home={{ lineup: home, team: m.home, kit: hk, trim: ht }} away={{ lineup: away, team: m.away, kit: ak, trim: at }} onPlayer={open} league={m.league.id} showXg={showXg} />
       <Row style={{ justifyContent: 'space-between', marginTop: space.xs }}>
         <Text v="tiny" muted style={{ flex: 1 }}>
           Tap a player for this match, season stats and recent form.{c.xg ? ' xG: MK Sports’ estimate from his shots.' : ''}
