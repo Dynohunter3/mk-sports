@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, Share, Switch, View } from 'react-native';
 
 import { ProfileEditor } from '@/components/profile';
@@ -16,6 +16,9 @@ import type { Me } from '@/api/types';
 import { useAuth } from '@/auth/auth';
 import { Button, Card, Disclaimer, Icon, Row, SectionHeader, Segmented, Text } from '@/components/ui';
 import { confirm, notify } from '@/lib/dialogs';
+import { askLiveConsent, LIVE_EXPLAINED } from '@/live/consent';
+import { applyServerAlerts, NO_SERVER_ALERTS, pushSupport, type ServerAlertPrefs } from '@/live/push';
+import * as live from '@/live/sync';
 import { startLiveTracking } from '@/notify/live';
 import { NOTIFY_SUPPORTED, requestPermission, sendTestAlerts } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
@@ -70,6 +73,90 @@ const NOTIFS: { key: string; title: string; sub: string }[] = [
   { key: 'results', title: 'Results', sub: 'When your picks are settled' },
   { key: 'leaderboard', title: 'Leaderboard changes', sub: 'When you move up or down' },
 ];
+
+/** Live leagues and alerts sent by MK Sports' server (only in builds with a server configured). */
+function LiveSection() {
+  const { prefs, update } = usePrefs();
+  const [active, setActive] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const cur: ServerAlertPrefs = { ...NO_SERVER_ALERTS, ...(prefs.liveAlerts ?? {}) };
+  const support = pushSupport();
+  useEffect(() => {
+    live.liveActive().then(setActive).catch(() => undefined);
+  }, [prefs.liveAlerts, busy]);
+  if (!live.liveAvailable()) return null;
+
+  const set = async (patch: Partial<ServerAlertPrefs>) => {
+    const next = { ...cur, ...patch };
+    const turningOn = Object.values(patch).some(Boolean);
+    if (turningOn && !(await askLiveConsent())) return;
+    setBusy(true);
+    try {
+      const why = await applyServerAlerts(next, turningOn);
+      if (why) notify('Alerts not turned on', why);
+      else update({ liveAlerts: next });
+    } finally {
+      setBusy(false);
+    }
+  };
+  const removeAll = async () => {
+    if (!(await confirm("Delete my data from MK Sports' server?", "This removes this phone's live leagues membership, score card, alert settings and watched matches from the server. Your leagues stay on this phone as link leagues. Your picks and points on this phone are not touched.", 'Delete', true))) return;
+    setBusy(true);
+    try {
+      await applyServerAlerts(NO_SERVER_ALERTS, false).catch(() => undefined);
+      await live.deleteServerData();
+      update({ liveAlerts: NO_SERVER_ALERTS });
+      invalidate((k) => k.startsWith('/pleagues'));
+      notify('Deleted', "Nothing about this phone is left on MK Sports' server.");
+    } catch (e) {
+      notify('Could not delete', e instanceof Error ? e.message : 'Please check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const sw = (key: keyof ServerAlertPrefs, label: string) => <Switch value={cur[key]} disabled={busy} onValueChange={(v) => set({ [key]: v })} accessibilityLabel={label} />;
+
+  return (
+    <>
+      <SectionHeader title="Live leagues & server alerts" />
+      <Card style={{ gap: space.sm }}>
+        <Text v="small" dim>
+          {active ? 'On: your live leagues update by themselves. ' : 'Off until you create or join a live league, or turn on an alert here. '}
+          These alerts come from MK Sports' server, so they arrive even when the app is closed.
+        </Text>
+        {support === 'add-to-home-screen' ? (
+          <Text v="small" style={{ fontWeight: '700' }}>
+            On iPhone, alerts need MK Sports on your Home Screen: tap Share, then Add to Home Screen, and open it from there (iOS 16.4 or later).
+          </Text>
+        ) : null}
+        {support === 'ok' ? (
+          <>
+            <Item icon="trophy-outline" title="Friends' league alerts" sub="When someone overtakes you, Monday's matchweek awards, and a Friday nudge if friends have picked and you haven't" right={sw('league', "Friends' league alerts")} />
+            {Platform.OS === 'web' ? (
+              <>
+                <Item icon="alarm" title="Kick-off reminders" sub="About 30 minutes before your picks and your team's matches" right={sw('kickoff', 'Server kick-off reminders')} />
+                <Item icon="whistle-outline" title="Full-time results" sub="Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Champions League and World Cup. Free data, so results can arrive some minutes after the final whistle." right={sw('results', 'Server full-time results')} />
+                <Text v="tiny" muted>
+                  Football data provided by the Football-Data.org API.
+                </Text>
+              </>
+            ) : (
+              <Text v="tiny" muted>
+                Kick-off, goal and full-time alerts on Android come from the app itself (above), so the server only sends friends' league alerts.
+              </Text>
+            )}
+          </>
+        ) : support === 'unsupported' ? (
+          <Text v="small" dim>
+            This browser can't receive alerts.
+          </Text>
+        ) : null}
+        <Item icon="information-outline" title="What the server keeps" sub="Tap to read" onPress={() => notify('Live leagues', LIVE_EXPLAINED)} />
+        {active ? <Item icon="delete-outline" title="Delete my data from the server" sub="Live leagues become link leagues on this phone" onPress={removeAll} danger /> : null}
+      </Card>
+    </>
+  );
+}
 
 export default function Settings() {
   const { prefs: p0, update: up0 } = usePrefs();
@@ -157,7 +244,9 @@ export default function Settings() {
     const device = auth.mode === 'device';
     const ok = await confirm(
       device ? 'Delete your data?' : 'Delete account?',
-      device ? 'This removes your picks, points, badges and saved forecasts from this phone. This cannot be undone.' : 'This permanently deletes your account, picks, points and badges. This cannot be undone.',
+      device
+        ? `This removes your picks, points, badges and saved forecasts from this phone${live.liveAvailable() ? ", and anything stored for live leagues on MK Sports' server" : ''}. This cannot be undone.`
+        : 'This permanently deletes your account, picks, points and badges. This cannot be undone.',
       'Delete',
       true,
     );
@@ -246,11 +335,15 @@ export default function Settings() {
         ) : (
           <Text v="small" dim>
             {Platform.OS === 'web'
-              ? "Match alerts need the phone app: they're in the Android app now, and will be in the iPhone app when it's out. The web app can't send them."
+              ? live.liveAvailable()
+                ? "Goal alerts and live tracking need the Android app. In the web app, kick-off reminders, full-time results and friends' league alerts come from MK Sports' server: see Live leagues & server alerts below."
+                : "Match alerts need the phone app: they're in the Android app now, and will be in the iPhone app when it's out. The web app can't send them."
               : 'Notifications are not available on this device.'}
           </Text>
         )}
       </Card>
+
+      <LiveSection />
 
       <SectionHeader title="Appearance & data" />
       <Card style={{ gap: space.md }}>
@@ -274,7 +367,7 @@ export default function Settings() {
       <SectionHeader title="Data sources" />
       <Card style={{ gap: space.sm }}>
         <Text v="small" dim>
-          Football forecasts for the Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, MLS and the Champions League come from the MK Sports model, published daily and graded after every match. Football data: football-data.co.uk and openfootball (public domain). Fixtures, live scores, line-ups, match and player stats, tables, team news and headlines still come from ESPN's public sports feed, as do forecasts for other competitions and sports, and crests and photos. xG in the match centre is MK Sports' own estimate from shot positions.
+          Football forecasts for the Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, MLS and the Champions League come from the MK Sports model, published daily and graded after every match. Football data: football-data.co.uk and openfootball (public domain); full-time results in server alerts: Football data provided by the Football-Data.org API. Fixtures, live scores, line-ups, match and player stats, tables, team news and headlines still come from ESPN's public sports feed, as do forecasts for other competitions and sports, and crests and photos. xG in the match centre is MK Sports' own estimate from shot positions.
         </Text>
         <Item
           icon="scale-balance"
@@ -332,7 +425,7 @@ export default function Settings() {
 
           <SectionHeader title="Privacy" />
           <Card style={{ paddingVertical: 4 }}>
-            <Item icon="shield-lock-outline" title="Privacy policy" sub="No accounts, no ads, no tracking: your data stays on this phone" onPress={() => Linking.openURL(`${SITE}/privacy.html`).catch(() => undefined)} />
+            <Item icon="shield-lock-outline" title="Privacy policy" sub={live.liveAvailable() ? 'No accounts, no ads, no tracking. Live leagues and server alerts are optional' : 'No accounts, no ads, no tracking: your data stays on this phone'} onPress={() => Linking.openURL(`${SITE}/privacy.html`).catch(() => undefined)} />
             <Item icon="download-outline" title={auth.mode === 'device' ? 'Back up my data' : 'Export my data'} sub={auth.mode === 'device' ? 'Picks, points, badges, leagues and settings, as a file you keep' : 'Everything we hold about you, as JSON'} onPress={exportData} />
             {auth.mode === 'device' ? <Item icon="upload-outline" title="Restore from a backup" sub="On a new phone, or after reinstalling" onPress={importData} /> : null}
             {auth.mode === 'device' ? (

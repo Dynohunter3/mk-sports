@@ -8,6 +8,9 @@
  * which browsers never send to the web server).
  *
  * Friendly leagues only: a determined person could edit a link, as with any scorecard you text a friend.
+ *
+ * Live leagues (2.9): a league can also be kept on MK Sports' server (src/live/), so the table updates by itself.
+ * It keeps the same code and still works with links, so friends on older versions stay in the table.
  */
 import { readKV, writeKV } from './kv';
 
@@ -34,7 +37,16 @@ export type Card = {
   pw?: number;
   pwk?: string;
 };
-export type League = { code: string; name: string; created_at: string; members: Record<string, Card> };
+export type League = {
+  code: string;
+  name: string;
+  created_at: string;
+  members: Record<string, Card>;
+  /** kept on the server too: the table updates without links */
+  live?: boolean;
+  /** when the table last came from the server (epoch ms) */
+  synced_at?: number;
+};
 type Store = { leagues: Record<string, League> };
 
 let store: Store | null = null;
@@ -103,15 +115,19 @@ export function fromB64url(s: string): string {
   return decodeURIComponent(bytes.map((x) => '%' + x.toString(16).padStart(2, '0')).join(''));
 }
 
-// two fields were added at the end in 2.3 (previous week's points and its key); older versions ignore them
-type Wire = { v: 1; c: string; n: string; m: [string, string, string, number, number, string, number, number, number, number, number?, string?][] };
+// two fields were added at the end in 2.3 (previous week's points and its key); older versions ignore them.
+// L (2.9): the league is live on the server; older versions ignore it and keep using links.
+type Wire = { v: 1; c: string; n: string; L?: 1; m: [string, string, string, number, number, string, number, number, number, number, number?, string?][] };
 
-export function encodeLeague(l: Pick<League, 'code' | 'name'>, cards: Card[]): string {
-  const w: Wire = { v: 1, c: l.code, n: l.name, m: cards.slice(0, MAX_MEMBERS).map((x) => [x.id, x.name, x.avatar, x.points, x.week, x.wk, x.correct, x.settled, x.streak, x.at, x.pw ?? 0, x.pwk ?? '']) };
+export function encodeLeague(l: Pick<League, 'code' | 'name' | 'live'>, cards: Card[]): string {
+  const w: Wire = {
+    v: 1, c: l.code, n: l.name, ...(l.live ? { L: 1 as const } : {}),
+    m: cards.slice(0, MAX_MEMBERS).map((x) => [x.id, x.name, x.avatar, x.points, x.week, x.wk, x.correct, x.settled, x.streak, x.at, x.pw ?? 0, x.pwk ?? '']),
+  };
   return toB64url(JSON.stringify(w));
 }
 
-export function decodeLeague(d: string): { code: string; name: string; cards: Card[] } {
+export function decodeLeague(d: string): { code: string; name: string; cards: Card[]; live: boolean } {
   const w = JSON.parse(fromB64url(d)) as Wire;
   if (w?.v !== 1 || !validCode(w.c) || !Array.isArray(w.m)) throw new Error('This is not an MK Sports league link');
   const num = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? Math.max(0, Math.round(x)) : 0);
@@ -123,7 +139,7 @@ export function decodeLeague(d: string): { code: string; name: string; cards: Ca
       wk: String(r[5] ?? '').slice(0, 10), correct: num(r[6]), settled: num(r[7]), streak: num(r[8]), at: num(r[9]),
       ...(r.length > 10 && r[11] ? { pw: num(r[10]), pwk: String(r[11]).slice(0, 10) } : {}),
     }));
-  return { code: w.c, name: String(w.n || w.c).slice(0, 40), cards };
+  return { code: w.c, name: String(w.n || w.c).slice(0, 40), cards, live: w.L === 1 };
 }
 
 export const linkFor = (payload: string) => `${SITE}/l.html#d=${payload}`;
@@ -185,6 +201,44 @@ export async function leave(code: string) {
   const s = await load();
   delete s.leagues[normaliseCode(code)];
   await save();
+}
+
+/** Mark a league as live (on the server) or not. */
+export async function setLive(code: string, live: boolean, now = Date.now()) {
+  const s = await load();
+  const l = s.leagues[normaliseCode(code)];
+  if (!l) return;
+  l.live = live;
+  if (live) l.synced_at = now;
+  else delete l.synced_at;
+  await save();
+}
+
+export type ServerLeague = { code: string; name: string; created_at: string; members: Card[] };
+
+/**
+ * Bring in the live leagues from the server: their names and members' cards (newest card wins, so link cards still
+ * count). A live league on the server that this phone doesn't have yet is added. Returns the codes of leagues
+ * marked live here that the server doesn't list for this account (left, deleted, or a restored backup).
+ */
+export async function applyServer(list: ServerLeague[], now = Date.now()): Promise<string[]> {
+  const s = await load();
+  const seen = new Set<string>();
+  for (const x of list) {
+    if (!validCode(x.code)) continue;
+    seen.add(x.code);
+    const cur = s.leagues[x.code];
+    s.leagues[x.code] = {
+      code: x.code,
+      name: String(x.name || x.code).slice(0, 40),
+      created_at: cur?.created_at ?? x.created_at ?? new Date(now).toISOString(),
+      members: mergeCards(cur?.members ?? {}, (x.members ?? []).filter((c) => c && typeof c.id === 'string' && c.id.length >= 6).slice(0, MAX_MEMBERS)),
+      live: true,
+      synced_at: now,
+    };
+  }
+  await save();
+  return Object.values(s.leagues).filter((l) => l.live && !seen.has(l.code)).map((l) => l.code);
 }
 
 /** Refresh my own card in every league (called before showing or sharing). */

@@ -28,6 +28,8 @@ export type Prefs = {
   notify: { matchAlerts: boolean; reminders: boolean; pickResults: boolean; liveTracking?: boolean };
   /** Matches with the bell on (alerts even when it's not your team). */
   followed: string[];
+  /** Alerts sent by MK Sports' server (live leagues), all off until turned on: see src/live/push.ts. */
+  liveAlerts?: { kickoff: boolean; results: boolean; league: boolean };
 };
 
 const DEFAULTS: Prefs = {

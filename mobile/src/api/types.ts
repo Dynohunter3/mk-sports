@@ -454,5 +454,5 @@ export type SeasonRecord = { season: string; current: boolean; points: number; p
 export type LeagueCard = { id: string; name: string; avatar: string; points: number; week: number; wk: string; correct: number; settled: number; streak: number; at: number; pw?: number; pwk?: string };
 export type LeagueAward = { key: 'sharpshooter' | 'climber' | 'streak'; emoji: string; title: string; winners: { id: string; name: string; avatar: string }[]; detail: string };
 export type LeagueRow = LeagueCard & { rank: number; score: number };
-export type PrivateLeague = { code: string; name: string; created_at: string; members: LeagueRow[]; week_table: LeagueRow[]; my_rank: number | null; awards?: { last_week: { week: string; items: LeagueAward[] }; this_week: { week: string; items: LeagueAward[] } } };
-export type PrivateLeagues = { me: LeagueCard; week: string; leagues: PrivateLeague[] };
+export type PrivateLeague = { code: string; name: string; created_at: string; live?: boolean; synced_at?: number | null; members: LeagueRow[]; week_table: LeagueRow[]; my_rank: number | null; awards?: { last_week: { week: string; items: LeagueAward[] }; this_week: { week: string; items: LeagueAward[] } } };
+export type PrivateLeagues = { me: LeagueCard; week: string; live?: { available: boolean; active: boolean }; leagues: PrivateLeague[] };

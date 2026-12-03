@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/auth/auth';
 import { IntroSplash } from '@/components/intro';
 import { setFeedback } from '@/components/motion';
+import { useLive } from '@/live/useLive';
 import { useAlerts } from '@/notify/useAlerts';
 import { PrefsProvider, usePrefs } from '@/state/prefs';
 import { FONT_FILES } from '@/theme/fonts';
@@ -25,6 +26,7 @@ function Navigator() {
   const ready = prefsReady && authReady && (fontsLoaded || !!fontError);
   useEffect(() => setFeedback({ haptics: prefs.haptics !== false, motion: prefs.motion !== false }), [prefs.haptics, prefs.motion]);
   useAlerts(ready);
+  useLive(ready);
 
   // the intro takes over from the system splash and hides it; this is a fallback if it never draws
   useEffect(() => {

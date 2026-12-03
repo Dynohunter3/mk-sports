@@ -9,7 +9,9 @@ import { startLiveTracking } from './live';
 import { anyOn, ensureChannels, liveState, NOTIFY_SUPPORTED, runAlertCheck, syncBackground } from './notifications';
 
 const openFrom = (r: Notifications.NotificationResponse | null) => {
-  const url = r?.notification.request.content.data?.url;
+  // server alerts (FCM) shown by Android while the app was closed carry their data on the remote message
+  const remote = (r?.notification.request.trigger as { remoteMessage?: { data?: Record<string, unknown> } } | null)?.remoteMessage?.data;
+  const url = r?.notification.request.content.data?.url ?? remote?.url;
   if (typeof url === 'string' && url.startsWith('/')) {
     router.push(url as never);
     Notifications.clearLastNotificationResponse();

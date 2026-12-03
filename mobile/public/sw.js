@@ -52,3 +52,40 @@ self.addEventListener('fetch', (e) => {
     ),
   );
 });
+
+// Alerts from MK Sports' server (live leagues: kick-off reminders, full-time results, friends' league alerts).
+// The message is encrypted for this browser; it holds a title, a body, the app path to open and a tag.
+self.addEventListener('push', (e) => {
+  let m = {};
+  try {
+    m = e.data ? e.data.json() : {};
+  } catch (err) {
+    m = { title: 'MK Sports', body: e.data ? e.data.text() : '' };
+  }
+  const title = typeof m.title === 'string' && m.title ? m.title : 'MK Sports';
+  e.waitUntil(
+    self.registration.showNotification(title, {
+      body: typeof m.body === 'string' ? m.body : '',
+      tag: typeof m.tag === 'string' ? m.tag : undefined,
+      icon: SCOPE + 'icons/icon-192.png',
+      badge: SCOPE + 'icons/icon-192.png',
+      data: { url: typeof m.url === 'string' && m.url.startsWith('/') && !m.url.startsWith('//') ? m.url : '/' },
+    }),
+  );
+});
+
+// tapping an alert: bring an open MK Sports window to that screen, or open the app there
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const path = (e.notification.data && e.notification.data.url) || '/';
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      const open = list.find((c) => new URL(c.url).pathname.startsWith(SCOPE));
+      if (open) {
+        open.postMessage({ open: path });
+        return open.focus();
+      }
+      return self.clients.openWindow(SCOPE + '?open=' + encodeURIComponent(path));
+    }),
+  );
+});

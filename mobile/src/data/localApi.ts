@@ -12,6 +12,8 @@ import * as espn from './espn';
 import type { SEvent, TeamInfo } from './espn';
 import * as game from './game';
 import * as pl from './pleagues';
+import * as live from '../live/sync';
+import { LiveError } from '../live/client';
 import { ensureSport, historyError, historyVersion, ingest, loadedHistory, onHistoryChange, sportMatches, sportReady, teamInfo } from './history';
 import { SourceError } from './http';
 import * as centreApi from './centre';
@@ -590,16 +592,20 @@ async function myCard(): Promise<pl.Card> {
 async function privateLeagues() {
   const me = await myCard();
   await pl.refreshMine(me);
+  // live leagues: sync in the background (never holds up the screen); a changed table refreshes it
+  live.syncLeagues(me).then((changed) => changed && notify()).catch(() => undefined);
   const list = await pl.leagues();
   return {
     me,
     week: me.wk,
+    live: { available: live.liveAvailable(), active: await live.liveActive() },
     leagues: list.map((l) => {
       const season = pl.table(Object.values(l.members), me.wk, 'season');
       const cards = Object.values(l.members);
       const lastWeek = me.pwk ?? game.weekKey(new Date(Date.now() - 7 * DAY));
       return {
-        code: l.code, name: l.name, created_at: l.created_at, members: season, week_table: pl.table(cards, me.wk, 'week'), my_rank: season.find((r) => r.id === me.id)?.rank ?? null,
+        code: l.code, name: l.name, created_at: l.created_at, live: !!l.live, synced_at: l.synced_at ?? null,
+        members: season, week_table: pl.table(cards, me.wk, 'week'), my_rank: season.find((r) => r.id === me.id)?.rank ?? null,
         awards: { last_week: { week: lastWeek, items: pl.weeklyAwards(cards, lastWeek) }, this_week: { week: me.wk, items: pl.weeklyAwards(cards, me.wk, true) } },
       };
     }),
@@ -615,8 +621,28 @@ async function shareLeague(code: string) {
   const cards = [me, ...Object.values(l.members).filter((c) => c.id !== me.id).sort((a, b) => b.at - a.at)];
   const url = pl.linkFor(pl.encodeLeague(l, cards));
   const rank = pl.table(cards, me.wk).find((r) => r.id === me.id)?.rank;
-  const text = `🏆 MK Sports league "${l.name}" (code ${l.code})\n${me.avatar} ${me.name}: ${me.points} pts${rank ? ` · #${rank} of ${cards.length}` : ''}\nTap to join or update the table: ${url}\n\nFree to play, no money involved.`;
+  const how = l.live ? 'Tap to join (the table updates by itself)' : 'Tap to join or update the table';
+  const text = `🏆 MK Sports league "${l.name}" (code ${l.code})\n${me.avatar} ${me.name}: ${me.points} pts${rank ? ` · #${rank} of ${cards.length}` : ''}\n${how}: ${url}\n\nFree to play, no money involved.`;
   return { url, text, code: l.code, name: l.name };
+}
+
+/** Live features run on the phone's own schedule too (app opened, every few minutes): sync the tables. */
+export async function liveTick(force = false): Promise<void> {
+  if (!(await live.liveActive())) return;
+  const me = await myCard();
+  await pl.refreshMine(me);
+  if (await live.syncLeagues(me, force)) notify();
+}
+
+/** Server errors as the screens expect them. */
+function liveError(e: unknown): never {
+  if (e instanceof LiveError) throw e.status === 0 ? new OfflineError() : new ApiError(e.status >= 400 && e.status < 600 ? e.status : 500, e.code ?? 'live_error', e.message);
+  throw e;
+}
+
+async function needConsent() {
+  if (!live.liveAvailable()) throw new ApiError(503, 'unavailable', 'Live leagues are not available in this version');
+  if (!(await live.hasConsent())) throw new ApiError(400, 'consent_needed', 'Turn on live leagues first');
 }
 
 /** Everything the game screens need: level, you vs the AI, streaks, badges, results to celebrate. */
@@ -1198,32 +1224,76 @@ export async function handleLocal(method: string, fullPath: string, body: any): 
     });
     return me();
   }
+  if (method === 'POST' && path === '/live/consent') {
+    if (!live.liveAvailable()) throw new ApiError(503, 'unavailable', 'Live leagues are not available in this version');
+    await live.giveConsent();
+    return { ok: true };
+  }
   if (method === 'POST' && path === '/pleagues') {
-    const l = await pl.create(String(body?.name ?? ''), await myCard());
+    const me = await myCard();
+    if (body?.live) {
+      await needConsent();
+      const l = await live.createLive(String(body?.name ?? ''), me).catch(liveError);
+      notify();
+      return { code: l.code, live: true };
+    }
+    const l = await pl.create(String(body?.name ?? ''), me);
     notify();
-    return { code: l.code };
+    return { code: l.code, live: false };
   }
   if (method === 'POST' && path === '/pleagues/join') {
+    const me = await myCard();
+    const code = String(body?.code ?? '');
+    if (!pl.validCode(pl.normaliseCode(code))) throw new ApiError(400, 'bad_code', 'League codes have 6 letters and numbers');
+    // a live league first (when this phone has live leagues on); otherwise, or offline, a link league
+    if (live.liveAvailable() && (await live.hasConsent())) {
+      try {
+        const l = await live.joinLive(code, me);
+        if (l) {
+          notify();
+          return { code: l.code, live: true };
+        }
+      } catch (e) {
+        if (!(e instanceof LiveError && e.status === 0)) liveError(e);
+      }
+    }
     try {
-      const l = await pl.join(String(body?.code ?? ''), body?.name ? String(body.name) : null, await myCard());
+      const l = await pl.join(code, body?.name ? String(body.name) : null, me);
       notify();
-      return { code: l.code };
+      return { code: l.code, live: false };
     } catch (e) {
       throw new ApiError(400, 'bad_code', e instanceof Error ? e.message : 'Invalid code');
     }
   }
   if (method === 'POST' && path === '/pleagues/link') {
+    let d: ReturnType<typeof pl.decodeLeague>;
     try {
-      const d = pl.decodeLeague(String(body?.data ?? ''));
-      const before = (await pl.leagues()).some((x) => x.code === d.code);
-      const l = await pl.join(d.code, d.name, await myCard(), d.cards);
-      notify();
-      return { code: l.code, name: l.name, joined: !before, members: Object.keys(l.members).length };
+      d = pl.decodeLeague(String(body?.data ?? ''));
     } catch (e) {
       throw new ApiError(400, 'bad_link', e instanceof Error ? e.message : 'This link could not be read');
     }
+    const me = await myCard();
+    const before = (await pl.leagues()).some((x) => x.code === d.code);
+    const l = await pl.join(d.code, d.name, me, d.cards);
+    // a live league's link: join it on the server too when this phone has live leagues on, or offer to
+    let isLive = !!l.live;
+    let liveOffer = false;
+    if (d.live && !l.live && live.liveAvailable()) {
+      if (await live.hasConsent()) isLive = !!(await live.joinLive(d.code, me).catch(() => null));
+      else liveOffer = true;
+    }
+    notify();
+    return { code: l.code, name: l.name, joined: !before, members: Object.keys(l.members).length, live: isLive, live_offer: liveOffer };
+  }
+  if (method === 'POST' && seg[0] === 'pleagues' && seg[2] === 'live') {
+    await needConsent();
+    await live.goLive(seg[1], await myCard()).catch(liveError);
+    notify();
+    return { ok: true };
   }
   if (method === 'DELETE' && seg[0] === 'pleagues' && seg[1]) {
+    const l = (await pl.leagues()).find((x) => x.code === pl.normaliseCode(seg[1]));
+    if (l?.live) await live.leaveLive(l.code).catch(liveError);
     await pl.leave(seg[1]);
     notify();
     return { ok: true };
@@ -1239,7 +1309,9 @@ export async function handleLocal(method: string, fullPath: string, body: any): 
   }
   if (method === 'PUT' && path === '/me/favourites') return me();
   if (method === 'DELETE' && path === '/me') {
-    // "Delete my data": picks, profile and saved forecasts (public match history is kept)
+    // "Delete my data": picks, profile and saved forecasts (public match history is kept), and anything on the
+    // live leagues server (best effort: offline, the server copy stays until deleted from Settings later)
+    if (await live.liveActive()) await live.deleteServerData().catch(() => undefined);
     await game.resetGame();
     await clearPredictionStores();
     notify();

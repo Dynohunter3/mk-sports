@@ -49,6 +49,8 @@ export async function ensureChannels() {
   await Notifications.setNotificationChannelAsync('match', { name: 'Goals & results', importance: Notifications.AndroidImportance.HIGH, vibrationPattern: [0, 200, 120, 200], lightColor: '#2CF59A' });
   await Notifications.setNotificationChannelAsync('reminders', { name: 'Kick-off reminders', importance: Notifications.AndroidImportance.DEFAULT });
   await Notifications.setNotificationChannelAsync('picks', { name: 'Pick results', importance: Notifications.AndroidImportance.DEFAULT });
+  // sent by MK Sports' server for live leagues: overtakes, weekly awards, pick reminders
+  await Notifications.setNotificationChannelAsync('league', { name: "Friends' leagues", importance: Notifications.AndroidImportance.DEFAULT });
 }
 
 export async function requestPermission(): Promise<boolean> {

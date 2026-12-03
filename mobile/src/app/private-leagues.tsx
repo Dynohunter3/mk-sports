@@ -1,11 +1,12 @@
 /**
  * Private leagues: create a league, invite friends with a link or code, and compare points. Scores travel
- * in the links members share (see src/data/pleagues.ts): no account and no server needed.
+ * in the links members share (see src/data/pleagues.ts): no account and no server needed. Live leagues (when the
+ * build has a server configured, src/live/) keep the table on the server too, so it updates by itself.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, Share, TextInput, View } from 'react-native';
+import { RefreshControl, ScrollView, Share, Switch, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { invalidate, useApi } from '@/api/cache';
@@ -18,6 +19,7 @@ import { ShareSheet } from '@/components/sharecard';
 import { FadeIn, haptic, Pop, PressableScale } from '@/components/motion';
 import { fieldStyle, ProfileEditor } from '@/components/profile';
 import { Button, Disclaimer, Icon, Loading, Row, SectionHeader, Segmented, Text } from '@/components/ui';
+import { askLiveConsent } from '@/live/consent';
 import { confirm, notify } from '@/lib/dialogs';
 import { relative } from '@/lib/format';
 import { alpha, radius, space, TAP, useTheme } from '@/theme/theme';
@@ -26,10 +28,11 @@ const MEDAL = ['🥇', '🥈', '🥉'];
 
 const input = fieldStyle;
 
-function LeagueCard({ l, meId, onChanged }: { l: PrivateLeague; meId: string; onChanged: () => void }) {
+function LeagueCard({ l, meId, onChanged, liveAvailable }: { l: PrivateLeague; meId: string; onChanged: () => void; liveAvailable: boolean }) {
   const t = useTheme();
   const [view, setView] = useState<'season' | 'week'>('season');
   const [shareImage, setShareImage] = useState(false);
+  const [goingLive, setGoingLive] = useState(false);
   const rows = view === 'season' ? l.members : l.week_table;
   const share = async () => {
     try {
@@ -42,8 +45,26 @@ function LeagueCard({ l, meId, onChanged }: { l: PrivateLeague; meId: string; on
   };
   const leave = async () => {
     if (!(await confirm('Leave this league?', `"${l.name}" and its table will be removed from this phone. You can join again with code ${l.code}.`, 'Leave', true))) return;
-    await api(`/pleagues/${l.code}`, { method: 'DELETE' });
+    try {
+      await api(`/pleagues/${l.code}`, { method: 'DELETE' });
+    } catch (e) {
+      notify('Could not leave the league', e instanceof Error ? e.message : 'Please try again.');
+    }
     onChanged();
+  };
+  const makeLive = async () => {
+    if (!(await askLiveConsent())) return;
+    setGoingLive(true);
+    try {
+      await api(`/pleagues/${l.code}/live`, { method: 'POST' });
+      haptic.success();
+      onChanged();
+      if (await confirm('Your league is live', 'Its table now updates by itself. Share the link once more so friends see it go live too (friends on older versions keep using links).', 'Share')) await share();
+    } catch (e) {
+      notify('Could not make it live', e instanceof Error ? e.message : 'Please try again.');
+    } finally {
+      setGoingLive(false);
+    }
   };
   const leader = l.members[0];
   return (
@@ -54,6 +75,7 @@ function LeagueCard({ l, meId, onChanged }: { l: PrivateLeague; meId: string; on
             {l.name.toUpperCase()}
           </Text>
           <Text v="tiny" dim style={{ fontWeight: '700' }}>
+            {l.live ? <Text v="tiny" color={t.win} style={{ fontWeight: '900' }}>{'● LIVE · '}</Text> : null}
             CODE {l.code} · {l.members.length} member{l.members.length === 1 ? '' : 's'}
             {l.my_rank ? ` · you're #${l.my_rank}` : ''}
           </Text>
@@ -101,11 +123,21 @@ function LeagueCard({ l, meId, onChanged }: { l: PrivateLeague; meId: string; on
       <Awards l={l} />
       {l.members.length === 1 ? (
         <Text v="small" dim style={{ marginTop: space.sm }}>
-          Just you so far. Share the link in your group chat: friends who open it join the league and appear here once they share theirs.
+          {l.live
+            ? 'Just you so far. Share the link or the code: friends who join appear here by themselves.'
+            : 'Just you so far. Share the link in your group chat: friends who open it join the league and appear here once they share theirs.'}
         </Text>
       ) : null}
+      {l.live && l.synced_at ? (
+        <Text v="tiny" muted style={{ marginTop: space.sm }}>
+          Live table · updated {relative(l.synced_at)}. Friends on older versions appear when they share their link.
+        </Text>
+      ) : null}
+      {!l.live && liveAvailable ? (
+        <Button title="Make it live" kind="secondary" icon="access-point" onPress={makeLive} loading={goingLive} style={{ marginTop: space.md }} />
+      ) : null}
       <Row style={{ marginTop: space.md }} gap={space.sm}>
-        <Button title="Share & update" icon="share-variant" onPress={share} style={{ flex: 1 }} />
+        <Button title={l.live ? 'Invite' : 'Share & update'} icon="share-variant" onPress={share} style={{ flex: 1 }} />
         <PressableScale onPress={() => setShareImage(true)} accessibilityLabel="Share the table as an image" style={{ width: TAP, height: TAP, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(t.brand, 0.12) }}>
           <Icon name="image-outline" size={22} color={t.brand} />
         </PressableScale>
@@ -157,13 +189,16 @@ function Awards({ l }: { l: PrivateLeague }) {
 export default function PrivateLeaguesScreen() {
   const t = useTheme();
   const { me } = useAuth();
-  const params = useLocalSearchParams<{ joined?: string; code?: string; members?: string }>();
+  const params = useLocalSearchParams<{ joined?: string; code?: string; members?: string; live?: string; live_offer?: string }>();
   const data = useApi<PrivateLeagues>('/pleagues', { maxAge: 5 });
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [editProfile, setEditProfile] = useState(false);
+  const [liveTable, setLiveTable] = useState(true);
+  const [offerTaken, setOfferTaken] = useState(false);
   const d = data.data;
+  const liveAvailable = !!d?.live?.available;
   const needsProfile = !me || me.display_name === 'You' || me.display_name === 'Player';
 
   useEffect(() => {
@@ -175,20 +210,23 @@ export default function PrivateLeaguesScreen() {
     data.refresh();
   };
   const create = async () => {
+    const live = liveAvailable && liveTable && (await askLiveConsent());
     setBusy(true);
     try {
-      const r = await api<{ code: string }>('/pleagues', { method: 'POST', body: { name } });
+      const r = await api<{ code: string }>('/pleagues', { method: 'POST', body: { name, live } });
       setName('');
       refresh();
       const s = await api<{ text: string }>(`/pleagues/${r.code}/share`);
       await Share.share({ message: s.text });
-    } catch {
-      notify('Could not create the league');
+    } catch (e) {
+      notify('Could not create the league', e instanceof Error ? e.message : undefined);
     } finally {
       setBusy(false);
     }
   };
   const joinByCode = async () => {
+    // a live league shows up at once; without live leagues on, a code joins a link league
+    if (liveAvailable) await askLiveConsent();
     setBusy(true);
     try {
       await api('/pleagues/join', { method: 'POST', body: { code } });
@@ -199,6 +237,18 @@ export default function PrivateLeaguesScreen() {
       notify(e instanceof Error ? e.message : 'Could not join');
     } finally {
       setBusy(false);
+    }
+  };
+
+  const takeLiveOffer = async () => {
+    if (!params.code || !(await askLiveConsent())) return;
+    try {
+      await api('/pleagues/join', { method: 'POST', body: { code: params.code } });
+      setOfferTaken(true);
+      haptic.success();
+      refresh();
+    } catch (e) {
+      notify('Could not turn on the live table', e instanceof Error ? e.message : 'Please try again.');
     }
   };
 
@@ -219,9 +269,18 @@ export default function PrivateLeaguesScreen() {
                 <Row>
                   <Text style={{ fontSize: 24 }}>🎉</Text>
                   <Text v="small" style={{ flex: 1, fontWeight: '700' }}>
-                    {params.joined === '1' ? 'You joined the league!' : 'League table updated.'} Share it back so they see your score too.
+                    {params.joined === '1' ? 'You joined the league!' : 'League table updated.'}{' '}
+                    {params.live === '1' || offerTaken ? 'It is a live league: your points show up by themselves.' : 'Share it back so they see your score too.'}
                   </Text>
                 </Row>
+                {params.live_offer === '1' && !offerTaken ? (
+                  <View style={{ marginTop: space.sm }}>
+                    <Text v="small" dim>
+                      This is a live league: turn on live tables and everyone's points update by themselves, no more sharing links.
+                    </Text>
+                    <Button title="Turn on live table" icon="access-point" onPress={takeLiveOffer} style={{ marginTop: space.sm }} />
+                  </View>
+                ) : null}
               </Glass>
             </Pop>
           ) : null}
@@ -236,7 +295,9 @@ export default function PrivateLeaguesScreen() {
                 YOUR LEAGUE, YOUR RULES
               </Text>
               <Text v="small" color="rgba(255,255,255,0.92)" style={{ marginTop: 4 }}>
-                Make picks as usual. Share the league link in your group chat: everyone who opens it joins, and every link updates the table.
+                {liveAvailable
+                  ? 'Make picks as usual. Share the league link or code in your group chat: with a live table, everyone\'s points update by themselves.'
+                  : 'Make picks as usual. Share the league link in your group chat: everyone who opens it joins, and every link updates the table.'}
               </Text>
             </LinearGradient>
           </FadeIn>
@@ -268,7 +329,7 @@ export default function PrivateLeaguesScreen() {
             <>
               <SectionHeader title={`My leagues · ${d.leagues.length}`} icon="trophy-outline" color={t.gold} />
               {d.leagues.map((l) => (
-                <LeagueCard key={l.code} l={l} meId={d.me.id} onChanged={refresh} />
+                <LeagueCard key={l.code} l={l} meId={d.me.id} onChanged={refresh} liveAvailable={liveAvailable} />
               ))}
             </>
           ) : null}
@@ -279,6 +340,19 @@ export default function PrivateLeaguesScreen() {
               <TextInput value={name} onChangeText={setName} maxLength={40} placeholder="e.g. Office League" placeholderTextColor={t.textMuted} style={input(t)} accessibilityLabel="League name" />
               <Button title="Create" icon="plus" onPress={create} loading={busy} disabled={name.trim().length < 2 || needsProfile} style={{ minWidth: 110 }} />
             </Row>
+            {liveAvailable ? (
+              <Row style={{ marginTop: space.sm, justifyContent: 'space-between' }}>
+                <View style={{ flex: 1 }}>
+                  <Text v="small" style={{ fontWeight: '800' }}>
+                    Live table
+                  </Text>
+                  <Text v="tiny" muted>
+                    Points update by themselves (uses MK Sports' server). Off: the table updates when members share the link.
+                  </Text>
+                </View>
+                <Switch value={liveTable} onValueChange={setLiveTable} accessibilityLabel="Live table" />
+              </Row>
+            ) : null}
             {needsProfile ? (
               <Text v="tiny" muted style={{ marginTop: 6 }}>
                 Set your name first, so your friends know who you are.
@@ -301,7 +375,9 @@ export default function PrivateLeaguesScreen() {
             <Row style={{ alignItems: 'flex-start' }}>
               <Icon name="information-outline" color={t.textDim} />
               <Text v="small" dim style={{ flex: 1 }}>
-                How it works: leagues live on each member's phone, so no account is needed. Points update whenever someone shares the league link; tap "Share & update" after each matchday. It's for fun among friends: there are no prizes and no money.
+                {liveAvailable
+                  ? "How it works: a live league keeps its table on MK Sports' server, so points update by themselves; no sign-up, just a random ID for this phone. A link league lives on each member's phone and updates whenever someone shares the link. Friends on older versions can join either kind with the link. It's for fun among friends: there are no prizes and no money."
+                  : 'How it works: leagues live on each member\'s phone, so no account is needed. Points update whenever someone shares the league link; tap "Share & update" after each matchday. It\'s for fun among friends: there are no prizes and no money.'}
               </Text>
             </Row>
           </Glass>

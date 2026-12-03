@@ -45,3 +45,6 @@ dist-apk/
 dist-web/
 *.keystore
 *.jks
+
+# Firebase config for server alerts: written at build time from a GitHub secret, never committed
+google-services.json
