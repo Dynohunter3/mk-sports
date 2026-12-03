@@ -54,7 +54,8 @@
   - GitHub's web app build matched the local build exactly (build `1fa3e486de0f`), so it had nothing to commit. Builds are reproducible.
   - A `release` **dry run** built the 2.7.0 APK on GitHub in 18 minutes, and the version check passed.
     - It was signed with the throwaway debug key, as a dry run should be, and nothing was published.
-    - **Not yet tested:** a real publish. It needs the signing-key secrets.
+    - **After the owner added the signing-key secrets (3 Dec 2026):** a second dry run built 2.7.0 on GitHub and signed it with the release key. The certificate matched (`560728f4…`); nothing was published, and no copy was kept.
+    - **Still to come:** the first real publish, with the next version.
 - **In a browser:**
   - the update card, with a stand-in newer release;
   - the Settings row;

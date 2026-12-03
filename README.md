@@ -79,8 +79,8 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 - **Automatic (since 2.7):** GitHub › Actions › **release** › Run workflow.
   - It builds the APK for the version in `mobile/app.json` and checks that it carries the release key's certificate.
   - It publishes the release with the notes in `docs/github-release/<version>.md`, and adds the APK's SHA-256.
-  - It needs the signing key as four repository secrets, listed at the top of `.github/workflows/release.yml`.
-  - Without the secrets, **Dry run** builds and checks everything and publishes nothing.
+  - It needs the signing key as four repository secrets, listed at the top of `.github/workflows/release.yml`. They were set up on 2 Dec 2026.
+  - **Dry run** builds and checks everything and publishes nothing. With the secrets it signs with the release key, as a test that they work.
 - **By hand:**
   1. On GitHub, open the repository, then **Releases** > **Draft a new release**.
   2. Create a tag such as `v2.7.0` and add the release notes.
