@@ -38,7 +38,7 @@ def test_face_choice_and_crop_box():
     assert photos.pick_face([], 500, 600) is None
     assert photos.pick_face([(100, 100, 120, 120), (300, 120, 110, 110)], 500, 600) is None  # two similar faces
     assert photos.pick_face([(100, 100, 120, 120), (300, 120, 30, 30)], 500, 600) == (100, 100, 120, 120)
-    assert photos.pick_face([(10, 10, 20, 20)], 500, 600) is None  # too small
+    assert photos.pick_face([(10, 10, 15, 15)], 500, 600) is None  # too small
     x0, y0, side = photos.crop_box(500, 600, (200, 100, 100, 100))
     assert side == 220 and 0 <= x0 <= 500 - side and 0 <= y0 <= 600 - side
     assert x0 < 200 < x0 + side and y0 < 100 < y0 + side  # the face is inside
@@ -196,3 +196,107 @@ def test_crops_made_before_the_check_are_verified_again_and_bad_ones_withdrawn(t
     assert rep["crops_withdrawn"] == 1 and rep["players_with_photo"] == 1
     assert not (tmp_path / "i" / "Q2.jpg").exists()
     assert json.loads((tmp_path / "public" / "credits.json").read_text())["c"].keys() == {"Q1"}
+
+
+def test_detector_scores_and_reasons():
+    # YuNet gives (x, y, w, h, score): an unsure face is not used, an unsure second face doesn't make a group photo
+    assert photos.choose_face([(100, 100, 120, 120, 0.95)], 500, 600) == ((100, 100, 120, 120), "ok")
+    assert photos.choose_face([(100, 100, 120, 120, 0.7)], 500, 600) == (None, "no-face")
+    assert photos.choose_face([(100, 100, 120, 120, 0.95), (300, 100, 110, 110, 0.9)], 500, 600) == (None, "two-faces")
+    assert photos.choose_face([(100, 100, 120, 120, 0.95), (300, 100, 110, 110, 0.55)], 500, 600)[1] == "ok"
+    assert photos.choose_face([(10, 10, 15, 15, 0.99)], 500, 600) == (None, "small-face")
+    assert photos.choose_face([], 500, 600) == (None, "no-face")
+
+
+def test_large_thumbnail_only_when_the_original_is_larger():
+    t = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Saka.jpg/500px-Saka.jpg"
+    assert photos.large_thumb({"thumb": t, "w": 3000}) == "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Saka.jpg/960px-Saka.jpg"
+    assert photos.large_thumb({"thumb": t, "w": 800}) is None  # no 960 px version of an 800 px photo
+    assert photos.large_thumb({"thumb": t}) is None  # width not known
+    assert photos.large_thumb({"thumb": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Small.jpg", "w": 400}) is None
+
+
+def _commons_sized(files):
+    """Commons answer with real-style thumbnail URLs and widths: (title, width)."""
+    pages = [{"title": f"File:{t}", "imageinfo": [{
+        "thumburl": f"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/{t.replace(' ', '_')}/500px-{t.replace(' ', '_')}",
+        "width": w, "extmetadata": {"DateTimeOriginal": {"value": "2025-05-01"}, "Artist": {"value": "Jane Photo"},
+                                    "LicenseShortName": {"value": "CC BY 4.0"}}}]} for t, w in files]
+    return json.dumps({"query": {"pages": pages}})
+
+
+def test_a_face_too_small_at_500px_is_tried_at_960px(tmp_path):
+    clubs = [{"c": {"value": "http://www.wikidata.org/entity/Q9617"}}]
+    players = [_row("Q1", "Action Shot", "2001-01-01", "Action.jpg"), _row("Q2", "Small Original", "2002-02-02", "Small.jpg")]
+    clock = FakeClock()
+    t = FakeTransport({
+        "https://commons.wikimedia.org/": [(200, _commons_sized([("Action.jpg", 4000), ("Small.jpg", 700)]), {})],
+        "https://upload.wikimedia.org/": [(200, b"\xff\xd8\xff x", {})],
+    })
+    http = HttpClient(transport=t, clock=clock, sleep=clock.sleep)
+    seen = []
+
+    def crop(body):
+        url = t.calls[-1][0]
+        seen.append(url.rsplit("/", 1)[-1])
+        return (b"JPEG", "ok") if "960px-" in url else (None, "small-face")
+
+    rep = photos.run(http, tmp_path, wdqs=FakeWdqs([clubs, players]), crop=crop, verify=lambda b: True, now=1_800_000_000, clock=clock)
+    assert sorted(seen) == ["500px-Action.jpg", "500px-Small.jpg", "960px-Action.jpg"]
+    assert rep["players_with_photo"] == 1 and rep["large_tried"] == 1 and rep["large_cropped"] == 1
+    idx = json.loads((tmp_path / "index.json").read_text())
+    assert idx["players"]["Q2"]["status"] == "small-face" and idx["files"]["Action.jpg"]["w"] == 4000
+
+
+def test_photos_an_older_detector_found_no_face_in_are_tried_once_with_the_new_one(tmp_path):
+    clubs = [{"c": {"value": "http://www.wikidata.org/entity/Q9617"}}]
+    players = [_row("Q7", "Side On", "1998-03-03", "Side.jpg"), _row("Q8", "Old Crop", "1997-04-04", "New.jpg"),
+               _row("Q8", "Old Crop", "1997-04-04", "Old.jpg")]
+    clock = FakeClock()
+    t = FakeTransport({
+        "https://commons.wikimedia.org/": [(200, _commons([("Side.jpg", 2025, "CC BY 4.0"), ("New.jpg", 2025, "CC0"), ("Old.jpg", 2015, "CC0")]), {})],
+        "https://upload.wikimedia.org/": [(200, b"\xff\xd8\xff x", {})],
+    })
+    http = HttpClient(transport=t, clock=clock, sleep=clock.sleep)
+    # the old detector: no face in Side.jpg or in Q8's newer photo, so Q8 got a crop from its 2015 photo
+    old = lambda b: (b"OLDJPEG", "ok") if "Old.jpg" in t.calls[-1][0] else (None, "no-face")  # noqa: E731
+    photos.run(http, tmp_path, wdqs=FakeWdqs([clubs, players]), crop=old, verify=lambda b: True, now=1_800_000_000, clock=clock)
+    idx = json.loads((tmp_path / "index.json").read_text())
+    assert idx["players"]["Q7"]["status"] == "no-face" and idx["players"]["Q8"]["crop"]["file"] == "Old.jpg"
+    for p in idx["players"].values():  # as if made before the detector changed
+        p.pop("det", None)
+    (tmp_path / "index.json").write_text(json.dumps(idx))
+
+    new = lambda b: (b"NEWJPEG", "ok")  # noqa: E731
+    rep = photos.run(http, tmp_path, wdqs=FakeWdqs([]), crop=new, verify=lambda b: True, now=1_800_000_100, clock=clock)
+    idx = json.loads((tmp_path / "index.json").read_text())
+    assert rep["retried_new_detector"] == 2 and rep["players_with_photo"] == 2
+    assert idx["players"]["Q8"]["crop"]["file"] == "New.jpg"  # the newer photo now has a usable face
+    assert (tmp_path / "i" / "Q8.jpg").read_bytes() == b"NEWJPEG"
+    # tried once: the next run downloads nothing
+    n = len(t.calls)
+    rep = photos.run(http, tmp_path, wdqs=FakeWdqs([]), crop=new, verify=lambda b: True, now=1_800_000_200, clock=clock)
+    assert len(t.calls) == n and "retried_new_detector" not in rep
+
+
+def test_a_soft_crop_is_replaced_by_one_from_the_960px_thumbnail_but_kept_if_that_fails(tmp_path):
+    clubs = [{"c": {"value": "http://www.wikidata.org/entity/Q9617"}}]
+    players = [_row("Q1", "Far Away", "2001-01-01", "Far.jpg"), _row("Q2", "Blurred Big", "2002-02-02", "Blur.jpg")]
+    clock = FakeClock()
+    t = FakeTransport({
+        "https://commons.wikimedia.org/": [(200, _commons_sized([("Far.jpg", 3000), ("Blur.jpg", 3000)]), {})],
+        "https://upload.wikimedia.org/": [(200, b"\xff\xd8\xff x", {})],
+    })
+    http = HttpClient(transport=t, clock=clock, sleep=clock.sleep)
+
+    def crop(body):
+        url = t.calls[-1][0]
+        if "500px-" in url:
+            return b"SOFT", "low-res"
+        return (b"SHARP", "ok") if "Far" in url else (None, "no-face")
+
+    rep = photos.run(http, tmp_path, wdqs=FakeWdqs([clubs, players]), crop=crop, verify=lambda b: True, now=1_800_000_000, clock=clock)
+    assert (tmp_path / "i" / "Q1.jpg").read_bytes() == b"SHARP" and (tmp_path / "i" / "Q2.jpg").read_bytes() == b"SOFT"
+    assert rep["players_with_photo"] == 2 and rep["large_tried"] == 2 and rep["large_cropped"] == 1 and rep["low_res"] == 1
+    idx = json.loads((tmp_path / "index.json").read_text())
+    assert idx["players"]["Q2"]["tried"] == {"Blur.jpg": "ok"} and idx["players"]["Q2"]["status"] == "ok"

@@ -25,9 +25,13 @@ Each run is incremental and polite:
    chunk keeps its last saved answer.
 2. Metadata: Commons image info (author, licence, date taken, a 500 px thumbnail) for new files,
    50 per request.
-3. Crops: download the thumbnail, find the face (OpenCV), cut a square around it and save it as a
-   160 px JPEG. A second, independent detector must then find a face in the crop, or the next photo
-   is tried. Done within a per-run budget: players with an ESPN ID first, then the youngest.
+3. Crops: download the thumbnail, find the face (YuNet, a small neural face detector run by
+   OpenCV), cut a square around it and save it as a 160 px JPEG. The face must then be found again
+   in the finished crop, or the next photo is tried. If the 500 px thumbnail has no usable face and
+   the original is larger, the 960 px one is tried (faces in action shots are often too small at
+   500 px). Done within a per-run budget: players with an ESPN ID first, then the youngest.
+   Until Dec 2026 the detector was OpenCV's Haar cascade; photos it found no face in are tried again
+   with YuNet (DETECTOR).
 4. Publish into `public/`:
    - `meta.json`;
    - `d/<yyyy-mm>.json`: players by birth month;
@@ -78,16 +82,21 @@ LEAGUES: list[tuple[str, str]] = [
     ("eng.1", "Q9448"), ("esp.1", "Q324867"), ("ita.1", "Q15804"), ("ger.1", "Q82595"), ("fra.1", "Q13394"),
     ("eng.2", "Q19510"), ("por.1", "Q182994"), ("ned.1", "Q167541"), ("tur.1", "Q485568"), ("ksa.1", "Q255633"),
     ("usa.1", "Q18543"), ("bel.1", "Q216022"), ("sco.1", "Q14377162"), ("egy.1", "Q680619"), ("zam.1", "Q145554"),
+    # since Dec 2026; each id checked on Wikidata by country and a member club
+    ("eng.3", "Q19565"), ("eng.4", "Q48837"), ("ger.2", "Q152665"), ("ita.2", "Q194052"), ("esp.2", "Q35615"),
+    ("fra.2", "Q217374"), ("gre.1", "Q235114"),
 ]
 BORN_FROM = "1986-01-01"
 CLUB_CHUNK = 30  # big clubs have thousands of former players; smaller chunks keep each query light
 
 THUMB_PX = 500  # a standard Wikimedia thumbnail width
+LARGE_PX = 960  # the next standard width, tried when the 500 px thumbnail has no usable face
 OUT_PX = 160  # the app draws photos at up to 88 px; 160 px is sharp at 52 px on 3x screens
 CANDIDATES_MAX_AGE = 20 * 3600
 WDQS_GAP = 61.0
 COMMONS_GAP = 5.0  # robot policy, Action API unauthenticated: 1 at a time, and 5 s after a slow request
-IMAGE_GAP = 0.5  # robot policy, media: at most 2 at a time and 25 Mbps; we fetch one 500 px thumbnail at a time, 2 a second (~1 Mbps)
+IMAGE_GAP = 1.0  # robot policy, media: at most 2 at a time and 25 Mbps; we fetch one thumbnail at a time, 1 a second. At
+# 0.6 s, a trial run from GitHub's servers got a 429 (Retry-After 11 s) about every 30 downloads (Dec 2026).
 PRUNE_AFTER = 120 * 86400
 
 FREE = re.compile(r"^(cc0|cc[- ]zero|public domain|pd\b|pdm\b|cc by(-sa)? \d(\.\d)?\b)", re.I)
@@ -132,18 +141,39 @@ def licence_ok(short_name: str | None) -> bool:
 
 
 # ---------------------------------------------------------------- face crop
-def pick_face(faces: list[tuple[int, int, int, int]], w: int, h: int) -> tuple[int, int, int, int] | None:
-    """The largest face, unless a second face is nearly as large (a group photo: whose face is it?)
-    or it is too small to give a sharp crop."""
+MODEL = Path(__file__).with_name("models") / "face_detection_yunet_2023mar.onnx"  # YuNet, MIT licence: models/LICENSE-yunet
+DETECTOR = 2  # 1: Haar cascades (to Dec 2026); 2: YuNet. Photos an older detector found no usable face in are tried again.
+# Chosen on a trial (Dec 2026) of 320 players whose photos the Haar cascade found no usable face in, every crop checked
+# by eye: YuNet cropped 281; the 10 that fail the two 0.8 checks below include all 6 that weren't usable faces (a
+# torso, blurs, the back of a head), and none of the other 271 was wrong. Below 0.8 most crops weren't faces.
+FACE_SCORE = 0.8  # the detector's confidence needed for the face we crop
+OTHER_SCORE = 0.6  # a second face this sure (and nearly as large) makes it a group photo
+RECHECK_SCORE = 0.8  # the face must be found again, this surely, near the centre of the finished crop
+MIN_FACE = 0.04  # the face's width as a share of the photo's (the smallest accepted in the trial: 0.045)
+LOW_RES = 128  # a crop cut from fewer pixels than this is enlarged and soft: the 960 px thumbnail is tried too
+NO_FACE = ("no-face", "small-face", "too-small", "unverified")  # reasons a larger thumbnail (or a newer detector) can change
+
+
+def choose_face(faces: list[tuple], w: int, h: int) -> tuple[tuple[int, int, int, int] | None, str]:
+    """(face, "ok") or (None, reason). The largest face, unless a second face is nearly as large (a group
+    photo: whose face is it?), the detector isn't sure, or the face is too small for a sharp crop.
+    faces: (x, y, w, h) or (x, y, w, h, score)."""
     fs = sorted(faces, key=lambda f: -(f[2] * f[3]))
     if not fs:
-        return None
+        return None, "no-face"
     big = fs[0]
-    if len(fs) > 1 and fs[1][2] >= 0.75 * big[2]:
-        return None
-    if big[2] < 0.07 * w:
-        return None
-    return big
+    sure = lambda f: len(f) < 5 or f[4] >= OTHER_SCORE  # noqa: E731
+    if len(fs) > 1 and sure(fs[1]) and fs[1][2] >= 0.75 * big[2]:
+        return None, "two-faces"
+    if len(big) > 4 and big[4] < FACE_SCORE:
+        return None, "no-face"
+    if big[2] < MIN_FACE * w:
+        return None, "small-face"
+    return tuple(int(round(v)) for v in big[:4]), "ok"
+
+
+def pick_face(faces: list[tuple], w: int, h: int) -> tuple[int, int, int, int] | None:
+    return choose_face(faces, w, h)[0]
 
 
 def crop_box(w: int, h: int, face: tuple[int, int, int, int], zoom: float = 2.2) -> tuple[int, int, int] | None:
@@ -161,35 +191,39 @@ def crop_box(w: int, h: int, face: tuple[int, int, int, int], zoom: float = 2.2)
     return x0, y0, side
 
 
-_cascade = None
-_check = None
+_detector = None
+
+
+def detect_faces(img) -> list[tuple[float, float, float, float, float]]:
+    """(x, y, w, h, score) for each face YuNet finds with a score of at least OTHER_SCORE."""
+    global _detector
+    import cv2
+
+    h, w = img.shape[:2]
+    if _detector is None:
+        _detector = cv2.FaceDetectorYN.create(str(MODEL), "", (w, h), OTHER_SCORE, 0.3, 50)
+    _detector.setInputSize((w, h))
+    _, found = _detector.detect(img)
+    return [] if found is None else [(float(f[0]), float(f[1]), float(f[2]), float(f[3]), float(f[14])) for f in found]
 
 
 def verify_crop(jpeg: bytes) -> bool:
-    """A second, independent detector (Haar alt2) must find a face near the centre of the finished crop.
-    On the first 128 published crops this rejected exactly the 7 that showed grass, legs or a shirt, and
-    none of the 121 real faces."""
-    global _check
+    """The face must be found again near the centre of the finished crop: a crop of grass, legs or a shirt
+    (or a face cut off at the edge) fails."""
     import cv2
     import numpy as np
 
     img = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
     if img is None:
         return False
-    if _check is None:
-        _check = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_alt2.xml")
-    g = cv2.equalizeHist(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
-    h, w = g.shape
-    m = int(w * 0.25)
-    for x, y, fw, fh in _check.detectMultiScale(g, scaleFactor=1.05, minNeighbors=3, minSize=(m, m)):
-        if abs(x + fw / 2 - w / 2) < w * 0.22 and abs(y + fh / 2 - h / 2) < h * 0.25:
-            return True
-    return False
+    h, w = img.shape[:2]
+    return any(s >= RECHECK_SCORE and abs(x + fw / 2 - w / 2) < w * 0.22 and abs(y + fh / 2 - h / 2) < h * 0.25
+               for x, y, fw, fh, s in detect_faces(img))
 
 
 def face_crop_jpeg(body: bytes) -> tuple[bytes | None, str]:
-    """(jpeg, "ok") or (None, reason). OpenCV is imported here so the rest of the module needs only the standard library."""
-    global _cascade
+    """(jpeg, "ok"), (jpeg, "low-res") for a usable crop from a small face, or (None, reason). OpenCV is imported here
+    so the rest of the module needs only the standard library."""
     import cv2  # opencv-python-headless (requirements-photos.txt)
     import numpy as np
 
@@ -197,14 +231,9 @@ def face_crop_jpeg(body: bytes) -> tuple[bytes | None, str]:
     if img is None:
         return None, "bad-image"
     h, w = img.shape[:2]
-    if _cascade is None:
-        _cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    gray = cv2.equalizeHist(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
-    m = max(24, int(min(w, h) * 0.06))
-    faces = [tuple(int(v) for v in f) for f in _cascade.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=6, minSize=(m, m))]
-    face = pick_face(faces, w, h)
+    face, why = choose_face(detect_faces(img), w, h)
     if not face:
-        return None, "no-face"
+        return None, why
     box = crop_box(w, h, face)
     if not box:
         return None, "too-small"
@@ -216,7 +245,15 @@ def face_crop_jpeg(body: bytes) -> tuple[bytes | None, str]:
     if not ok:
         return None, "encode"
     jpeg = buf.tobytes()
-    return (jpeg, "ok") if verify_crop(jpeg) else (None, "unverified")
+    if not verify_crop(jpeg):
+        return None, "unverified"
+    return jpeg, "low-res" if side < LOW_RES else "ok"
+
+
+def large_thumb(info: dict) -> str | None:
+    """The 960 px thumbnail's URL, when the original is wider than that."""
+    thumb = info.get("thumb") or ""
+    return thumb.replace(f"/{THUMB_PX}px-", f"/{LARGE_PX}px-") if (info.get("w") or 0) > LARGE_PX and f"/{THUMB_PX}px-" in thumb else None
 
 
 # ---------------------------------------------------------------- Wikidata
@@ -421,8 +458,10 @@ def run(http: HttpClient, root: Path, *, budget: int = 1200, max_seconds: float 
     if only is not None:
         order = [q for q in order if q in only]
 
-    # 2. Commons metadata for files we have not seen, in the same order
-    want = list(dict.fromkeys(f for q in order for f in sorted(found[q]["files"]) if f not in idx["files"]))
+    # 2. Commons metadata for files we have not seen, in the same order; and again for files described before the
+    #    width was kept, unless they are the player's crop (the width says whether a larger thumbnail exists)
+    want = list(dict.fromkeys(f for q in order for f in sorted(found[q]["files"])
+                              if f not in idx["files"] or ("w" not in idx["files"][f] and f != idx["players"][q].get("crop", {}).get("file"))))
     for i in range(0, len(want), 50):
         if clock() - start > max_seconds:
             break
@@ -448,6 +487,7 @@ def run(http: HttpClient, root: Path, *, budget: int = 1200, max_seconds: float 
             yr = re.search(r"(19|20)\d\d", taken)
             idx["files"][f] = {
                 "thumb": ii.get("thumburl") or "",
+                "w": ii.get("width") or 0,
                 "artist": _strip_html(em.get("Artist", {}).get("value", ""))[:90] or "Unknown author",
                 "licence": _strip_html(em.get("LicenseShortName", {}).get("value", "")),
                 "lu": em.get("LicenseUrl", {}).get("value", ""),
@@ -472,7 +512,19 @@ def run(http: HttpClient, root: Path, *, budget: int = 1200, max_seconds: float 
         p["status"] = "unverified"
         stats["crops_withdrawn"] += 1
 
-    # 3b. crops within the budget
+    # 3b. photos an older face detector found no usable face in are tried again (for a player with a crop, that
+    #     can give a newer photo: the newest usable one is always chosen)
+    for p in idx["players"].values():
+        if p.get("det", 1) >= DETECTOR:
+            continue
+        p["det"] = DETECTOR
+        tried = p.get("tried", {})
+        again = [f for f, why in tried.items() if why in NO_FACE]
+        for f in again:
+            del tried[f]
+        stats["retried_new_detector"] += bool(again)
+
+    # 3c. crops within the budget
     done = 0
     for q in order:
         if done >= budget or clock() - start > max_seconds or stats["image_errors"] >= 5:
@@ -498,6 +550,22 @@ def run(http: HttpClient, root: Path, *, budget: int = 1200, max_seconds: float 
             if body is None:
                 break
             jpeg, why = crop(body)
+            big = large_thumb(idx["files"][f])
+            if big and (why in NO_FACE or why == "low-res"):
+                # the face may be too small at 500 px: no usable face, or only a soft crop
+                body = _download(http, big, stats)
+                done += 1
+                stats["large_tried"] += 1
+                if body is not None:
+                    jpeg2, why2 = crop(body)
+                    if jpeg2 or not jpeg:
+                        jpeg, why = jpeg2, why2
+                        stats["large_cropped"] += bool(jpeg2)
+                elif not jpeg:
+                    break
+            if why == "low-res":
+                why = "ok"
+                stats["low_res"] += 1
             tried[f] = why
             if jpeg:
                 paths.image(q).parent.mkdir(parents=True, exist_ok=True)
