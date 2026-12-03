@@ -218,7 +218,8 @@ It is always free: no money, no prizes.
 
 ## 4. Private leagues
 
-Play against friends without any server or account.
+Play against friends without an account. A league works through shared links, or, once the free server is set up,
+as a **live league** whose table updates by itself (see [Live leagues](#live-leagues-optional) below).
 
 **How it works:**
 1. **Create** a league with a name. You get a 6-character code.
@@ -244,9 +245,28 @@ From 2.3, cards also carry the previous week's points, so last week's awards sti
 **Limits:**
 - **Tables update only when members share,** so tap **Share & update** after each matchday.
 - **A determined person could edit a link.** It's meant for friendly leagues with no prizes.
-- **Automatic live tables** (no sharing step) would need a small server, for example a free Supabase project in the owner's account. The plan is in [docs/RELEASE_2_2.md](docs/RELEASE_2_2.md).
+- **Automatic live tables** (no sharing step) are what live leagues add, below.
 
-Code: `mobile/src/data/pleagues.ts` (with tests), `mobile/src/app/private-leagues.tsx`, `mobile/src/app/pl.tsx`.
+### Live leagues (optional)
+
+Built in this version; they appear in the app only once the owner has set up the free Supabase project
+([docs/LIVE_SETUP.md](docs/LIVE_SETUP.md)). Until then, everything above works as before.
+
+- **Turning it on:** the app explains what the server keeps and asks first. No sign-in: the phone gets a random,
+  anonymous account (no email or phone number).
+- **Tables update by themselves:** members' cards sync when the app opens and every few minutes while it's open.
+  **Invite** still sends a link or the code; opening it joins the live league.
+- **Link leagues still work,** and can be made live with **Make it live**. Someone opening a live league's link on
+  a phone without live leagues joins it as a link league and is offered the live table.
+- **Friends' league alerts** (with server alerts on): someone overtakes you, last week's awards on Monday morning,
+  and a Friday reminder when your mates have made weekend picks and you haven't.
+- **Limits:** 40 members per league, 30 leagues per player. A friendly game: points come from each phone, so a
+  determined person could still fake them.
+- **Your data:** Settings › Live leagues & server alerts › **Delete my data from the server.** Your leagues stay
+  on the phone as link leagues.
+
+Code: `mobile/src/data/pleagues.ts` (with tests), `mobile/src/app/private-leagues.tsx`, `mobile/src/app/pl.tsx`;
+live leagues in `mobile/src/live/` and `supabase/`.
 
 ---
 
@@ -254,7 +274,7 @@ Code: `mobile/src/data/pleagues.ts` (with tests), `mobile/src/app/private-league
 
 - **Profile:** each phone has its own name, avatar (12 to choose from), picks, points, badges and leagues. No account is needed.
 - **Storage:** everything is kept on the phone.
-- **Private leagues:** a score card leaves the phone only when you share a league link yourself.
+- **Private leagues:** a score card leaves the phone only when you share a league link yourself, or when you turn on live leagues (then it's kept on MK Sports' server until you delete it; see the [privacy policy](https://dynohunter3.github.io/mk-sports/privacy.html)).
 - **Settings > Privacy:**
   - **Back up my data:** saves a file with your profile, picks, points, badges, private leagues and settings, anywhere you like (Drive, email, a chat).
   - **Restore from a backup:** loads that file on a new phone or after reinstalling. Files exported by 2.1 also work.
@@ -283,7 +303,16 @@ Switch them on in Settings, or with the bell on any match page. They cover your 
 - Android only allows live tracking to **start while the app is open**, so open the app during or just before a match. The kick-off alert is a handy way in.
 - Instant alerts for matches during which the app was never opened would need push notifications from a server, such as Firebase Cloud Messaging.
 
-Code: `mobile/src/notify/`.
+**Server alerts (optional):** once the free server is set up ([docs/LIVE_SETUP.md](docs/LIVE_SETUP.md)), Settings
+gets a **Live leagues & server alerts** section:
+- **Friends' league alerts** on Android and the web app.
+- **Kick-off reminders** and **full-time results** for the web app (on iPhone: added to the Home Screen, iOS 16.4
+  or newer), which can't schedule alerts on the phone. Results cover the 10 competitions on football-data.org's free
+  tier, whose scores are delayed; the delay will be measured once the server runs. Android keeps its on-phone alerts
+  for these.
+- No goal alerts from the server: free data is too late for them.
+
+Code: `mobile/src/notify/`, `mobile/src/live/push.ts`, `supabase/functions/alerts/`.
 
 ---
 
@@ -603,7 +632,7 @@ The terms and robots.txt of every candidate source were read before use. A sourc
 | MK Sports Elo | Ratings | **On** |
 | Wikidata | Player dates of birth, photos, ESPN IDs; height, place of birth, clubs, national team | **On** (CC0) |
 | Wikimedia Commons | Player photos | **On** (each photo's free licence, credited) |
-| football-data.org (free tier) | Fixtures, results, standings | Off until a key is added |
+| football-data.org (free tier) | Fixtures, results, standings; full-time scores for server alerts | Off until a key is added (the pipeline and the alerts server share the one key) |
 | The Odds API (free plan) | Current odds | Off until a key is added |
 | BALLDONTLIE (free tier) | NBA results | Off until a key is added |
 | ESPN APIs | — | **Not used by the pipeline:** the terms forbid automated extraction. The app reads ESPN on each phone. |
@@ -648,7 +677,9 @@ By default the app runs in **device mode**: no server, account or key.
 
   After a change to the app on `main`, it also rebuilds the iPhone web app into `pages/app` and commits it, so the next pipeline run publishes it.
 - **`release`** builds, checks and publishes the Android APK (see [Get the app](#1-get-the-app)).
-- **`data-pipeline`** is unchanged: every 6 hours, and it publishes `pages/`.
+- **`data-pipeline`** runs every 6 hours and publishes `pages/`. Once the live server is set up, it also reads from it, so a quiet week doesn't pause the free project.
+- **`supabase-deploy`** runs the server tests on every change to `supabase/`, and sets up or updates the live leagues server from `main` once it's configured ([docs/LIVE_SETUP.md](docs/LIVE_SETUP.md)).
+- The web and Android builds take the server's two public values from the repository variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`; without them the live features stay hidden.
 
 ### Check ESPN's feeds before a release
 
@@ -694,17 +725,21 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 
 ### Tests
 
-Counts measured on 30 Nov 2026 (the app and Python tests also run on GitHub with every change):
+Counts measured on 30 Nov 2026; the app, pipeline and server counts on 3 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 122 tests
+cd mobile   && npm test && npx tsc --noEmit   # 135 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
-cd pipeline && python -m pytest -q            # 81 tests
+cd pipeline && python -m pytest -q            # 87 tests
 cd engine   && python -m pytest -q            # 37 tests
 cd backend  && python -m pytest -q            # 71 passed, 2 skipped (Redis tests skip without a local Redis)
+cd supabase && npm ci && npm test             # 17 tests: the alerts function (Web Push encryption, results matching, the job)
+PGHOST=… PGUSER=… supabase/tests/run.sh       # database rules and alert queries on a real PostgreSQL
+PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 2 tests: the deploy script against a fake Supabase
 ```
 
 - **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), private leagues, player photo matching, notifications, scorelines, published predictions, win probability, player xG, search, backup and restore, colour contrast, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
+- **Live leagues tests:** two phones against a fake Supabase (consent, create, join, sync, sessions, delete my data); on the server, who may read and change what, every alert query, and the weekly awards matching the app's on 2,000 random leagues.
 - **Pipeline tests:** adapters, the HTTP client's politeness rules, linking, models, picks, production (including RPS and the live record check), the season simulator, the Elo history and the proof index, photos, and player facts (Wikidata cleaning).
 
 ### Server mode (optional)
@@ -758,8 +793,9 @@ Release notes: [docs/RELEASE_2_8.md](docs/RELEASE_2_8.md), [docs/RELEASE_2_7.md]
 - **iPhone is a web app for now:** no match alerts or widget. A native iPhone app needs the Apple Developer Program ($99 a year); everything else for it is ready ([docs/IOS.md](docs/IOS.md)).
 - **Not on the Play Store.** The app is installed from the download page.
 - **Live data comes from ESPN's unofficial feed.** It is fine for a free app; a commercial launch needs a licensed provider.
-- **Alerts:** instant alerts for matches during which the app was never opened would need a push server.
-- **Private leagues** update when members share a link, not automatically. Automatic syncing needs a free Supabase project in the owner's account.
+- **Alerts:** goal alerts for matches during which the app was never opened would need a paid live-data feed. Server alerts (league alerts, and kick-off and full-time alerts for the web app) need the free server to be set up.
+- **Live leagues and server alerts are built but not switched on:** they need the owner to set up the free Supabase project ([docs/LIVE_SETUP.md](docs/LIVE_SETUP.md)). They are tested against a fake Supabase and a real PostgreSQL, not yet against a live project, Firebase or real browsers' push services. Until then, private leagues update when members share a link.
+- **Full-time results from the server are delayed** (football-data.org's free tier); how late is not measured yet.
 - **Fixtures for the nine leagues added in 2.2** reach the published model only 2–4 days ahead; further out the app uses its on-device estimate.
 - **The widget** refreshes every 30 minutes, or about every 30 seconds while live tracking runs for your matches; otherwise a live score can lag.
 - **Win probability** ignores tactics, injuries and substitutions, and assumes goals are equally likely in every minute.
@@ -778,6 +814,7 @@ Release notes: [docs/RELEASE_2_8.md](docs/RELEASE_2_8.md), [docs/RELEASE_2_7.md]
 
 | Document | What's in it |
 |---|---|
+| [docs/LIVE_SETUP.md](docs/LIVE_SETUP.md) | Live leagues and server alerts: setting up the free server |
 | [docs/IOS.md](docs/IOS.md) | iPhone: the web app, and the steps to the App Store |
 | [docs/RELEASE_2_8.md](docs/RELEASE_2_8.md) | 2.8: tables, fixtures and line-ups redesigned |
 | [docs/RELEASE_2_7.md](docs/RELEASE_2_7.md) | 2.7: update notice, ESPN format checks, GitHub Actions |

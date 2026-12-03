@@ -5,7 +5,7 @@ import { confirm } from '@/lib/dialogs';
 import * as live from './sync';
 
 export const LIVE_EXPLAINED =
-  "Live tables and server alerts use MK Sports' server (Supabase). It keeps a random ID for this phone (no email or phone number), your league name, avatar and points, the leagues you're in, and the matches you pick; with alerts on, also this phone's push address. Your league-mates see your name, avatar and points. You can delete it all in Settings.";
+  "Live tables and server alerts use MK Sports' server (Supabase). It keeps a random ID for this phone (no email or phone number), your league name, avatar and points, the leagues you're in, and the matches you pick; with alerts on, also this phone's push address and the matches you follow. Your league-mates see your name, avatar and points. You can delete it all in Settings.";
 
 export async function askLiveConsent(): Promise<boolean> {
   if (!live.liveAvailable()) return false;

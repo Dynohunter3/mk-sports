@@ -139,7 +139,9 @@ REGISTRY: dict[str, SourceSpec] = {
             reliability=0.95,
             key_env="FOOTBALL_DATA_ORG_KEY",
             attribution="Football data provided by the Football-Data.org API",
-            notes="UTC kick-off times and official match status. Needs a free sign-up (you).",
+            notes=("UTC kick-off times and official match status. Needs a free sign-up (you). The live leagues server "
+                   "(supabase/functions/alerts) uses the same key for full-time results: at most one call per 5-minute run, "
+                   "only when a result is due; the app shows the attribution in Settings."),
             implemented=True,
         ),
         SourceSpec(

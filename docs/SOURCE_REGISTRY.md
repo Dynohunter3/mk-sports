@@ -42,7 +42,7 @@ Keys are never stored in the app, the repository or logs.
 - **What we read:** Terms and Conditions (about page): one API key per application, fair use, keys must not be committed to open-source repositories, and the app must show the attribution 'Football data provided by the Football-Data.org API'. No ban on apps or commercial use found.
 - **Required attribution:** "Football data provided by the Football-Data.org API"
 - **Key:** server-side environment variable `FOOTBALL_DATA_ORG_KEY`
-- **Notes:** UTC kick-off times and official match status. Needs a free sign-up (you).
+- **Notes:** UTC kick-off times and official match status. Needs a free sign-up (you). The live leagues server (supabase/functions/alerts) uses the same key for full-time results: at most one call per 5-minute run, only when a result is due; the app shows the attribution in Settings.
 
 ### The Odds API v4 (free Starter plan)
 
