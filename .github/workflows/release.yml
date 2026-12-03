@@ -110,8 +110,20 @@ jobs:
         env:
           EXPO_NO_TELEMETRY: "1"
           CI: "1"
+          # live leagues and server alerts (docs/LIVE_SETUP.md); both public, empty until the server is set up
+          MK_LIVE_URL: ${{ vars.SUPABASE_URL }}
+          MK_LIVE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          # Firebase's config for push alerts on Android (optional; without it Android keeps its on-phone alerts only)
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           npm ci --no-audit --no-fund
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > google-services.json
+            node -e "const j=require('./google-services.json'); if(!j.client?.some(c=>c.client_info?.android_client_info?.package_name==='app.predictpro.mobile')) { console.error('::error::GOOGLE_SERVICES_JSON has no Android app with the package name app.predictpro.mobile'); process.exit(1) }"
+            echo "Firebase config: added (server alerts on Android)"
+          else
+            echo "No GOOGLE_SERVICES_JSON secret: Android keeps its on-phone alerts only."
+          fi
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
           npx expo prebuild --platform android --no-install

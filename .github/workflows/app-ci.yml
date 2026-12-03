@@ -61,7 +61,8 @@ jobs:
   web-app:
     name: Rebuild the iPhone web app
     needs: app
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # also from Run workflow, e.g. after setting the SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY variables
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -77,7 +78,7 @@ jobs:
         id: changed
         run: |
           before="${{ github.event.before }}"
-          if [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null || ! git diff --quiet "$before" "$GITHUB_SHA" -- mobile/; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null || ! git diff --quiet "$before" "$GITHUB_SHA" -- mobile/; then
             echo "app=true" >> "$GITHUB_OUTPUT"
           else
             echo "app=false" >> "$GITHUB_OUTPUT"
@@ -95,6 +96,9 @@ jobs:
         env:
           EXPO_NO_TELEMETRY: "1"
           CI: "1"
+          # live leagues and server alerts (docs/LIVE_SETUP.md); both public, empty until the server is set up
+          MK_LIVE_URL: ${{ vars.SUPABASE_URL }}
+          MK_LIVE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: npm ci --no-audit --no-fund && ./scripts/build-web.sh
       - name: Commit pages/app if it changed
         if: steps.changed.outputs.app == 'true'

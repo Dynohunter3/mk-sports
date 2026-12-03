@@ -171,3 +171,21 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # Supabase pauses a free project after a week without use; a small read every 6 hours keeps live leagues awake
+  # through quiet weeks. Skipped until the server is set up (docs/LIVE_SETUP.md); never fails the pipeline.
+  live-server:
+    if: ${{ vars.SUPABASE_URL != '' && vars.SUPABASE_PUBLISHABLE_KEY != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions: {}
+    steps:
+      - name: Keep the live leagues server awake
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -H "apikey: $KEY" "${URL%/}/rest/v1/app_config?select=key&key=eq.vapid_public_key")
+          echo "Live leagues server: HTTP $code"
+          [ "$code" = "200" ] || echo "::warning::The live leagues server answered HTTP $code (paused or misconfigured? see docs/LIVE_SETUP.md)"

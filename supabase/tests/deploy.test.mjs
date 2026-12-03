@@ -1,0 +1,152 @@
+// The deploy script against a fake Management API whose SQL endpoint runs on a real PostgreSQL (with the test
+// stand-ins for Supabase auth, Vault and pg_cron). Needs PGHOST/PGPORT/PGUSER like run.sh; skipped without them.
+//   PGHOST=/var/run/postgresql PGUSER=postgres node --test supabase/tests/deploy.test.mjs
+import assert from 'node:assert/strict';
+import { execFile, execFileSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const DB = 'mk_deploy_test';
+const REF = 'abcdefghijklmnopqrst';
+const run = promisify(execFile);
+const psql = (args) => execFileSync('psql', ['-v', 'ON_ERROR_STOP=1', '-qAt', ...args], { encoding: 'utf8' });
+const lit = (v) => `'${String(v).replace(/'/g, "''")}'`;
+
+const STANDINS = `
+create schema vault;
+create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique, secret text);
+create function vault.create_secret(new_secret text, new_name text) returns uuid language sql as $$ insert into vault.secrets (name, secret) values (new_name, new_secret) returning id $$;
+create function vault.update_secret(secret_id uuid, new_secret text) returns void language sql as $$ update vault.secrets set secret = new_secret where id = secret_id $$;
+create view vault.decrypted_secrets as select id, name, secret as decrypted_secret from vault.secrets;
+create schema cron;
+create table cron.job (jobname text primary key, schedule text, command text);
+create function cron.schedule(n text, s text, c text) returns bigint language sql as $$
+  insert into cron.job values (n, s, c) on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command returning 1::bigint $$;
+`;
+
+function fakeSupabase({ acceptOnly } = {}) {
+  const calls = [];
+  const keys = [
+    { type: 'publishable', name: 'default', api_key: 'sb_publishable_fake' },
+    { type: 'secret', name: 'default', api_key: 'sb_secret_default_fake' },
+  ];
+  const secrets = new Map();
+  let auth = {};
+  const server = createServer(async (req, res) => {
+    let body = '';
+    for await (const c of req) body += c;
+    const url = new URL(req.url, 'http://x');
+    const send = (status, obj) => {
+      res.writeHead(status, { 'Content-Type': 'application/json' });
+      res.end(obj === undefined ? '' : JSON.stringify(obj));
+    };
+    if (url.pathname === '/functions/v1/alerts') {
+      const k = req.headers.apikey;
+      const ok = acceptOnly ? k === acceptOnly : keys.some((x) => x.type === 'secret' && x.api_key === k);
+      return ok ? send(200, { database: 'ok', web_push: 'ok' }) : send(401, { error: 'not allowed' });
+    }
+    assert.equal(req.headers.authorization, 'Bearer sbp_token');
+    const path = url.pathname.replace(`/v1/projects/${REF}`, '');
+    calls.push(`${req.method} ${path}`);
+    const b = body ? JSON.parse(body) : null;
+    if (path === '/database/query') {
+      let q = b.query;
+      if (b.parameters) q = q.replace(/\$(\d+)/g, (_, i) => lit(b.parameters[Number(i) - 1]));
+      q = q.replace('create extension if not exists pg_cron; create extension if not exists pg_net;', 'select 1;');
+      try {
+        const single = /^\s*select\b/i.test(q) && !q.includes(';');
+        const out = psql(['-d', DB, '-c', single ? `select coalesce(json_agg(t), '[]') from (${q}) t` : q]);
+        return send(201, single ? JSON.parse(out.trim().split('\n').pop()) : []);
+      } catch (e) {
+        return send(400, { message: String(e.stderr ?? e).slice(0, 300) });
+      }
+    }
+    if (path === '/config/auth' && req.method === 'PATCH') {
+      auth = { ...auth, ...b };
+      return send(200, auth);
+    }
+    if (path === '/api-keys' && req.method === 'GET') return send(200, keys.map((k) => (url.searchParams.get('reveal') ? k : { ...k, api_key: k.type === 'secret' ? null : k.api_key })));
+    if (path === '/api-keys' && req.method === 'POST') {
+      const k = { ...b, api_key: `sb_secret_${b.name}_fake` };
+      keys.push(k);
+      return send(201, k);
+    }
+    if (path === '/secrets' && req.method === 'POST') {
+      for (const s of b) secrets.set(s.name, s.value);
+      return send(201, undefined);
+    }
+    send(404, { message: `no route ${req.method} ${path}` });
+  });
+  return { server, calls, keys, secrets, auth: () => auth };
+}
+
+async function deploy(port, step, extra = {}) {
+  return run('node', [join(here, '..', 'deploy', 'deploy.mjs'), step], {
+    env: { ...process.env, SUPABASE_PROJECT_REF: REF, SUPABASE_ACCESS_TOKEN: 'sbp_token', MK_SUPABASE_API: `http://127.0.0.1:${port}`, MK_PROJECT_URL: `http://127.0.0.1:${port}`, GITHUB_ACTIONS: '', GITHUB_STEP_SUMMARY: '', ...extra },
+  });
+}
+
+test('deploy: migrations once, keys and secrets, the schedule, and the values the app needs', { skip: !process.env.PGHOST && 'PGHOST not set' }, async () => {
+  psql(['-d', 'postgres', '-c', `drop database if exists ${DB}`, '-c', `create database ${DB}`]);
+  psql(['-d', DB, '-f', join(here, 'shim.sql')]);
+  psql(['-d', DB, '-c', STANDINS]);
+  const fake = fakeSupabase();
+  await new Promise((r) => fake.server.listen(0, '127.0.0.1', r));
+  const port = fake.server.address().port;
+  try {
+    const p1 = await deploy(port, 'prepare', { FOOTBALL_DATA_ORG_KEY: 'fd-key', FCM_SERVICE_ACCOUNT: '' });
+    assert.match(p1.stdout, /applied 20261203000000_live_leagues_and_alerts\.sql/);
+    assert.match(p1.stdout, /Web Push key pair: made/);
+    assert.equal(fake.auth().external_anonymous_users_enabled, true);
+    assert.deepEqual([...fake.secrets.keys()], ['FOOTBALL_DATA_ORG_KEY'], 'only the secrets that were given');
+    assert.ok(fake.keys.some((k) => k.name === 'mk_alerts_cron'), 'the job gets its own secret key');
+    const vault = psql(['-d', DB, '-c', 'select name from vault.secrets order by name']).trim().split('\n');
+    assert.deepEqual(vault, ['mk_alerts_cron_key', 'mk_project_url', 'vapid_private_key']);
+    const vapid = psql(['-d', DB, '-c', "select (public.alert_vapid() ->> 'public') || ' ' || (public.alert_vapid() ->> 'private')"]).trim().split(' ');
+    assert.equal(Buffer.from(vapid[0], 'base64url').length, 65);
+    assert.equal(Buffer.from(vapid[1], 'base64url').length, 32);
+    assert.ok(!p1.stdout.includes(vapid[1]) && !p1.stdout.includes('sb_secret_'), 'no secret in the log');
+
+    // a second run applies nothing and keeps the same Web Push keys
+    const p2 = await deploy(port, 'prepare');
+    assert.match(p2.stdout, /0 newly applied/);
+    assert.match(p2.stdout, /Web Push key pair: already there/);
+    const again = psql(['-d', DB, '-c', "select public.alert_vapid() ->> 'public'"]).trim();
+    assert.equal(again, vapid[0]);
+    assert.equal(fake.keys.filter((k) => k.name === 'mk_alerts_cron').length, 1);
+
+    const f = await deploy(port, 'finish');
+    assert.match(f.stdout, /SUPABASE_PUBLISHABLE_KEY` = `sb_publishable_fake`/);
+    assert.match(f.stdout, /SUPABASE_URL` = `http:\/\/127\.0\.0\.1/);
+    assert.match(f.stdout, /check: HTTP 200/);
+    const job = psql(['-d', DB, '-c', "select schedule || ' | ' || command from cron.job where jobname = 'mk-alerts'"]);
+    assert.match(job, /^\*\/5 \* \* \* \* \|/);
+    assert.match(job, /\/functions\/v1\/alerts/);
+    assert.match(job, /mk_alerts_cron_key/);
+  } finally {
+    fake.server.close();
+    psql(['-d', 'postgres', '-c', `drop database if exists ${DB} with (force)`]);
+  }
+});
+
+test('deploy: if the function does not accept the job\'s own key, the default secret key is used', { skip: !process.env.PGHOST && 'PGHOST not set' }, async () => {
+  psql(['-d', 'postgres', '-c', `drop database if exists ${DB}`, '-c', `create database ${DB}`]);
+  psql(['-d', DB, '-f', join(here, 'shim.sql')]);
+  psql(['-d', DB, '-c', STANDINS]);
+  const fake = fakeSupabase({ acceptOnly: 'sb_secret_default_fake' });
+  await new Promise((r) => fake.server.listen(0, '127.0.0.1', r));
+  const port = fake.server.address().port;
+  try {
+    await deploy(port, 'prepare');
+    const f = await deploy(port, 'finish');
+    assert.match(f.stdout, /now uses the default secret key/);
+    assert.equal(psql(['-d', DB, '-c', "select decrypted_secret from vault.decrypted_secrets where name = 'mk_alerts_cron_key'"]).trim(), 'sb_secret_default_fake');
+  } finally {
+    fake.server.close();
+    psql(['-d', 'postgres', '-c', `drop database if exists ${DB} with (force)`]);
+  }
+});
