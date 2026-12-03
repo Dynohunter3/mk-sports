@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # start the data pipeline, which republishes the site with the new release
 
 concurrency:
   group: release
@@ -158,3 +159,5 @@ jobs:
           printf '\nAPK SHA-256: `%s`\n' "${{ steps.apk.outputs.sha256 }}" >> notes.md
           gh release create "v$v" MKSports.apk --title "MK Sports $v" --notes-file notes.md --target "$GITHUB_SHA"
           echo "::notice::Published v$v (${{ steps.apk.outputs.size }})"
+          # the download page and the app read the site's copy of the latest release: refresh it now, not in 6 hours
+          gh workflow run data-pipeline.yml --ref main || echo "::warning::Could not start the data pipeline; the site updates at its next run"
