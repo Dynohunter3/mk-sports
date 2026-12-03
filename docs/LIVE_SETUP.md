@@ -55,10 +55,10 @@ In the repository: **Settings › Secrets and variables › Actions**.
 | Secrets tab › New repository secret | `SUPABASE_ACCESS_TOKEN` | the token from step 1.3 |
 | Variables tab › New repository variable | `SUPABASE_PROJECT_REF` | the 20-letter project ref |
 
-`FOOTBALL_DATA_ORG_KEY` is probably there already (the data pipeline uses it). The server uses the same key:
-football-data.org allows one key per application. If it isn't there, get a free key at
-[football-data.org](https://www.football-data.org/client/register) and add it as a secret. Without it, everything
-works except full-time results from the server.
+For full-time results, also get a free key at [football-data.org](https://www.football-data.org/client/register)
+and add it as the secret `FOOTBALL_DATA_ORG_KEY` (optional). The data pipeline reads the same secret and starts
+using football-data.org too: their terms allow one key per application, and the pipeline and the server count as
+one. Without it, everything works except full-time results from the server.
 
 ## 3. Run the deploy (3 minutes)
 
