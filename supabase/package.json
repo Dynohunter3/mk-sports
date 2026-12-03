@@ -1,0 +1,14 @@
+{
+  "name": "mk-sports-server",
+  "private": true,
+  "description": "Tests for the Supabase alerts function (the function itself runs on Deno with no dependencies).",
+  "scripts": {
+    "test": "node --import tsx --test functions/tests/*.test.ts",
+    "check": "deno check functions/alerts/index.ts"
+  },
+  "devDependencies": {
+    "deno": "2.9.6",
+    "http_ece": "1.2.1",
+    "tsx": "4.23.15"
+  }
+}
