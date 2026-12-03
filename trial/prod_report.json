@@ -1,0 +1,37 @@
+{
+ "updated": "2026-12-03T03:04:56+00:00",
+ "players_with_photo": 363,
+ "with_espn_id": 0,
+ "median_photo_year": 2017,
+ "photos_2024_or_later": 69,
+ "players_with_facts": 0,
+ "clubs": 1,
+ "chunks_refreshed": 1,
+ "candidates": 420,
+ "files_described": 420,
+ "retried_new_detector": 0,
+ "cropped": 363,
+ "large_tried": 56,
+ "large_cropped": 48,
+ "crop_no-face": 10,
+ "crop_two-faces": 35,
+ "crop_unverified": 1,
+ "low_res": 54,
+ "crop_too-small": 6,
+ "downloads": 471,
+ "wdqs_requests": 2,
+ "seconds": 413,
+ "status_failed": {
+  "ok": 268,
+  "too-small": 6,
+  "no-face": 8,
+  "two-faces": 32,
+  "licence": 5,
+  "unverified": 1
+ },
+ "status_ok": {
+  "ok": 95,
+  "two-faces": 3,
+  "no-face": 2
+ }
+}
