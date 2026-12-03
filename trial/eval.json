@@ -1,0 +1,8360 @@
+{
+"Q166506": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.14,
+"fpx": 45,
+"n": 1,
+"recheck": 0.923,
+"haar_check": true,
+"side": 99
+},
+"crop": 500
+},
+"Q934207": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.868,
+"fw": 0.109,
+"fpx": 54,
+"n": 1,
+"recheck": 0.842,
+"haar_check": false,
+"side": 121
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.898,
+"fw": 0.103,
+"fpx": 99,
+"n": 1,
+"recheck": 0.821,
+"haar_check": false,
+"side": 218
+}
+},
+"Q7815691": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.895,
+"fw": 0.272,
+"fpx": 40,
+"n": 1,
+"recheck": 0.872,
+"haar_check": false,
+"side": 88
+},
+"crop": 500
+},
+"Q442860": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.892,
+"fw": 0.193,
+"fpx": 96,
+"n": 8,
+"recheck": 0.912,
+"haar_check": false,
+"side": 213
+},
+"crop": 500
+},
+"Q2296133": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "too-small",
+"info500": {
+"score": 0.901,
+"fw": 0.081,
+"fpx": 19,
+"n": 1
+}
+},
+"Q509422": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.919,
+"fw": 0.115,
+"fpx": 57,
+"n": 1,
+"recheck": 0.922,
+"haar_check": false,
+"side": 125
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.919,
+"fw": 0.115,
+"fpx": 110,
+"n": 2,
+"recheck": 0.92,
+"haar_check": false,
+"side": 244
+}
+},
+"Q2305686": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.908,
+"fw": 0.137,
+"fpx": 46,
+"n": 2,
+"recheck": 0.908,
+"haar_check": true,
+"side": 101
+},
+"crop": 500
+},
+"Q1365706": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.899,
+"fw": 0.078,
+"fpx": 39,
+"n": 1,
+"recheck": 0.87,
+"haar_check": false,
+"side": 86
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.876,
+"fw": 0.085,
+"fpx": 81,
+"n": 1,
+"recheck": 0.867,
+"haar_check": false,
+"side": 180
+}
+},
+"Q921060": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.921,
+"fw": 0.194,
+"fpx": 83,
+"n": 1,
+"recheck": 0.924,
+"haar_check": true,
+"side": 185
+},
+"crop": 500
+},
+"Q682127": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "no-face",
+"info500": {}
+},
+"Q1515031": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.901,
+"fw": 0.099,
+"fpx": 49,
+"n": 12,
+"recheck": 0.881,
+"haar_check": false,
+"side": 110
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.897,
+"fw": 0.1,
+"fpx": 96,
+"n": 12,
+"recheck": 0.87,
+"haar_check": false,
+"side": 211
+}
+},
+"Q21585438": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.922,
+"fw": 0.108,
+"fpx": 54,
+"n": 1,
+"recheck": 0.922,
+"haar_check": false,
+"side": 119
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.926,
+"fw": 0.103,
+"fpx": 98,
+"n": 1,
+"recheck": 0.902,
+"haar_check": false,
+"side": 218
+}
+},
+"Q17364333": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.891,
+"fw": 0.092,
+"fpx": 45,
+"n": 1,
+"recheck": 0.863,
+"haar_check": false,
+"side": 101
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.881,
+"fw": 0.093,
+"fpx": 89,
+"n": 1,
+"recheck": 0.865,
+"haar_check": false,
+"side": 196
+}
+},
+"Q5108171": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.914,
+"fw": 0.112,
+"fpx": 55,
+"n": 1,
+"recheck": 0.906,
+"haar_check": false,
+"side": 123
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.909,
+"fw": 0.102,
+"fpx": 97,
+"n": 1,
+"recheck": 0.907,
+"haar_check": false,
+"side": 216
+}
+},
+"Q14375620": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.912,
+"fw": 0.185,
+"fpx": 68,
+"n": 1,
+"recheck": 0.906,
+"haar_check": false,
+"side": 150
+},
+"crop": 500
+},
+"Q208025": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.938,
+"fw": 0.21,
+"fpx": 104,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 231
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.931,
+"fw": 0.201,
+"fpx": 192,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 425
+}
+},
+"Q5703992": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.932,
+"fw": 0.167,
+"fpx": 83,
+"n": 1,
+"recheck": 0.911,
+"haar_check": false,
+"side": 183
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.936,
+"fw": 0.172,
+"fpx": 164,
+"n": 1,
+"recheck": 0.916,
+"haar_check": false,
+"side": 363
+}
+},
+"Q15058162": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.934,
+"fw": 0.151,
+"fpx": 75,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 165
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.935,
+"fw": 0.15,
+"fpx": 144,
+"n": 1,
+"recheck": 0.936,
+"haar_check": true,
+"side": 317
+}
+},
+"Q550590": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.87,
+"fw": 0.182,
+"fpx": 91,
+"n": 2
+}
+},
+"Q18121587": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.877,
+"fw": 0.158,
+"fpx": 79,
+"n": 1,
+"recheck": 0.889,
+"haar_check": false,
+"side": 174
+},
+"crop": 500
+},
+"Q980185": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.908,
+"fw": 0.111,
+"fpx": 55,
+"n": 11,
+"recheck": 0.919,
+"haar_check": true,
+"side": 123
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.924,
+"fw": 0.107,
+"fpx": 102,
+"n": 2,
+"recheck": 0.917,
+"haar_check": true,
+"side": 227
+}
+},
+"Q429193": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.868,
+"fw": 0.147,
+"fpx": 73,
+"n": 2,
+"recheck": 0.871,
+"haar_check": false,
+"side": 163
+},
+"crop": 500
+},
+"Q15884045": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.166,
+"fpx": 82,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 183
+},
+"crop": 500
+},
+"Q7983941": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "two-faces",
+"info500": {
+"score": 0.924,
+"fw": 0.195,
+"fpx": 97,
+"n": 2
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.508,
+"fw": 0.231,
+"fpx": 221,
+"n": 3
+}
+},
+"Q3187831": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.197,
+"fpx": 55,
+"n": 13,
+"recheck": 0.925,
+"haar_check": true,
+"side": 123
+},
+"crop": 500
+},
+"Q22082452": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.885,
+"fw": 0.128,
+"fpx": 63,
+"n": 1,
+"recheck": 0.844,
+"haar_check": false,
+"side": 141
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.902,
+"fw": 0.128,
+"fpx": 123,
+"n": 1,
+"recheck": 0.867,
+"haar_check": false,
+"side": 271
+}
+},
+"Q85751626": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.882,
+"fw": 0.116,
+"fpx": 57,
+"n": 1,
+"recheck": 0.883,
+"haar_check": false,
+"side": 128
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.886,
+"fw": 0.097,
+"fpx": 93,
+"n": 1,
+"recheck": 0.865,
+"haar_check": false,
+"side": 205
+}
+},
+"Q116919697": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.914,
+"fw": 0.143,
+"fpx": 56,
+"n": 1,
+"recheck": 0.926,
+"haar_check": false,
+"side": 123
+},
+"crop": 500
+},
+"Q17619350": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.915,
+"fw": 0.117,
+"fpx": 58,
+"n": 1,
+"recheck": 0.899,
+"haar_check": true,
+"side": 130
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.519,
+"fw": 0.167,
+"fpx": 160,
+"n": 2,
+"recheck": 0,
+"haar_check": false,
+"side": 352
+}
+},
+"Q97059685": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.897,
+"fw": 0.175,
+"fpx": 87,
+"n": 1,
+"recheck": 0.892,
+"haar_check": false,
+"side": 194
+},
+"crop": 500
+},
+"Q2529019": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.27,
+"fpx": 42,
+"n": 1,
+"recheck": 0.903,
+"haar_check": false,
+"side": 95
+},
+"crop": 500
+},
+"Q16237079": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.946,
+"fw": 0.37,
+"fpx": 185,
+"n": 6,
+"recheck": 0.924,
+"haar_check": true,
+"side": 407
+},
+"crop": 500
+},
+"Q35124488": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.91,
+"fw": 0.201,
+"fpx": 100,
+"n": 1,
+"recheck": 0.892,
+"haar_check": true,
+"side": 220
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.912,
+"fw": 0.198,
+"fpx": 190,
+"n": 1,
+"recheck": 0.901,
+"haar_check": true,
+"side": 418
+}
+},
+"Q113464781": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.943,
+"fw": 0.34,
+"fpx": 170,
+"n": 1,
+"recheck": 0.921,
+"haar_check": true,
+"side": 374
+},
+"crop": 500
+},
+"Q3027453": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.098,
+"fpx": 49,
+"n": 6,
+"recheck": 0.932,
+"haar_check": true,
+"side": 108
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.927,
+"fw": 0.091,
+"fpx": 87,
+"n": 6,
+"recheck": 0.933,
+"haar_check": true,
+"side": 194
+}
+},
+"Q129077": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.902,
+"fw": 0.155,
+"fpx": 77,
+"n": 6,
+"recheck": 0.907,
+"haar_check": true,
+"side": 169
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.907,
+"fw": 0.15,
+"fpx": 143,
+"n": 5,
+"recheck": 0.9,
+"haar_check": false,
+"side": 317
+}
+},
+"Q98198106": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.923,
+"fw": 0.109,
+"fpx": 54,
+"n": 1,
+"recheck": 0.921,
+"haar_check": true,
+"side": 119
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.925,
+"fw": 0.113,
+"fpx": 108,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 238
+}
+},
+"Q5566331": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.864,
+"fw": 0.357,
+"fpx": 157,
+"n": 2
+}
+},
+"Q54656757": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "too-small",
+"new500": "two-faces",
+"info500": {
+"score": 0.869,
+"fw": 0.218,
+"fpx": 20,
+"n": 4
+}
+},
+"Q122609919": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.939,
+"fw": 0.082,
+"fpx": 40,
+"n": 1,
+"recheck": 0.93,
+"haar_check": true,
+"side": 90
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.932,
+"fw": 0.082,
+"fpx": 78,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 172
+}
+},
+"Q126684328": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.101,
+"fpx": 50,
+"n": 2,
+"recheck": 0.931,
+"haar_check": true,
+"side": 112
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.947,
+"fw": 0.097,
+"fpx": 93,
+"n": 1,
+"recheck": 0.929,
+"haar_check": true,
+"side": 205
+}
+},
+"Q116681161": {
+"kind": "failed",
+"lic": "Attribution",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.261,
+"fpx": 130,
+"n": 7,
+"recheck": 0.918,
+"haar_check": false,
+"side": 286
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.919,
+"fw": 0.254,
+"fpx": 243,
+"n": 5,
+"recheck": 0.927,
+"haar_check": false,
+"side": 537
+}
+},
+"Q20128129": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.901,
+"fw": 0.099,
+"fpx": 49,
+"n": 4
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.932,
+"fw": 0.092,
+"fpx": 88,
+"n": 4
+}
+},
+"Q121943745": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.883,
+"fw": 0.302,
+"fpx": 54,
+"n": 1,
+"recheck": 0.884,
+"haar_check": false,
+"side": 119
+},
+"crop": 500
+},
+"Q123738735": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.901,
+"fw": 0.098,
+"fpx": 49,
+"n": 1,
+"recheck": 0.888,
+"haar_check": false,
+"side": 108
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.88,
+"fw": 0.097,
+"fpx": 93,
+"n": 1,
+"recheck": 0.882,
+"haar_check": false,
+"side": 205
+}
+},
+"Q122972260": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.914,
+"fw": 0.142,
+"fpx": 71,
+"n": 2
+},
+"new960": "ok",
+"info960": {
+"score": 0.915,
+"fw": 0.152,
+"fpx": 145,
+"n": 1,
+"recheck": 0.913,
+"haar_check": true,
+"side": 321
+},
+"crop": 960
+},
+"Q72219351": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.526,
+"fw": 0.256,
+"fpx": 128,
+"n": 2
+},
+"new960": "ok",
+"info960": {
+"score": 0.932,
+"fw": 0.262,
+"fpx": 251,
+"n": 1,
+"recheck": 0.929,
+"haar_check": true,
+"side": 554
+},
+"crop": 960
+},
+"Q96211488": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.939,
+"fw": 0.317,
+"fpx": 158,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 348
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.923,
+"fw": 0.335,
+"fpx": 321,
+"n": 1,
+"recheck": 0.929,
+"haar_check": true,
+"side": 708
+}
+},
+"Q116137865": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.864,
+"fw": 0.193,
+"fpx": 95,
+"n": 9,
+"recheck": 0.882,
+"haar_check": false,
+"side": 209
+},
+"crop": 500
+},
+"Q123479947": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.908,
+"fw": 0.244,
+"fpx": 122,
+"n": 1,
+"recheck": 0.878,
+"haar_check": true,
+"side": 268
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.891,
+"fw": 0.256,
+"fpx": 245,
+"n": 1,
+"recheck": 0.889,
+"haar_check": true,
+"side": 541
+}
+},
+"Q3015255": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.194,
+"fpx": 52,
+"n": 1,
+"recheck": 0.914,
+"haar_check": false,
+"side": 114
+},
+"crop": 500
+},
+"Q553213": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.92,
+"fw": 0.099,
+"fpx": 49,
+"n": 1,
+"recheck": 0.916,
+"haar_check": true,
+"side": 108
+},
+"crop": 500
+},
+"Q6791193": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.923,
+"fw": 0.331,
+"fpx": 85,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 187
+},
+"crop": 500
+},
+"Q59255": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.915,
+"fw": 0.079,
+"fpx": 39,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 88
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.906,
+"fw": 0.088,
+"fpx": 84,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 187
+}
+},
+"Q1340644": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.924,
+"fw": 0.135,
+"fpx": 65,
+"n": 1,
+"recheck": 0.92,
+"haar_check": false,
+"side": 145
+},
+"crop": 500
+},
+"Q312928": {
+"kind": "failed",
+"lic": "Attribution",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.139,
+"fpx": 42,
+"n": 1,
+"recheck": 0.923,
+"haar_check": true,
+"side": 95
+},
+"crop": 500
+},
+"Q4752346": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.91,
+"fw": 0.129,
+"fpx": 50,
+"n": 1,
+"recheck": 0.904,
+"haar_check": true,
+"side": 110
+},
+"crop": 500
+},
+"Q678622": {
+"kind": "failed",
+"lic": "Attribution",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.125,
+"fpx": 44,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 97
+},
+"crop": 500
+},
+"Q194769": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.941,
+"fw": 0.198,
+"fpx": 99,
+"n": 1,
+"recheck": 0.902,
+"haar_check": false,
+"side": 218
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.935,
+"fw": 0.208,
+"fpx": 200,
+"n": 1,
+"recheck": 0.908,
+"haar_check": true,
+"side": 440
+}
+},
+"Q328869": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.909,
+"fw": 0.107,
+"fpx": 42,
+"n": 1,
+"recheck": 0.903,
+"haar_check": false,
+"side": 92
+},
+"crop": 500
+},
+"Q6687611": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.118,
+"fpx": 40,
+"n": 1,
+"recheck": 0.932,
+"haar_check": false,
+"side": 88
+},
+"crop": 500
+},
+"Q3758484": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.101,
+"fpx": 50,
+"n": 7,
+"recheck": 0.912,
+"haar_check": true,
+"side": 112
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.934,
+"fw": 0.097,
+"fpx": 93,
+"n": 11,
+"recheck": 0.893,
+"haar_check": true,
+"side": 205
+}
+},
+"Q1320960": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.323,
+"fpx": 123,
+"n": 1,
+"recheck": 0.906,
+"haar_check": true,
+"side": 271
+},
+"crop": 500
+},
+"Q125945": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.897,
+"fw": 0.086,
+"fpx": 42,
+"n": 7,
+"recheck": 0.895,
+"haar_check": false,
+"side": 95
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.889,
+"fw": 0.085,
+"fpx": 81,
+"n": 6,
+"recheck": 0.893,
+"haar_check": false,
+"side": 180
+}
+},
+"Q298713": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.112,
+"fpx": 55,
+"n": 1,
+"recheck": 0.892,
+"haar_check": false,
+"side": 123
+},
+"crop": 500
+},
+"Q2621755": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.08,
+"fpx": 39,
+"n": 1,
+"recheck": 0.913,
+"haar_check": false,
+"side": 88
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.914,
+"fw": 0.076,
+"fpx": 73,
+"n": 1,
+"recheck": 0.909,
+"haar_check": false,
+"side": 161
+}
+},
+"Q16236192": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.91,
+"fw": 0.226,
+"fpx": 113,
+"n": 1,
+"recheck": 0.913,
+"haar_check": true,
+"side": 249
+},
+"crop": 500
+},
+"Q2586621": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.118,
+"fpx": 58,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 130
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.937,
+"fw": 0.112,
+"fpx": 107,
+"n": 1,
+"recheck": 0.915,
+"haar_check": true,
+"side": 238
+}
+},
+"Q6832248": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.953,
+"fw": 0.187,
+"fpx": 93,
+"n": 1,
+"recheck": 0.934,
+"haar_check": false,
+"side": 205
+},
+"crop": 500
+},
+"Q3200915": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.668,
+"fw": 0.123,
+"fpx": 61,
+"n": 1,
+"recheck": 0,
+"haar_check": false,
+"side": 134
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.689,
+"fw": 0.126,
+"fpx": 121,
+"n": 1,
+"recheck": 0.566,
+"haar_check": false,
+"side": 266
+}
+},
+"Q735992": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.581,
+"fw": 0.142,
+"fpx": 71,
+"n": 2
+},
+"new960": "ok",
+"info960": {
+"score": 0.922,
+"fw": 0.132,
+"fpx": 126,
+"n": 1,
+"recheck": 0.91,
+"haar_check": false,
+"side": 279
+},
+"crop": 960
+},
+"Q638023": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.945,
+"fw": 0.197,
+"fpx": 98,
+"n": 1,
+"recheck": 0.905,
+"haar_check": true,
+"side": 216
+},
+"crop": 500
+},
+"Q39082413": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.896,
+"fw": 0.098,
+"fpx": 49,
+"n": 1,
+"recheck": 0.896,
+"haar_check": false,
+"side": 108
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.917,
+"fw": 0.107,
+"fpx": 102,
+"n": 1,
+"recheck": 0.903,
+"haar_check": false,
+"side": 224
+}
+},
+"Q6125079": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.938,
+"fw": 0.224,
+"fpx": 112,
+"n": 17,
+"recheck": 0.924,
+"haar_check": true,
+"side": 246
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.942,
+"fw": 0.216,
+"fpx": 207,
+"n": 12,
+"recheck": 0.918,
+"haar_check": true,
+"side": 455
+}
+},
+"Q327776": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.274,
+"fpx": 47,
+"n": 1,
+"recheck": 0.913,
+"haar_check": false,
+"side": 106
+},
+"crop": 500
+},
+"Q20127968": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.931,
+"fw": 0.107,
+"fpx": 53,
+"n": 13,
+"recheck": 0.937,
+"haar_check": true,
+"side": 117
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.945,
+"fw": 0.111,
+"fpx": 106,
+"n": 4,
+"recheck": 0.936,
+"haar_check": true,
+"side": 233
+}
+},
+"Q2271695": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.273,
+"fpx": 127,
+"n": 1,
+"recheck": 0.923,
+"haar_check": true,
+"side": 279
+},
+"crop": 500
+},
+"Q18128628": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.116,
+"fpx": 58,
+"n": 3,
+"recheck": 0.914,
+"haar_check": true,
+"side": 128
+},
+"crop": 500
+},
+"Q19301771": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.886,
+"fw": 0.062,
+"fpx": 30,
+"n": 1,
+"recheck": 0.874,
+"haar_check": false,
+"side": 68
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.888,
+"fw": 0.059,
+"fpx": 57,
+"n": 1,
+"recheck": 0.877,
+"haar_check": false,
+"side": 125
+}
+},
+"Q42213208": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.88,
+"fw": 0.156,
+"fpx": 78,
+"n": 6,
+"recheck": 0.897,
+"haar_check": true,
+"side": 172
+},
+"crop": 500
+},
+"Q27625852": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.892,
+"fw": 0.159,
+"fpx": 79,
+"n": 1,
+"recheck": 0.885,
+"haar_check": false,
+"side": 174
+},
+"crop": 500
+},
+"Q4027141": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.864,
+"fw": 0.146,
+"fpx": 35,
+"n": 15,
+"recheck": 0.916,
+"haar_check": true,
+"side": 77
+},
+"crop": 500
+},
+"Q56071338": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "two-faces",
+"info500": {
+"score": 0.88,
+"fw": 0.156,
+"fpx": 78,
+"n": 2
+}
+},
+"Q38000669": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.939,
+"fw": 0.275,
+"fpx": 137,
+"n": 3,
+"recheck": 0.903,
+"haar_check": false,
+"side": 304
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.918,
+"fw": 0.277,
+"fpx": 266,
+"n": 2,
+"recheck": 0.899,
+"haar_check": false,
+"side": 585
+}
+},
+"Q108044559": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.897,
+"fw": 0.093,
+"fpx": 46,
+"n": 2
+}
+},
+"Q60735060": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.904,
+"fw": 0.152,
+"fpx": 76,
+"n": 1,
+"recheck": 0.905,
+"haar_check": false,
+"side": 167
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.921,
+"fw": 0.138,
+"fpx": 132,
+"n": 1,
+"recheck": 0.909,
+"haar_check": false,
+"side": 290
+}
+},
+"Q312534": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0 at",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.219,
+"fpx": 109,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 242
+},
+"crop": 500
+},
+"Q113648535": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.858,
+"fw": 0.102,
+"fpx": 34,
+"n": 1,
+"recheck": 0.861,
+"haar_check": false,
+"side": 75
+},
+"crop": 500
+},
+"Q12392461": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.892,
+"fw": 0.23,
+"fpx": 115,
+"n": 1,
+"recheck": 0.904,
+"haar_check": true,
+"side": 253
+},
+"crop": 500
+},
+"Q96483893": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.915,
+"fw": 0.313,
+"fpx": 122,
+"n": 1,
+"recheck": 0.884,
+"haar_check": true,
+"side": 271
+},
+"crop": 500
+},
+"Q6212670": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.117,
+"fpx": 58,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 130
+},
+"crop": 500
+},
+"Q15054978": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.924,
+"fw": 0.306,
+"fpx": 152,
+"n": 1,
+"recheck": 0.904,
+"haar_check": false,
+"side": 337
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.894,
+"fw": 0.289,
+"fpx": 277,
+"n": 2,
+"recheck": 0.932,
+"haar_check": false,
+"side": 612
+}
+},
+"Q37803076": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.942,
+"fw": 0.288,
+"fpx": 143,
+"n": 1,
+"recheck": 0.939,
+"haar_check": false,
+"side": 317
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.927,
+"fw": 0.305,
+"fpx": 292,
+"n": 2,
+"recheck": 0,
+"haar_check": false,
+"side": 642
+}
+},
+"Q75752809": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.901,
+"fw": 0.175,
+"fpx": 87,
+"n": 2,
+"recheck": 0.903,
+"haar_check": true,
+"side": 191
+},
+"crop": 500
+},
+"Q58754169": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.947,
+"fw": 0.251,
+"fpx": 125,
+"n": 1,
+"recheck": 0.946,
+"haar_check": true,
+"side": 275
+},
+"crop": 500
+},
+"Q3854291": {
+"kind": "failed",
+"lic": "CC BY 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.89,
+"fw": 0.17,
+"fpx": 84,
+"n": 8,
+"recheck": 0.894,
+"haar_check": false,
+"side": 187
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.886,
+"fw": 0.175,
+"fpx": 167,
+"n": 9,
+"recheck": 0.889,
+"haar_check": false,
+"side": 370
+}
+},
+"Q122583363": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "unverified",
+"new500": "two-faces",
+"info500": {
+"score": 0.914,
+"fw": 0.259,
+"fpx": 65,
+"n": 5
+}
+},
+"Q123367931": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.874,
+"fw": 0.178,
+"fpx": 89,
+"n": 1,
+"recheck": 0.88,
+"haar_check": false,
+"side": 196
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.891,
+"fw": 0.188,
+"fpx": 180,
+"n": 1,
+"recheck": 0.874,
+"haar_check": false,
+"side": 396
+}
+},
+"Q61849572": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.91,
+"fw": 0.051,
+"fpx": 25,
+"n": 2
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.915,
+"fw": 0.052,
+"fpx": 49,
+"n": 2
+}
+},
+"Q129088593": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.93,
+"fw": 0.301,
+"fpx": 150,
+"n": 3
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.932,
+"fw": 0.3,
+"fpx": 287,
+"n": 2
+}
+},
+"Q2437808": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.907,
+"fw": 0.537,
+"fpx": 268,
+"n": 1,
+"recheck": 0.893,
+"haar_check": false,
+"side": 500
+},
+"crop": 500
+},
+"Q929644": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.91,
+"fw": 0.172,
+"fpx": 85,
+"n": 1,
+"recheck": 0.884,
+"haar_check": false,
+"side": 189
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.913,
+"fw": 0.183,
+"fpx": 175,
+"n": 1,
+"recheck": 0.883,
+"haar_check": false,
+"side": 385
+}
+},
+"Q335693": {
+"kind": "failed",
+"lic": "Attribution",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.88,
+"fw": 0.145,
+"fpx": 49,
+"n": 1,
+"recheck": 0.854,
+"haar_check": false,
+"side": 108
+},
+"crop": 500
+},
+"Q513859": {
+"kind": "failed",
+"lic": "CC BY-SA 1.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.88,
+"fw": 0.207,
+"fpx": 32,
+"n": 1,
+"recheck": 0.885,
+"haar_check": false,
+"side": 73
+},
+"crop": 500
+},
+"Q517874": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.904,
+"fw": 0.203,
+"fpx": 101,
+"n": 11,
+"recheck": 0.906,
+"haar_check": true,
+"side": 222
+},
+"crop": 500
+},
+"Q1193120": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.911,
+"fw": 0.105,
+"fpx": 52,
+"n": 1,
+"recheck": 0.905,
+"haar_check": true,
+"side": 117
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.898,
+"fw": 0.098,
+"fpx": 94,
+"n": 1,
+"recheck": 0.909,
+"haar_check": true,
+"side": 209
+}
+},
+"Q4886233": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.921,
+"fw": 0.149,
+"fpx": 74,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 163
+},
+"crop": 500
+},
+"Q512991": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.884,
+"fw": 0.221,
+"fpx": 110,
+"n": 1,
+"recheck": 0.864,
+"haar_check": false,
+"side": 244
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.865,
+"fw": 0.225,
+"fpx": 215,
+"n": 2,
+"recheck": 0.875,
+"haar_check": false,
+"side": 475
+}
+},
+"Q41364402": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.919,
+"fw": 0.097,
+"fpx": 48,
+"n": 1,
+"recheck": 0.897,
+"haar_check": false,
+"side": 106
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.931,
+"fw": 0.094,
+"fpx": 90,
+"n": 1,
+"recheck": 0.901,
+"haar_check": false,
+"side": 198
+}
+},
+"Q4982135": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.178,
+"fpx": 89,
+"n": 1,
+"recheck": 0.918,
+"haar_check": true,
+"side": 196
+},
+"crop": 500
+},
+"Q511997": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.208,
+"fpx": 104,
+"n": 1,
+"recheck": 0.912,
+"haar_check": true,
+"side": 229
+},
+"crop": 500
+},
+"Q984689": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.869,
+"fw": 0.102,
+"fpx": 50,
+"n": 1,
+"recheck": 0.852,
+"haar_check": false,
+"side": 112
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.863,
+"fw": 0.093,
+"fpx": 88,
+"n": 1,
+"recheck": 0.833,
+"haar_check": false,
+"side": 196
+}
+},
+"Q5195843": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.92,
+"fw": 0.233,
+"fpx": 116,
+"n": 1,
+"recheck": 0.924,
+"haar_check": true,
+"side": 255
+},
+"crop": 500
+},
+"Q929120": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.932,
+"fw": 0.108,
+"fpx": 53,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 119
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.942,
+"fw": 0.105,
+"fpx": 100,
+"n": 1,
+"recheck": 0.93,
+"haar_check": true,
+"side": 222
+}
+},
+"Q2470063": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "two-faces",
+"info500": {
+"score": 0.92,
+"fw": 0.11,
+"fpx": 48,
+"n": 2
+}
+},
+"Q2735425": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.939,
+"fw": 0.194,
+"fpx": 97,
+"n": 1,
+"recheck": 0.925,
+"haar_check": true,
+"side": 213
+},
+"crop": 500
+},
+"Q438606": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.733,
+"fw": 0.114,
+"fpx": 57,
+"n": 1,
+"recheck": 0,
+"haar_check": false,
+"side": 125
+},
+"crop": 500
+},
+"Q17496370": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.261,
+"fpx": 117,
+"n": 1,
+"recheck": 0.922,
+"haar_check": false,
+"side": 260
+},
+"crop": 500
+},
+"Q21622566": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.806,
+"fw": 0.188,
+"fpx": 93,
+"n": 1,
+"recheck": 0.789,
+"haar_check": false,
+"side": 207
+},
+"crop": 500
+},
+"Q15900645": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.931,
+"fw": 0.151,
+"fpx": 56,
+"n": 1,
+"recheck": 0.918,
+"haar_check": true,
+"side": 123
+},
+"crop": 500
+},
+"Q5085599": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.328,
+"fpx": 164,
+"n": 5,
+"recheck": 0.918,
+"haar_check": true,
+"side": 361
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.912,
+"fw": 0.33,
+"fpx": 316,
+"n": 4
+}
+},
+"Q18122000": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.14,
+"fpx": 70,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 154
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.929,
+"fw": 0.137,
+"fpx": 131,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 290
+}
+},
+"Q969450": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.124,
+"fpx": 49,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 110
+},
+"crop": 500
+},
+"Q20492429": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.149,
+"fpx": 74,
+"n": 1,
+"recheck": 0.923,
+"haar_check": true,
+"side": 163
+},
+"crop": 500
+},
+"Q19360297": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.145,
+"fpx": 72,
+"n": 2,
+"recheck": 0.931,
+"haar_check": false,
+"side": 158
+},
+"crop": 500
+},
+"Q10556350": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.857,
+"fw": 0.166,
+"fpx": 65,
+"n": 2
+}
+},
+"Q19948121": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.934,
+"fw": 0.139,
+"fpx": 69,
+"n": 1,
+"recheck": 0.941,
+"haar_check": true,
+"side": 152
+},
+"crop": 500
+},
+"Q12472535": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.92,
+"fw": 0.246,
+"fpx": 122,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 271
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.897,
+"fw": 0.262,
+"fpx": 251,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 554
+}
+},
+"Q28966437": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.175,
+"fpx": 87,
+"n": 1,
+"recheck": 0.902,
+"haar_check": true,
+"side": 194
+},
+"crop": 500
+},
+"Q7407361": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.907,
+"fw": 0.201,
+"fpx": 100,
+"n": 1,
+"recheck": 0.881,
+"haar_check": false,
+"side": 222
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.9,
+"fw": 0.232,
+"fpx": 222,
+"n": 1,
+"recheck": 0.865,
+"haar_check": false,
+"side": 488
+}
+},
+"Q17712837": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "two-faces",
+"info500": {
+"score": 0.919,
+"fw": 0.054,
+"fpx": 27,
+"n": 2
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.924,
+"fw": 0.055,
+"fpx": 52,
+"n": 2
+}
+},
+"Q1678818": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.238,
+"fpx": 118,
+"n": 1,
+"recheck": 0.909,
+"haar_check": false,
+"side": 262
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.9,
+"fw": 0.235,
+"fpx": 225,
+"n": 1,
+"recheck": 0.9,
+"haar_check": false,
+"side": 497
+}
+},
+"Q2964746": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "too-small",
+"info500": {
+"score": 0.9,
+"fw": 0.161,
+"fpx": 20,
+"n": 1
+}
+},
+"Q5392429": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.917,
+"fw": 0.113,
+"fpx": 56,
+"n": 1,
+"recheck": 0.937,
+"haar_check": false,
+"side": 125
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.935,
+"fw": 0.117,
+"fpx": 112,
+"n": 1,
+"recheck": 0.937,
+"haar_check": false,
+"side": 246
+}
+},
+"Q30148558": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.952,
+"fw": 0.177,
+"fpx": 88,
+"n": 1,
+"recheck": 0.931,
+"haar_check": false,
+"side": 194
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.929,
+"fw": 0.22,
+"fpx": 211,
+"n": 1,
+"recheck": 0.918,
+"haar_check": true,
+"side": 466
+}
+},
+"Q6125267": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.917,
+"fw": 0.37,
+"fpx": 184,
+"n": 1,
+"recheck": 0.898,
+"haar_check": false,
+"side": 407
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.866,
+"fw": 0.349,
+"fpx": 334,
+"n": 1,
+"recheck": 0.897,
+"haar_check": false,
+"side": 737
+}
+},
+"Q16972254": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.922,
+"fw": 0.249,
+"fpx": 124,
+"n": 3,
+"recheck": 0.857,
+"haar_check": false,
+"side": 273
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.919,
+"fw": 0.251,
+"fpx": 240,
+"n": 2,
+"recheck": 0.855,
+"haar_check": false,
+"side": 530
+}
+},
+"Q2463140": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.071,
+"fpx": 35,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 79
+},
+"crop": 500
+},
+"Q6539552": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.785,
+"fw": 0.091,
+"fpx": 45,
+"n": 24,
+"recheck": 0.834,
+"haar_check": false,
+"side": 101
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.9,
+"fw": 0.099,
+"fpx": 94,
+"n": 24,
+"recheck": 0.848,
+"haar_check": false,
+"side": 209
+}
+},
+"Q66499365": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "two-faces",
+"info500": {
+"score": 0.943,
+"fw": 0.278,
+"fpx": 138,
+"n": 6
+}
+},
+"Q20830808": {
+"kind": "failed",
+"lic": "CC BY 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.888,
+"fw": 0.26,
+"fpx": 130,
+"n": 1,
+"recheck": 0.875,
+"haar_check": false,
+"side": 286
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.847,
+"fw": 0.283,
+"fpx": 271,
+"n": 1,
+"recheck": 0.883,
+"haar_check": false,
+"side": 598
+}
+},
+"Q28925145": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "two-faces",
+"info500": {
+"score": 0.917,
+"fw": 0.072,
+"fpx": 36,
+"n": 2
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.933,
+"fw": 0.069,
+"fpx": 65,
+"n": 2
+}
+},
+"Q102362241": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.852,
+"fw": 0.133,
+"fpx": 60,
+"n": 1,
+"recheck": 0.771,
+"haar_check": false,
+"side": 134
+},
+"crop": 500
+},
+"Q133832511": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.819,
+"fw": 0.196,
+"fpx": 79,
+"n": 1,
+"recheck": 0.859,
+"haar_check": false,
+"side": 176
+},
+"crop": 500
+},
+"Q123680744": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.87,
+"fw": 0.078,
+"fpx": 39,
+"n": 1,
+"recheck": 0.858,
+"haar_check": false,
+"side": 86
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.877,
+"fw": 0.081,
+"fpx": 77,
+"n": 1,
+"recheck": 0.888,
+"haar_check": false,
+"side": 172
+}
+},
+"Q134434222": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.618,
+"fw": 0.074,
+"fpx": 37,
+"n": 1,
+"recheck": 0,
+"haar_check": false,
+"side": 81
+},
+"crop": 500,
+"new960": "no-face",
+"info960": {}
+},
+"Q78488478": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.921,
+"fw": 0.452,
+"fpx": 225,
+"n": 5,
+"recheck": 0.904,
+"haar_check": false,
+"side": 497
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.884,
+"fw": 0.348,
+"fpx": 333,
+"n": 6,
+"recheck": 0.907,
+"haar_check": false,
+"side": 735
+}
+},
+"Q26212017": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.909,
+"fw": 0.714,
+"fpx": 356,
+"n": 2,
+"recheck": 0.939,
+"haar_check": false,
+"side": 500
+},
+"crop": 500
+},
+"Q56292818": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.901,
+"fw": 0.218,
+"fpx": 109,
+"n": 1,
+"recheck": 0.886,
+"haar_check": false,
+"side": 240
+},
+"crop": 500
+},
+"Q45935395": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.888,
+"fw": 0.219,
+"fpx": 109,
+"n": 1,
+"recheck": 0.823,
+"haar_check": false,
+"side": 242
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.859,
+"fw": 0.192,
+"fpx": 184,
+"n": 1,
+"recheck": 0.894,
+"haar_check": false,
+"side": 405
+}
+},
+"Q647799": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.916,
+"fw": 0.207,
+"fpx": 63,
+"n": 1,
+"recheck": 0.914,
+"haar_check": false,
+"side": 141
+},
+"crop": 500
+},
+"Q358699": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.586,
+"fw": 0.307,
+"fpx": 153,
+"n": 2,
+"recheck": 0,
+"haar_check": false,
+"side": 337
+},
+"crop": 500
+},
+"Q385686": {
+"kind": "failed",
+"lic": "CC BY-SA 2.5 es",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.956,
+"fw": 0.409,
+"fpx": 204,
+"n": 1,
+"recheck": 0.945,
+"haar_check": true,
+"side": 451
+},
+"crop": 500
+},
+"Q708050": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.932,
+"fw": 0.373,
+"fpx": 186,
+"n": 1,
+"recheck": 0.923,
+"haar_check": false,
+"side": 411
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.913,
+"fw": 0.363,
+"fpx": 348,
+"n": 1,
+"recheck": 0.932,
+"haar_check": false,
+"side": 768
+}
+},
+"Q434136": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.567,
+"fpx": 149,
+"n": 1,
+"recheck": 0.931,
+"haar_check": false,
+"side": 264
+},
+"crop": 500
+},
+"Q2704937": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.111,
+"fpx": 53,
+"n": 2,
+"recheck": 0.917,
+"haar_check": true,
+"side": 117
+},
+"crop": 500
+},
+"Q873662": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.912,
+"fw": 0.067,
+"fpx": 33,
+"n": 11
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.918,
+"fw": 0.069,
+"fpx": 65,
+"n": 12
+}
+},
+"Q7819619": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.112,
+"fpx": 55,
+"n": 1,
+"recheck": 0.935,
+"haar_check": true,
+"side": 123
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.924,
+"fw": 0.118,
+"fpx": 113,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 249
+}
+},
+"Q127576": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.9,
+"fw": 0.134,
+"fpx": 66,
+"n": 1,
+"recheck": 0.884,
+"haar_check": false,
+"side": 147
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.904,
+"fw": 0.137,
+"fpx": 131,
+"n": 2
+}
+},
+"Q1573632": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.893,
+"fw": 0.096,
+"fpx": 47,
+"n": 1,
+"recheck": 0.865,
+"haar_check": false,
+"side": 106
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.916,
+"fw": 0.08,
+"fpx": 76,
+"n": 1,
+"recheck": 0.878,
+"haar_check": false,
+"side": 169
+}
+},
+"Q214891": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.414,
+"fpx": 111,
+"n": 1,
+"recheck": 0.94,
+"haar_check": false,
+"side": 244
+},
+"crop": 500
+},
+"Q3786712": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.909,
+"fw": 0.134,
+"fpx": 66,
+"n": 1,
+"recheck": 0.896,
+"haar_check": true,
+"side": 147
+},
+"crop": 500
+},
+"Q891120": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.084,
+"fpx": 42,
+"n": 1,
+"recheck": 0.891,
+"haar_check": false,
+"side": 92
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.874,
+"fw": 0.069,
+"fpx": 66,
+"n": 1,
+"recheck": 0.878,
+"haar_check": false,
+"side": 147
+}
+},
+"Q312183": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.908,
+"fw": 0.128,
+"fpx": 64,
+"n": 1,
+"recheck": 0.907,
+"haar_check": false,
+"side": 141
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.915,
+"fw": 0.126,
+"fpx": 120,
+"n": 1,
+"recheck": 0.9,
+"haar_check": false,
+"side": 266
+}
+},
+"Q16150421": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.916,
+"fw": 0.136,
+"fpx": 68,
+"n": 1,
+"recheck": 0.899,
+"haar_check": false,
+"side": 150
+},
+"crop": 500
+},
+"Q581738": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.872,
+"fw": 0.075,
+"fpx": 37,
+"n": 5,
+"recheck": 0.9,
+"haar_check": false,
+"side": 81
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.875,
+"fw": 0.093,
+"fpx": 89,
+"n": 4,
+"recheck": 0.868,
+"haar_check": false,
+"side": 196
+}
+},
+"Q8049683": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.914,
+"fw": 0.361,
+"fpx": 79,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 174
+},
+"crop": 500
+},
+"Q165744": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.921,
+"fw": 0.125,
+"fpx": 62,
+"n": 3,
+"recheck": 0.928,
+"haar_check": true,
+"side": 136
+},
+"crop": 500
+},
+"Q7699573": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.89,
+"fw": 0.084,
+"fpx": 42,
+"n": 14,
+"recheck": 0.901,
+"haar_check": true,
+"side": 92
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.901,
+"fw": 0.073,
+"fpx": 70,
+"n": 13,
+"recheck": 0.896,
+"haar_check": true,
+"side": 154
+}
+},
+"Q13648955": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.914,
+"fw": 0.101,
+"fpx": 50,
+"n": 2,
+"recheck": 0.912,
+"haar_check": true,
+"side": 110
+},
+"crop": 500
+},
+"Q17778052": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.941,
+"fw": 0.417,
+"fpx": 208,
+"n": 2,
+"recheck": 0.923,
+"haar_check": false,
+"side": 460
+},
+"crop": 500
+},
+"Q15831146": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.911,
+"fw": 0.237,
+"fpx": 118,
+"n": 3,
+"recheck": 0.907,
+"haar_check": true,
+"side": 262
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.911,
+"fw": 0.243,
+"fpx": 233,
+"n": 2,
+"recheck": 0.913,
+"haar_check": true,
+"side": 513
+}
+},
+"Q325997": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.911,
+"fw": 0.118,
+"fpx": 59,
+"n": 1,
+"recheck": 0.916,
+"haar_check": false,
+"side": 130
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.935,
+"fw": 0.121,
+"fpx": 115,
+"n": 1,
+"recheck": 0.919,
+"haar_check": false,
+"side": 255
+}
+},
+"Q275169": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.932,
+"fw": 0.202,
+"fpx": 100,
+"n": 1,
+"recheck": 0.929,
+"haar_check": true,
+"side": 222
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.932,
+"fw": 0.188,
+"fpx": 180,
+"n": 1,
+"recheck": 0.918,
+"haar_check": true,
+"side": 396
+}
+},
+"Q16236076": {
+"kind": "failed",
+"lic": "GFDL 1.2",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.952,
+"fw": 0.458,
+"fpx": 228,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 500
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.842,
+"fw": 0.439,
+"fpx": 421,
+"n": 1,
+"recheck": 0.941,
+"haar_check": true,
+"side": 928
+}
+},
+"Q23008196": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.149,
+"fpx": 74,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 163
+},
+"crop": 500
+},
+"Q1438885": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.872,
+"fw": 0.088,
+"fpx": 43,
+"n": 1,
+"recheck": 0.809,
+"haar_check": false,
+"side": 97
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.785,
+"fw": 0.109,
+"fpx": 104,
+"n": 1,
+"recheck": 0.847,
+"haar_check": false,
+"side": 231
+}
+},
+"Q7454301": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.934,
+"fw": 0.195,
+"fpx": 97,
+"n": 1,
+"recheck": 0.878,
+"haar_check": true,
+"side": 216
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.916,
+"fw": 0.192,
+"fpx": 184,
+"n": 1,
+"recheck": 0.893,
+"haar_check": true,
+"side": 407
+}
+},
+"Q1903783": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.097,
+"fpx": 48,
+"n": 2,
+"recheck": 0.905,
+"haar_check": false,
+"side": 106
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.934,
+"fw": 0.091,
+"fpx": 87,
+"n": 5,
+"recheck": 0.911,
+"haar_check": false,
+"side": 191
+}
+},
+"Q44845374": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.908,
+"fw": 0.333,
+"fpx": 166,
+"n": 1,
+"recheck": 0.912,
+"haar_check": false,
+"side": 365
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.543,
+"fw": 0.409,
+"fpx": 392,
+"n": 3
+}
+},
+"Q19422": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.944,
+"fw": 0.304,
+"fpx": 106,
+"n": 1,
+"recheck": 0.908,
+"haar_check": true,
+"side": 233
+},
+"crop": 500
+},
+"Q65956786": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.93,
+"fw": 0.13,
+"fpx": 65,
+"n": 2
+}
+},
+"Q18043802": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.111,
+"fpx": 55,
+"n": 10,
+"recheck": 0.924,
+"haar_check": true,
+"side": 123
+},
+"crop": 500
+},
+"Q42673059": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.937,
+"fw": 0.18,
+"fpx": 90,
+"n": 1,
+"recheck": 0.92,
+"haar_check": false,
+"side": 198
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.923,
+"fw": 0.195,
+"fpx": 187,
+"n": 1,
+"recheck": 0.917,
+"haar_check": false,
+"side": 411
+}
+},
+"Q4040096": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.903,
+"fw": 0.08,
+"fpx": 39,
+"n": 2
+}
+},
+"Q109282703": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.932,
+"fw": 0.175,
+"fpx": 87,
+"n": 2,
+"recheck": 0.907,
+"haar_check": true,
+"side": 191
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.919,
+"fw": 0.206,
+"fpx": 198,
+"n": 2,
+"recheck": 0.936,
+"haar_check": true,
+"side": 436
+}
+},
+"Q191136": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.94,
+"fw": 0.267,
+"fpx": 133,
+"n": 2,
+"recheck": 0.933,
+"haar_check": true,
+"side": 293
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.931,
+"fw": 0.271,
+"fpx": 260,
+"n": 1,
+"recheck": 0.937,
+"haar_check": true,
+"side": 572
+}
+},
+"Q65205090": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.931,
+"fw": 0.414,
+"fpx": 206,
+"n": 1,
+"recheck": 0.927,
+"haar_check": true,
+"side": 455
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.9,
+"fw": 0.342,
+"fpx": 327,
+"n": 2,
+"recheck": 0.924,
+"haar_check": true,
+"side": 722
+}
+},
+"Q118382966": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.109,
+"fpx": 54,
+"n": 12,
+"recheck": 0.94,
+"haar_check": true,
+"side": 119
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.693,
+"fw": 0.14,
+"fpx": 134,
+"n": 11
+}
+},
+"Q7408288": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.941,
+"fw": 0.419,
+"fpx": 209,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 462
+},
+"crop": 500
+},
+"Q26300362": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.665,
+"fw": 0.135,
+"fpx": 61,
+"n": 2
+}
+},
+"Q21621491": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.402,
+"fpx": 200,
+"n": 1,
+"recheck": 0.917,
+"haar_check": false,
+"side": 442
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.898,
+"fw": 0.341,
+"fpx": 327,
+"n": 2,
+"recheck": 0.93,
+"haar_check": false,
+"side": 719
+}
+},
+"Q108776426": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.89,
+"fw": 0.156,
+"fpx": 77,
+"n": 1,
+"recheck": 0.898,
+"haar_check": false,
+"side": 172
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.91,
+"fw": 0.136,
+"fpx": 130,
+"n": 1,
+"recheck": 0.885,
+"haar_check": false,
+"side": 288
+}
+},
+"Q64005114": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.915,
+"fw": 0.198,
+"fpx": 28,
+"n": 1,
+"recheck": 0.919,
+"haar_check": false,
+"side": 64
+},
+"crop": 500
+},
+"Q66789226": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.833,
+"fw": 0.335,
+"fpx": 167,
+"n": 4,
+"recheck": 0.872,
+"haar_check": false,
+"side": 370
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.664,
+"fw": 0.019,
+"fpx": 18,
+"n": 4
+}
+},
+"Q42396622": {
+"kind": "failed",
+"lic": "CC BY 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.932,
+"fw": 0.182,
+"fpx": 91,
+"n": 3,
+"recheck": 0.9,
+"haar_check": true,
+"side": 200
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.927,
+"fw": 0.203,
+"fpx": 194,
+"n": 1,
+"recheck": 0.915,
+"haar_check": true,
+"side": 427
+}
+},
+"Q100243106": {
+"kind": "failed",
+"lic": "CC BY 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.899,
+"fw": 0.116,
+"fpx": 58,
+"n": 1,
+"recheck": 0.882,
+"haar_check": false,
+"side": 128
+},
+"crop": 500
+},
+"Q622022": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.937,
+"fw": 0.177,
+"fpx": 88,
+"n": 1,
+"recheck": 0.931,
+"haar_check": false,
+"side": 196
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.925,
+"fw": 0.216,
+"fpx": 206,
+"n": 1,
+"recheck": 0.9,
+"haar_check": false,
+"side": 455
+}
+},
+"Q98682558": {
+"kind": "failed",
+"lic": "CC BY 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.907,
+"fw": 0.178,
+"fpx": 40,
+"n": 7,
+"recheck": 0.901,
+"haar_check": true,
+"side": 88
+},
+"crop": 500
+},
+"Q108106700": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.937,
+"fw": 0.286,
+"fpx": 142,
+"n": 1,
+"recheck": 0.93,
+"haar_check": true,
+"side": 315
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.928,
+"fw": 0.276,
+"fpx": 264,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 583
+}
+},
+"Q133760": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.903,
+"fw": 0.252,
+"fpx": 126,
+"n": 1,
+"recheck": 0.889,
+"haar_check": false,
+"side": 277
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.89,
+"fw": 0.244,
+"fpx": 233,
+"n": 1,
+"recheck": 0.888,
+"haar_check": false,
+"side": 515
+}
+},
+"Q380619": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.863,
+"fw": 0.183,
+"fpx": 26,
+"n": 2
+}
+},
+"Q1856676": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.909,
+"fw": 0.152,
+"fpx": 30,
+"n": 2
+}
+},
+"Q923600": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.917,
+"fw": 0.192,
+"fpx": 78,
+"n": 1,
+"recheck": 0.914,
+"haar_check": true,
+"side": 174
+},
+"crop": 500
+},
+"Q5107354": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.745,
+"fw": 0.085,
+"fpx": 36,
+"n": 1,
+"recheck": 0.708,
+"haar_check": false,
+"side": 79
+},
+"crop": 500
+},
+"Q647783": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.91,
+"fw": 0.196,
+"fpx": 67,
+"n": 1,
+"recheck": 0.911,
+"haar_check": false,
+"side": 147
+},
+"crop": 500
+},
+"Q7440890": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.922,
+"fw": 0.219,
+"fpx": 68,
+"n": 1,
+"recheck": 0.923,
+"haar_check": true,
+"side": 152
+},
+"crop": 500
+},
+"Q1362018": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.914,
+"fw": 0.167,
+"fpx": 75,
+"n": 3,
+"recheck": 0.916,
+"haar_check": true,
+"side": 167
+},
+"crop": 500
+},
+"Q923804": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.891,
+"fw": 0.045,
+"fpx": 22,
+"n": 4
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.916,
+"fw": 0.045,
+"fpx": 43,
+"n": 4
+}
+},
+"Q1775690": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.924,
+"fw": 0.117,
+"fpx": 58,
+"n": 1,
+"recheck": 0.915,
+"haar_check": false,
+"side": 128
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.928,
+"fw": 0.118,
+"fpx": 112,
+"n": 1,
+"recheck": 0.914,
+"haar_check": true,
+"side": 249
+}
+},
+"Q380128": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.906,
+"fw": 0.133,
+"fpx": 66,
+"n": 1,
+"recheck": 0.908,
+"haar_check": false,
+"side": 147
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.928,
+"fw": 0.136,
+"fpx": 130,
+"n": 1,
+"recheck": 0.909,
+"haar_check": false,
+"side": 288
+}
+},
+"Q109780": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.133,
+"fpx": 66,
+"n": 1,
+"recheck": 0.911,
+"haar_check": false,
+"side": 147
+},
+"crop": 500
+},
+"Q6766946": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.931,
+"fw": 0.162,
+"fpx": 80,
+"n": 1,
+"recheck": 0.939,
+"haar_check": true,
+"side": 178
+},
+"crop": 500
+},
+"Q10603": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.823,
+"fw": 0.158,
+"fpx": 78,
+"n": 1,
+"recheck": 0.88,
+"haar_check": true,
+"side": 174
+},
+"crop": 500
+},
+"Q20977918": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.902,
+"fw": 0.093,
+"fpx": 46,
+"n": 1,
+"recheck": 0.929,
+"haar_check": false,
+"side": 103
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.916,
+"fw": 0.099,
+"fpx": 95,
+"n": 1,
+"recheck": 0.934,
+"haar_check": false,
+"side": 209
+}
+},
+"Q61886": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.913,
+"fw": 0.262,
+"fpx": 131,
+"n": 1,
+"recheck": 0.907,
+"haar_check": false,
+"side": 288
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.917,
+"fw": 0.263,
+"fpx": 252,
+"n": 1,
+"recheck": 0.907,
+"haar_check": false,
+"side": 557
+}
+},
+"Q1586721": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.94,
+"fw": 0.187,
+"fpx": 93,
+"n": 1,
+"recheck": 0.927,
+"haar_check": true,
+"side": 205
+},
+"crop": 500
+},
+"Q373120": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.919,
+"fw": 0.123,
+"fpx": 61,
+"n": 1,
+"recheck": 0.916,
+"haar_check": true,
+"side": 136
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.623,
+"fw": 0.317,
+"fpx": 304,
+"n": 2,
+"recheck": 0,
+"haar_check": false,
+"side": 669
+}
+},
+"Q3616560": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.939,
+"fw": 0.177,
+"fpx": 44,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 97
+},
+"crop": 500
+},
+"Q762606": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.882,
+"fw": 0.131,
+"fpx": 42,
+"n": 1,
+"recheck": 0.892,
+"haar_check": false,
+"side": 92
+},
+"crop": 500
+},
+"Q658140": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.177,
+"fpx": 88,
+"n": 1,
+"recheck": 0.937,
+"haar_check": true,
+"side": 196
+},
+"crop": 500
+},
+"Q6277526": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.232,
+"fpx": 116,
+"n": 1,
+"recheck": 0.94,
+"haar_check": true,
+"side": 255
+},
+"crop": 500
+},
+"Q16300486": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.88,
+"fw": 0.101,
+"fpx": 33,
+"n": 7,
+"recheck": 0.892,
+"haar_check": true,
+"side": 75
+},
+"crop": 500
+},
+"Q17087421": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.909,
+"fw": 0.038,
+"fpx": 19,
+"n": 5
+},
+"new960": "ok",
+"info960": {
+"score": 0.837,
+"fw": 0.05,
+"fpx": 47,
+"n": 6,
+"recheck": 0.875,
+"haar_check": true,
+"side": 106
+},
+"crop": 960
+},
+"Q168740": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.916,
+"fw": 0.156,
+"fpx": 41,
+"n": 3
+}
+},
+"Q2092290": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0 at",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.341,
+"fpx": 170,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 376
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.911,
+"fw": 0.339,
+"fpx": 325,
+"n": 1,
+"recheck": 0.927,
+"haar_check": true,
+"side": 717
+}
+},
+"Q21039587": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.883,
+"fw": 0.139,
+"fpx": 69,
+"n": 1,
+"recheck": 0.899,
+"haar_check": false,
+"side": 154
+},
+"crop": 500
+},
+"Q21287596": {
+"kind": "failed",
+"lic": "CC BY 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.931,
+"fw": 0.142,
+"fpx": 71,
+"n": 1,
+"recheck": 0.92,
+"haar_check": true,
+"side": 156
+},
+"crop": 500
+},
+"Q21027331": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.919,
+"fw": 0.13,
+"fpx": 64,
+"n": 1,
+"recheck": 0.904,
+"haar_check": true,
+"side": 143
+},
+"crop": 500
+},
+"Q26953157": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.906,
+"fw": 0.162,
+"fpx": 79,
+"n": 3
+}
+},
+"Q63115148": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.892,
+"fw": 0.132,
+"fpx": 65,
+"n": 1,
+"recheck": 0.871,
+"haar_check": false,
+"side": 145
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.917,
+"fw": 0.131,
+"fpx": 125,
+"n": 1,
+"recheck": 0.872,
+"haar_check": false,
+"side": 275
+}
+},
+"Q22959273": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.122,
+"fpx": 61,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 134
+},
+"crop": 500
+},
+"Q2528896": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.92,
+"fw": 0.134,
+"fpx": 40,
+"n": 1,
+"recheck": 0.909,
+"haar_check": true,
+"side": 88
+},
+"crop": 500
+},
+"Q64828338": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.909,
+"fw": 0.111,
+"fpx": 55,
+"n": 1,
+"recheck": 0.906,
+"haar_check": true,
+"side": 123
+},
+"crop": 500
+},
+"Q17508382": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.132,
+"fpx": 66,
+"n": 1,
+"recheck": 0.916,
+"haar_check": false,
+"side": 145
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.944,
+"fw": 0.123,
+"fpx": 117,
+"n": 2,
+"recheck": 0.939,
+"haar_check": false,
+"side": 260
+}
+},
+"Q4792838": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.119,
+"fpx": 59,
+"n": 1,
+"recheck": 0.912,
+"haar_check": true,
+"side": 132
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.93,
+"fw": 0.128,
+"fpx": 122,
+"n": 1,
+"recheck": 0.921,
+"haar_check": true,
+"side": 271
+}
+},
+"Q4282564": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.924,
+"fw": 0.207,
+"fpx": 103,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 227
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.911,
+"fw": 0.197,
+"fpx": 188,
+"n": 1,
+"recheck": 0.917,
+"haar_check": true,
+"side": 416
+}
+},
+"Q23881682": {
+"kind": "failed",
+"lic": "CC BY 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.952,
+"fw": 0.246,
+"fpx": 122,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 271
+},
+"crop": 500
+},
+"Q110164175": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.911,
+"fw": 0.226,
+"fpx": 66,
+"n": 2,
+"recheck": 0.904,
+"haar_check": false,
+"side": 145
+},
+"crop": 500
+},
+"Q109380452": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.884,
+"fw": 0.192,
+"fpx": 66,
+"n": 1,
+"recheck": 0.895,
+"haar_check": false,
+"side": 147
+},
+"crop": 500
+},
+"Q20039495": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.934,
+"fw": 0.354,
+"fpx": 176,
+"n": 1,
+"recheck": 0.923,
+"haar_check": true,
+"side": 389
+},
+"crop": 500
+},
+"Q29344108": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "too-small",
+"info500": {
+"score": 0.897,
+"fw": 0.048,
+"fpx": 24,
+"n": 1
+},
+"new960": "ok",
+"info960": {
+"score": 0.916,
+"fw": 0.045,
+"fpx": 43,
+"n": 1,
+"recheck": 0.917,
+"haar_check": true,
+"side": 95
+},
+"crop": 960
+},
+"Q58821194": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.303,
+"fpx": 120,
+"n": 1,
+"recheck": 0.921,
+"haar_check": true,
+"side": 266
+},
+"crop": 500
+},
+"Q100602910": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.892,
+"fw": 0.116,
+"fpx": 58,
+"n": 1,
+"recheck": 0.884,
+"haar_check": false,
+"side": 128
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.93,
+"fw": 0.11,
+"fpx": 105,
+"n": 2
+}
+},
+"Q107863326": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.923,
+"fw": 0.17,
+"fpx": 84,
+"n": 4,
+"recheck": 0.902,
+"haar_check": false,
+"side": 187
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.921,
+"fw": 0.157,
+"fpx": 150,
+"n": 1,
+"recheck": 0.891,
+"haar_check": true,
+"side": 332
+}
+},
+"Q20988104": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.943,
+"fw": 0.254,
+"fpx": 126,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 279
+},
+"crop": 500
+},
+"Q39078766": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.888,
+"fw": 0.66,
+"fpx": 330,
+"n": 5,
+"recheck": 0.913,
+"haar_check": false,
+"side": 500
+},
+"crop": 500
+},
+"Q18637804": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.903,
+"fw": 0.151,
+"fpx": 75,
+"n": 1,
+"recheck": 0.911,
+"haar_check": true,
+"side": 165
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.9,
+"fw": 0.147,
+"fpx": 141,
+"n": 4,
+"recheck": 0.917,
+"haar_check": true,
+"side": 310
+}
+},
+"Q136678018": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.891,
+"fw": 0.169,
+"fpx": 84,
+"n": 1,
+"recheck": 0.866,
+"haar_check": false,
+"side": 187
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.916,
+"fw": 0.145,
+"fpx": 139,
+"n": 1,
+"recheck": 0.859,
+"haar_check": false,
+"side": 308
+}
+},
+"Q19587747": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "no-face",
+"info500": {}
+},
+"Q356445": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.242,
+"fpx": 120,
+"n": 1,
+"recheck": 0.918,
+"haar_check": false,
+"side": 266
+},
+"crop": 500
+},
+"Q959723": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.903,
+"fw": 0.162,
+"fpx": 49,
+"n": 1,
+"recheck": 0.892,
+"haar_check": false,
+"side": 108
+},
+"crop": 500
+},
+"Q715589": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.914,
+"fw": 0.118,
+"fpx": 59,
+"n": 1,
+"recheck": 0.876,
+"haar_check": false,
+"side": 130
+},
+"crop": 500
+},
+"Q60596": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.923,
+"fw": 0.141,
+"fpx": 70,
+"n": 3,
+"recheck": 0.929,
+"haar_check": true,
+"side": 154
+},
+"crop": 500
+},
+"Q310007": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.901,
+"fw": 0.091,
+"fpx": 45,
+"n": 19,
+"recheck": 0.906,
+"haar_check": false,
+"side": 99
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.924,
+"fw": 0.088,
+"fpx": 84,
+"n": 7,
+"recheck": 0.914,
+"haar_check": true,
+"side": 185
+}
+},
+"Q7819422": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.943,
+"fw": 0.325,
+"fpx": 94,
+"n": 1,
+"recheck": 0.923,
+"haar_check": true,
+"side": 209
+},
+"crop": 500
+},
+"Q175303": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "two-faces",
+"info500": {
+"score": 0.631,
+"fw": 0.368,
+"fpx": 183,
+"n": 2
+},
+"new960": "ok",
+"info960": {
+"score": 0.883,
+"fw": 0.315,
+"fpx": 302,
+"n": 1,
+"recheck": 0.93,
+"haar_check": false,
+"side": 667
+},
+"crop": 960
+},
+"Q2192717": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.92,
+"fw": 0.252,
+"fpx": 62,
+"n": 1,
+"recheck": 0.916,
+"haar_check": false,
+"side": 136
+},
+"crop": 500
+},
+"Q703613": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.909,
+"fw": 0.173,
+"fpx": 86,
+"n": 1,
+"recheck": 0.916,
+"haar_check": true,
+"side": 189
+},
+"crop": 500
+},
+"Q287815": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.905,
+"fw": 0.148,
+"fpx": 46,
+"n": 1,
+"recheck": 0.916,
+"haar_check": false,
+"side": 103
+},
+"crop": 500
+},
+"Q5524209": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.847,
+"fw": 0.135,
+"fpx": 67,
+"n": 2,
+"recheck": 0.832,
+"haar_check": false,
+"side": 150
+},
+"crop": 500
+},
+"Q723614": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.23,
+"fpx": 115,
+"n": 1,
+"recheck": 0.913,
+"haar_check": false,
+"side": 253
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.92,
+"fw": 0.215,
+"fpx": 206,
+"n": 1,
+"recheck": 0.906,
+"haar_check": false,
+"side": 455
+}
+},
+"Q1639411": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.924,
+"fw": 0.153,
+"fpx": 43,
+"n": 2
+}
+},
+"Q7306566": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "too-small",
+"info500": {
+"score": 0.908,
+"fw": 0.05,
+"fpx": 24,
+"n": 2
+},
+"new960": "ok",
+"info960": {
+"score": 0.917,
+"fw": 0.047,
+"fpx": 45,
+"n": 2,
+"recheck": 0.925,
+"haar_check": true,
+"side": 99
+},
+"crop": 960
+},
+"Q780928": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.923,
+"fw": 0.207,
+"fpx": 43,
+"n": 1,
+"recheck": 0.909,
+"haar_check": true,
+"side": 95
+},
+"crop": 500
+},
+"Q7071456": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.943,
+"fw": 0.157,
+"fpx": 78,
+"n": 1,
+"recheck": 0.919,
+"haar_check": false,
+"side": 174
+},
+"crop": 500
+},
+"Q6144459": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.904,
+"fw": 0.218,
+"fpx": 108,
+"n": 1,
+"recheck": 0.9,
+"haar_check": false,
+"side": 240
+},
+"crop": 500
+},
+"Q15999943": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.907,
+"fw": 0.178,
+"fpx": 89,
+"n": 1,
+"recheck": 0.915,
+"haar_check": false,
+"side": 196
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.893,
+"fw": 0.17,
+"fpx": 163,
+"n": 1,
+"recheck": 0.915,
+"haar_check": false,
+"side": 361
+}
+},
+"Q973035": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.947,
+"fw": 0.348,
+"fpx": 173,
+"n": 1,
+"recheck": 0.936,
+"haar_check": true,
+"side": 383
+},
+"crop": 500
+},
+"Q18086014": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "too-small",
+"info500": {
+"score": 0.869,
+"fw": 0.12,
+"fpx": 27,
+"n": 2
+}
+},
+"Q4022527": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.14,
+"fpx": 69,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 154
+},
+"crop": 500
+},
+"Q584357": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.884,
+"fw": 0.079,
+"fpx": 39,
+"n": 1,
+"recheck": 0.855,
+"haar_check": false,
+"side": 86
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.845,
+"fw": 0.089,
+"fpx": 85,
+"n": 1,
+"recheck": 0.871,
+"haar_check": false,
+"side": 187
+}
+},
+"Q7519380": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.909,
+"fw": 0.087,
+"fpx": 43,
+"n": 1,
+"recheck": 0.888,
+"haar_check": true,
+"side": 97
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.898,
+"fw": 0.092,
+"fpx": 88,
+"n": 1,
+"recheck": 0.891,
+"haar_check": true,
+"side": 194
+}
+},
+"Q898676": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.945,
+"fw": 0.141,
+"fpx": 70,
+"n": 1,
+"recheck": 0.938,
+"haar_check": true,
+"side": 154
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.935,
+"fw": 0.145,
+"fpx": 138,
+"n": 1,
+"recheck": 0.947,
+"haar_check": true,
+"side": 306
+}
+},
+"Q218730": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.931,
+"fw": 0.143,
+"fpx": 71,
+"n": 5,
+"recheck": 0.928,
+"haar_check": true,
+"side": 156
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.935,
+"fw": 0.139,
+"fpx": 133,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 295
+}
+},
+"Q26973027": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.208,
+"fpx": 103,
+"n": 5,
+"recheck": 0.888,
+"haar_check": false,
+"side": 229
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.912,
+"fw": 0.204,
+"fpx": 195,
+"n": 6,
+"recheck": 0.895,
+"haar_check": false,
+"side": 431
+}
+},
+"Q15222370": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "too-small",
+"info500": {
+"score": 0.906,
+"fw": 0.165,
+"fpx": 26,
+"n": 1
+}
+},
+"Q2083351": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.919,
+"fw": 0.112,
+"fpx": 56,
+"n": 1,
+"recheck": 0.903,
+"haar_check": false,
+"side": 123
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.915,
+"fw": 0.115,
+"fpx": 110,
+"n": 1,
+"recheck": 0.915,
+"haar_check": true,
+"side": 242
+}
+},
+"Q20949568": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.661,
+"fw": 0.017,
+"fpx": 8,
+"n": 11
+}
+},
+"Q6372095": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.878,
+"fw": 0.066,
+"fpx": 32,
+"n": 1,
+"recheck": 0.88,
+"haar_check": false,
+"side": 73
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.882,
+"fw": 0.062,
+"fpx": 59,
+"n": 1,
+"recheck": 0.877,
+"haar_check": false,
+"side": 132
+}
+},
+"Q59180372": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.943,
+"fw": 0.357,
+"fpx": 178,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 392
+},
+"crop": 500
+},
+"Q54060": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.243,
+"fpx": 121,
+"n": 1,
+"recheck": 0.912,
+"haar_check": false,
+"side": 266
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.935,
+"fw": 0.25,
+"fpx": 239,
+"n": 2,
+"recheck": 0.918,
+"haar_check": false,
+"side": 528
+}
+},
+"Q19709176": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.182,
+"fpx": 90,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 200
+},
+"crop": 500
+},
+"Q17037449": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.113,
+"fpx": 56,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 123
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.573,
+"fw": 0.424,
+"fpx": 407,
+"n": 3,
+"recheck": 0,
+"haar_check": false,
+"side": 898
+}
+},
+"Q2626107": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.912,
+"fw": 0.209,
+"fpx": 41,
+"n": 1,
+"recheck": 0.913,
+"haar_check": true,
+"side": 92
+},
+"crop": 500
+},
+"Q210755": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.908,
+"fw": 0.081,
+"fpx": 40,
+"n": 24
+}
+},
+"Q5806534": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.89,
+"fw": 0.105,
+"fpx": 52,
+"n": 1,
+"recheck": 0.858,
+"haar_check": false,
+"side": 117
+},
+"crop": 500
+},
+"Q58323200": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.934,
+"fw": 0.171,
+"fpx": 85,
+"n": 2,
+"recheck": 0.899,
+"haar_check": false,
+"side": 187
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.637,
+"fw": 0.211,
+"fpx": 202,
+"n": 2
+}
+},
+"Q7408350": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.897,
+"fw": 0.138,
+"fpx": 68,
+"n": 1,
+"recheck": 0.903,
+"haar_check": false,
+"side": 152
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.846,
+"fw": 0.153,
+"fpx": 147,
+"n": 1,
+"recheck": 0.902,
+"haar_check": false,
+"side": 323
+}
+},
+"Q35554570": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.919,
+"fw": 0.191,
+"fpx": 95,
+"n": 1,
+"recheck": 0.912,
+"haar_check": true,
+"side": 211
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.924,
+"fw": 0.184,
+"fpx": 176,
+"n": 1,
+"recheck": 0.913,
+"haar_check": true,
+"side": 387
+}
+},
+"Q75291581": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.92,
+"fw": 0.091,
+"fpx": 45,
+"n": 1,
+"recheck": 0.906,
+"haar_check": true,
+"side": 99
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.944,
+"fw": 0.089,
+"fpx": 85,
+"n": 1,
+"recheck": 0.911,
+"haar_check": true,
+"side": 189
+}
+},
+"Q20492615": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.08,
+"fpx": 39,
+"n": 1,
+"recheck": 0.929,
+"haar_check": true,
+"side": 88
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.919,
+"fw": 0.081,
+"fpx": 78,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 172
+}
+},
+"Q78218410": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.4,
+"fpx": 199,
+"n": 1,
+"recheck": 0.903,
+"haar_check": true,
+"side": 440
+},
+"crop": 500
+},
+"Q18122940": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.078,
+"fpx": 39,
+"n": 2,
+"recheck": 0.922,
+"haar_check": true,
+"side": 86
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.917,
+"fw": 0.076,
+"fpx": 73,
+"n": 2,
+"recheck": 0.901,
+"haar_check": true,
+"side": 161
+}
+},
+"Q123789134": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.905,
+"fw": 0.159,
+"fpx": 79,
+"n": 1,
+"recheck": 0.9,
+"haar_check": false,
+"side": 176
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.913,
+"fw": 0.157,
+"fpx": 150,
+"n": 1,
+"recheck": 0.894,
+"haar_check": false,
+"side": 332
+}
+},
+"Q16519021": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.116,
+"fpx": 58,
+"n": 7,
+"recheck": 0.923,
+"haar_check": true,
+"side": 128
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.938,
+"fw": 0.113,
+"fpx": 108,
+"n": 7,
+"recheck": 0.922,
+"haar_check": true,
+"side": 240
+}
+},
+"Q114221151": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.827,
+"fw": 0.099,
+"fpx": 49,
+"n": 1,
+"recheck": 0.745,
+"haar_check": false,
+"side": 108
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.795,
+"fw": 0.089,
+"fpx": 85,
+"n": 1,
+"recheck": 0.764,
+"haar_check": false,
+"side": 189
+}
+},
+"Q96182871": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.923,
+"fw": 0.257,
+"fpx": 128,
+"n": 1,
+"recheck": 0.929,
+"haar_check": true,
+"side": 284
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.909,
+"fw": 0.265,
+"fpx": 254,
+"n": 1,
+"recheck": 0.925,
+"haar_check": false,
+"side": 559
+}
+},
+"Q121829403": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.943,
+"fw": 0.295,
+"fpx": 147,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 323
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.927,
+"fw": 0.299,
+"fpx": 287,
+"n": 1,
+"recheck": 0.921,
+"haar_check": true,
+"side": 634
+}
+},
+"Q107035595": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.858,
+"fw": 0.041,
+"fpx": 20,
+"n": 12
+},
+"new960": "two-faces",
+"info960": {
+"score": 0.921,
+"fw": 0.047,
+"fpx": 45,
+"n": 11
+}
+},
+"Q933284": {
+"kind": "ok",
+"lic": "Public domain",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.918,
+"fw": 0.242,
+"fpx": 36,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 79
+},
+"crop": 500
+},
+"Q2697057": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.932,
+"fw": 0.132,
+"fpx": 42,
+"n": 1,
+"recheck": 0.917,
+"haar_check": true,
+"side": 95
+},
+"crop": 500
+},
+"Q314734": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.916,
+"fw": 0.555,
+"fpx": 277,
+"n": 1,
+"recheck": 0.915,
+"haar_check": true,
+"side": 500
+},
+"crop": 500
+},
+"Q1921253": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.888,
+"fw": 0.099,
+"fpx": 49,
+"n": 2,
+"recheck": 0.908,
+"haar_check": false,
+"side": 108
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.925,
+"fw": 0.096,
+"fpx": 92,
+"n": 1,
+"recheck": 0.898,
+"haar_check": false,
+"side": 205
+}
+},
+"Q311043": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.921,
+"fw": 0.177,
+"fpx": 88,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 196
+},
+"crop": 500
+},
+"Q969299": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.949,
+"fw": 0.235,
+"fpx": 104,
+"n": 1,
+"recheck": 0.941,
+"haar_check": true,
+"side": 231
+},
+"crop": 500
+},
+"Q3082783": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.571,
+"fpx": 285,
+"n": 1,
+"recheck": 0.914,
+"haar_check": true,
+"side": 500
+},
+"crop": 500
+},
+"Q2310422": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.911,
+"fw": 0.114,
+"fpx": 56,
+"n": 1,
+"recheck": 0.88,
+"haar_check": true,
+"side": 125
+},
+"crop": 500
+},
+"Q165679": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "too-small",
+"info500": {
+"score": 0.855,
+"fw": 0.096,
+"fpx": 21,
+"n": 1
+}
+},
+"Q5528264": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.902,
+"fw": 0.209,
+"fpx": 39,
+"n": 1,
+"recheck": 0.895,
+"haar_check": true,
+"side": 88
+},
+"crop": 500
+},
+"Q10557783": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.894,
+"fw": 0.179,
+"fpx": 89,
+"n": 3,
+"recheck": 0.888,
+"haar_check": false,
+"side": 196
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.839,
+"fw": 0.232,
+"fpx": 222,
+"n": 2,
+"recheck": 0.907,
+"haar_check": false,
+"side": 488
+}
+},
+"Q6270265": {
+"kind": "failed",
+"lic": "CC BY-SA 3.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.903,
+"fw": 0.233,
+"fpx": 116,
+"n": 2
+}
+},
+"Q5216591": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.856,
+"fw": 0.148,
+"fpx": 73,
+"n": 1,
+"recheck": 0.834,
+"haar_check": false,
+"side": 163
+},
+"crop": 500
+},
+"Q667348": {
+"kind": "failed",
+"lic": "CC BY 2.0",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.936,
+"fw": 0.239,
+"fpx": 119,
+"n": 5
+}
+},
+"Q2637126": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.906,
+"fw": 0.114,
+"fpx": 56,
+"n": 1,
+"recheck": 0.897,
+"haar_check": true,
+"side": 125
+},
+"crop": 500
+},
+"Q1378371": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.939,
+"fw": 0.461,
+"fpx": 230,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 500
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.845,
+"fw": 0.398,
+"fpx": 381,
+"n": 2,
+"recheck": 0.924,
+"haar_check": true,
+"side": 840
+}
+},
+"Q22166507": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.937,
+"fw": 0.119,
+"fpx": 59,
+"n": 2,
+"recheck": 0.938,
+"haar_check": true,
+"side": 130
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.941,
+"fw": 0.122,
+"fpx": 117,
+"n": 2,
+"recheck": 0.935,
+"haar_check": true,
+"side": 257
+}
+},
+"Q430802": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "no-face",
+"new500": "two-faces",
+"info500": {
+"score": 0.905,
+"fw": 0.05,
+"fpx": 24,
+"n": 11
+}
+},
+"Q22916625": {
+"kind": "failed",
+"lic": "CC BY-SA 2.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.923,
+"fw": 0.1,
+"fpx": 49,
+"n": 1,
+"recheck": 0.924,
+"haar_check": false,
+"side": 110
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.932,
+"fw": 0.095,
+"fpx": 91,
+"n": 1,
+"recheck": 0.916,
+"haar_check": false,
+"side": 200
+}
+},
+"Q17593975": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "too-small",
+"info500": {
+"score": 0.887,
+"fw": 0.237,
+"fpx": 25,
+"n": 3
+}
+},
+"Q3272805": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.128,
+"fpx": 63,
+"n": 1,
+"recheck": 0.94,
+"haar_check": true,
+"side": 141
+},
+"crop": 500
+},
+"Q213095": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.34,
+"fpx": 169,
+"n": 2,
+"recheck": 0.924,
+"haar_check": false,
+"side": 374
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.926,
+"fw": 0.341,
+"fpx": 327,
+"n": 2,
+"recheck": 0.919,
+"haar_check": false,
+"side": 719
+}
+},
+"Q1058697": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.948,
+"fw": 0.497,
+"fpx": 248,
+"n": 1,
+"recheck": 0.942,
+"haar_check": true,
+"side": 500
+},
+"crop": 500
+},
+"Q5941983": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.95,
+"fw": 0.36,
+"fpx": 180,
+"n": 1,
+"recheck": 0.937,
+"haar_check": true,
+"side": 396
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.918,
+"fw": 0.358,
+"fpx": 343,
+"n": 1,
+"recheck": 0.936,
+"haar_check": true,
+"side": 755
+}
+},
+"Q390793": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.945,
+"fw": 0.705,
+"fpx": 195,
+"n": 1,
+"recheck": 0.953,
+"haar_check": false,
+"side": 277
+},
+"crop": 500
+},
+"Q5201080": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.162,
+"fpx": 81,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 178
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.947,
+"fw": 0.158,
+"fpx": 152,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 334
+}
+},
+"Q125460": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.942,
+"fw": 0.489,
+"fpx": 244,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 500
+},
+"crop": 500
+},
+"Q1825157": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.382,
+"fpx": 190,
+"n": 2,
+"recheck": 0.918,
+"haar_check": true,
+"side": 420
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.878,
+"fw": 0.411,
+"fpx": 394,
+"n": 2,
+"recheck": 0.921,
+"haar_check": true,
+"side": 867
+}
+},
+"Q3324787": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.378,
+"fpx": 105,
+"n": 1,
+"recheck": 0.927,
+"haar_check": true,
+"side": 231
+},
+"crop": 500
+},
+"Q56223703": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.881,
+"fw": 0.122,
+"fpx": 61,
+"n": 1,
+"recheck": 0.862,
+"haar_check": false,
+"side": 134
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.885,
+"fw": 0.123,
+"fpx": 118,
+"n": 1,
+"recheck": 0.869,
+"haar_check": false,
+"side": 260
+}
+},
+"Q20977919": {
+"kind": "failed",
+"lic": "CC BY 3.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.908,
+"fw": 0.089,
+"fpx": 44,
+"n": 10,
+"recheck": 0.904,
+"haar_check": false,
+"side": 97
+},
+"crop": 500
+},
+"Q21055388": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.955,
+"fw": 0.47,
+"fpx": 181,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 386
+},
+"crop": 500
+},
+"Q17496546": {
+"kind": "failed",
+"lic": "Public domain",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.907,
+"fw": 0.207,
+"fpx": 86,
+"n": 1,
+"recheck": 0.918,
+"haar_check": true,
+"side": 191
+},
+"crop": 500
+},
+"Q23771645": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.351,
+"fpx": 175,
+"n": 2,
+"recheck": 0.912,
+"haar_check": true,
+"side": 385
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.905,
+"fw": 0.339,
+"fpx": 325,
+"n": 2,
+"recheck": 0.908,
+"haar_check": true,
+"side": 717
+}
+},
+"Q20898221": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.944,
+"fw": 0.318,
+"fpx": 158,
+"n": 1,
+"recheck": 0.935,
+"haar_check": true,
+"side": 350
+},
+"crop": 500
+},
+"Q20492438": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.208,
+"fpx": 39,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 88
+},
+"crop": 500
+},
+"Q68603852": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.934,
+"fw": 0.194,
+"fpx": 96,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 213
+},
+"crop": 500
+},
+"Q19509544": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.948,
+"fw": 0.336,
+"fpx": 167,
+"n": 1,
+"recheck": 0.938,
+"haar_check": true,
+"side": 370
+},
+"crop": 500
+},
+"Q27825292": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.943,
+"fw": 0.459,
+"fpx": 229,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 500
+},
+"crop": 500
+},
+"Q19594182": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.938,
+"fw": 0.362,
+"fpx": 181,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 398
+},
+"crop": 500
+},
+"Q56582755": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.249,
+"fpx": 124,
+"n": 1,
+"recheck": 0.906,
+"haar_check": false,
+"side": 273
+},
+"crop": 500
+},
+"Q18387424": {
+"kind": "failed",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.864,
+"fw": 0.107,
+"fpx": 53,
+"n": 1,
+"recheck": 0.847,
+"haar_check": false,
+"side": 117
+},
+"crop": 500
+},
+"Q3754541": {
+"kind": "failed",
+"lic": "CC0",
+"old": "unverified",
+"new500": "ok",
+"info500": {
+"score": 0.635,
+"fw": 0.092,
+"fpx": 46,
+"n": 8,
+"recheck": 0,
+"haar_check": false,
+"side": 101
+},
+"crop": 500
+},
+"Q134729": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.278,
+"fpx": 139,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 306
+},
+"crop": 500
+},
+"Q7612264": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.28,
+"fpx": 140,
+"n": 3,
+"recheck": 0.927,
+"haar_check": true,
+"side": 308
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.933,
+"fw": 0.264,
+"fpx": 253,
+"n": 4,
+"recheck": 0.926,
+"haar_check": true,
+"side": 559
+}
+},
+"Q40617840": {
+"kind": "failed",
+"lic": "CC BY-SA 4.0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.915,
+"fw": 0.234,
+"fpx": 116,
+"n": 1,
+"recheck": 0.902,
+"haar_check": false,
+"side": 257
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.92,
+"fw": 0.219,
+"fpx": 210,
+"n": 1,
+"recheck": 0.899,
+"haar_check": false,
+"side": 464
+}
+},
+"Q116464263": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.462,
+"fpx": 231,
+"n": 2,
+"recheck": 0.917,
+"haar_check": true,
+"side": 500
+},
+"crop": 500
+},
+"Q131466230": {
+"kind": "ok",
+"lic": "CC0",
+"old": "no-face",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.093,
+"fpx": 46,
+"n": 1,
+"recheck": 0.912,
+"haar_check": true,
+"side": 103
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.926,
+"fw": 0.096,
+"fpx": 91,
+"n": 1,
+"recheck": 0.907,
+"haar_check": false,
+"side": 202
+}
+},
+"Q99485542": {
+"kind": "ok",
+"lic": "CC BY 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.293,
+"fpx": 72,
+"n": 3,
+"recheck": 0.932,
+"haar_check": true,
+"side": 161
+},
+"crop": 500
+},
+"Q5041170": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.337,
+"fpx": 168,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 372
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.923,
+"fw": 0.313,
+"fpx": 300,
+"n": 1,
+"recheck": 0.917,
+"haar_check": true,
+"side": 662
+}
+},
+"Q314779": {
+"kind": "ok",
+"lic": "Public domain",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.173,
+"fpx": 59,
+"n": 1,
+"recheck": 0.93,
+"haar_check": true,
+"side": 132
+},
+"crop": 500
+},
+"Q151034": {
+"kind": "ok",
+"lic": "Public domain",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.943,
+"fw": 0.521,
+"fpx": 169,
+"n": 1,
+"recheck": 0.936,
+"haar_check": true,
+"side": 326
+},
+"crop": 500
+},
+"Q194107": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.945,
+"fw": 0.236,
+"fpx": 91,
+"n": 1,
+"recheck": 0.923,
+"haar_check": true,
+"side": 200
+},
+"crop": 500
+},
+"Q1920": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.951,
+"fw": 0.316,
+"fpx": 149,
+"n": 1,
+"recheck": 0.939,
+"haar_check": true,
+"side": 328
+},
+"crop": 500
+},
+"Q195682": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.188,
+"fpx": 94,
+"n": 2,
+"recheck": 0.903,
+"haar_check": true,
+"side": 207
+},
+"crop": 500
+},
+"Q310404": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.915,
+"fw": 0.196,
+"fpx": 78,
+"n": 1,
+"recheck": 0.92,
+"haar_check": true,
+"side": 172
+},
+"crop": 500
+},
+"Q817774": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.113,
+"fpx": 56,
+"n": 1,
+"recheck": 0.938,
+"haar_check": true,
+"side": 123
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.945,
+"fw": 0.112,
+"fpx": 107,
+"n": 1,
+"recheck": 0.937,
+"haar_check": true,
+"side": 238
+}
+},
+"Q1193223": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.427,
+"fpx": 213,
+"n": 1,
+"recheck": 0.929,
+"haar_check": true,
+"side": 469
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.839,
+"fw": 0.432,
+"fpx": 414,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 913
+}
+},
+"Q616009": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.92,
+"fw": 0.199,
+"fpx": 39,
+"n": 4,
+"recheck": 0.923,
+"haar_check": true,
+"side": 86
+},
+"crop": 500
+},
+"Q247469": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.181,
+"fpx": 82,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 183
+},
+"crop": 500
+},
+"Q1670298": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.941,
+"fw": 0.198,
+"fpx": 99,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 218
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.94,
+"fw": 0.213,
+"fpx": 204,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 451
+}
+},
+"Q5592700": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.344,
+"fpx": 103,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 200
+},
+"crop": 500
+},
+"Q15980269": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.953,
+"fw": 0.231,
+"fpx": 115,
+"n": 1,
+"recheck": 0.937,
+"haar_check": true,
+"side": 255
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.951,
+"fw": 0.236,
+"fpx": 226,
+"n": 1,
+"recheck": 0.94,
+"haar_check": true,
+"side": 497
+}
+},
+"Q7407943": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.141,
+"fpx": 70,
+"n": 1,
+"recheck": 0.939,
+"haar_check": true,
+"side": 154
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.941,
+"fw": 0.141,
+"fpx": 135,
+"n": 1,
+"recheck": 0.941,
+"haar_check": true,
+"side": 297
+}
+},
+"Q14639070": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.204,
+"fpx": 86,
+"n": 1,
+"recheck": 0.937,
+"haar_check": true,
+"side": 189
+},
+"crop": 500
+},
+"Q18125392": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.941,
+"fw": 0.226,
+"fpx": 112,
+"n": 1,
+"recheck": 0.93,
+"haar_check": true,
+"side": 249
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.942,
+"fw": 0.228,
+"fpx": 218,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 482
+}
+},
+"Q7626534": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "two-faces",
+"info500": {
+"score": 0.904,
+"fw": 0.122,
+"fpx": 52,
+"n": 3
+}
+},
+"Q10514868": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.218,
+"fpx": 108,
+"n": 1,
+"recheck": 0.924,
+"haar_check": true,
+"side": 240
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.906,
+"fw": 0.22,
+"fpx": 211,
+"n": 1,
+"recheck": 0.925,
+"haar_check": true,
+"side": 466
+}
+},
+"Q16632974": {
+"kind": "ok",
+"lic": "CC BY 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.233,
+"fpx": 75,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 167
+},
+"crop": 500
+},
+"Q483846": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.926,
+"fw": 0.302,
+"fpx": 150,
+"n": 1,
+"recheck": 0.92,
+"haar_check": true,
+"side": 332
+},
+"crop": 500
+},
+"Q862539": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0 at",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.299,
+"fpx": 123,
+"n": 10,
+"recheck": 0.918,
+"haar_check": true,
+"side": 273
+},
+"crop": 500
+},
+"Q2627900": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.93,
+"fw": 0.204,
+"fpx": 102,
+"n": 16,
+"recheck": 0.932,
+"haar_check": true,
+"side": 224
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.937,
+"fw": 0.194,
+"fpx": 186,
+"n": 14,
+"recheck": 0.922,
+"haar_check": true,
+"side": 409
+}
+},
+"Q65447281": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.942,
+"fw": 0.275,
+"fpx": 102,
+"n": 1,
+"recheck": 0.927,
+"haar_check": true,
+"side": 227
+},
+"crop": 500
+},
+"Q27572": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.431,
+"fpx": 215,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 475
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.829,
+"fw": 0.428,
+"fpx": 411,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 904
+}
+},
+"Q58174944": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "two-faces",
+"info500": {
+"score": 0.91,
+"fw": 0.211,
+"fpx": 55,
+"n": 2
+}
+},
+"Q128840": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.31,
+"fpx": 155,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 341
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.924,
+"fw": 0.309,
+"fpx": 297,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 653
+}
+},
+"Q7351925": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.929,
+"fw": 0.291,
+"fpx": 145,
+"n": 1,
+"recheck": 0.903,
+"haar_check": true,
+"side": 321
+},
+"crop": 500
+},
+"Q192923": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.945,
+"fw": 0.2,
+"fpx": 99,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 220
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.939,
+"fw": 0.201,
+"fpx": 193,
+"n": 1,
+"recheck": 0.935,
+"haar_check": true,
+"side": 425
+}
+},
+"Q10552615": {
+"kind": "ok",
+"lic": "CC BY 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.843,
+"fw": 0.245,
+"fpx": 108,
+"n": 1,
+"recheck": 0.841,
+"haar_check": false,
+"side": 240
+},
+"crop": 500
+},
+"Q3425732": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.942,
+"fw": 0.264,
+"fpx": 132,
+"n": 1,
+"recheck": 0.94,
+"haar_check": true,
+"side": 290
+},
+"crop": 500
+},
+"Q60458265": {
+"kind": "ok",
+"lic": "CC BY 4.0",
+"old": "ok",
+"new500": "two-faces",
+"info500": {
+"score": 0.782,
+"fw": 0.215,
+"fpx": 54,
+"n": 2
+}
+},
+"Q60218139": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.908,
+"fw": 0.195,
+"fpx": 97,
+"n": 3,
+"recheck": 0.921,
+"haar_check": true,
+"side": 216
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.92,
+"fw": 0.194,
+"fpx": 186,
+"n": 4,
+"recheck": 0.923,
+"haar_check": true,
+"side": 411
+}
+},
+"Q19577858": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.945,
+"fw": 0.221,
+"fpx": 110,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 244
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.936,
+"fw": 0.218,
+"fpx": 209,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 460
+}
+},
+"Q3761173": {
+"kind": "ok",
+"lic": "CC BY 2.5",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.927,
+"fw": 0.287,
+"fpx": 87,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 191
+},
+"crop": 500
+},
+"Q5022998": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.911,
+"fw": 0.344,
+"fpx": 171,
+"n": 1,
+"recheck": 0.905,
+"haar_check": true,
+"side": 378
+},
+"crop": 500
+},
+"Q722348": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.948,
+"fw": 0.216,
+"fpx": 108,
+"n": 1,
+"recheck": 0.915,
+"haar_check": true,
+"side": 238
+},
+"crop": 500
+},
+"Q26251606": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.922,
+"fw": 0.156,
+"fpx": 78,
+"n": 9,
+"recheck": 0.929,
+"haar_check": true,
+"side": 172
+},
+"crop": 500
+},
+"Q124659098": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.793,
+"fw": 0.131,
+"fpx": 65,
+"n": 1,
+"recheck": 0.625,
+"haar_check": false,
+"side": 143
+},
+"crop": 500,
+"new960": "no-face",
+"info960": {}
+},
+"Q129597011": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "too-small",
+"info500": {
+"score": 0.643,
+"fw": 0.035,
+"fpx": 17,
+"n": 1
+},
+"new960": "too-small",
+"info960": {
+"score": 0.615,
+"fw": 0.028,
+"fpx": 26,
+"n": 1
+}
+},
+"Q296979": {
+"kind": "ok",
+"lic": "CC BY 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.944,
+"fw": 0.291,
+"fpx": 145,
+"n": 1,
+"recheck": 0.937,
+"haar_check": true,
+"side": 319
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.932,
+"fw": 0.272,
+"fpx": 260,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 574
+}
+},
+"Q67243168": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.948,
+"fw": 0.316,
+"fpx": 157,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 348
+},
+"crop": 500
+},
+"Q47088780": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.938,
+"fw": 0.554,
+"fpx": 272,
+"n": 1,
+"recheck": 0.918,
+"haar_check": true,
+"side": 492
+},
+"crop": 500
+},
+"Q114870703": {
+"kind": "ok",
+"lic": "CC BY 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.944,
+"fw": 0.447,
+"fpx": 223,
+"n": 1,
+"recheck": 0.938,
+"haar_check": true,
+"side": 491
+},
+"crop": 500
+},
+"Q19888012": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.94,
+"fw": 0.386,
+"fpx": 193,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 425
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.91,
+"fw": 0.373,
+"fpx": 358,
+"n": 1,
+"recheck": 0.93,
+"haar_check": true,
+"side": 788
+}
+},
+"Q61598452": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.946,
+"fw": 0.287,
+"fpx": 143,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 317
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.933,
+"fw": 0.296,
+"fpx": 284,
+"n": 1,
+"recheck": 0.927,
+"haar_check": true,
+"side": 625
+}
+},
+"Q66606355": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.939,
+"fw": 0.301,
+"fpx": 150,
+"n": 1,
+"recheck": 0.935,
+"haar_check": true,
+"side": 332
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.925,
+"fw": 0.302,
+"fpx": 289,
+"n": 2
+}
+},
+"Q20994118": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.94,
+"fw": 0.231,
+"fpx": 115,
+"n": 3,
+"recheck": 0.924,
+"haar_check": true,
+"side": 253
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.569,
+"fw": 0.462,
+"fpx": 443,
+"n": 2,
+"recheck": 0.913,
+"haar_check": true,
+"side": 960
+}
+},
+"Q40771": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.924,
+"fw": 0.309,
+"fpx": 154,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 339
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.91,
+"fw": 0.298,
+"fpx": 285,
+"n": 1,
+"recheck": 0.92,
+"haar_check": true,
+"side": 629
+}
+},
+"Q110160871": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.942,
+"fw": 0.29,
+"fpx": 145,
+"n": 1,
+"recheck": 0.936,
+"haar_check": true,
+"side": 319
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.936,
+"fw": 0.289,
+"fpx": 277,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 612
+}
+},
+"Q117277515": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.368,
+"fpx": 183,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 405
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.915,
+"fw": 0.359,
+"fpx": 344,
+"n": 1,
+"recheck": 0.912,
+"haar_check": true,
+"side": 759
+}
+},
+"Q3900861": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.922,
+"fw": 0.23,
+"fpx": 115,
+"n": 1,
+"recheck": 0.89,
+"haar_check": true,
+"side": 253
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.876,
+"fw": 0.231,
+"fpx": 221,
+"n": 1,
+"recheck": 0.889,
+"haar_check": false,
+"side": 486
+}
+},
+"Q1362594": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.109,
+"fpx": 45,
+"n": 1,
+"recheck": 0.936,
+"haar_check": true,
+"side": 99
+},
+"crop": 500
+},
+"Q7488162": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.937,
+"fw": 0.177,
+"fpx": 88,
+"n": 1,
+"recheck": 0.935,
+"haar_check": true,
+"side": 196
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.945,
+"fw": 0.185,
+"fpx": 177,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 392
+}
+},
+"Q16595441": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.953,
+"fw": 0.638,
+"fpx": 196,
+"n": 1,
+"recheck": 0.943,
+"haar_check": true,
+"side": 308
+},
+"crop": 500
+},
+"Q19364": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.947,
+"fw": 0.281,
+"fpx": 140,
+"n": 1,
+"recheck": 0.938,
+"haar_check": true,
+"side": 308
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.945,
+"fw": 0.279,
+"fpx": 267,
+"n": 2
+}
+},
+"Q510401": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.931,
+"fw": 0.152,
+"fpx": 66,
+"n": 1,
+"recheck": 0.922,
+"haar_check": true,
+"side": 147
+},
+"crop": 500
+},
+"Q16233165": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.924,
+"fw": 0.231,
+"fpx": 56,
+"n": 3,
+"recheck": 0.923,
+"haar_check": true,
+"side": 123
+},
+"crop": 500
+},
+"Q7925164": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.925,
+"fw": 0.296,
+"fpx": 44,
+"n": 1,
+"recheck": 0.936,
+"haar_check": true,
+"side": 99
+},
+"crop": 500
+},
+"Q213427": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.944,
+"fw": 0.4,
+"fpx": 199,
+"n": 1,
+"recheck": 0.936,
+"haar_check": true,
+"side": 440
+},
+"crop": 500
+},
+"Q313576": {
+"kind": "ok",
+"lic": "CC BY 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.94,
+"fw": 0.315,
+"fpx": 107,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 238
+},
+"crop": 500
+},
+"Q3267081": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.935,
+"fw": 0.367,
+"fpx": 183,
+"n": 1,
+"recheck": 0.941,
+"haar_check": true,
+"side": 403
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.883,
+"fw": 0.412,
+"fpx": 395,
+"n": 1,
+"recheck": 0.941,
+"haar_check": true,
+"side": 869
+}
+},
+"Q965846": {
+"kind": "ok",
+"lic": "CC BY-SA 3.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.928,
+"fw": 0.166,
+"fpx": 83,
+"n": 1,
+"recheck": 0.928,
+"haar_check": true,
+"side": 183
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.943,
+"fw": 0.174,
+"fpx": 166,
+"n": 2
+}
+},
+"Q26192": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.936,
+"fw": 0.197,
+"fpx": 98,
+"n": 1,
+"recheck": 0.931,
+"haar_check": true,
+"side": 218
+},
+"crop": 500,
+"new960": "two-faces",
+"info960": {
+"score": 0.937,
+"fw": 0.192,
+"fpx": 183,
+"n": 2
+}
+},
+"Q17499": {
+"kind": "ok",
+"lic": "CC BY 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.944,
+"fw": 0.443,
+"fpx": 221,
+"n": 1,
+"recheck": 0.938,
+"haar_check": true,
+"side": 488
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.899,
+"fw": 0.426,
+"fpx": 408,
+"n": 1,
+"recheck": 0.935,
+"haar_check": true,
+"side": 900
+}
+},
+"Q1862778": {
+"kind": "ok",
+"lic": "CC BY-SA 2.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.92,
+"fw": 0.202,
+"fpx": 101,
+"n": 1,
+"recheck": 0.898,
+"haar_check": true,
+"side": 222
+},
+"crop": 500
+},
+"Q15084554": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.915,
+"fw": 0.234,
+"fpx": 60,
+"n": 1,
+"recheck": 0.929,
+"haar_check": true,
+"side": 132
+},
+"crop": 500
+},
+"Q7819393": {
+"kind": "ok",
+"lic": "CC0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.94,
+"fw": 0.293,
+"fpx": 146,
+"n": 1,
+"recheck": 0.93,
+"haar_check": true,
+"side": 321
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.93,
+"fw": 0.299,
+"fpx": 286,
+"n": 1,
+"recheck": 0.93,
+"haar_check": true,
+"side": 631
+}
+},
+"Q19560313": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.933,
+"fw": 0.293,
+"fpx": 146,
+"n": 1,
+"recheck": 0.926,
+"haar_check": true,
+"side": 323
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.916,
+"fw": 0.294,
+"fpx": 281,
+"n": 1,
+"recheck": 0.924,
+"haar_check": true,
+"side": 620
+}
+},
+"Q113515002": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.944,
+"fw": 0.245,
+"fpx": 122,
+"n": 1,
+"recheck": 0.934,
+"haar_check": true,
+"side": 271
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.942,
+"fw": 0.248,
+"fpx": 238,
+"n": 1,
+"recheck": 0.933,
+"haar_check": true,
+"side": 524
+}
+},
+"Q11091593": {
+"kind": "ok",
+"lic": "CC BY-SA 4.0",
+"old": "ok",
+"new500": "ok",
+"info500": {
+"score": 0.941,
+"fw": 0.305,
+"fpx": 152,
+"n": 1,
+"recheck": 0.937,
+"haar_check": true,
+"side": 337
+},
+"crop": 500,
+"new960": "ok",
+"info960": {
+"score": 0.932,
+"fw": 0.318,
+"fpx": 305,
+"n": 1,
+"recheck": 0.932,
+"haar_check": true,
+"side": 673
+}
+}
+}

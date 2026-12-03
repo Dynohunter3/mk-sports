@@ -1,0 +1,11 @@
+failed 320
+  old: {'no-face': 243, 'unverified': 73, 'too-small': 1, 'ok': 3}
+  new500: {'ok': 274, 'too-small': 8, 'no-face': 2, 'two-faces': 36}
+  new960: {'ok': 130, 'two-faces': 16, 'no-face': 1}
+  any crop: 281
+ok 100
+  old: {'ok': 99, 'no-face': 1}
+  new500: {'ok': 96, 'two-faces': 3, 'too-small': 1}
+  new960: {'ok': 39, 'no-face': 1, 'too-small': 1, 'two-faces': 4}
+  any crop: 96
+sheets: 6
