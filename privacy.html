@@ -22,13 +22,14 @@
 <div class="wrap">
   <a href="./">← MK Sports</a>
   <h1>Privacy policy</h1>
-  <p class="small">Last updated 30 November 2026. Applies to the MK Sports apps for Android and iPhone and the MK Sports web app.</p>
+  <p class="small">Last updated 3 December 2026. Applies to the MK Sports apps for Android and iPhone and the MK Sports web app.</p>
 
   <h2>The short version</h2>
   <ul>
     <li>MK Sports has <b>no accounts, no ads and no tracking</b>.</li>
     <li>Everything you do in the app is <b>kept on your phone</b>: your picks, points, badges, name and avatar, favourite team and leagues.</li>
-    <li>We, the people who make MK Sports, <b>never receive your data</b>.</li>
+    <li>The one exception is <b>live leagues and server alerts</b>, which you can choose to turn on. They keep a little data on MK Sports' server (below), and you can delete it at any time.</li>
+    <li>Otherwise we, the people who make MK Sports, <b>never receive your data</b>.</li>
   </ul>
 
   <h2>What is stored, and where</h2>
@@ -57,8 +58,22 @@
   <h2>Private leagues</h2>
   <p>When you share a league link, the league's name and each member's name, avatar and points travel <b>inside the link itself</b>, and nothing is uploaded. Only people you send the link to can see it.</p>
 
+  <h2>Live leagues and server alerts (optional)</h2>
+  <p>Live leagues update tables without sharing links, and server alerts reach you even when the app is closed. Both are off until you turn them on, and the app asks first. They use MK Sports' server, run on <b>Supabase</b> (our database host, which processes the data for us). With them on, the server keeps:</p>
+  <ul>
+    <li>a <b>random ID</b> for your phone (no email, phone number or password);</li>
+    <li>your <b>score card</b>: the name and avatar you chose, your points, correct picks and streak;</li>
+    <li>the <b>live leagues</b> you're in (their codes and names);</li>
+    <li>the <b>matches you pick</b> in the next 8 days, with your pick, so the server can remind you and tell you the result; with match alerts on, also the matches you follow;</li>
+    <li>with alerts on, your phone's <b>push address</b> (from Google's Firebase on Android, or your browser's push service on iPhone and computers) and which alerts you chose;</li>
+    <li>a short <b>record of alerts sent</b>, so none is sent twice.</li>
+  </ul>
+  <p>Members of your live leagues see your name, avatar and points, as they would in a shared link. Nobody else can read them.</p>
+  <p>Old data is removed automatically: past matches after a day, the alert record after 30 days, and push addresses not used for 120 days. Everything else is kept until you delete it: <b>Settings › Live leagues &amp; server alerts › Delete my data from the server</b> removes all of it (your leagues stay on your phone as link leagues), and so does <b>Settings › Privacy › Delete my data</b>. Leaving a live league removes you from it.</p>
+  <p>To send alerts, the server passes the alert's text to Google's Firebase Cloud Messaging (Android) or to your browser's push service (Apple, Google or Mozilla), which deliver it to your phone. Full-time scores come from football-data.org; the server asks it for match results only, never anything about you.</p>
+
   <h2>Notifications</h2>
-  <p>Match alerts and reminders are created on your phone. No push service and no server is involved, and you can turn them off in Settings.</p>
+  <p>Match alerts and reminders are created on your phone, and you can turn them off in Settings. If you turn on server alerts (above), those come through a push service instead.</p>
 
   <h2>Problem reports and updates</h2>
   <p>If live data arrives in a form the app doesn't recognise, the app offers a <b>Report it</b> button. It opens an email that you can read before you send it. The email contains only the app version, your phone type (Android, iPhone or web) and which data check failed. Nothing is sent unless you send it.</p>
