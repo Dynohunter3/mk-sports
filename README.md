@@ -515,23 +515,24 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
 - Only CC0, public domain, CC BY and CC BY-SA photos are used.
 
 **Coverage (measured 4 Dec 2026):**
-- **Scope:** the current squads of 14 leagues, 8,597 players, matched the way the phone matches them. Both columns use the same squads, saved on 3 Dec, so only the photos differ.
+- **Scope:** the current squads of 14 leagues, 8,597 players, matched the way the phone matches them. Both columns use the same squads, saved on 3 Dec, so only the photos differ. The 4 Dec column includes the name-matching fix below.
 
 | Squad players with a Wikimedia photo | 3 Dec, before the detector change | 4 Dec, after it |
 |---|---|---|
 | Premier League | 45% | 62% |
-| LaLiga, Serie A, Bundesliga, Ligue 1 | 26%, 27%, 28%, 20% | 34%, 37%, 39%, 31% |
+| LaLiga, Serie A, Bundesliga, Ligue 1 | 26%, 27%, 28%, 20% | 34%, 37%, 39%, 32% |
 | Championship, Scottish Premiership | 22%, 13% | 38%, 19% |
 | Greece | 11% | 28% |
 | Other lower divisions (League One, League Two, 2. Bundesliga, Serie B, LaLiga 2, Ligue 2) | 5 to 12% | 11 to 24% |
-| **All 14 leagues** | **17% (1,474 players)** | **27% (2,349 players)** |
+| **All 14 leagues** | **17% (1,474 players)** | **27% (2,357 players)** |
 
 - **With ESPN's photos as well:** 28% of squad players have a photo of some kind. ESPN has one for 3%, mostly the same players. (The ESPN figure comes from the saved squads, so it is from 3 Dec.)
 - **Published:** 12,422 players, up from 7,406; the pipeline found 13,245 candidates. Players it couldn't make a photo for, by why their last photo was refused: a group photo 553, no face found 253, the face too small for a sharp crop 157, not freely licensed 118, the finished crop failed its check 76. 1 player is still to be tried.
-- **What's left:** 6,248 squad players have no Wikimedia photo.
+- **What's left:** 6,240 squad players have no Wikimedia photo.
   - 853 of them have no birth date in ESPN's squad data, so the phone can match them only by ESPN ID.
   - Most of the rest aren't in the photo index at all, and the pipeline has tried every candidate it found, so further gains depend on Wikidata and Wikimedia Commons (an entry for the player, and a freely licensed photo). Which of those is missing for each player wasn't measured.
-  - The phone's name matching misses a few: of 2,594 players who share a birth date with someone in the index, a check for a shared name word flagged 30, and about 25 of those look like the same person spelt differently (Bayındır and Bayindir, Mæhle and Maehle, Diop and Dioo). Spelling out letters like ø, æ, ð and ı would match 8 more players (2,357 instead of 2,349).
+  - **Name matching fix (4 Dec 2026):** letters that have no plain-letter form (ı, ø, æ, œ, ð, đ, þ, ł, ß, ħ) used to be dropped, so Bayındır never matched Bayindir. They are now spelt out (i, o, ae, oe, d, d, th, l, ss, h), on the phone and in the pipeline alike, which give the same result for all 18,791 names in the squads and the index. This matched 8 more squad players (2,349 to 2,357), each the right person, such as Altay Bayındır, Joakim Mæhle and Tom Krauß; no existing match in these squads changed. The web app has it now; Android gets it in the next release.
+  - Some players are still missed. Of the players who share a birth date with someone in the index, a check for a shared name word flags 23. Most look like the same person: spellings a letter or two apart (Diop and Dioo, Vásquez and Vázquez) and Spanish names with two surnames or a nickname (Dani Barcia and Daniel Barcia Rama). A few are different people. The matcher leaves these alone: accepting near spellings, or a surname that isn't the last word, risks giving a player someone else's photo, and it refuses such pairs on purpose (Keane Lewis-Potter and Luca Lewis).
 - **Correction:** the 64% figure for Premier League squads given here before could not be reproduced with this method.
 
 **How current they are (measured on all 12,422, 4 Dec 2026):**
@@ -738,9 +739,9 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the app and server counts on 4 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 136 tests
+cd mobile   && npm test && npx tsc --noEmit   # 137 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
-cd pipeline && python -m pytest -q            # 87 tests
+cd pipeline && python -m pytest -q            # 88 tests
 cd engine   && python -m pytest -q            # 37 tests
 cd backend  && python -m pytest -q            # 71 passed, 2 skipped (Redis tests skip without a local Redis)
 cd supabase && npm ci && npm test             # 19 tests: the alerts function (Web Push encryption, results matching, the job, test alerts)

@@ -27,11 +27,15 @@ export type Photo = { qid: string; uri: string; artist: string; licence: string;
 export type Who = { id?: string | null; name: string; dob?: string | null; team?: string | null; league?: string | null };
 
 // ------------------------------------------------------------------ names (mirror of pipeline/mkdata/photos.py)
+/** Letters Unicode doesn't split into a plain letter and an accent, spelled out (Bayındır as Bayindir, Mæhle as Maehle). */
+const SPELL_OUT: Record<string, string> = { ı: 'i', ø: 'o', æ: 'ae', œ: 'oe', ð: 'd', đ: 'd', þ: 'th', ł: 'l', ß: 'ss', ħ: 'h' };
+
 export function personTokens(s: string): string[] {
   return (s || '')
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+    .replace(/[ıøæœðđþłßħ]/g, (c) => SPELL_OUT[c])
+    .replace(/[\u0080-\uffff]/g, '') // accents and any other non-ASCII: dropped, as in Python
     .replace(/[^a-z]+/g, ' ')
     .split(' ')
     .filter(Boolean);

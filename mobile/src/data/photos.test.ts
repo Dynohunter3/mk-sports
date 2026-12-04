@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 
 import { clearMemoryCache, setFetch } from './http';
-import { findPhoto, personSim, PHOTO_BASE, pickPlayer, resetPhotos, type PhotoRow } from './photos';
+import { findPhoto, personSim, personTokens, PHOTO_BASE, pickPlayer, resetPhotos, type PhotoRow } from './photos';
 
 // same cases as pipeline/tests/test_photos.py, so both sides match names the same way
 test('person names: the surname must agree for a partial match', () => {
@@ -14,6 +14,17 @@ test('person names: the surname must agree for a partial match', () => {
   assert.equal(personSim('Keane Lewis-Potter', 'Luca Lewis'), 0);
   const s = personSim('Bruno Miguel Borges Fernandes', 'Bruno Fernandes');
   assert.ok(s >= 0.5 && s <= 1);
+});
+
+test('person names: letters without an accent form are spelled out', () => {
+  assert.equal(personSim('Altay Bayındır', 'Altay Bayindir'), 1);
+  assert.equal(personSim('Joakim Mæhle', 'Joakim Maehle'), 1);
+  assert.equal(personSim('Andri Guðjohnsen', 'Andri Gudjohnsen'), 1);
+  assert.equal(personSim('Filip Jørgensen', 'Filip Jörgensen'), 1);
+  assert.equal(personSim('Łukasz Fabiański', 'Lukasz Fabianski'), 1);
+  assert.equal(personSim('Pascal Groß', 'Pascal Gross'), 1);
+  assert.deepEqual(personTokens('Jørgen Strand Larsen'), ['jorgen', 'strand', 'larsen']);
+  assert.deepEqual(personTokens('Сергей Иванов'), []); // other scripts are dropped, as in Python
 });
 
 const row = (q: string, name: string, espn = '', ver = 'v1'): PhotoRow => [q, name, espn, ver, 'Jane Photo', 'CC BY-SA 4.0', 2025];

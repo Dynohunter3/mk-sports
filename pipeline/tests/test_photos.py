@@ -19,6 +19,17 @@ def test_person_sim_needs_the_surname_for_a_partial_match():
     assert 0.5 <= photos.person_sim("Bruno Miguel Borges Fernandes", "Bruno Fernandes") <= 1.0
 
 
+def test_person_sim_spells_out_letters_without_an_accent_form():
+    assert photos.person_sim("Altay Bayındır", "Altay Bayindir") == 1.0
+    assert photos.person_sim("Joakim Mæhle", "Joakim Maehle") == 1.0
+    assert photos.person_sim("Andri Guðjohnsen", "Andri Gudjohnsen") == 1.0
+    assert photos.person_sim("Filip Jørgensen", "Filip Jörgensen") == 1.0
+    assert photos.person_sim("Łukasz Fabiański", "Lukasz Fabianski") == 1.0
+    assert photos.person_sim("Pascal Groß", "Pascal Gross") == 1.0
+    assert photos.person_tokens("Jørgen Strand Larsen") == ["jorgen", "strand", "larsen"]
+    assert photos.person_tokens("Сергей Иванов") == []  # other scripts are dropped, as before
+
+
 def test_pick_player_refuses_ties_and_weak_matches():
     c = [("Q1", "Gabriel Jesus"), ("Q2", "Gabriel Martinelli"), ("Q3", "Gabriel Magalhães")]
     assert photos.pick_player("Gabriel Martinelli", c) == "Q2"

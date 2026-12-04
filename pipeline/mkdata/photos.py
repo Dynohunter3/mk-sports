@@ -107,8 +107,15 @@ class RateLimited(Exception):
 
 
 # ---------------------------------------------------------------- names (mirrored in mobile/src/data/photos.ts)
+# Letters that Unicode doesn't split into a plain letter and an accent, spelled out the way English sources write
+# them (Bayındır as Bayindir, Mæhle as Maehle, Guðjohnsen as Gudjohnsen, Łukasz as Lukasz). Without this they were
+# dropped, and the two spellings of a name never matched.
+SPELL_OUT = str.maketrans({"ı": "i", "ø": "o", "æ": "ae", "œ": "oe", "ð": "d", "đ": "d", "þ": "th", "ł": "l",
+                           "ß": "ss", "ħ": "h"})
+
+
 def person_tokens(s: str) -> list[str]:
-    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    s = unicodedata.normalize("NFKD", s or "").lower().translate(SPELL_OUT).encode("ascii", "ignore").decode()
     return [w for w in re.sub(r"[^a-z]+", " ", s).split() if w]
 
 
