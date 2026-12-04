@@ -91,3 +91,14 @@ Settings › **Live leagues & server alerts**:
 - **Not confirmed yet:**
   - the real alerts (overtakes, Monday awards, Friday nudges, kick-off and full-time alerts) in use;
   - how late football-data.org's free scores are.
+
+## 2.9.1 (4 Dec 2026)
+
+- **Player photos:** names with letters that have no plain-letter form (ı, ø, æ, œ, ð, đ, þ, ł, ß, ħ) are now
+  spelt out before matching, so Bayındır matches Bayindir and Mæhle matches Maehle. Before, those letters were
+  dropped and the two spellings never matched. Measured on the squads of 14 leagues (8,597 players): 8 more players
+  match (2,349 to 2,357), each the right person; no existing match changed. The pipeline's copy of the matcher
+  changed the same way, and both give the same result for all 18,791 names in the squads and the photo index.
+- **Checks:** 137 app tests and 88 pipeline tests (new: the same name cases on both sides); type check passes; lint
+  0 errors.
+- The iPhone web app got this fix straight away; Android gets it with 2.9.1.

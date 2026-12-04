@@ -18,7 +18,7 @@ Every competition appears in its own colours and every team with its real crest.
 | | |
 |---|---|
 | **Download page** | https://dynohunter3.github.io/mk-sports/ |
-| **Current version** | 2.9.0 (Android 7.0 or newer; iPhone web app at dynohunter3.github.io/mk-sports/app) |
+| **Current version** | 2.9.1 (Android 7.0 or newer; iPhone web app at dynohunter3.github.io/mk-sports/app) |
 | **Player photo credits** | https://dynohunter3.github.io/mk-sports/photo-credits.html |
 | **Privacy policy** | https://dynohunter3.github.io/mk-sports/privacy.html |
 | **Contact** | [Mksportz26@gmail.com](mailto:Mksportz26@gmail.com) · call +260 97 322 0276 · WhatsApp +260 76 050 8803 |
@@ -531,7 +531,7 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
 - **What's left:** 6,240 squad players have no Wikimedia photo.
   - 853 of them have no birth date in ESPN's squad data, so the phone can match them only by ESPN ID.
   - Most of the rest aren't in the photo index at all, and the pipeline has tried every candidate it found, so further gains depend on Wikidata and Wikimedia Commons (an entry for the player, and a freely licensed photo). Which of those is missing for each player wasn't measured.
-  - **Name matching fix (4 Dec 2026):** letters that have no plain-letter form (ı, ø, æ, œ, ð, đ, þ, ł, ß, ħ) used to be dropped, so Bayındır never matched Bayindir. They are now spelt out (i, o, ae, oe, d, d, th, l, ss, h), on the phone and in the pipeline alike, which give the same result for all 18,791 names in the squads and the index. This matched 8 more squad players (2,349 to 2,357), each the right person, such as Altay Bayındır, Joakim Mæhle and Tom Krauß; no existing match in these squads changed. The web app has it now; Android gets it in the next release.
+  - **Name matching fix (4 Dec 2026):** letters that have no plain-letter form (ı, ø, æ, œ, ð, đ, þ, ł, ß, ħ) used to be dropped, so Bayındır never matched Bayindir. They are now spelt out (i, o, ae, oe, d, d, th, l, ss, h), on the phone and in the pipeline alike, which give the same result for all 18,791 names in the squads and the index. This matched 8 more squad players (2,349 to 2,357), each the right person, such as Altay Bayındır, Joakim Mæhle and Tom Krauß; no existing match in these squads changed. The web app has it now, and Android from 2.9.1.
   - Some players are still missed. Of the players who share a birth date with someone in the index, a check for a shared name word flags 23. Most look like the same person: spellings a letter or two apart (Diop and Dioo, Vásquez and Vázquez) and Spanish names with two surnames or a nickname (Dani Barcia and Daniel Barcia Rama). A few are different people. The matcher leaves these alone: accepting near spellings, or a surname that isn't the last word, risks giving a player someone else's photo, and it refuses such pairs on purpose (Keane Lewis-Potter and Luca Lewis).
 - **Correction:** the 64% figure for Premier League squads given here before could not be reproduced with this method.
 
@@ -786,6 +786,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.0.0 "Matchday" | 24 Nov 2026 | New design; Quick Picks; you vs the AI; levels, badges, celebrations; My game |
 | 2.1.0 | 24–25 Nov 2026 | Private leagues; profiles with avatars; reliable alerts (exact alarms, live tracking); line-ups on a full pitch; goals outlook; player photos from Wikimedia Commons; pulsing favourite-team row; Contact us; download page; fixes (match score cut-off, finished matches failing to open) |
 | 2.2.0 | 25 Nov 2026 | Live win probability; player xG; search; My team home-screen widget; back up and restore, and Android Auto Backup that actually includes the data; weekly banker and season archive; league share reminder; contrast-aware text and TalkBack in Quick Picks; RPS, calibration and the live record band on the accuracy page; nine more leagues on the published model |
+| 2.9.1 | 4 Dec 2026 | Player photos: names with letters such as ı, ø, æ, ð, ł or ß now match their photos (8 more players in the 14 leagues measured) |
 | 2.9.0 | 4 Dec 2026 | Live leagues: tables that update by themselves, no sign-up; friends' league alerts from the server (overtakes, Monday awards, Friday nudge) with a test button; kick-off and full-time alerts for the iPhone web app; delete my data from the server. Runs on a free Supabase project, set up by a GitHub workflow |
 | 2.8.0 | 3 Dec 2026 | Tables with each competition's places, weekly movement, Short/Full/Form and home/away views; fixtures and results grouped by day; competition banners with the season; line-ups redesigned on a clean pitch in the competition's colours. First release published by the release workflow |
 | 2.7.0 | 30 Nov 2026 | Update notice in the Android app; a warning (with a report button) when ESPN's data changes shape, plus `npm run espn-check`; GitHub Actions for tests on every change, web app rebuilds and one-click signed releases |
