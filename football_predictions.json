@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T12:52:26+00:00",
+ "generated_at": "2026-12-04T13:09:14+00:00",
  "model_version": "fb-2026-12-ab8d5de9",
  "data_version": "a1f1e769d48f",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -2254,8 +2254,8 @@
    "away_id": "fb-eng-crystal-palace",
    "p": {
     "home": 0.5955,
-    "draw": 0.238,
-    "away": 0.1665
+    "draw": 0.2381,
+    "away": 0.1664
    },
    "expected_goals": [
     1.9548,
@@ -2282,9 +2282,9 @@
      0.2703
     ],
     "gbm_nomkt": [
-     0.5749,
-     0.2654,
-     0.1597
+     0.5765,
+     0.2655,
+     0.158
     ],
     "market": [
      null,
@@ -2299,7 +2299,7 @@
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8335
+     "probability": 0.8336
     }
    },
    "goals": {
