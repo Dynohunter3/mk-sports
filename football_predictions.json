@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T20:52:22+00:00",
+ "generated_at": "2026-12-04T21:01:26+00:00",
  "model_version": "fb-2026-12-ab8d5de9",
  "data_version": "a1f1e769d48f",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -4240,15 +4240,98 @@
    }
   },
   {
+   "match_id": "ita.1/2026-27/fb-ita-frosinone~fb-int-internazionale-milan",
+   "competition": "ita.1",
+   "kickoff": "2026-12-05T17:00:00+00:00",
+   "home_id": "fb-ita-frosinone",
+   "away_id": "fb-int-internazionale-milan",
+   "p": {
+    "home": 0.1831,
+    "draw": 0.1916,
+    "away": 0.6254
+   },
+   "expected_goals": [
+    2.4195,
+    1.0467
+   ],
+   "elo": [
+    1499.0193,
+    1421.5576
+   ],
+   "components": {
+    "elo": [
+     0.5364,
+     0.2549,
+     0.2086
+    ],
+    "dc": [
+     0.6763,
+     0.177,
+     0.1467
+    ],
+    "dcx": [
+     0.6493,
+     0.1757,
+     0.1751
+    ],
+    "gbm_nomkt": [
+     0.5562,
+     0.3357,
+     0.1082
+    ],
+    "market": [
+     0.1872,
+     0.176,
+     0.6368
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.6254,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.8169
+    }
+   },
+   "goals": {
+    "over25": 0.6682,
+    "btts": null
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-04T21:01:26+00:00",
+   "last_change": "first prediction",
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-frosinone",
+    "name": "Frosinone",
+    "aliases": [
+     "Frosinone",
+     "Frosinone Calcio"
+    ]
+   },
+   "away": {
+    "id": "fb-int-internazionale-milan",
+    "name": "Inter Milan",
+    "aliases": [
+     "Inter Milan"
+    ]
+   }
+  },
+  {
    "match_id": "ita.1/2026-27/fb-ita-frosinone~fb-ita-internazionale",
    "competition": "ita.1",
    "kickoff": "2026-12-05T17:00:00+00:00",
    "home_id": "fb-ita-frosinone",
    "away_id": "fb-ita-internazionale",
    "p": {
-    "home": 0.1789,
-    "draw": 0.1885,
-    "away": 0.6325
+    "home": 0.1845,
+    "draw": 0.1934,
+    "away": 0.6221
    },
    "expected_goals": [
     1.5787,
@@ -4275,9 +4358,9 @@
      0.5035
     ],
     "gbm_nomkt": [
-     0.1686,
-     0.1849,
-     0.6465
+     0.2026,
+     0.2233,
+     0.5741
     ],
     "market": [
      0.1823,
@@ -4287,33 +4370,33 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6325,
+    "pick_probability": 0.6221,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8211
+     "probability": 0.8155
     }
    },
    "goals": {
-    "over25": 0.7629,
+    "over25": 0.762,
     "btts": null
    },
    "variant": "with odds",
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-04T19:08:23+00:00",
-   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
-   "versions": 9,
+   "made_at": "2026-12-04T21:01:26+00:00",
+   "last_change": "schedule changed (rest days / congestion)",
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.1408,
-     "draw": 0.2079,
-     "away": 0.6513
+     "home": 0.1789,
+     "draw": 0.1885,
+     "away": 0.6325
     },
     "pick": "away",
-    "made_at": "2026-12-01T09:56:32+00:00"
+    "made_at": "2026-12-04T19:08:23+00:00"
    },
    "home": {
     "id": "fb-ita-frosinone",
@@ -14422,9 +14505,9 @@
    "home_id": "fb-ger-dortmund",
    "away_id": "fb-int-internazionale-milan",
    "p": {
-    "home": 0.3925,
-    "draw": 0.2594,
-    "away": 0.3481
+    "home": 0.3933,
+    "draw": 0.2616,
+    "away": 0.3451
    },
    "expected_goals": [
     3.5023,
@@ -14432,13 +14515,13 @@
    ],
    "elo": [
     1673.4717,
-    1500.0
+    1421.5576
    ],
    "components": {
     "elo": [
-     0.6621,
-     0.2032,
-     0.1347
+     0.7508,
+     0.1573,
+     0.092
     ],
     "dc": [
      0.9105,
@@ -14451,9 +14534,9 @@
      null
     ],
     "gbm_nomkt": [
-     0.7395,
-     0.1696,
-     0.0909
+     0.736,
+     0.1935,
+     0.0705
     ],
     "market": [
      0.376,
@@ -14463,16 +14546,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3925,
+    "pick_probability": 0.3933,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7406
+     "probability": 0.7384
     }
    },
    "goals": {
-    "over25": 0.6828,
+    "over25": 0.6809,
     "btts": null
    },
    "variant": "with odds",
@@ -14481,9 +14564,18 @@
    "confidence_reasons": [
     "no shot data for this league"
    ],
-   "made_at": "2026-12-04T20:52:22+00:00",
-   "last_change": "first prediction",
-   "versions": 1,
+   "made_at": "2026-12-04T21:01:26+00:00",
+   "last_change": "new results updated the ratings; schedule changed (rest days / congestion)",
+   "versions": 2,
+   "previous": {
+    "p": {
+     "home": 0.3925,
+     "draw": 0.2594,
+     "away": 0.3481
+    },
+    "pick": "home",
+    "made_at": "2026-12-04T20:52:22+00:00"
+   },
    "home": {
     "id": "fb-ger-dortmund",
     "name": "Dortmund",
@@ -15130,9 +15222,9 @@
    "home_id": "fb-ita-udinese",
    "away_id": "fb-ita-frosinone",
    "p": {
-    "home": 0.3281,
-    "draw": 0.2584,
-    "away": 0.4135
+    "home": 0.332,
+    "draw": 0.2561,
+    "away": 0.4119
    },
    "expected_goals": [
     1.5584,
@@ -15159,9 +15251,9 @@
      0.4273
     ],
     "gbm_nomkt": [
-     0.286,
-     0.3017,
-     0.4122
+     0.2952,
+     0.3102,
+     0.3946
     ],
     "market": [
      0.3319,
@@ -15171,33 +15263,33 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4135,
+    "pick_probability": 0.4119,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7416
+     "probability": 0.7439
     }
    },
    "goals": {
-    "over25": 0.6338,
+    "over25": 0.6322,
     "btts": null
    },
    "variant": "with odds",
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-04T20:52:22+00:00",
-   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
-   "versions": 9,
+   "made_at": "2026-12-04T21:01:26+00:00",
+   "last_change": "schedule changed (rest days / congestion)",
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.302,
-     "draw": 0.287,
-     "away": 0.411
+     "home": 0.3281,
+     "draw": 0.2584,
+     "away": 0.4135
     },
     "pick": "away",
-    "made_at": "2026-12-04T19:08:23+00:00"
+    "made_at": "2026-12-04T20:52:22+00:00"
    },
    "home": {
     "id": "fb-ita-udinese",
@@ -20918,9 +21010,9 @@
    "home_id": "fb-ita-udinese",
    "away_id": "fb-ita-frosinone",
    "p": {
-    "home": 0.3015,
-    "draw": 0.2898,
-    "away": 0.4086
+    "home": 0.305,
+    "draw": 0.2891,
+    "away": 0.406
    },
    "expected_goals": [
     1.5716,
@@ -20947,9 +21039,9 @@
      0.427
     ],
     "gbm_nomkt": [
-     0.2823,
-     0.3319,
-     0.3858
+     0.3091,
+     0.3301,
+     0.3608
     ],
     "market": [
      null,
@@ -20959,16 +21051,16 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4086,
+    "pick_probability": 0.406,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7102
+     "probability": 0.7109
     }
    },
    "goals": {
-    "over25": 0.6311,
+    "over25": 0.6294,
     "btts": null
    },
    "variant": "no odds yet",
@@ -20977,9 +21069,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-04T20:52:22+00:00",
-   "last_change": "first prediction",
-   "versions": 1,
+   "made_at": "2026-12-04T21:01:26+00:00",
+   "last_change": "schedule changed (rest days / congestion)",
+   "versions": 2,
+   "previous": {
+    "p": {
+     "home": 0.3015,
+     "draw": 0.2898,
+     "away": 0.4086
+    },
+    "pick": "away",
+    "made_at": "2026-12-04T20:52:22+00:00"
+   },
    "home": {
     "id": "fb-ita-udinese",
     "name": "Udinese",
@@ -22613,6 +22714,89 @@
      "Lille",
      "Lille OSC",
      "Lille OSC (FRA)"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-int-internazionale-milan~fb-ita-torino",
+   "competition": "ita.1",
+   "kickoff": "2026-12-13T14:00:00+00:00",
+   "home_id": "fb-int-internazionale-milan",
+   "away_id": "fb-ita-torino",
+   "p": {
+    "home": 0.7718,
+    "draw": 0.1346,
+    "away": 0.0935
+   },
+   "expected_goals": [
+    1.0074,
+    1.3014
+   ],
+   "elo": [
+    1421.5576,
+    1437.9171
+   ],
+   "components": {
+    "elo": [
+     0.4089,
+     0.2851,
+     0.306
+    ],
+    "dc": [
+     0.2882,
+     0.2791,
+     0.4326
+    ],
+    "dcx": [
+     0.3575,
+     0.2669,
+     0.3756
+    ],
+    "gbm_nomkt": [
+     0.3477,
+     0.2156,
+     0.4367
+    ],
+    "market": [
+     0.7726,
+     0.137,
+     0.0904
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.7718,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.9065
+    }
+   },
+   "goals": {
+    "over25": 0.476,
+    "btts": null
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-04T21:01:26+00:00",
+   "last_change": "first prediction",
+   "versions": 1,
+   "home": {
+    "id": "fb-int-internazionale-milan",
+    "name": "Inter Milan",
+    "aliases": [
+     "Inter Milan"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-torino",
+    "name": "Torino",
+    "aliases": [
+     "Torino",
+     "Torino FC"
     ]
    }
   },
@@ -29540,9 +29724,9 @@
    "home_id": "fb-ita-torino",
    "away_id": "fb-ita-cagliari",
    "p": {
-    "home": 0.4741,
-    "draw": 0.277,
-    "away": 0.249
+    "home": 0.4742,
+    "draw": 0.2769,
+    "away": 0.2489
    },
    "expected_goals": [
     1.2841,
@@ -29569,9 +29753,9 @@
      0.3054
     ],
     "gbm_nomkt": [
-     0.4343,
-     0.267,
-     0.2986
+     0.4359,
+     0.2664,
+     0.2977
     ],
     "market": [
      null,
@@ -29581,12 +29765,12 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4741,
+    "pick_probability": 0.4742,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.751
+     "probability": 0.7511
     }
    },
    "goals": {
@@ -29599,17 +29783,17 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-04T20:52:22+00:00",
+   "made_at": "2026-12-04T21:01:26+00:00",
    "last_change": "schedule changed (rest days / congestion)",
-   "versions": 5,
+   "versions": 6,
    "previous": {
     "p": {
-     "home": 0.4744,
-     "draw": 0.2767,
-     "away": 0.2489
+     "home": 0.4741,
+     "draw": 0.277,
+     "away": 0.249
     },
     "pick": "home",
-    "made_at": "2026-12-04T19:08:23+00:00"
+    "made_at": "2026-12-04T20:52:22+00:00"
    },
    "home": {
     "id": "fb-ita-torino",
