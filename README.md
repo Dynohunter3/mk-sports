@@ -18,7 +18,7 @@ Every competition appears in its own colours and every team with its real crest.
 | | |
 |---|---|
 | **Download page** | https://dynohunter3.github.io/mk-sports/ |
-| **Current version** | 2.9.1 (Android 7.0 or newer; iPhone web app at dynohunter3.github.io/mk-sports/app) |
+| **Current version** | 2.10.0 (Android 7.0 or newer; iPhone web app at dynohunter3.github.io/mk-sports/app) |
 | **Privacy policy** | https://dynohunter3.github.io/mk-sports/privacy.html |
 | **Contact** | [Mksportz26@gmail.com](mailto:Mksportz26@gmail.com) · call +260 97 322 0276 · WhatsApp +260 76 050 8803 |
 
@@ -490,7 +490,7 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
 
 ### Player photos
 
-**Not shown in the app any more (Dec 2026):** only some players had a photo, which made line-ups and squads look unfinished next to the shirts of the rest. Every player is now a shirt in their team's colours. The pipeline still builds the photo index below, because it links each player to Wikidata for the [player facts](#player-facts-from-wikidata).
+**Not shown in the app any more (web app from 4 Dec 2026, Android from 2.10.0):** only some players had a photo, which made line-ups and squads look unfinished next to the shirts of the rest. Every player is now a shirt in their team's colours. The pipeline still builds the photo index below, because it links each player to Wikidata for the [player facts](#player-facts-from-wikidata).
 
 **Why not ESPN's:** ESPN has photos for very few current players: 38 of the 605 players in Premier League squads (6%), measured on 24 Nov 2026.
 
@@ -786,7 +786,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.0.0 "Matchday" | 24 Nov 2026 | New design; Quick Picks; you vs the AI; levels, badges, celebrations; My game |
 | 2.1.0 | 24–25 Nov 2026 | Private leagues; profiles with avatars; reliable alerts (exact alarms, live tracking); line-ups on a full pitch; goals outlook; player photos from Wikimedia Commons; pulsing favourite-team row; Contact us; download page; fixes (match score cut-off, finished matches failing to open) |
 | 2.2.0 | 25 Nov 2026 | Live win probability; player xG; search; My team home-screen widget; back up and restore, and Android Auto Backup that actually includes the data; weekly banker and season archive; league share reminder; contrast-aware text and TalkBack in Quick Picks; RPS, calibration and the live record band on the accuracy page; nine more leagues on the published model |
-| next | web app: 4 Dec 2026; Android: the next release | Players shown as shirts in their team's colours (no photos); your own profile picture; match Overview in separate, roomier cards, and the tab bar clear of the Android status bar; Quick Picks no longer jumps or repeats cards when the list refreshes, and says when it can't load matches; Private leagues buttons and Predictions calls no longer cut off; pages no longer wider than the screen in the iPhone web app |
+| 2.10.0 | 4 Dec 2026 | Players shown as shirts in their team's colours (no photos); your own profile picture; match Overview in separate, roomier cards, and the tab bar clear of the Android status bar; Quick Picks no longer jumps or repeats cards when the list refreshes, and says when it can't load matches; Private leagues buttons and Predictions calls no longer cut off; pages no longer wider than the screen in the iPhone web app |
 | 2.9.1 | 4 Dec 2026 | Player photos: names with letters such as ı, ø, æ, ð, ł or ß now match their photos (8 more players in the 14 leagues measured) |
 | 2.9.0 | 4 Dec 2026 | Live leagues: tables that update by themselves, no sign-up; friends' league alerts from the server (overtakes, Monday awards, Friday nudge) with a test button; kick-off and full-time alerts for the iPhone web app; delete my data from the server. Runs on a free Supabase project, set up by a GitHub workflow |
 | 2.8.0 | 3 Dec 2026 | Tables with each competition's places, weekly movement, Short/Full/Form and home/away views; fixtures and results grouped by day; competition banners with the season; line-ups redesigned on a clean pitch in the competition's colours. First release published by the release workflow |
