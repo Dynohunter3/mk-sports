@@ -84,7 +84,10 @@ Settings › **Live leagues & server alerts**:
   database, Web Push, Android (Firebase token) and results (football-data.org) all ok.
 - **In a browser:** the iPhone share-sheet problem reproduced and fixed; Settings: turning on friends' league alerts
   and sending a test alert, with stand-ins for the push service and the server.
-- **On a phone:** live league creation worked on an iPhone (before the share fix).
+- **On phones** (4 Dec 2026):
+  - live league creation worked on an iPhone (before the share fix);
+  - after the release, **Send me a test alert** arrived on an Android phone (2.9.0, Firebase) and on an iPhone (the
+    Home Screen web app, Web Push).
 - **Not confirmed yet:**
-  - alerts arriving on a real Android phone or iPhone (use **Send me a test alert** after updating);
+  - the real alerts (overtakes, Monday awards, Friday nudges, kick-off and full-time alerts) in use;
   - how late football-data.org's free scores are.

@@ -796,7 +796,7 @@ Release notes: [docs/RELEASE_2_8.md](docs/RELEASE_2_8.md), [docs/RELEASE_2_7.md]
 - **Not on the Play Store.** The app is installed from the download page.
 - **Live data comes from ESPN's unofficial feed.** It is fine for a free app; a commercial launch needs a licensed provider.
 - **Alerts:** goal alerts for matches during which the app was never opened would need a paid live-data feed.
-- **Live leagues and server alerts are new** (2.9): the server, Firebase and Web Push pass their checks, and live leagues were tried on an iPhone, but alerts arriving on real phones are not confirmed yet ("Send me a test alert" is there to check). Points come from each phone, so a determined person could still fake them.
+- **Live leagues and server alerts are new** (2.9): test alerts arrived on an Android phone and an iPhone (4 Dec 2026), but the real alerts (overtakes, Monday awards, Friday nudges, results) haven't been seen in use yet. Points come from each phone, so a determined person could still fake them.
 - **Full-time results from the server are delayed** (football-data.org's free tier); how late is not measured yet.
 - **Fixtures for the nine leagues added in 2.2** reach the published model only 2–4 days ahead; further out the app uses its on-device estimate.
 - **The widget** refreshes every 30 minutes, or about every 30 seconds while live tracking runs for your matches; otherwise a live score can lag.
