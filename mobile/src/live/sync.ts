@@ -171,6 +171,18 @@ export async function registerDevice(platform: 'android' | 'web', token: string,
   await need().rpc('register_device', { p_platform: platform, p_token: token, p_subscription: subscription, p_kinds: kinds }, { create: true });
 }
 
+/** Ask for a test alert to every device this player turned server alerts on for (sent by the next run, within
+ * about 5 minutes). */
+export async function requestTestAlert(): Promise<{ devices: number }> {
+  try {
+    return (await need().rpc<{ devices: number } | null>('request_test_alert')) ?? { devices: 0 };
+  } catch (e) {
+    if (e instanceof LiveError && /no_device/.test(e.message)) throw new LiveError("This device isn't set up for server alerts yet. Turn an alert off and on again, then try once more.", 409, 'no_device');
+    if (e instanceof LiveError && (e.code === '54000' || /too_soon/.test(e.message))) throw new LiveError('You asked a moment ago. Try again in a minute.', 429, 'too_soon');
+    throw e;
+  }
+}
+
 export async function unregisterDevice(token: string) {
   if (await liveActive()) await need().rpc('unregister_device', { p_token: token });
 }

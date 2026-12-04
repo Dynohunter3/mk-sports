@@ -71,7 +71,7 @@ function fakeSupabase({ acceptOnly, readOnlyToken = false, readOnlyProject = fal
       try {
         const single = /^\s*select\b/i.test(q) && !q.includes(';');
         const out = psql(['-d', DB, '-c', single ? `select coalesce(json_agg(t), '[]') from (${q}) t` : q]);
-        return send(201, single ? JSON.parse(out.trim().split('\n').pop()) : []);
+        return send(201, single ? JSON.parse(out.slice(out.indexOf('['))) : []); // json_agg puts each row on its own line
       } catch (e) {
         return send(400, { message: String(e.stderr ?? e).slice(0, 300) });
       }
@@ -111,6 +111,7 @@ test('deploy: migrations once, keys and secrets, the schedule, and the values th
   try {
     const p1 = await deploy(port, 'prepare', { FOOTBALL_DATA_ORG_KEY: 'fd-key', FCM_SERVICE_ACCOUNT: '' });
     assert.match(p1.stdout, /applied 20261203000000_live_leagues_and_alerts\.sql/);
+    assert.match(p1.stdout, /applied 20261204000000_test_alerts\.sql/);
     assert.match(p1.stdout, /Web Push key pair: made/);
     assert.equal(fake.auth().external_anonymous_users_enabled, true);
     assert.deepEqual([...fake.secrets.keys()], ['FOOTBALL_DATA_ORG_KEY'], 'only the secrets that were given');

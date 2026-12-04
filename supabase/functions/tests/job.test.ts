@@ -50,7 +50,7 @@ const fdDoc: { matches: FdMatch[] } = {
   ],
 };
 
-function harness(w: Work, opts: { claimNothing?: boolean; webStatus?: number } = {}) {
+function harness(w: Work, opts: { claimNothing?: boolean; webStatus?: number; tests?: { tests: { user_id: string; key: string }[]; devices: Device[] } | 'error' } = {}) {
   const rpcs: { fn: string; args: Record<string, unknown> }[] = [];
   const web: { title: string; tag: string; ttl: number; urgent: boolean }[] = [];
   const fcm: Alert[] = [];
@@ -62,6 +62,10 @@ function harness(w: Work, opts: { claimNothing?: boolean; webStatus?: number } =
       rpc: async (fn: string, args: Record<string, unknown>) => {
         rpcs.push({ fn, args });
         if (fn === 'alert_work') return w;
+        if (fn === 'alert_tests') {
+          if (opts.tests === 'error') throw new Error('alert_tests: 404 function not found');
+          return opts.tests ?? { tests: [], devices: [] };
+        }
         if (fn === 'alert_claim') return opts.claimNothing ? [] : args.p_items;
         return null;
       },
@@ -84,7 +88,7 @@ function harness(w: Work, opts: { claimNothing?: boolean; webStatus?: number } =
 test('a run: kick-off reminder and result on the web, overtake on Android; unfinished matches wait', async () => {
   const h = harness(work());
   const s = await runAlerts(h.deps);
-  assert.deepEqual(s, { kickoffs: 1, results: 1, overtakes: 1, awards: 0, reminders: 0, claimed: 3, sent: 3, failed: 0, gone: 0, no_device: 0, fd: 'ok' });
+  assert.deepEqual(s, { kickoffs: 1, results: 1, overtakes: 1, awards: 0, reminders: 0, tests: 0, claimed: 3, sent: 3, failed: 0, gone: 0, no_device: 0, fd: 'ok' });
   assert.deepEqual(h.web.map((x) => x.title).sort(), ['Full time: Arsenal 2–1 Chelsea', 'Kick-off in 20 min ⏱️']);
   assert.deepEqual(h.web.find((x) => x.tag === 'ko:740009'), { title: 'Kick-off in 20 min ⏱️', tag: 'ko:740009', ttl: 1800, urgent: true });
   assert.equal(h.fcm[0].title, 'Ann 🦁 overtook you');
@@ -131,4 +135,29 @@ test('weekly awards: the league job is marked done even when there is nothing to
   assert.equal(s.awards, 0);
   assert.deepEqual(h.rpcs.find((r) => r.fn === 'alert_claim')!.args.p_jobs, ['aw:Q:2026-W48']);
   assert.equal(h.urls.length, 0, 'no football-data.org call when nothing needs a result');
+});
+
+test('a test alert reaches every device the player turned alerts on for, whatever the kinds, once', async () => {
+  const C = '00000000-0000-0000-0000-0000000000c1';
+  // C only gets league alerts on the web and on Android; nothing else is due for C this run
+  const devices = [web(C, { league: true }), android(C, { league: true })];
+  const h = harness(work({ kickoffs: [], results: [], overtakes: [] }), { tests: { tests: [{ user_id: C, key: 'test:1796382989000' }], devices } });
+  const s = await runAlerts(h.deps);
+  assert.equal(s.tests, 1);
+  assert.deepEqual(h.web.map((m) => [m.title, m.tag, m.ttl]), [['MK Sports test alert ✅', 'test:1796382989000', 1800]]);
+  assert.deepEqual(h.fcm.map((a) => [a.title, a.channel, a.url]), [['MK Sports test alert ✅', 'league', '/settings']]);
+  const claim = h.rpcs.find((r) => r.fn === 'alert_claim')!;
+  assert.deepEqual(claim.args.p_items, [{ user_id: C, key: 'test:1796382989000' }], 'claimed like every other alert, so it is sent once');
+
+  // claimed already by an earlier run: nothing is sent
+  const again = harness(work({ kickoffs: [], results: [], overtakes: [] }), { claimNothing: true, tests: { tests: [{ user_id: C, key: 'test:1796382989000' }], devices } });
+  await runAlerts(again.deps);
+  assert.equal(again.web.length + again.fcm.length, 0);
+});
+
+test('a problem with test alerts never stops the real ones', async () => {
+  const h = harness(work(), { tests: 'error' });
+  const s = await runAlerts(h.deps);
+  assert.equal(s.tests, 0);
+  assert.ok(h.web.length > 0 && h.fcm.length > 0, 'kick-off, result and overtake alerts still go out');
 });

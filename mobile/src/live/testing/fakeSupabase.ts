@@ -13,6 +13,7 @@ export function fakeSupabase() {
   const leagues = new Map<string, { name: string; members: Set<string> }>();
   const watch = new Map<string, unknown[]>();
   const devices = new Map<string, { user: string; kinds: unknown }>();
+  const tests = new Map<string, number>(); // user -> call number of the last test request
   const calls: string[] = [];
   let down = false;
   const session = (user: string) => {
@@ -74,6 +75,14 @@ export function fakeSupabase() {
       case 'register_device':
         devices.set(body.p_token, { user, kinds: body.p_kinds });
         return ok(undefined);
+      case 'request_test_alert': {
+        const n = [...devices.values()].filter((d) => d.user === user).length;
+        if (!n) return err(400, 'no_device', 'P0001');
+        const last = tests.get(user);
+        if (last !== undefined && calls.length - last < 2) return err(400, 'too_soon', '54000'); // "within a minute": the very next call
+        tests.set(user, calls.length);
+        return ok({ devices: n });
+      }
       case 'delete_my_data':
         cards.delete(user);
         for (const l of leagues.values()) l.members.delete(user);
@@ -85,6 +94,6 @@ export function fakeSupabase() {
     }
     return err(404, `no function ${fn}`);
   }) as unknown as typeof fetch;
-  return { fetch: fakeFetch, cards, leagues, watch, devices, calls, tokens, setDown: (v: boolean) => (down = v), expireAll: () => tokens.clear() };
+  return { fetch: fakeFetch, cards, leagues, watch, devices, tests, calls, tokens, setDown: (v: boolean) => (down = v), expireAll: () => tokens.clear() };
 }
 

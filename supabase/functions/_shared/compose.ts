@@ -3,7 +3,9 @@ import { type Award, type Card, weeklyAwards } from './awards.ts';
 import type { Final, Watched } from './fd.ts';
 
 export type Kind = 'kickoff' | 'results' | 'league';
-export type Alert = { user_id: string; key: string; kind: Kind; title: string; body: string; url: string; channel: 'league' | 'match' | 'reminders' };
+/** A test alert goes to every device the player turned server alerts on for, whatever the kinds. */
+export type AlertKind = Kind | 'test';
+export type Alert = { user_id: string; key: string; kind: AlertKind; title: string; body: string; url: string; channel: 'league' | 'match' | 'reminders' };
 export type Overtake = { code: string; league: string; victim: string; rank: number; size: number; by: { name: string; avatar: string; points: number } };
 export type AwardsJob = { code: string; league: string; week: string; job: string; members: (Card & { user_id: string })[] };
 export type Reminder = { user_id: string; code: string; league: string; names: string[]; week: string };
@@ -72,4 +74,13 @@ export function reminderAlerts(list: Reminder[]): Alert[] {
     title: 'Weekend picks 🗳️',
     body: `${listNames(r.names)} in ${r.league} ${r.names.length === 1 ? 'has' : 'have'} made picks for the next few days. Yours?`,
   }));
+}
+
+/** "Send me a test alert" from Settings. */
+export function testAlert(t: { user_id: string; key: string }): Alert {
+  return {
+    user_id: t.user_id, key: t.key, kind: 'test', channel: 'league', url: '/settings',
+    title: 'MK Sports test alert ✅',
+    body: "Server alerts reach this device. You're all set.",
+  };
 }

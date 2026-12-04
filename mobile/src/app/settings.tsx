@@ -17,7 +17,7 @@ import { useAuth } from '@/auth/auth';
 import { Button, Card, Disclaimer, Icon, Row, SectionHeader, Segmented, Text } from '@/components/ui';
 import { confirm, notify } from '@/lib/dialogs';
 import { askLiveConsent, LIVE_EXPLAINED } from '@/live/consent';
-import { applyServerAlerts, NO_SERVER_ALERTS, pushSupport, type ServerAlertPrefs } from '@/live/push';
+import { anyServerAlert, applyServerAlerts, NO_SERVER_ALERTS, pushSupport, type ServerAlertPrefs } from '@/live/push';
 import * as live from '@/live/sync';
 import { startLiveTracking } from '@/notify/live';
 import { NOTIFY_SUPPORTED, requestPermission, sendTestAlerts } from '@/notify/notifications';
@@ -114,6 +114,20 @@ function LiveSection() {
       setBusy(false);
     }
   };
+  const sendTest = async () => {
+    setBusy(true);
+    try {
+      await live.requestTestAlert();
+      notify(
+        'Test alert on its way',
+        `It should arrive within about 5 minutes, even with the app closed. Nothing after 10 minutes? Check that notifications are allowed for MK Sports in your ${Platform.OS === 'web' ? "phone's settings (on iPhone: Settings › Notifications › MK Sports)" : "phone's settings (Settings › Apps › MK Sports › Notifications)"}, then turn the alert off and on again here.`,
+      );
+    } catch (e) {
+      notify('Could not send a test alert', e instanceof Error ? e.message : 'Please check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
   const sw = (key: keyof ServerAlertPrefs, label: string) => <Switch value={cur[key]} disabled={busy} onValueChange={(v) => set({ [key]: v })} accessibilityLabel={label} />;
 
   return (
@@ -145,6 +159,7 @@ function LiveSection() {
                 Kick-off, goal and full-time alerts on Android come from the app itself (above), so the server only sends friends' league alerts.
               </Text>
             )}
+            {anyServerAlert(cur) ? <Item icon="bell-ring-outline" title="Send me a test alert" sub="From the server, within about 5 minutes, even with the app closed" onPress={busy ? undefined : sendTest} /> : null}
           </>
         ) : support === 'unsupported' ? (
           <Text v="small" dim>

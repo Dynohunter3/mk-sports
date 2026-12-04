@@ -171,3 +171,12 @@ test('alerts: devices and the watch list; delete my data removes everything and 
   const kept = (await pl.leagues()).find((x) => x.code === l.code)!;
   assert.equal(kept.live, false, 'the league stays on the phone, as a link league');
 });
+
+test('test alerts: only with a device set up, not twice in a row, and the messages say what to do', async () => {
+  phone('ann');
+  await live.createLive('Office', card('anncard001'));
+  await assert.rejects(live.requestTestAlert(), (e: unknown) => e instanceof LiveError && e.code === 'no_device' && /Turn an alert off and on again/.test(e.message));
+  await live.registerDevice('android', 'fcm-ann', null, { kickoff: false, results: false, league: true });
+  assert.deepEqual(await live.requestTestAlert(), { devices: 1 });
+  await assert.rejects(live.requestTestAlert(), (e: unknown) => e instanceof LiveError && e.code === 'too_soon' && /Try again in a minute/.test(e.message));
+});

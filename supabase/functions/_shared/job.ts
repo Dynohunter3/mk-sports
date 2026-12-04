@@ -1,6 +1,6 @@
 // One run of the alerts job (every 5 minutes, started by pg_cron). Everything that talks to the outside world
 // comes in through `Deps`, so the whole run can be tested with fakes.
-import { type Alert, type AwardsJob, awardAlerts, type Kind, kickoffAlert, type Overtake, overtakeAlerts, type Reminder, reminderAlerts, resultAlert } from './compose.ts';
+import { type Alert, type AlertKind, type AwardsJob, awardAlerts, type Kind, kickoffAlert, type Overtake, overtakeAlerts, type Reminder, reminderAlerts, resultAlert, testAlert } from './compose.ts';
 import { FD_CODES, fdRequest, type FdMatch, finalScore, findMatch, type Watched } from './fd.ts';
 import type { Subscription } from './webpush.ts';
 
@@ -28,11 +28,11 @@ export type Deps = {
   log?: (s: string) => void;
 };
 export type Summary = {
-  kickoffs: number; results: number; overtakes: number; awards: number; reminders: number;
+  kickoffs: number; results: number; overtakes: number; awards: number; reminders: number; tests: number;
   claimed: number; sent: number; failed: number; gone: number; no_device: number; fd: 'not needed' | 'no key' | 'ok' | 'error';
 };
 
-const TTL: Record<Kind, number> = { kickoff: 1800, results: 6 * 3600, league: 12 * 3600 };
+const TTL: Record<AlertKind, number> = { kickoff: 1800, results: 6 * 3600, league: 12 * 3600, test: 1800 };
 
 async function inChunks<T>(items: T[], size: number, fn: (x: T) => Promise<void>) {
   for (let i = 0; i < items.length; i += size) await Promise.all(items.slice(i, i + size).map(fn));
@@ -42,7 +42,7 @@ export async function runAlerts(d: Deps): Promise<Summary> {
   const now = d.now();
   const log = d.log ?? (() => undefined);
   const w = (await d.rpc('alert_work', { p_now: new Date(now).toISOString() })) as Work;
-  const s: Summary = { kickoffs: 0, results: 0, overtakes: 0, awards: 0, reminders: 0, claimed: 0, sent: 0, failed: 0, gone: 0, no_device: 0, fd: 'not needed' };
+  const s: Summary = { kickoffs: 0, results: 0, overtakes: 0, awards: 0, reminders: 0, tests: 0, claimed: 0, sent: 0, failed: 0, gone: 0, no_device: 0, fd: 'not needed' };
 
   const alerts: Alert[] = [];
   const add = (list: Alert[], k: keyof Summary) => {
@@ -53,6 +53,15 @@ export async function runAlerts(d: Deps): Promise<Summary> {
   add(overtakeAlerts(w.overtakes, now), 'overtakes');
   add(w.awards.flatMap(awardAlerts), 'awards');
   add(reminderAlerts(w.reminders), 'reminders');
+
+  // test alerts asked for in Settings (a separate call, so a problem with them never stops the real alerts)
+  try {
+    const t = (await d.rpc('alert_tests', { p_now: new Date(now).toISOString() })) as { tests: { user_id: string; key: string }[]; devices: Device[] };
+    add((t?.tests ?? []).map(testAlert), 'tests');
+    for (const dev of t?.devices ?? []) if (!w.devices.some((x) => x.id === dev.id)) w.devices.push(dev);
+  } catch (e) {
+    log(`test alerts: ${e instanceof Error ? e.message : String(e)}`);
+  }
 
   // full time: one football-data.org request covers every candidate
   const lag: { key: string; competition: string; kickoff: string; seen: string }[] = [];
@@ -80,7 +89,7 @@ export async function runAlerts(d: Deps): Promise<Summary> {
 
   // who gets what: only devices that asked for this kind, on a channel that's set up
   const canSend = (dev: Device) => (dev.platform === 'web' ? !!d.sendWeb && !!dev.subscription : !!d.sendAndroid);
-  const targets = (a: Alert) => w.devices.filter((dev) => dev.user_id === a.user_id && dev.kinds[a.kind] && canSend(dev));
+  const targets = (a: Alert) => w.devices.filter((dev) => dev.user_id === a.user_id && (a.kind === 'test' || dev.kinds[a.kind]) && canSend(dev));
   const unique = new Map<string, Alert>();
   for (const a of alerts) {
     if (!targets(a).length) s.no_device += 1;
