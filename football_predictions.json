@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T19:58:41+00:00",
+ "generated_at": "2026-12-04T20:06:38+00:00",
  "model_version": "fb-2026-12-ab8d5de9",
  "data_version": "a1f1e769d48f",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,196 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "eng.2/2026-27/fb-eng-sheffield-united~fb-eng-west-ham",
-   "competition": "eng.2",
-   "kickoff": "2026-12-04T20:00:00+00:00",
-   "home_id": "fb-eng-sheffield-united",
-   "away_id": "fb-eng-west-ham",
-   "p": {
-    "home": 0.3126,
-    "draw": 0.2872,
-    "away": 0.4002
-   },
-   "expected_goals": [
-    1.9006,
-    1.7549
-   ],
-   "elo": [
-    1475.0452,
-    1547.3147
-   ],
-   "components": {
-    "elo": [
-     0.3374,
-     0.288,
-     0.3747
-    ],
-    "dc": [
-     0.4186,
-     0.2213,
-     0.3601
-    ],
-    "dcx": [
-     0.273,
-     0.2415,
-     0.4855
-    ],
-    "gbm_nomkt": [
-     0.2694,
-     0.2946,
-     0.436
-    ],
-    "market": [
-     0.3191,
-     0.2817,
-     0.3992
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4002,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7128
-    }
-   },
-   "goals": {
-    "over25": 0.6455,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-04T19:08:23+00:00",
-   "last_change": "bookmaker odds published",
-   "versions": 8,
-   "previous": {
-    "p": {
-     "home": 0.2997,
-     "draw": 0.2845,
-     "away": 0.4158
-    },
-    "pick": "away",
-    "made_at": "2026-12-01T02:39:17+00:00"
-   },
-   "home": {
-    "id": "fb-eng-sheffield-united",
-    "name": "Sheffield United",
-    "aliases": [
-     "Sheffield United",
-     "Sheffield United FC",
-     "Sheffield Utd"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-west-ham",
-    "name": "West Ham",
-    "aliases": [
-     "West Ham",
-     "West Ham United",
-     "West Ham United FC"
-    ]
-   }
-  },
-  {
-   "match_id": "esp.1/2026-27/fb-esp-alaves~fb-esp-espanol",
-   "competition": "esp.1",
-   "kickoff": "2026-12-04T20:00:00+00:00",
-   "home_id": "fb-esp-alaves",
-   "away_id": "fb-esp-espanol",
-   "p": {
-    "home": 0.4827,
-    "draw": 0.2783,
-    "away": 0.239
-   },
-   "expected_goals": [
-    1.2621,
-    0.912
-   ],
-   "elo": [
-    1506.7947,
-    1471.7012
-   ],
-   "components": {
-    "elo": [
-     0.4784,
-     0.272,
-     0.2496
-    ],
-    "dc": [
-     0.4411,
-     0.294,
-     0.265
-    ],
-    "dcx": [
-     0.5559,
-     0.2463,
-     0.1977
-    ],
-    "gbm_nomkt": [
-     0.5266,
-     0.2665,
-     0.2069
-    ],
-    "market": [
-     0.4864,
-     0.2777,
-     0.2359
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4827,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.761
-    }
-   },
-   "goals": {
-    "over25": 0.4627,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-04T19:08:23+00:00",
-   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
-   "versions": 10,
-   "previous": {
-    "p": {
-     "home": 0.5173,
-     "draw": 0.265,
-     "away": 0.2178
-    },
-    "pick": "home",
-    "made_at": "2026-12-04T08:03:59+00:00"
-   },
-   "home": {
-    "id": "fb-esp-alaves",
-    "name": "Alaves",
-    "aliases": [
-     "Alaves",
-     "CD Alavés",
-     "Deportivo Alavés"
-    ]
-   },
-   "away": {
-    "id": "fb-esp-espanol",
-    "name": "Espanol",
-    "aliases": [
-     "Espanol",
-     "Espanyol Barcelona",
-     "RCD Espanyol de Barcelona"
-    ]
-   }
-  },
   {
    "match_id": "por.1/2026-27/fb-por-sporting-lisbon~fb-por-maritimo",
    "competition": "por.1",
@@ -2330,9 +2140,9 @@
      0.2676
     ],
     "gbm_nomkt": [
-     0.5624,
-     0.2753,
-     0.1624
+     0.5608,
+     0.2752,
+     0.164
     ],
     "market": [
      0.564,
@@ -27049,177 +26859,6 @@
    }
   },
   {
-   "match_id": "eng.1/2026-27/fb-eng-nottingham-forest~fb-eng-chelsea",
-   "competition": "eng.1",
-   "kickoff": "2026-11-27T20:00:00+00:00",
-   "home_id": "fb-eng-nottingham-forest",
-   "away_id": "fb-eng-chelsea",
-   "p": {
-    "home": 0.3285,
-    "draw": 0.2954,
-    "away": 0.3761
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-26T12:51:27+00:00",
-   "last_change": "new model version (fb-2026-11-e082619a -> fb-2026-11-8beba951)",
-   "result": [
-    3,
-    2
-   ],
-   "log_loss": 1.113316658472381,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.3761,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7046
-    }
-   },
-   "goals": {
-    "over25": 0.5416,
-    "btts": null
-   },
-   "home": {
-    "id": "fb-eng-nottingham-forest",
-    "name": "Nott'm Forest",
-    "aliases": [
-     "Nott'm Forest",
-     "Nottingham Forest",
-     "Nottingham Forest FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-chelsea",
-    "name": "Chelsea",
-    "aliases": [
-     "Chelsea",
-     "Chelsea FC",
-     "Chelsea FC (ENG)"
-    ]
-   }
-  },
-  {
-   "match_id": "esp.1/2026-27/fb-esp-levante~fb-esp-santander",
-   "competition": "esp.1",
-   "kickoff": "2026-11-27T20:00:00+00:00",
-   "home_id": "fb-esp-levante",
-   "away_id": "fb-esp-santander",
-   "p": {
-    "home": 0.4738,
-    "draw": 0.2801,
-    "away": 0.2461
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-26T12:51:27+00:00",
-   "last_change": "new model version (fb-2026-11-e082619a -> fb-2026-11-8beba951)",
-   "result": [
-    1,
-    3
-   ],
-   "log_loss": 1.4020544935539065,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4738,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7539
-    }
-   },
-   "goals": {
-    "over25": 0.6846,
-    "btts": null
-   },
-   "home": {
-    "id": "fb-esp-levante",
-    "name": "Levante",
-    "aliases": [
-     "Levante",
-     "Levante UD"
-    ]
-   },
-   "away": {
-    "id": "fb-esp-santander",
-    "name": "Santander",
-    "aliases": [
-     "Racing Santander",
-     "Real Racing Club de Santander",
-     "Santander"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-southampton~fb-eng-middlesbrough",
-   "competition": "eng.2",
-   "kickoff": "2026-11-27T20:00:00+00:00",
-   "home_id": "fb-eng-southampton",
-   "away_id": "fb-eng-middlesbrough",
-   "p": {
-    "home": 0.2797,
-    "draw": 0.2875,
-    "away": 0.4328
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-26T21:43:59+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    2,
-    0
-   ],
-   "log_loss": 1.2739132046068185,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4328,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.7203
-    }
-   },
-   "goals": {
-    "over25": 0.559,
-    "btts": null
-   },
-   "home": {
-    "id": "fb-eng-southampton",
-    "name": "Southampton",
-    "aliases": [
-     "Southampton",
-     "Southampton FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-middlesbrough",
-    "name": "Middlesbrough",
-    "aliases": [
-     "Middlesbrough",
-     "Middlesbrough FC"
-    ]
-   }
-  },
-  {
    "match_id": "ger.2/2026-27/fb-ger-dresden~fb-ger-saint-pauli",
    "competition": "ger.2",
    "kickoff": "2026-11-28T12:00:00+00:00",
@@ -36570,6 +36209,112 @@
      "AS Roma",
      "AS Roma (ITA)",
      "Roma"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.2/2026-27/fb-eng-sheffield-united~fb-eng-west-ham",
+   "competition": "eng.2",
+   "kickoff": "2026-12-04T20:00:00+00:00",
+   "home_id": "fb-eng-sheffield-united",
+   "away_id": "fb-eng-west-ham",
+   "p": {
+    "home": 0.3126,
+    "draw": 0.2872,
+    "away": 0.4002
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-ab8d5de9",
+   "made_at": "2026-12-04T19:08:23+00:00",
+   "last_change": "bookmaker odds published",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4002,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7128
+    }
+   },
+   "goals": {
+    "over25": 0.6455,
+    "btts": null
+   },
+   "home": {
+    "id": "fb-eng-sheffield-united",
+    "name": "Sheffield United",
+    "aliases": [
+     "Sheffield United",
+     "Sheffield United FC",
+     "Sheffield Utd"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-west-ham",
+    "name": "West Ham",
+    "aliases": [
+     "West Ham",
+     "West Ham United",
+     "West Ham United FC"
+    ]
+   }
+  },
+  {
+   "match_id": "esp.1/2026-27/fb-esp-alaves~fb-esp-espanol",
+   "competition": "esp.1",
+   "kickoff": "2026-12-04T20:00:00+00:00",
+   "home_id": "fb-esp-alaves",
+   "away_id": "fb-esp-espanol",
+   "p": {
+    "home": 0.4827,
+    "draw": 0.2783,
+    "away": 0.239
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-ab8d5de9",
+   "made_at": "2026-12-04T19:08:23+00:00",
+   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4827,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.761
+    }
+   },
+   "goals": {
+    "over25": 0.4627,
+    "btts": null
+   },
+   "home": {
+    "id": "fb-esp-alaves",
+    "name": "Alaves",
+    "aliases": [
+     "Alaves",
+     "CD Alavés",
+     "Deportivo Alavés"
+    ]
+   },
+   "away": {
+    "id": "fb-esp-espanol",
+    "name": "Espanol",
+    "aliases": [
+     "Espanol",
+     "Espanyol Barcelona",
+     "RCD Espanyol de Barcelona"
     ]
    }
   }
