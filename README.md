@@ -675,7 +675,7 @@ By default the app runs in **device mode**: no server, account or key.
   - the app's tests, type check and lint;
   - the pipeline and engine tests.
 
-  After a change to the app on `main`, it also rebuilds the iPhone web app into `pages/app` and commits it, so the next pipeline run publishes it.
+  After a change to the app on `main` (or from Run workflow), it also rebuilds the iPhone web app into `pages/app`, commits it and starts the data pipeline, which publishes it.
 - **`release`** builds, checks and publishes the Android APK (see [Get the app](#1-get-the-app)).
 - **`data-pipeline`** runs every 6 hours and publishes `pages/`. Once the live server is set up, it also reads from it, so a quiet week doesn't pause the free project.
 - **`supabase-deploy`** runs the server tests on every change to `supabase/`, and sets up or updates the live leagues server from `main` once it's configured ([docs/LIVE_SETUP.md](docs/LIVE_SETUP.md)).

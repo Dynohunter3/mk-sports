@@ -83,8 +83,8 @@ At the end, the run's **Summary** shows two values:
 
 Add both as repository **variables** (Variables tab, not secrets), with exactly those names and values.
 
-Then **Actions › app-checks › Run workflow**. It rebuilds the iPhone web app with live features and commits it;
-the data pipeline publishes it on its next run (or run **data-pipeline** to publish now).
+Then **Actions › app-checks › Run workflow**. It rebuilds the iPhone web app with live features, commits it and
+starts the data pipeline, which publishes it (about 10 minutes in all).
 
 Live leagues then work in the web app. Android gets them in the next release (step 6).
 

@@ -67,6 +67,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+      actions: write # start the data pipeline, which publishes the rebuilt web app
     concurrency:
       group: web-app-build
       cancel-in-progress: false
@@ -102,6 +103,8 @@ jobs:
         run: npm ci --no-audit --no-fund && ./scripts/build-web.sh
       - name: Commit pages/app if it changed
         if: steps.changed.outputs.app == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
@@ -109,7 +112,11 @@ jobs:
           if git diff --cached --quiet; then echo "The web app is already up to date."; exit 0; fi
           git commit -m "Web app: rebuild for ${GITHUB_SHA::7}"
           for i in 1 2 3 4; do
-            git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
+            if git pull --rebase --quiet origin main && git push --quiet origin HEAD:main; then
+              # publish it now: a pipeline run started before this commit would publish the previous build
+              gh workflow run data-pipeline.yml --ref main || echo "::warning::Could not start the data pipeline; the site updates at its next run"
+              exit 0
+            fi
             sleep $((i * 5))
           done
           echo "::error::Could not push the rebuilt web app"; exit 1
