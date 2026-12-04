@@ -24,7 +24,7 @@ import { dayLabel, kickoffTime, outcomeLabel, relative, rulesText } from '@/lib/
 import { useNow } from '@/lib/useNow';
 import { NOTIFY_SUPPORTED, requestPermission } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
-import { alpha, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, space, TAP, useDarkPalette, useTheme } from '@/theme/theme';
+import { alpha, BRAND, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, soft, softBorder, space, TAP, useDarkPalette, useTheme } from '@/theme/theme';
 
 type Tab = 'overview' | 'lineups' | 'stats' | 'timeline' | 'table';
 
@@ -276,9 +276,10 @@ function FollowBell({ m }: { m: MatchDetail }) {
 }
 
 function CallRow({ icon, color, title, value }: { icon: string; color: string; title: string; value: string }) {
+  const t = useTheme();
   return (
     <Row gap={space.md} style={{ alignItems: 'flex-start' }}>
-      <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(color, 0.14) }}>
+      <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: soft(t, color, 0.14) }}>
         <Icon name={icon as never} size={18} color={color} />
       </View>
       <View style={{ flex: 1, gap: 2, paddingTop: value ? 0 : 6 }}>
@@ -341,7 +342,7 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
         </Text>
         <Row style={{ flexWrap: 'wrap', marginTop: 6 }} gap={8}>
           {o.top.map((c, i) => (
-            <View key={`${c.h}-${c.a}`} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.md, backgroundColor: i === 0 ? alpha(t.brand, 0.18) : alpha(t.text, 0.06), borderWidth: 1, borderColor: i === 0 ? alpha(t.brand, 0.6) : 'transparent', alignItems: 'center' }}>
+            <View key={`${c.h}-${c.a}`} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.md, backgroundColor: i === 0 ? soft(t, t.brand, 0.18, 0.92) : alpha(t.text, 0.06), borderWidth: 1, borderColor: i === 0 ? softBorder(t, t.brand, 0.6) : 'transparent', alignItems: 'center' }}>
               <Text v="h2" style={{ fontSize: 20, lineHeight: 22 }}>
                 {c.h}–{c.a}
               </Text>
@@ -961,7 +962,8 @@ function PickCta({ m }: { m: MatchDetail }) {
   if (!locked && !p) {
     return (
       <PressableScale onPress={() => router.push(`/pick/${m.id}`)} accessibilityLabel="Make your pick" scaleTo={0.97} feedback="thud" style={{ marginTop: space.md }}>
-        <LinearGradient colors={[dk.brand, dk.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md, overflow: 'hidden' }}>
+        {/* light mode: MK green to cyan, like the Quick Picks card (a competition's deep colour, lightened, went grey on white) */}
+        <LinearGradient colors={t.mode === 'light' ? [BRAND.green, BRAND.cyan] : [dk.brand, dk.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md, overflow: 'hidden' }}>
           <View style={{ position: 'absolute', right: -24, top: -30, width: 120, height: 120, borderRadius: 60, backgroundColor: 'rgba(255,255,255,0.16)' }} />
           <View style={{ flex: 1 }}>
             <Text v="hero" color="#04120B" style={{ fontSize: 38, lineHeight: 40 }}>
@@ -972,7 +974,7 @@ function PickCta({ m }: { m: MatchDetail }) {
             </Text>
           </View>
           <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: '#04120B', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="hand-pointing-right" size={26} color={dk.brand} />
+            <Icon name="hand-pointing-right" size={26} color={t.mode === 'light' ? BRAND.green : dk.brand} />
           </View>
         </LinearGradient>
       </PressableScale>

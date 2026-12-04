@@ -23,7 +23,7 @@ import { askLiveConsent } from '@/live/consent';
 import { confirm, notify } from '@/lib/dialogs';
 import { relative } from '@/lib/format';
 import { shareText, type ShareOutcome } from '@/lib/share';
-import { alpha, radius, space, TAP, useTheme } from '@/theme/theme';
+import { alpha, radius, soft, softBorder, space, TAP, useTheme } from '@/theme/theme';
 
 const MEDAL = ['🥇', '🥈', '🥉'];
 
@@ -151,10 +151,10 @@ function LeagueCard({ l, meId, onChanged, liveAvailable }: { l: PrivateLeague; m
       ) : null}
       <Row style={{ marginTop: space.md }} gap={space.sm}>
         <Button title={l.live ? 'Invite' : 'Share & update'} icon="share-variant" onPress={share} style={{ flex: 1 }} />
-        <PressableScale onPress={() => setShareImage(true)} accessibilityLabel="Share the table as an image" style={{ width: TAP, height: TAP, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(t.brand, 0.12) }}>
+        <PressableScale onPress={() => setShareImage(true)} accessibilityLabel="Share the table as an image" style={{ width: TAP, height: TAP, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', backgroundColor: soft(t, t.brand, 0.12) }}>
           <Icon name="image-outline" size={22} color={t.brand} />
         </PressableScale>
-        <PressableScale onPress={leave} accessibilityLabel="Leave league" feedback="warn" style={{ width: TAP, height: TAP, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(t.loss, 0.12) }}>
+        <PressableScale onPress={leave} accessibilityLabel="Leave league" feedback="warn" style={{ width: TAP, height: TAP, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', backgroundColor: soft(t, t.loss, 0.12) }}>
           <Icon name="exit-run" size={22} color={t.loss} />
         </PressableScale>
       </Row>
@@ -186,7 +186,7 @@ function Awards({ l }: { l: PrivateLeague }) {
     </Row>
   );
   return (
-    <View style={{ marginTop: space.md, padding: space.sm, borderRadius: radius.md, backgroundColor: alpha(t.gold, 0.08), borderWidth: 1, borderColor: alpha(t.gold, 0.35) }}>
+    <View style={{ marginTop: space.md, padding: space.sm, borderRadius: radius.md, backgroundColor: soft(t, t.gold, 0.08, 0.95), borderWidth: 1, borderColor: softBorder(t, t.gold, 0.35) }}>
       <Text v="label" color={t.gold}>
         Matchweek awards
       </Text>

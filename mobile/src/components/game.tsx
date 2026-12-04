@@ -7,7 +7,7 @@ import { View } from 'react-native';
 import { invalidate } from '@/api/cache';
 import { api } from '@/api/client';
 import type { GamePick, GameSummary, MatchCard } from '@/api/types';
-import { alpha, matchColors, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
+import { alpha, dark, matchColors, onColor, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
 
 import { TeamBadge } from './match';
 import { Float, haptic, Pop, PressableScale } from './motion';
@@ -179,18 +179,22 @@ export function PlayHero({ game, next }: { game: GameSummary | undefined; next: 
 export function GameChips({ game }: { game: GameSummary | undefined }) {
   const t = useTheme();
   if (!game) return null;
+  // light mode: solid gold and pink with dark or white text (see-through tints of the darker text colours went khaki)
+  const solid = t.mode === 'light';
+  const gold = solid ? dark.gold : t.gold;
+  const hot = t.hot;
   return (
     <Row gap={8}>
-      <PressableScale onPress={() => router.push('/leaderboard')} accessibilityLabel={`Level ${game.level.level}, ${game.level.name}`} feedback="select" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: alpha(t.gold, 0.16), borderColor: alpha(t.gold, 0.5), borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5 }}>
-        <Icon name="star-four-points" size={14} color={t.gold} />
-        <Text v="h2" color={t.gold} style={{ fontSize: 15, lineHeight: 18 }}>
+      <PressableScale onPress={() => router.push('/leaderboard')} accessibilityLabel={`Level ${game.level.level}, ${game.level.name}`} feedback="select" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: solid ? gold : alpha(gold, 0.16), borderColor: solid ? gold : alpha(gold, 0.5), borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5 }}>
+        <Icon name="star-four-points" size={14} color={solid ? onColor(gold) : gold} />
+        <Text v="h2" color={solid ? onColor(gold) : gold} style={{ fontSize: 15, lineHeight: 18 }}>
           LV {game.level.level} · {game.level.name.toUpperCase()}
         </Text>
       </PressableScale>
       {game.stats.current_streak > 0 ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: alpha(t.hot, 0.16), borderColor: alpha(t.hot, 0.5), borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: solid ? hot : alpha(hot, 0.16), borderColor: solid ? hot : alpha(hot, 0.5), borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5 }}>
           <Text style={{ fontSize: 13 }}>🔥</Text>
-          <Text v="h2" color={t.hot} style={{ fontSize: 15, lineHeight: 18 }}>
+          <Text v="h2" color={solid ? onColor(hot) : hot} style={{ fontSize: 15, lineHeight: 18 }}>
             {game.stats.current_streak}
           </Text>
         </View>

@@ -31,3 +31,36 @@ test('light mode: every text colour reads on the background and on white cards (
   // dark mode text, for completeness
   for (const k of ['text', 'textDim', 'brand'] as const) assert.ok(contrastRatio(dark[k], dark.bg) >= 4.5, `dark ${k}`);
 });
+
+test('light mode soft fills: clean pastels of the same hue, not greyed tints; greys stay grey', async () => {
+  const { fromHsl, hsl, mix, pastel, textOn, vivid } = await import('../theme/color');
+  // hsl round trip
+  for (const c of ['#c8102e', '#077d52', '#8f5f06', '#3d195b', '#808080', '#ffffff', '#000000']) assert.equal(fromHsl(...hsl(c)), c);
+  // dark gold and deep red keep their hue and come out brighter and more colourful than a plain mix with white
+  for (const c of ['#8F5F06', '#C8102E', '#077D52', '#3D195B']) {
+    const p = pastel(c);
+    assert.ok(Math.abs(hsl(p)[0] - hsl(c)[0]) < 3, `${c} keeps its hue`);
+    assert.ok(hsl(p)[1] > hsl(mix(c, '#FFFFFF', 0.9))[1], `${c} pastel is less grey than a mix with white`);
+    assert.ok(hsl(p)[2] >= 0.92, `${c} pastel is light`);
+  }
+  assert.equal(hsl(pastel('#808080'))[1], 0); // grey stays grey
+  assert.equal(hsl(vivid('#1C1C1E', 0.4))[1] < 0.12, true); // near-black competitions (World Cup) stay neutral
+  // white text stays readable on the brighter end of a competition banner's gradient
+  for (const c of ['#3D195B', '#0A1F6B', '#0B5D3B', '#E8312A']) assert.ok(contrastRatio('#FFFFFF', forWhiteText(vivid(c, 0.42), 3)) >= 3, c);
+  // pill text on its own pastel reaches 4.5:1, darkened where needed
+  const { light } = await import('../theme/palette');
+  for (const k of ['brand', 'win', 'pending', 'draw', 'textMuted', 'accent2', 'loss'] as const) {
+    const bg = pastel(light[k], 0.95);
+    assert.ok(contrastRatio(textOn(light[k], bg), bg) >= 4.5, `${k} on its pastel`);
+  }
+  assert.equal(textOn('#0B1222', '#FFFFFF'), '#0B1222'); // already readable: unchanged
+});
+
+test('light mode solid fills keep their text readable (selected chips, level and streak pills, icon badges)', async () => {
+  const { dark, light } = await import('../theme/palette');
+  // level pill: bright gold with dark text; streak pill: pink with white text
+  assert.ok(contrastRatio(onColor(dark.gold), dark.gold) >= 4.5);
+  assert.ok(contrastRatio(onColor(light.hot), light.hot) >= 4.5);
+  // selected chips use the brand (or a competition's accent) with onColor text
+  for (const c of [light.brand, '#00FF85', '#FF4B44', '#5AA2FF', '#DAE025', '#D4AF37', '#22C55E']) assert.ok(contrastRatio(onColor(c), c) >= 4.5, c);
+});

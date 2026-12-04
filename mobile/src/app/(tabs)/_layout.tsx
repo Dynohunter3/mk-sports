@@ -8,7 +8,7 @@ import { GlassBar } from '@/components/glass';
 import { haptic, motionEnabled } from '@/components/motion';
 import { Icon, Text } from '@/components/ui';
 import { usePrefs } from '@/state/prefs';
-import { alpha, useTheme } from '@/theme/theme';
+import { alpha, soft, useTheme } from '@/theme/theme';
 
 const ICON_SLOT = 34;
 
@@ -63,8 +63,9 @@ function GlassTabBar({ state, navigateToTab }: BottomTabBarProps) {
                 width: slot,
                 height: 54,
                 borderRadius: 18,
-                backgroundColor: alpha(t.brand, 0.16),
-                borderWidth: 1,
+                // light mode: a clean pastel pill with no outline
+                backgroundColor: soft(t, t.brand, 0.16, 0.9),
+                borderWidth: t.mode === 'dark' ? 1 : 0,
                 borderColor: alpha(t.brand, 0.45),
                 transform: [{ translateX: x }],
               }}
@@ -82,7 +83,8 @@ function GlassTabBar({ state, navigateToTab }: BottomTabBarProps) {
             };
             const center = tab.name === 'team';
             const color = on ? t.brand : t.textMuted;
-            const glow = on ? { textShadowColor: alpha(t.brand, 0.55), textShadowRadius: 8 } : null;
+            // a glow suits dark mode; on white it only blurs the label
+            const glow = on && t.mode === 'dark' ? { textShadowColor: alpha(t.brand, 0.55), textShadowRadius: 8 } : null;
             return (
               <Pressable key={route.key} onPress={go} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={tab.title} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: 68 }}>
                 {/* same-height icon slot for every tab, so icons, crest and labels share one line */}

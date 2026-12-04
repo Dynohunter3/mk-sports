@@ -4,7 +4,7 @@ import { useColorScheme, type ViewStyle } from 'react-native';
 import { LEAGUE_BY_SLUG, type LeagueTheme as LeagueColors } from '@/data/leagues';
 import { usePrefs } from '@/state/prefs';
 
-import { alpha, luminance, mix, onColor, rgb } from './color';
+import { alpha, luminance, mix, onColor, pastel, rgb } from './color';
 import { dark, light, type Palette } from './palette';
 
 export { BRAND, dark, light, type Palette } from './palette';
@@ -43,7 +43,19 @@ export const TAP = 48;
 export const TAB_BAR_SPACE = 96;
 
 // ------------------------------------------------------------------ colour helpers
-export { alpha, contrastRatio, forWhiteText, luminance, mix, onColor, relLuminance, rgb } from './color';
+export { alpha, contrastRatio, forWhiteText, luminance, mix, onColor, pastel, relLuminance, rgb, textOn, vivid } from './color';
+
+/**
+ * A soft fill in a colour (chip, badge or icon backgrounds): a clean pastel of it in light mode, where a see-through
+ * tint over white looks washed out, and the colour see-through at `darkAlpha` in dark mode.
+ */
+export function soft(t: Palette, hex: string, darkAlpha: number, lightness = 0.93): string {
+  return t.mode === 'dark' ? alpha(hex, darkAlpha) : pastel(hex, lightness);
+}
+/** The outline that goes with `soft()`: the colour see-through in dark mode, a slightly deeper pastel in light mode. */
+export function softBorder(t: Palette, hex: string, darkAlpha: number): string {
+  return t.mode === 'dark' ? alpha(hex, darkAlpha) : pastel(hex, 0.85);
+}
 
 function distance(a: string, b: string): number {
   const x = rgb(a);

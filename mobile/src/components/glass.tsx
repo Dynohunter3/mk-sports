@@ -8,7 +8,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ReactNode } from 'react';
 import { Platform, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { alpha, cardShadow, DarkSurface, mix, radius as R, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, DarkSurface, pastel, radius as R, useTheme } from '@/theme/theme';
 
 import { PressableScale } from './motion';
 
@@ -34,8 +34,8 @@ export function Glass({
   padded?: boolean;
 }) {
   const t = useTheme();
-  // light mode cards are opaque (a see-through card shows its own shadow on Android)
-  const fill = tint ? (t.mode === 'dark' ? alpha(tint, 0.22) : mix(tint, '#FFFFFF', 0.9)) : strong ? t.glassStrong : t.glass;
+  // light mode cards are opaque (a see-through card shows its own shadow on Android), and a tint is a clean pastel
+  const fill = tint ? (t.mode === 'dark' ? alpha(tint, 0.22) : pastel(tint, 0.95)) : strong ? t.glassStrong : t.glass;
   const body = (
     <>
       <LinearGradient
@@ -79,20 +79,17 @@ export function GlassBar({ children, style, radius = R.xl }: { children: ReactNo
   );
 }
 
-/** Competition-coloured wash behind the top of a screen. */
+/** Competition-coloured wash behind the top of a screen (dark mode; light mode keeps the page a clean, flat off-white). */
 export function Backdrop({ height = 420 }: { height?: number }) {
   const t = useTheme();
+  // light: no wash. Any see-through deep colour over the off-white turned it a dull lavender-grey.
+  if (t.mode === 'light') return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.bg }]} />;
   // overflow hidden: the corner circle must not make the page wider than the screen (the web app could be dragged sideways)
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, overflow: 'hidden' }]}>
       {/* vertical, so the wash is fully clear by the bottom edge everywhere (a diagonal one left a visible line) */}
-      {t.mode === 'dark' ? (
-        <LinearGradient colors={[alpha(t.heroFrom, 0.95), alpha(t.heroFrom, 0)]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={{ height }} />
-      ) : (
-        // light: a soft tint of the competition's colour, so dark text on it stays crisp (a deep wash turns muddy)
-        <LinearGradient colors={[alpha(t.heroFrom, 0.2), alpha(t.heroFrom, 0.07), alpha(t.heroFrom, 0)]} locations={[0, 0.55, 1]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={{ height }} />
-      )}
-      <View style={{ position: 'absolute', top: -120, right: -80, width: 260, height: 260, borderRadius: 130, backgroundColor: alpha(t.brand, t.mode === 'dark' ? 0.12 : 0.07) }} />
+      <LinearGradient colors={[alpha(t.heroFrom, 0.95), alpha(t.heroFrom, 0)]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={{ height }} />
+      <View style={{ position: 'absolute', top: -120, right: -80, width: 260, height: 260, borderRadius: 130, backgroundColor: alpha(t.brand, 0.12) }} />
     </View>
   );
 }

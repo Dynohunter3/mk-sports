@@ -1,6 +1,7 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, RefreshControl, SectionList, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, SectionList, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
@@ -21,7 +22,7 @@ import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, Status
 import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
 import { dayLabel, deviceTimeZone, kickoffTime, pct } from '@/lib/format';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
-import { alpha, LeagueTheme, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, contrastRatio, dark, forWhiteText, LeagueTheme, mix, type Palette, soft, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
 
 const SECTION_ICONS: Record<string, string> = {
   my_teams: 'star',
@@ -30,6 +31,16 @@ const SECTION_ICONS: Record<string, string> = {
   upcoming: 'calendar-arrow-right',
   results: 'flag-checkered',
 };
+
+/** The round header buttons: white with a soft shadow in light mode (a grey disc looked dull), see-through in dark mode. */
+function roundButton(t: Palette): ViewStyle[] {
+  const base: ViewStyle = { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' };
+  if (t.mode === 'dark') return [base, { backgroundColor: alpha(t.text, 0.1) }];
+  return [base, { backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: t.glassBorder }, cardShadow(t) ?? {}];
+}
+
+/** White or black, for an icon on a solid colour (icons need 3:1, so white stays on mid-tone colours). */
+const iconOn = (c: string) => (contrastRatio(c, '#FFFFFF') >= 3 ? '#FFFFFF' : '#0B0F14');
 
 export default function HomeScreen() {
   const { prefs } = usePrefs();
@@ -73,7 +84,7 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
     return (
       <Glass onPress={() => router.navigate('/team')} accessibilityLabel="Choose your team" style={{ marginTop: space.md }}>
         <Row gap={space.md}>
-          <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: alpha(t.brand, 0.2), alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: soft(t, t.brand, 0.2), alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="shield-plus-outline" size={26} color={t.brand} />
           </View>
           <View style={{ flex: 1 }}>
@@ -134,28 +145,39 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
       </Pressable>
     );
   };
+  // light mode: the top of the card is solid in the team's colour, deep enough for white text (as on the team hub);
+  // a pale tint of the colour over the whole card looked washed out
+  const light = t.mode === 'light';
+  const top = forWhiteText(mix(fav.color || t.brand, '#000000', 0.15), 4.5);
   return (
-    <Glass tint={fav.color} style={{ marginTop: space.md }} padded={false}>
-      <Pressable onPress={() => router.navigate('/team')} accessibilityRole="button" accessibilityLabel={`${fav.name} team hub`} style={{ padding: space.lg, paddingBottom: space.sm }}>
+    <Glass tint={light ? null : fav.color} style={{ marginTop: space.md }} padded={false}>
+      <Pressable onPress={() => router.navigate('/team')} accessibilityRole="button" accessibilityLabel={`${fav.name} team hub`} style={{ padding: space.lg, paddingBottom: light ? space.md : space.sm }}>
+        {light ? <LinearGradient pointerEvents="none" colors={[top, mix(top, '#0B1222', 0.35)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
         <Row gap={space.md}>
-          <Crest team={fav} size={56} />
+          {light ? (
+            <View style={{ padding: 3, borderRadius: 34, backgroundColor: '#FFFFFF' }}>
+              <Crest team={fav} size={52} />
+            </View>
+          ) : (
+            <Crest team={fav} size={56} />
+          )}
           <View style={{ flex: 1 }}>
-            <Text v="label" dim>
+            <Text v="label" dim color={light ? 'rgba(255,255,255,0.82)' : undefined}>
               My team
             </Text>
-            <Text v="h2" numberOfLines={1}>
+            <Text v="h2" numberOfLines={1} color={light ? '#FFFFFF' : undefined}>
               {fav.name}
             </Text>
           </View>
           <Row gap={2}>
-            <Text v="small" color={t.brand} style={{ fontWeight: '800' }}>
+            <Text v="small" color={light ? '#FFFFFF' : t.brand} style={{ fontWeight: '800' }}>
               Team hub
             </Text>
-            <Icon name="chevron-right" color={t.brand} />
+            <Icon name="chevron-right" color={light ? '#FFFFFF' : t.brand} />
           </Row>
         </Row>
       </Pressable>
-      <View style={{ paddingHorizontal: space.lg, paddingBottom: space.md }}>
+      <View style={{ paddingHorizontal: space.lg, paddingTop: light ? space.xs : 0, paddingBottom: space.md }}>
         {live ? line(live, 'LIVE') : null}
         {next ? line(next, 'NEXT') : null}
         {last ? line(last, 'LAST') : null}
@@ -219,15 +241,15 @@ function Home() {
   const header = (
     <View style={{ paddingTop: space.sm }}>
       <Row style={{ justifyContent: 'space-between' }}>
-        <PressableScale onPress={() => router.push('/profile')} accessibilityRole="button" accessibilityLabel="Profile" hitSlop={8} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: alpha(t.text, 0.1), alignItems: 'center', justifyContent: 'center' }}>
+        <PressableScale onPress={() => router.push('/profile')} accessibilityRole="button" accessibilityLabel="Profile" hitSlop={8} style={roundButton(t)}>
           {me?.photo ? <Avatar me={me} size={40} /> : <Icon name="account" size={22} color={t.text} />}
         </PressableScale>
         <Wordmark size={30} />
         <Row gap={8}>
-          <PressableScale onPress={() => router.push('/search')} accessibilityRole="button" accessibilityLabel="Search teams, players and competitions" hitSlop={8} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: alpha(t.text, 0.1), alignItems: 'center', justifyContent: 'center' }}>
+          <PressableScale onPress={() => router.push('/search')} accessibilityRole="button" accessibilityLabel="Search teams, players and competitions" hitSlop={8} style={roundButton(t)}>
             <Icon name="magnify" size={22} color={t.text} />
           </PressableScale>
-          <PressableScale onPress={() => router.push('/settings')} accessibilityRole="button" accessibilityLabel="Settings" hitSlop={8} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: alpha(t.text, 0.1), alignItems: 'center', justifyContent: 'center' }}>
+          <PressableScale onPress={() => router.push('/settings')} accessibilityRole="button" accessibilityLabel="Settings" hitSlop={8} style={roundButton(t)}>
             <Icon name="cog-outline" size={22} color={t.text} />
           </PressableScale>
         </Row>
@@ -264,17 +286,29 @@ function Home() {
         <Row style={{ marginTop: space.sm }} gap={space.sm}>
           {(
             [
-              ['trophy-outline', 'My game', '/leaderboard', t.gold],
-              ['account-group', 'Private leagues', '/private-leagues', t.hot],
+              ['trophy-outline', 'My game', '/leaderboard', t.gold, dark.gold],
+              ['account-group', 'Private leagues', '/private-leagues', t.hot, dark.hot],
             ] as const
-          ).map(([icon, label, href, color]) => (
-            <PressableScale key={href} onPress={() => router.push(href)} accessibilityLabel={label} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, padding: space.md, borderRadius: 18, backgroundColor: alpha(color, 0.14), borderWidth: 1, borderColor: alpha(color, 0.45) }}>
-              <Icon name={icon} size={20} color={color} />
-              <Text v="h2" style={{ fontSize: 17, lineHeight: 20 }} numberOfLines={1}>
-                {label.toUpperCase()}
-              </Text>
-            </PressableScale>
-          ))}
+          ).map(([icon, label, href, color, vivid]) =>
+            t.mode === 'light' ? (
+              // light: a white tile with a solid, bright icon badge
+              <PressableScale key={href} onPress={() => router.push(href)} accessibilityLabel={label} style={[{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 10, paddingVertical: 10, borderRadius: 18, backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: t.glassBorder }, cardShadow(t)]}>
+                <View style={{ width: 28, height: 28, borderRadius: 9, backgroundColor: vivid, alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name={icon} size={17} color={iconOn(vivid)} />
+                </View>
+                <Text v="h2" style={{ flexShrink: 1, fontSize: 17, lineHeight: 20 }} numberOfLines={1}>
+                  {label.toUpperCase()}
+                </Text>
+              </PressableScale>
+            ) : (
+              <PressableScale key={href} onPress={() => router.push(href)} accessibilityLabel={label} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, padding: space.md, borderRadius: 18, backgroundColor: alpha(color, 0.14), borderWidth: 1, borderColor: alpha(color, 0.45) }}>
+                <Icon name={icon} size={20} color={color} />
+                <Text v="h2" style={{ fontSize: 17, lineHeight: 20 }} numberOfLines={1}>
+                  {label.toUpperCase()}
+                </Text>
+              </PressableScale>
+            ),
+          )}
         </Row>
       ) : null}
       {!league ? <MyTeamCard fav={fav} items={myTeamItems} /> : null}
@@ -299,7 +333,7 @@ function Home() {
       <PressableScale onPress={() => router.push('/predictions')} accessibilityRole="button" accessibilityLabel="All predictions, including draw calls" scaleTo={0.97} style={{ marginTop: space.md }}>
         <Glass>
           <Row gap={space.md}>
-            <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: alpha(t.violet, 0.22), alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: soft(t, t.violet, 0.22), alignItems: 'center', justifyContent: 'center' }}>
               <Icon name="crystal-ball" size={26} color={t.violet} />
             </View>
             <View style={{ flex: 1 }}>

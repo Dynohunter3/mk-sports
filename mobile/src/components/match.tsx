@@ -5,7 +5,7 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import type { CallTier, Confidence, MatchCard as MatchCardT, PredictionMini, StandingRow, TeamMini } from '@/api/types';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
-import { alpha, leagueColors, matchColors, radius, readable, space, SPORT_COLORS, TAP, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, leagueColors, matchColors, onColor, type Palette, pastel, radius, readable, space, SPORT_COLORS, TAP, textOn, useTheme } from '@/theme/theme';
 
 import { Crest } from './crest';
 import { CountUp, PressableScale, PulseDot, PulseGlow, useGrow } from './motion';
@@ -26,19 +26,30 @@ export function finalLabel(clock: string | null): string {
 }
 
 const TIER_TEXT: Record<CallTier, string> = { strong: 'Strong', likely: 'Likely', lean: 'Lean', 'toss-up': 'Toss-up' };
+/**
+ * A small status pill: in light mode a clean pastel with no outline (a see-through tint with an outline looked muddy),
+ * its text darkened where needed to stay readable on it; in dark mode the colour see-through with an outline.
+ */
+function pillLook(t: Palette, color: string, outline = color + '88') {
+  if (t.mode === 'dark') return { box: { borderColor: outline, backgroundColor: color + '1A' }, fg: color };
+  const backgroundColor = pastel(color, 0.95);
+  return { box: { borderColor: 'transparent', backgroundColor }, fg: textOn(color, backgroundColor) };
+}
+
 /** How strong the call is (from the pick's probability; each tier's backtest hit rate is on the Accuracy screen). */
 export function TierPill({ tier }: { tier: CallTier }) {
   const t = useTheme();
   const color = tier === 'strong' ? t.win : tier === 'likely' ? t.brand : tier === 'lean' ? t.pending : t.textMuted;
   const bars = tier === 'strong' ? 3 : tier === 'likely' ? 2 : tier === 'lean' ? 1 : 0;
+  const look = pillLook(t, color);
   return (
-    <View style={[s.pill, { borderColor: color + '88', backgroundColor: color + '1A' }]} accessibilityLabel={`${TIER_TEXT[tier]} call`}>
+    <View style={[s.pill, look.box]} accessibilityLabel={`${TIER_TEXT[tier]} call`}>
       <View style={{ flexDirection: 'row', gap: 2, alignItems: 'flex-end' }}>
         {[1, 2, 3].map((i) => (
           <View key={i} style={{ width: 3, height: 4 + i * 3, borderRadius: 1, backgroundColor: i <= bars ? color : color + '40' }} />
         ))}
       </View>
-      <Text v="tiny" color={color} style={{ fontWeight: '700' }}>
+      <Text v="tiny" color={look.fg} style={{ fontWeight: '700' }}>
         {TIER_TEXT[tier]}
       </Text>
     </View>
@@ -50,10 +61,11 @@ export function CallBadge({ p, home, away }: { p: PredictionMini; home: string; 
   const t = useTheme();
   const draw = p.pick === 'draw';
   const c = draw ? t.accent2 : t.brand;
+  const solid = t.mode === 'light'; // light mode: a solid tag
   return (
     <Row gap={6} style={{ flexShrink: 1 }}>
-      <View style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6, borderWidth: 1, borderColor: alpha(c, 0.7), backgroundColor: draw ? alpha(c, 0.15) : undefined }}>
-        <Text v="tiny" color={c} style={{ fontWeight: '900' }}>
+      <View style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6, borderWidth: 1, borderColor: solid ? c : alpha(c, 0.7), backgroundColor: solid ? c : draw ? alpha(c, 0.15) : undefined }}>
+        <Text v="tiny" color={solid ? onColor(c) : c} style={{ fontWeight: '900' }}>
           {draw ? 'DRAW' : 'AI'}
         </Text>
       </View>
@@ -69,14 +81,15 @@ export function ConfidencePill({ level }: { level: Confidence }) {
   const t = useTheme();
   const color = level === 'high' ? t.win : level === 'medium' ? t.pending : t.draw;
   const bars = level === 'high' ? 3 : level === 'medium' ? 2 : 1;
+  const look = pillLook(t, color);
   return (
-    <View style={[s.pill, { borderColor: color + '88', backgroundColor: color + '1A' }]} accessibilityLabel={`${level} confidence`}>
+    <View style={[s.pill, look.box]} accessibilityLabel={`${level} confidence`}>
       <View style={{ flexDirection: 'row', gap: 2, alignItems: 'flex-end' }}>
         {[1, 2, 3].map((i) => (
           <View key={i} style={{ width: 3, height: 4 + i * 3, borderRadius: 1, backgroundColor: i <= bars ? color : color + '40' }} />
         ))}
       </View>
-      <Text v="tiny" color={color} style={{ fontWeight: '700', textTransform: 'capitalize' }}>
+      <Text v="tiny" color={look.fg} style={{ fontWeight: '700', textTransform: 'capitalize' }}>
         {level}
       </Text>
     </View>
@@ -181,10 +194,11 @@ function PickTag({ m }: { m: MatchCardT }) {
   const what = p.pick === 'home' ? m.home.code : p.pick === 'away' ? m.away.code : 'Draw';
   const score = p.home_score !== null && p.away_score !== null ? ` ${p.home_score}-${p.away_score}` : '';
   const pts = p.status === 'won' || p.status === 'lost' ? ` · ${p.points} pts` : '';
+  const look = pillLook(t, color, color);
   return (
-    <View style={[s.pickTag, { borderColor: color, backgroundColor: color + '1A' }]}>
-      <Icon name={p.status === 'won' ? 'check' : p.status === 'lost' ? 'close' : 'hand-pointing-right'} size={12} color={color} />
-      <Text v="tiny" color={color} style={{ fontWeight: '700' }}>
+    <View style={[s.pickTag, look.box]}>
+      <Icon name={p.status === 'won' ? 'check' : p.status === 'lost' ? 'close' : 'hand-pointing-right'} size={12} color={look.fg} />
+      <Text v="tiny" color={look.fg} style={{ fontWeight: '700' }}>
         {what}
         {score}
         {pts}
@@ -197,7 +211,8 @@ function PickTag({ m }: { m: MatchCardT }) {
 export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: MatchCardT; showLeague?: boolean }) {
   const t = useTheme();
   const lc = leagueColors(m.league.id);
-  const accent = lc?.accent ?? SPORT_COLORS[m.sport] ?? t.brand;
+  // the league's dot: its bright accent on dark, its deep colour on white (a neon dot vanished on white)
+  const accent = (t.mode === 'light' ? lc?.primary : lc?.accent) ?? SPORT_COLORS[m.sport] ?? t.brand;
   const [hc, ac] = matchColors(m.home.color, m.away.color, t);
   const started = m.status === 'live' || m.status === 'finished';
   const live = m.status === 'live';
@@ -235,16 +250,19 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
       accessibilityRole="button"
       accessibilityLabel={`${m.home.name} versus ${m.away.name}`}
       scaleTo={0.975}
-      style={[s.row, { backgroundColor: t.glass, borderColor: live ? alpha(t.live, 0.65) : t.glassBorder }]}
+      style={[s.row, { backgroundColor: t.glass, borderColor: live ? alpha(t.live, 0.65) : t.glassBorder }, cardShadow(t)]}
     >
-      <LinearGradient
-        pointerEvents="none"
-        colors={[alpha(hc, t.mode === 'dark' ? 0.24 : 0.14), alpha(hc, 0), alpha(ac, 0), alpha(ac, t.mode === 'dark' ? 0.24 : 0.14)]}
-        locations={[0, 0.38, 0.62, 1]}
-        start={{ x: 0, y: 0.5 }}
-        end={{ x: 1, y: 0.5 }}
-        style={StyleSheet.absoluteFill}
-      />
+      {/* dark mode: a glow of each team's colour from its side; light mode cards stay clean white (the pale wash looked faded) */}
+      {t.mode === 'dark' ? (
+        <LinearGradient
+          pointerEvents="none"
+          colors={[alpha(hc, 0.24), alpha(hc, 0), alpha(ac, 0), alpha(ac, 0.24)]}
+          locations={[0, 0.38, 0.62, 1]}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={StyleSheet.absoluteFill}
+        />
+      ) : null}
       <Row style={{ justifyContent: 'center', marginBottom: 6 }} gap={6}>
         <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: accent }} />
         {showLeague ? (

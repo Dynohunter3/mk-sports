@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleProp, StyleSheet, Text a
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FONTS } from '@/theme/fonts';
-import { alpha, mix, radius, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, mix, onColor, radius, soft, softBorder, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
 import { Backdrop, Glass } from './glass';
 import { BouncingBall, Float, haptic, PressableScale } from './motion';
@@ -136,6 +136,9 @@ export function Button({
 export const Chip = memo(function Chip({ label, selected, onPress, color, icon, disabled, badge, left }: { label: string; selected?: boolean; onPress?: () => void; color?: string; icon?: string; disabled?: boolean; badge?: string; left?: ReactNode }) {
   const t = useTheme();
   const accent = color ?? t.brand;
+  // light mode: the chosen chip is filled solid (a see-through tint on white looks washed out)
+  const solid = !!selected && t.mode === 'light';
+  const fg = solid ? onColor(accent) : selected ? t.text : t.textDim;
   return (
     <PressableScale
       onPress={onPress}
@@ -144,16 +147,16 @@ export const Chip = memo(function Chip({ label, selected, onPress, color, icon, 
       scaleTo={0.92}
       accessibilityRole="button"
       accessibilityState={{ selected: !!selected, disabled: !!disabled }}
-      style={[styles.chip, { borderColor: selected ? accent : t.glassBorder, backgroundColor: selected ? alpha(accent, 0.22) : t.glass, opacity: disabled ? 0.45 : 1 }]}
+      style={[styles.chip, { borderColor: selected ? accent : t.glassBorder, backgroundColor: solid ? accent : selected ? alpha(accent, 0.22) : t.glass, opacity: disabled ? 0.45 : 1 }, !selected && cardShadow(t, 0.5)]}
     >
       {left ?? null}
-      {icon ? <Icon name={icon} size={18} color={selected ? accent : t.textDim} /> : null}
-      <Text v="small" style={{ fontWeight: selected ? '700' : '500' }} color={selected ? t.text : t.textDim}>
+      {icon ? <Icon name={icon} size={18} color={solid ? fg : selected ? accent : t.textDim} /> : null}
+      <Text v="small" style={{ fontWeight: selected ? '700' : '500' }} color={fg}>
         {label}
       </Text>
       {badge ? (
-        <View style={{ minWidth: 20, paddingHorizontal: 5, borderRadius: 10, backgroundColor: selected ? accent : alpha(t.text, 0.1), alignItems: 'center' }}>
-          <Text v="tiny" color={selected ? (t.mode === 'dark' ? '#04120B' : '#fff') : t.textDim} style={{ fontWeight: '800' }}>
+        <View style={{ minWidth: 20, paddingHorizontal: 5, borderRadius: 10, backgroundColor: solid ? fg : selected ? accent : alpha(t.text, 0.1), alignItems: 'center' }}>
+          <Text v="tiny" color={solid ? accent : selected ? '#04120B' : t.textDim} style={{ fontWeight: '800' }}>
             {badge}
           </Text>
         </View>
@@ -211,9 +214,9 @@ export function Segmented<T extends string>({ options, value, onChange, scroll }
             }}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
-            style={[styles.segment, on && { backgroundColor: alpha(t.brand, 0.18), borderColor: alpha(t.brand, 0.6), borderWidth: 1 }]}
+            style={[styles.segment, on && (t.mode === 'light' ? { backgroundColor: t.brand } : { backgroundColor: alpha(t.brand, 0.18), borderColor: alpha(t.brand, 0.6), borderWidth: 1 })]}
           >
-            <Text v="small" style={{ fontWeight: on ? '800' : '500' }} dim={!on}>
+            <Text v="small" style={{ fontWeight: on ? '800' : '500' }} dim={!on} color={on && t.mode === 'light' ? t.brandText : undefined}>
               {o.label}
             </Text>
           </Pressable>
@@ -228,7 +231,8 @@ export function SectionHeader({ title, action, onAction, icon, color }: { title:
   const c = color ?? t.brand;
   return (
     <View style={styles.sectionHeader}>
-      <LinearGradient colors={[c, alpha(c, 0.15)]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ width: 4, height: 20, borderRadius: 2 }} />
+      {/* light mode: solid (the fade read as a grey smudge on the off-white) */}
+      <LinearGradient colors={t.mode === 'light' ? [c, c] : [c, alpha(c, 0.15)]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ width: 4, height: 20, borderRadius: 2 }} />
       {icon ? <Icon name={icon} size={18} color={c} /> : null}
       <Text v="label" style={{ flex: 1 }}>
         {title}
@@ -266,7 +270,7 @@ export function EmptyState({ icon = 'calendar-blank', title, body, action, onAct
   return (
     <View style={[styles.center, { paddingVertical: space.xxl }]}>
       <Float>
-        <View style={{ width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(t.brand, 0.12), borderWidth: 1, borderColor: alpha(t.brand, 0.3) }}>
+        <View style={{ width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center', backgroundColor: soft(t, t.brand, 0.12), borderWidth: 1, borderColor: softBorder(t, t.brand, 0.3) }}>
           <Icon name={icon} size={36} color={t.brand} />
         </View>
       </Float>

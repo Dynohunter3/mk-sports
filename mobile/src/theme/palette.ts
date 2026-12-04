@@ -40,17 +40,18 @@ export const dark = {
 export type Palette = Omit<typeof dark, 'mode'> & { mode: 'dark' | 'light' };
 
 /**
- * Light mode: white cards with soft shadows on a cool off-white, and colours dark enough to read as text (each
- * text colour is at least 4.5:1 on the background; theme.test.ts checks it). Headers with white text (`Hero`, the
- * player page) stay deep in the competition's colour, heroFrom to heroTo, and their content uses the dark palette
- * (`DarkSurface`).
+ * Light mode: white cards with soft shadows on a clean, neutral off-white, and colours dark enough to read as text
+ * (each text colour is at least 4.5:1 on the background; lib/contrast.test.ts checks it). Soft fills use `soft()`
+ * (clean pastels) and highlights are solid, rather than see-through tints, which look washed out on white. Headers
+ * with white text (`Hero`, the player page) stay deep in the competition's colour, heroFrom to heroTo, and their
+ * content uses the dark palette (`DarkSurface`).
  */
 export const light: Palette = {
   mode: 'light',
-  bg: '#F3F6FA',
+  bg: '#F5F6F8',
   surface: '#FFFFFF',
-  surface2: '#EAEFF6',
-  border: '#DCE3EE',
+  surface2: '#ECEEF2',
+  border: '#E1E4EA',
   text: '#0B1222',
   textDim: '#44526A',
   textMuted: '#5F6B80',

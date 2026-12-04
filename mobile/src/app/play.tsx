@@ -19,7 +19,7 @@ import { Confetti, Float, haptic, Pop, PressableScale } from '@/components/motio
 import { Button, EmptyState, Icon, Loading, Row, Text } from '@/components/ui';
 import { DECK_LIMIT, dealDeck, viewDeck } from '@/lib/deck';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
-import { alpha, forWhiteText, matchColors, mix, radius, space, useTheme } from '@/theme/theme';
+import { alpha, dark, forWhiteText, matchColors, mix, onColor, radius, space, useTheme } from '@/theme/theme';
 
 const { width: W, height: H } = Dimensions.get('window');
 const THRESH = W * 0.28;
@@ -225,8 +225,9 @@ export default function PlayScreen() {
           </Text>
         ) : null}
       </View>
-      <View style={[styles.round, { backgroundColor: alpha(t.gold, 0.16) }]}>
-        <Text v="h2" color={t.gold} style={{ fontSize: 18 }}>
+      {/* light mode: solid gold (a see-through tint of the darker text gold went khaki) */}
+      <View style={[styles.round, { backgroundColor: t.mode === 'light' ? dark.gold : alpha(t.gold, 0.16) }]}>
+        <Text v="h2" color={t.mode === 'light' ? onColor(dark.gold) : t.gold} style={{ fontSize: 18 }}>
           {gameApi.data?.level.level ?? 1}
         </Text>
       </View>

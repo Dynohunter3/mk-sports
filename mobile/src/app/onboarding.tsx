@@ -14,7 +14,7 @@ import { TeamBadge } from '@/components/match';
 import { toFavourite } from '@/components/teamhub';
 import { Button, Card, Chip, Icon, Loading, Row, Text } from '@/components/ui';
 import { usePrefs } from '@/state/prefs';
-import { alpha, radius, space, SPORT_ICONS, TAP, useTheme } from '@/theme/theme';
+import { alpha, radius, soft, softBorder, space, SPORT_ICONS, TAP, useTheme } from '@/theme/theme';
 
 const STEPS = ['welcome', 'sports', 'leagues', 'teams'] as const;
 
@@ -92,7 +92,7 @@ export default function Onboarding() {
             ].map(([icon, title, body, color], i) => (
               <FadeIn key={title} delay={320 + i * 90}>
                 <Row style={{ alignItems: 'flex-start' }} gap={space.md}>
-                  <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(color, 0.18), borderWidth: 1, borderColor: alpha(color, 0.45) }}>
+                  <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: soft(t, color, 0.18), borderWidth: 1, borderColor: softBorder(t, color, 0.45) }}>
                     <Icon name={icon} size={24} color={color} />
                   </View>
                   <View style={{ flex: 1 }}>

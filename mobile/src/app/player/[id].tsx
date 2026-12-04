@@ -14,7 +14,7 @@ import { EmptyState, Icon, Loading, Row, SectionHeader, StatTile, Text } from '@
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { type PlayerFacts, spellYears, usePlayerFacts, type Who } from '@/data/photos';
 import { usePlayerSeasonXg } from '@/data/playerxg';
-import { alpha, DarkSurface, LeagueTheme, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
+import { alpha, DarkSurface, LeagueTheme, radius, soft, softBorder, space, useDarkPalette, useTheme } from '@/theme/theme';
 
 const MATCH_KEYS: [string, string][] = [
   ['G', 'Goals'],
@@ -170,7 +170,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
                 <Row gap={space.sm}>
                   {(keeper ? ['SV', 'GA'] : ['G', 'A']).map((k) =>
                     val(current, k) !== null ? (
-                      <View key={k} style={{ flex: 1, padding: space.md, borderRadius: radius.md, backgroundColor: alpha(t.brand, 0.1), borderWidth: 1, borderColor: alpha(t.brand, 0.35) }}>
+                      <View key={k} style={{ flex: 1, padding: space.md, borderRadius: radius.md, backgroundColor: soft(t, t.brand, 0.1, 0.95), borderWidth: 1, borderColor: softBorder(t, t.brand, 0.35) }}>
                         <Text v="tiny" muted style={{ fontWeight: '800', textTransform: 'uppercase' }}>
                           {SHORT_NAMES[k]}
                         </Text>
@@ -224,13 +224,13 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
                         </Text>
                       </View>
                       {g ? (
-                        <View style={[contrib, { backgroundColor: alpha(t.brand, 0.16) }]}>
+                        <View style={[contrib, { backgroundColor: soft(t, t.brand, 0.16) }]}>
                           <Icon name="soccer" size={13} color={t.brand} />
                           {g > 1 ? <Text v="tiny" style={{ fontWeight: '900' }}>{g}</Text> : null}
                         </View>
                       ) : null}
                       {a ? (
-                        <View style={[contrib, { backgroundColor: alpha(t.win, 0.16) }]}>
+                        <View style={[contrib, { backgroundColor: soft(t, t.win, 0.16) }]}>
                           <Text v="tiny" color={t.win} style={{ fontWeight: '900' }}>
                             {a > 1 ? `${a} A` : 'A'}
                           </Text>
@@ -313,7 +313,7 @@ function Career({ facts }: { facts: PlayerFacts }) {
               {c[0]}
             </Text>
             {c[3] ? (
-              <View style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6, backgroundColor: alpha(t.pending, 0.16) }}>
+              <View style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6, backgroundColor: soft(t, t.pending, 0.16, 0.94) }}>
                 <Text v="tiny" color={t.pending} style={{ fontWeight: '800' }}>
                   loan
                 </Text>

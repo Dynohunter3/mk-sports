@@ -11,7 +11,7 @@ import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { tableExtras, type TableExtras } from '@/data/tableextras';
 import { seasonStart } from '@/data/playerxg';
 import { seasonLabel, type Venue } from '@/data/tables';
-import { alpha, DarkSurface, forWhiteText, mix, radius, space, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, DarkSurface, forWhiteText, mix, radius, space, useTheme, vivid } from '@/theme/theme';
 
 /** Movement, home/away and form for a table (null until worked out, or when they aren't available). */
 export function useTableExtras(league: string, rows: StandingRow[] | undefined) {
@@ -34,7 +34,8 @@ export function useTableExtras(league: string, rows: StandingRow[] | undefined) 
 export function PillSwitch<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   const t = useTheme();
   return (
-    <View style={{ flexDirection: 'row', padding: 4, borderRadius: radius.lg, backgroundColor: alpha(t.brand, t.mode === 'dark' ? 0.1 : 0.08), borderWidth: 1, borderColor: alpha(t.brand, 0.18) }} accessibilityRole="tablist">
+    // light mode: a neutral grey track with the chosen segment lifted in white (a tinted track looked washed out)
+    <View style={{ flexDirection: 'row', padding: 4, borderRadius: radius.lg, backgroundColor: t.mode === 'dark' ? alpha(t.brand, 0.1) : t.surface2, borderWidth: t.mode === 'dark' ? 1 : 0, borderColor: alpha(t.brand, 0.18) }} accessibilityRole="tablist">
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -43,7 +44,7 @@ export function PillSwitch<T extends string>({ options, value, onChange }: { opt
             onPress={() => onChange(o.value)}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
-            style={{ flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: on ? (t.mode === 'dark' ? alpha('#000000', 0.35) : t.surface) : 'transparent', borderWidth: on ? 1 : 0, borderColor: alpha(t.brand, 0.3) }}
+            style={[{ flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: on ? (t.mode === 'dark' ? alpha('#000000', 0.35) : t.surface) : 'transparent', borderWidth: on && t.mode === 'dark' ? 1 : 0, borderColor: alpha(t.brand, 0.3) }, on && cardShadow(t)]}
           >
             <Text v="small" color={on ? t.text : t.textDim} style={{ fontWeight: on ? '900' : '700' }}>
               {o.label}
@@ -112,9 +113,10 @@ export function CompetitionBanner({ league }: { league: string }) {
   const lg = LEAGUE_BY_SLUG[league];
   if (!lg) return null;
   const th = lg.theme;
-  // deep at the top left, where the white text sits; lighter towards the competition's accent at the right
+  // deep at the top left, where the white text sits; lighter towards the competition's accent at the right. Light mode
+  // stays in the competition's own hue, brighter at the right: blending towards the accent went grey in the middle.
   const from = forWhiteText(th.primary, 7);
-  const to = forWhiteText(mix(th.primary, th.accent, 0.38), 3);
+  const to = forWhiteText(t.mode === 'light' ? vivid(th.primary, 0.42) : mix(th.primary, th.accent, 0.38), 3);
   return (
     <View style={{ borderRadius: radius.xl, overflow: 'hidden', marginTop: space.md }}>
       <LinearGradient colors={[from, to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ paddingHorizontal: space.lg, paddingVertical: space.xl, minHeight: 140, justifyContent: 'flex-end' }}>
@@ -125,7 +127,8 @@ export function CompetitionBanner({ league }: { league: string }) {
         ].map((b) => (
           <View key={b.right} pointerEvents="none" style={{ position: 'absolute', top: -80, right: b.right, width: b.w, height: 340, backgroundColor: `rgba(255,255,255,${b.o})`, transform: [{ rotate: '24deg' }] }} />
         ))}
-        <View pointerEvents="none" style={{ position: 'absolute', left: -50, bottom: -70, width: 180, height: 180, borderRadius: 90, backgroundColor: alpha(th.accent, 0.16) }} />
+        {/* light mode: a white glow (the accent over the competition's colour went grey) */}
+        <View pointerEvents="none" style={{ position: 'absolute', left: -50, bottom: -70, width: 180, height: 180, borderRadius: 90, backgroundColor: t.mode === 'light' ? 'rgba(255,255,255,0.1)' : alpha(th.accent, 0.16) }} />
         <DarkSurface>
           <Text v="label" color="rgba(255,255,255,0.78)">
             {[lg.region, lg.country].filter(Boolean).join(' · ')}
