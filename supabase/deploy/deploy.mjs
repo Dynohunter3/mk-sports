@@ -180,6 +180,16 @@ async function finish() {
       }
     }
   }
+  // the check in the log too (status words only, nothing secret), with a warning for any part that isn't working
+  try {
+    const parts = JSON.parse(c.body);
+    for (const [k, v] of Object.entries(parts)) {
+      log(`check ${k}: ${typeof v === 'string' ? v : JSON.stringify(v)}`);
+      if (typeof v === 'string' && v !== 'ok' && !/not set/.test(v) && process.env.GITHUB_ACTIONS) console.log(`::warning::Alerts check, ${k}: ${v.slice(0, 300)}`);
+    }
+  } catch {
+    log(`check: HTTP ${c.status} ${c.body.slice(0, 300)}`);
+  }
   const keys = (await api('GET', '/api-keys')) ?? [];
   const pub = keys.find((x) => x.type === 'publishable' && x.name === 'default') ?? keys.find((x) => x.type === 'publishable');
   summary('## MK Sports server');

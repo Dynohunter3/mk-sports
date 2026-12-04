@@ -135,6 +135,8 @@ test('deploy: migrations once, keys and secrets, the schedule, and the values th
     assert.match(f.stdout, /SUPABASE_PUBLISHABLE_KEY` = `sb_publishable_fake`/);
     assert.match(f.stdout, /SUPABASE_URL` = `http:\/\/127\.0\.0\.1/);
     assert.match(f.stdout, /check: HTTP 200/);
+    assert.match(f.stdout, /check database: ok\n/);
+    assert.match(f.stdout, /check web_push: ok\n/);
     const job = psql(['-d', DB, '-c', "select schedule || ' | ' || command from cron.job where jobname = 'mk-alerts'"]);
     assert.match(job, /^\*\/5 \* \* \* \* \|/);
     assert.match(job, /\/functions\/v1\/alerts/);
