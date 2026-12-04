@@ -87,7 +87,7 @@ def test_missing_season_file_is_coverage_not_outage(comps):
 
 def test_odds_api_stops_at_credit_reserve(comps, monkeypatch):
     monkeypatch.setenv("THE_ODDS_API_KEY", "secret-key-123")
-    body = '[{"id":"e1","commence_time":1793990000,"home_team":"Leeds United","away_team":"Fulham","bookmakers":[{"key":"pinnacle","markets":[{"key":"h2h","outcomes":[{"name":"Leeds United","price":2.1},{"name":"Fulham","price":3.6},{"name":"Draw","price":3.4}]}]}]}]'
+    body = '[{"id":"e1","commence_time":1800003600,"home_team":"Leeds United","away_team":"Fulham","bookmakers":[{"key":"pinnacle","markets":[{"key":"h2h","outcomes":[{"name":"Leeds United","price":2.1},{"name":"Fulham","price":3.6},{"name":"Draw","price":3.4}]}]}]}]'
     t = FakeTransport({"https://api.the-odds-api.com": [(200, body, {"x-requests-remaining": "40"})]})
     clock = FakeClock()
     a = TheOddsAPI(HttpClient(transport=t, clock=clock, sleep=clock.sleep), comps)

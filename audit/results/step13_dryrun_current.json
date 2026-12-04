@@ -1,0 +1,85 @@
+{
+ "fixtures_from": "football_predictions.json as published at 2026-12-04T21:01Z (https://dynohunter3.github.io/mk-sports/)",
+ "from": "2026-12-04T21:30+00:00",
+ "to": "2026-12-25T21:30+00:00",
+ "days": 21.0,
+ "run_minutes": [
+  11,
+  41
+ ],
+ "assumed_start_delay_min": 8.0,
+ "competitions": [
+  "eng.1",
+  "eng.2",
+  "eng.3",
+  "eng.4",
+  "sco.1",
+  "esp.1",
+  "ita.1",
+  "ger.1",
+  "fra.1",
+  "ned.1",
+  "por.1",
+  "tur.1",
+  "bel.1",
+  "gre.1",
+  "usa.1"
+ ],
+ "calls": 150,
+ "credits": 150,
+ "projected_per_30_days": 214.3,
+ "matches": 288,
+ "matches_with_fresh_odds": 288,
+ "share_with_fresh_odds": 1.0,
+ "call_minutes_before_first_kickoff": {
+  "min": 41.0,
+  "median": 41.0,
+  "max": 56.0
+ },
+ "odds_age_at_kickoff_minutes": {
+  "median": 41.0,
+  "p90": 56.0,
+  "max": 71.0
+ },
+ "by_month": {
+  "2026-12": {
+   "credits": 150,
+   "matches": 288,
+   "matches_with_fresh_odds": 288
+  }
+ },
+ "calls_by_competition": {
+  "ned.1": 22,
+  "esp.1": 21,
+  "ita.1": 20,
+  "eng.1": 13,
+  "eng.2": 11,
+  "ger.1": 11,
+  "por.1": 11,
+  "fra.1": 11,
+  "tur.1": 8,
+  "gre.1": 6,
+  "eng.3": 4,
+  "usa.1": 4,
+  "eng.4": 3,
+  "sco.1": 3,
+  "bel.1": 2
+ },
+ "calls_per_day": {
+  "2026-12-05": 32,
+  "2026-12-06": 34,
+  "2026-12-07": 7,
+  "2026-12-08": 1,
+  "2026-12-09": 1,
+  "2026-12-10": 1,
+  "2026-12-11": 7,
+  "2026-12-12": 23,
+  "2026-12-13": 24,
+  "2026-12-14": 4,
+  "2026-12-18": 2,
+  "2026-12-19": 7,
+  "2026-12-20": 7
+ },
+ "runs_that_skipped_a_competition": {},
+ "note": "Kick-offs as published. Fixtures more than about a week ahead can still carry a placeholder time (12:00 UTC when only the date is known); they merge into fewer slots than they will have once times are set, so weeks 2-3 here undercount. step13_dryrun_replay_2025_26.json replays a full year of real kick-off times."
+}

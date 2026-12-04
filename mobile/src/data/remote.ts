@@ -79,6 +79,19 @@ type Rate = { n: number; hit_rate: number | null };
 export type RemoteWindow = { matches: Rate; safer_call: Rate; strong: Rate };
 export type AccAgg = { n: number; correct: number; hit_rate: number | null; log_loss: number | null; brier: number | null; rps?: number | null; by_confidence: Partial<Record<'high' | 'medium' | 'low', { n: number; hit_rate: number }>> };
 type Trio = { accuracy: number; log_loss: number; brier: number };
+/** Since 2.11 (Step 13): one sport's published backtest, the model next to the bookmakers on the same games. */
+export type RemoteSport = {
+  label: string;
+  period: string;
+  source: string;
+  graded_on: string;
+  competitions?: number;
+  model: { n: number; hit_rate: number; rps?: number; log_loss?: number };
+  same_games: { n: number; model: number; bookmaker: number; model_rps?: number; bookmaker_rps?: number; model_log_loss?: number; bookmaker_log_loss?: number } | null;
+  bookmaker_label: string;
+  model_note?: string;
+  groups?: import('@/api/types').FootballGroups;
+};
 export type RemoteAccuracy = {
   schema: number;
   generated_at: string;
@@ -90,8 +103,29 @@ export type RemoteAccuracy = {
     last_7_days?: RemoteWindow;
     last_30_days?: RemoteWindow;
     record_check?: import('@/api/types').RecordCheck;
+    /** Step 13: on the same matches, predictions made with bookmaker odds just before kick-off vs Tuesday/Friday odds */
+    odds_split?: import('@/api/types').OddsSplit;
   };
-  backtest: { source: string; period: string; competitions: Record<string, { n: number; new: Trio; previous: Trio | null; bookmaker: Trio | null }> } | null;
+  backtest: {
+    source: string;
+    period: string;
+    graded_on?: string;
+    competitions: Record<
+      string,
+      {
+        n: number;
+        /** accuracy: the hit rate of the call shown (since Step 13; before: the most likely outcome) */
+        new: Trio & { rps?: number; most_likely_outcome?: number };
+        previous: Trio | null;
+        /** the bookmakers' closing favourite; n: the matches with closing odds (Step 13) */
+        bookmaker: (Trio & { rps?: number; n?: number }) | null;
+        /** the model on exactly the bookmakers' matches (Step 13) */
+        model_same_matches?: { n: number; accuracy: number; log_loss: number; rps: number } | null;
+      }
+    >;
+  } | null;
+  /** Since 2.11: one row per sport (football, basketball, ice-hockey, american-football) */
+  sports?: Partial<Record<string, RemoteSport>>;
   /** Backtest hit rates of the calls the app shows: by strength, draws, double chance, goal markets. */
   track_record?: {
     tiers: Partial<Record<Tier, TrackRecord & { share: number }>>;

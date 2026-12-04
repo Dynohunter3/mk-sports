@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { useApi } from '@/api/cache';
-import type { Accuracy, AccuracyRow } from '@/api/types';
-import { Card, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatTile, StatusBanner, Text } from '@/components/ui';
+import type { Accuracy, AccuracyRow, FootballGroups, LeagueVsBookmakers, OddsSplit, SportVsBookmakers } from '@/api/types';
+import { Card, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { pct } from '@/lib/format';
 import { radius, space, SPORT_COLORS, useTheme } from '@/theme/theme';
 import { ProbabilityQuality, RecordBand } from '@/components/quality';
@@ -57,6 +57,141 @@ function SportCard({ r }: { r: AccuracyRow }) {
   );
 }
 
+const count = (n: number) => n.toLocaleString('en-US');
+
+/** One row per sport: the model next to the bookmakers on the same games. No total across sports. */
+function VsBookmakers({ rows, groups }: { rows: SportVsBookmakers[]; groups?: FootballGroups | null }) {
+  const t = useTheme();
+  const head = (label: string, width?: number) => (
+    <Text v="tiny" muted style={width ? { width, textAlign: 'right' } : { flex: 1 }}>
+      {label}
+    </Text>
+  );
+  return (
+    <Card>
+      <Row style={{ minHeight: 28 }}>
+        {head('Sport')}
+        {head('Games', 58)}
+        {head('Model', 54)}
+        {head('Bookmakers', 78)}
+      </Row>
+      {rows.map((r) => {
+        const same = r.same_games;
+        const all = same && same.n !== r.n ? `All ${count(r.n)} games: model ${pct(r.hit_rate, 1)}. ` : '';
+        return (
+          <View key={r.sport} style={{ paddingVertical: space.sm, borderTopWidth: 1, borderTopColor: t.surface2 }}>
+            <Row>
+              <Text v="small" color={SPORT_COLORS[r.sport] ?? t.brand} style={{ flex: 1, fontWeight: '700', paddingRight: space.xs }} numberOfLines={2}>
+                {r.label}
+              </Text>
+              <Text v="small" dim style={{ width: 58, textAlign: 'right' }}>
+                {count(same?.n ?? r.n)}
+              </Text>
+              <Text v="small" style={{ width: 54, textAlign: 'right', fontWeight: '700' }}>
+                {pct(same?.model ?? r.hit_rate, 1)}
+              </Text>
+              <Text v="small" dim style={{ width: 78, textAlign: 'right' }}>
+                {same ? pct(same.bookmaker, 1) : '–'}
+              </Text>
+            </Row>
+            <Text v="tiny" muted style={{ marginTop: 2 }}>
+              {all}
+              {r.period}; graded on {r.graded_on}.{same ? ` Bookmakers: ${r.bookmaker_label}.` : ' No bookmakers’ prices to compare.'}
+              {r.measured === 'phone' ? ' Measured on this phone.' : ''}
+              {r.note ? ` Model = ${r.note}.` : ''}
+            </Text>
+          </View>
+        );
+      })}
+      <Text v="tiny" muted style={{ marginTop: space.xs }}>
+        Hit rate = share of games where the call came true. Where there are bookmakers’ prices, a row counts only the games that have one, so the model and the bookmakers are graded on exactly the same games. There is no total across sports: a football match has three possible results and a US game two, so a combined figure would mostly show which sports were counted.
+      </Text>
+      {groups ? <FootballChange g={groups} /> : null}
+    </Card>
+  );
+}
+
+/** Why football's figure fell in 2.11: more leagues are counted, and they are harder for everyone. */
+function FootballChange({ g }: { g: FootballGroups }) {
+  const t = useTheme();
+  const o = g.original_11;
+  const a = g.added_9;
+  return (
+    <View style={{ marginTop: space.sm, padding: space.sm, borderRadius: radius.md, backgroundColor: t.surface2 }}>
+      <Text v="small" style={{ fontWeight: '700' }}>
+        Why football is lower than before
+      </Text>
+      <Text v="tiny" dim style={{ marginTop: 2 }}>
+        Before version 2.11 the football figure counted only the {o.competitions} original leagues, graded on the most likely outcome (about 52.4%). It now counts all {o.competitions + a.competitions} leagues in the app, graded on the call the app shows, draws included. The {a.competitions} leagues added in version 2.2 (lower divisions, Scotland, Belgium, Greece) are harder to call for everyone: there the model got {pct(a.same_games.model, 1)} right and the bookmakers {pct(a.same_games.bookmaker, 1)} on the same {count(a.same_games.n)} matches. On the {o.competitions} original leagues the model got {pct(o.model, 1)} ({pct(o.same_games.model, 1)} against the bookmakers’ {pct(o.same_games.bookmaker, 1)} on the same matches). The figure fell because harder leagues are now counted, not because the model got worse.
+      </Text>
+    </View>
+  );
+}
+
+/** Football per league: the model on every match, and against the bookmakers on the matches with closing odds. */
+function FootballLeagues({ rows }: { rows: LeagueVsBookmakers[] }) {
+  const t = useTheme();
+  return (
+    <Card>
+      <Row style={{ minHeight: 28 }}>
+        <Text v="tiny" muted style={{ flex: 1 }}>
+          League (matches)
+        </Text>
+        <Text v="tiny" muted style={{ width: 54, textAlign: 'right' }}>
+          Model
+        </Text>
+        <Text v="tiny" muted style={{ width: 78, textAlign: 'right' }}>
+          Bookmakers
+        </Text>
+      </Row>
+      {rows.map((r) => (
+        <Row key={r.key} style={{ minHeight: 34 }}>
+          <Text v="small" style={{ flex: 1, paddingVertical: 4, paddingRight: space.sm }} numberOfLines={2}>
+            {r.name} <Text v="tiny" muted>{count(r.same_n ?? r.n)}</Text>
+          </Text>
+          <Text v="small" style={{ width: 54, textAlign: 'right' }}>
+            {pct(r.model_same ?? r.hit_rate, 1)}
+          </Text>
+          <Text v="small" dim style={{ width: 78, textAlign: 'right' }}>
+            {r.bookmaker === null ? '–' : pct(r.bookmaker, 1)}
+          </Text>
+        </Row>
+      ))}
+      <Text v="tiny" muted style={{ marginTop: space.sm }}>
+        Two full past seasons (2024-25 and 2025-26; MLS 2024 and 2025), every match predicted only from earlier data and graded on the call the app shows, draws included. Bookmakers = the favourite in the closing odds, on the same matches; the Champions League has no closing odds in the data.{' '}
+        <Text v="tiny" color={t.textMuted}>
+          Hit rates only; the probabilities are compared in “How good are the probabilities?”.
+        </Text>
+      </Text>
+    </Card>
+  );
+}
+
+/** Live, same matches: bookmaker odds fetched just before kick-off against the Tuesday/Friday odds before them. */
+function FreshOdds({ s }: { s: OddsSplit }) {
+  return (
+    <Card>
+      <Row style={{ justifyContent: 'space-between' }}>
+        <Text v="small">Odds just before kick-off</Text>
+        <Text v="small" style={{ fontWeight: '700' }}>
+          {pct(s.fresh?.hit_rate, 1)} · RPS {s.fresh?.rps.toFixed(3) ?? '–'}
+        </Text>
+      </Row>
+      <Row style={{ justifyContent: 'space-between', marginTop: 4 }}>
+        <Text v="small" dim>
+          Tuesday/Friday odds
+        </Text>
+        <Text v="small" dim>
+          {pct(s.tue_fri?.hit_rate, 1)} · RPS {s.tue_fri?.rps.toFixed(3) ?? '–'}
+        </Text>
+      </Row>
+      <Text v="tiny" muted style={{ marginTop: space.sm }}>
+        {count(s.matches)} graded matches, each predicted twice: with the bookmakers’ odds taken shortly before kick-off, and earlier with the odds collected on Tuesday or Friday. Hit rate of the call shown; RPS measures the probabilities (lower is better). Too few matches to judge until a few hundred are graded.
+      </Text>
+    </Card>
+  );
+}
+
 export default function AccuracyScreen() {
   const sims = useSimulations();
   const t = useTheme();
@@ -67,6 +202,12 @@ export default function AccuracyScreen() {
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }} refreshControl={<RefreshControl refreshing={acc.refreshing} onRefresh={acc.refresh} tintColor={t.brand} />}>
       <Text dim>Every prediction is scored automatically once the final whistle blows. Nothing is hidden: misses count too.</Text>
+      {d?.vs_bookmakers?.length && source !== 'live' ? (
+        <>
+          <SectionHeader title="Model vs bookmakers, by sport" />
+          <VsBookmakers rows={d.vs_bookmakers} groups={d.football_groups} />
+        </>
+      ) : null}
       <View style={{ marginVertical: space.md }}>
         <Segmented
           options={[
@@ -81,62 +222,17 @@ export default function AccuracyScreen() {
       <StatusBanner error={acc.error} offline={acc.offline} updatedAt={acc.updatedAt} onRetry={acc.refresh} />
       {acc.loading ? (
         <Loading />
-      ) : !d || d.overall.n === 0 ? (
+      ) : !d || (d.sports.length === 0 && !d.vs_bookmakers?.length) ? (
         <EmptyState icon="chart-bell-curve" title="No scored predictions yet" body="Accuracy appears as soon as predicted matches finish." />
       ) : (
         <>
-          <Row>
-            <StatTile label="Hit rate" value={pct(d.overall.hit_rate)} color={t.brand} sub={`${d.overall.n} matches`} />
-            <StatTile label="Brier score" value={d.overall.brier?.toFixed(3) ?? '–'} sub="lower is better" />
-            <StatTile label="Log loss" value={d.overall.log_loss?.toFixed(3) ?? '–'} sub="lower is better" />
-          </Row>
-          {source !== 'live' ? (
-            <Text v="tiny" muted style={{ marginTop: space.sm }}>
-              Backtest = every match of the last 12 months predicted only from results before it (MK Sports model and market consensus). Live = forecasts saved on this phone before kick-off.
-            </Text>
-          ) : null}
-          {d.by_source?.length ? (
-            <>
-              <SectionHeader title="By source" />
-              <Card>
-                <Row style={{ minHeight: 28 }}>
-                  <Text v="tiny" muted style={{ flex: 1 }}>
-                    Source
-                  </Text>
-                  <Text v="tiny" muted style={{ width: 52, textAlign: 'right' }}>
-                    Matches
-                  </Text>
-                  <Text v="tiny" muted style={{ width: 48, textAlign: 'right' }}>
-                    Hit
-                  </Text>
-                  <Text v="tiny" muted style={{ width: 56, textAlign: 'right' }}>
-                    Log loss
-                  </Text>
-                </Row>
-                {[...d.by_source]
-                  .sort((a, b) => (a.kind === b.kind ? a.log_loss - b.log_loss : a.kind.localeCompare(b.kind)))
-                  .map((r) => (
-                    <Row key={`${r.source}-${r.kind}`} style={{ minHeight: 36 }}>
-                      <Text v="small" style={{ flex: 1, paddingVertical: 4, paddingRight: space.sm }} numberOfLines={3}>
-                        {r.label} <Text v="tiny" muted>{r.kind === 'live' ? 'live' : 'backtest'}</Text>
-                      </Text>
-                      <Text v="small" dim style={{ width: 52, textAlign: 'right' }}>
-                        {r.n}
-                      </Text>
-                      <Text v="small" style={{ width: 48, textAlign: 'right' }}>
-                        {pct(r.hit_rate)}
-                      </Text>
-                      <Text v="small" dim style={{ width: 56, textAlign: 'right' }}>
-                        {r.log_loss.toFixed(3)}
-                      </Text>
-                    </Row>
-                  ))}
-                <Text v="tiny" muted style={{ marginTop: space.sm }}>
-                  Lower log loss = better probabilities. Forecasts are blended with weights that favour the sources with the lower log loss on the same matches.
-                </Text>
-              </Card>
-            </>
-          ) : null}
+          <Text v="tiny" muted>
+            {source === 'live'
+              ? 'Live = every forecast published or saved on this phone before kick-off, scored after the final whistle.'
+              : source === 'backtest'
+                ? 'Backtest = past games, each predicted only from results before it.'
+                : 'All = backtest and live together, per sport (sports are never added together).'}
+          </Text>
           <SectionHeader title="By sport" />
           {d.sports.map((r) => (
             <SportCard key={r.key} r={r} />
@@ -218,47 +314,16 @@ export default function AccuracyScreen() {
               </Card>
             </>
           ) : null}
-          {source !== 'live' && d.football_backtest?.length ? (
+          {source !== 'live' && d.football_leagues?.length ? (
             <>
-              <SectionHeader title="Football: new model vs previous engine" />
-              <Card>
-                <Row style={{ minHeight: 28 }}>
-                  <Text v="tiny" muted style={{ flex: 1 }}>
-                    Log loss (lower is better)
-                  </Text>
-                  <Text v="tiny" muted style={{ width: 58, textAlign: 'right' }}>
-                    Before
-                  </Text>
-                  <Text v="tiny" muted style={{ width: 58, textAlign: 'right' }}>
-                    Now
-                  </Text>
-                  <Text v="tiny" muted style={{ width: 66, textAlign: 'right' }}>
-                    Bookmaker
-                  </Text>
-                </Row>
-                {d.football_backtest.map((r) => {
-                  const better = r.previous_log_loss !== null && r.new_log_loss < r.previous_log_loss;
-                  return (
-                    <Row key={r.key} style={{ minHeight: 34 }}>
-                      <Text v="small" style={{ flex: 1, paddingVertical: 4, paddingRight: space.sm }} numberOfLines={2}>
-                        {r.name} <Text v="tiny" muted>{r.n}</Text>
-                      </Text>
-                      <Text v="small" dim style={{ width: 58, textAlign: 'right' }}>
-                        {r.previous_log_loss?.toFixed(3) ?? '–'}
-                      </Text>
-                      <Text v="small" color={better ? t.win : t.loss} style={{ width: 58, textAlign: 'right' }}>
-                        {r.new_log_loss.toFixed(3)}
-                      </Text>
-                      <Text v="small" dim style={{ width: 66, textAlign: 'right' }}>
-                        {r.bookmaker_log_loss?.toFixed(3) ?? '–'}
-                      </Text>
-                    </Row>
-                  );
-                })}
-                <Text v="tiny" muted style={{ marginTop: space.sm }}>
-                  Same matches, two full seasons, every match predicted only from earlier data. Green = the new model is better than the previous engine there.
-                </Text>
-              </Card>
+              <SectionHeader title="Football by league: model vs bookmakers" />
+              <FootballLeagues rows={d.football_leagues} />
+            </>
+          ) : null}
+          {source !== 'backtest' && d.odds_split && d.odds_split.matches > 0 ? (
+            <>
+              <SectionHeader title="Football: odds just before kick-off (live)" />
+              <FreshOdds s={d.odds_split} />
             </>
           ) : null}
           <SectionHeader title="Latest results vs prediction" />

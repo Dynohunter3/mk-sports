@@ -255,10 +255,40 @@ export type AccuracyRow = {
   log_loss: number | null;
   by_confidence: Partial<Record<Confidence, { n: number; hit_rate: number }>>;
 };
+/** One sport on the Accuracy screen: the model's hit rate next to the bookmakers' on the same games (Step 13). */
+export type SportVsBookmakers = {
+  sport: string;
+  label: string;
+  /** the model on every game it was tested on */
+  n: number;
+  hit_rate: number | null;
+  /** the games that had a bookmakers' price: the model and the bookmakers' favourite on exactly those */
+  same_games: { n: number; model: number; bookmaker: number } | null;
+  bookmaker_label: string | null;
+  period: string;
+  /** 'published': the backtest in the repository's audit; 'phone': replayed on this phone (no published test yet) */
+  measured: 'published' | 'phone';
+  graded_on: string;
+  note?: string | null;
+};
+/** Football's two groups of leagues: why its figure fell when the 9 added leagues started to count (version 2.11). */
+export type FootballGroups = Record<'original_11' | 'added_9', { label: string; competitions: number; n: number; model: number; same_games: { n: number; model: number; bookmaker: number } }>;
+/** Live, same matches: the last prediction made with bookmaker odds fetched just before kick-off vs the one made with
+ * football-data.co.uk's Tuesday/Friday odds before it (hit rate of the call shown; RPS, lower is better). */
+export type OddsSplit = { definition: string; matches: number; fresh: { hit_rate: number; rps: number } | null; tue_fri: { hit_rate: number; rps: number } | null; graded_by_odds_source?: Record<string, number> };
+export type LeagueVsBookmakers = { key: string; name: string; n: number; hit_rate: number; same_n: number | null; model_same: number | null; bookmaker: number | null };
+
 export type Accuracy = {
   source: string;
   updated_at: string;
+  /** every sport together: a mix of sports, not shown on the screen (kept for older screens) */
   overall: AccuracyRow;
+  /** one row per sport, no total across sports */
+  vs_bookmakers?: SportVsBookmakers[];
+  football_groups?: FootballGroups | null;
+  /** football backtest per league: the model and the bookmakers on the same matches */
+  football_leagues?: LeagueVsBookmakers[];
+  odds_split?: OddsSplit | null;
   sports: AccuracyRow[];
   leagues: AccuracyRow[];
   recent: { match_id: string; home: string; away: string; score: string; predicted: Outcome; probability: number; correct: boolean; confidence: Confidence }[];

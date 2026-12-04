@@ -37,6 +37,11 @@ def source_health(store: Store, now: float) -> tuple[dict, list[Alert]]:
     alerts, out = [], {}
     for name, spec in REGISTRY.items():
         ok, why = spec.usable()
+        # a source another job calls only when something is due (The Odds API: prekick-odds.yml, which holds the key;
+        # this check runs in data-pipeline.yml, which does not): failures still count, silence does not
+        on_demand = bool(spec.limits.get("on_demand"))
+        if on_demand:
+            why = spec.limits["on_demand"]
         runs = store.q("SELECT ok, finished_at, error FROM source_runs WHERE source=? ORDER BY id DESC LIMIT 20", name)
         last_ok = next((r["finished_at"] for r in runs if r["ok"]), None)
         streak = 0
@@ -46,9 +51,9 @@ def source_health(store: Store, now: float) -> tuple[dict, list[Alert]]:
             streak += 1
         out[name] = {"usable": ok, "why": why, "runs": len(runs), "last_ok": last_ok, "failure_streak": streak,
                      "last_error": next((r["error"] for r in runs if not r["ok"]), None)}
-        if ok and streak >= 3:
+        if (ok or on_demand) and streak >= 3:
             alerts.append(Alert("source_failure", name, "warning", f"{streak} failed runs in a row: {out[name]['last_error']}"))
-        if ok and runs and (last_ok is None or now - last_ok > SOURCE_SILENT_S):
+        if ok and not on_demand and runs and (last_ok is None or now - last_ok > SOURCE_SILENT_S):
             alerts.append(Alert("source_stale", name, "warning", "no successful fetch in 3 days"))
     return out, alerts
 
@@ -89,8 +94,25 @@ def accuracy_drop(store: Store, baselines: dict[str, float], window: int = ACCUR
     return out, alerts
 
 
+def odds_budget(store: Store, now: float) -> tuple[dict, list[Alert]]:
+    """The Odds API's monthly credits (pre-kick-off odds, mkdata.prekick): used and left under the cap."""
+    from .prekick import budget_status
+
+    b = budget_status(store, now)
+    alerts = []
+    if b["api_reports_remaining"] is not None and b["api_reports_remaining"] <= b["reserve"]:
+        alerts.append(Alert("odds_budget", "the_odds_api", "warning",
+                            f"The Odds API reports {b['api_reports_remaining']} credits left: pre-kick-off odds paused until the monthly reset"))
+    elif b["left_under_cap"] <= 0:
+        alerts.append(Alert("odds_budget", "the_odds_api", "warning", f"monthly cap of {b['monthly_cap']} credits reached: pre-kick-off odds paused until next month"))
+    if b["last_call_ok"] is False and b["last_error"]:
+        alerts.append(Alert("odds_budget", "the_odds_api", "info", f"last call failed: {b['last_error']}"))
+    return b, alerts
+
+
 def check(store: Store, now: float, baselines: dict[str, float] | None = None) -> dict:
     health, a1 = source_health(store, now)
+    budget, a6 = odds_budget(store, now)
     stale, a2 = stale_results(store, now)
     acc, a3 = accuracy_drop(store, baselines or {})
     unresolved = store.q("SELECT COUNT(*) n FROM unresolved")[0]["n"]
@@ -98,7 +120,7 @@ def check(store: Store, now: float, baselines: dict[str, float] | None = None) -
     a4 = [Alert("unresolved_ids", "registry", "warning", f"{unresolved} team names need review (registry/unresolved.csv)")] if unresolved else []
     a5 = [Alert("conflicts", r["field"], "info", f"{r['n']} major disagreements on {r['field']} (see conflicts table)") for r in majors]
     fallbacks = store.q("SELECT category, scope, failed_source, used_source, reason, at FROM fallback_events WHERE at > ? ORDER BY id DESC", now - 86400)
-    alerts = a1 + a2 + a3 + a4 + a5
+    alerts = a1 + a2 + a3 + a4 + a5 + a6
     return {
         "generated_at": now,
         "ok": not any(a.severity == "critical" for a in alerts),
@@ -107,6 +129,7 @@ def check(store: Store, now: float, baselines: dict[str, float] | None = None) -
         "stale_results": stale,
         "accuracy": acc,
         "fallbacks_last_24h": [dict(r) for r in fallbacks],
+        "odds_api_credits": budget,
     }
 
 

@@ -4,6 +4,7 @@
  * public data (ESPN) plus the on-device models and pick game.
  */
 import { ApiError, OfflineError } from '@/api/errors';
+import type { LeagueVsBookmakers, SportVsBookmakers } from '@/api/types';
 import { argmax, Outcome, Probs, SOURCE_INFO, XG_MODEL } from '@/engine';
 import { isProfilePhoto } from '@/lib/photo';
 import { nbaZone, zoneOf } from './tables';
@@ -783,6 +784,56 @@ export function recordCheck(n: number, live: number | null, expected: number | n
   return { status, n, live, expected, band, min_n: MIN, message };
 }
 
+const SPORT_ROW_LABEL: Partial<Record<SportSlug, string>> = { football: 'Football', basketball: 'NBA', 'ice-hockey': 'NHL', 'american-football': 'NFL', baseball: 'MLB' };
+
+/**
+ * One row per sport: the model's hit rate, and the bookmakers' favourite on the same games (Step 13). The published
+ * backtests where there is one (football: two seasons of all 20 leagues, graded on the call shown; NBA, NHL, NFL:
+ * Step 12's test season), otherwise this phone's replay of the last 12 months. No total across sports.
+ */
+function vsBookmakers(sports: SportSlug[]): SportVsBookmakers[] {
+  const ra = remoteAccuracy();
+  const rows: SportVsBookmakers[] = [];
+  const hit = (p: Probs, o: Outcome) => (argmax(p) === o ? 1 : 0);
+  for (const sp of PREDICTED_SPORTS.filter((x) => sports.includes(x))) {
+    const pub = ra?.sports?.[sp];
+    if (pub) {
+      rows.push({
+        sport: sp,
+        label: sp === 'football' && pub.competitions ? `Football · ${pub.competitions} leagues` : pub.label,
+        n: pub.model.n,
+        hit_rate: pub.model.hit_rate,
+        same_games: pub.same_games ? { n: pub.same_games.n, model: pub.same_games.model, bookmaker: pub.same_games.bookmaker } : null,
+        bookmaker_label: pub.bookmaker_label,
+        period: pub.period,
+        measured: 'published',
+        graded_on: pub.graded_on,
+        note: pub.model_note ?? null,
+      });
+      continue;
+    }
+    if (!sportReady(sp)) continue;
+    const recs = (getBacktest(sp) ?? backtest(sp)).records;
+    if (!recs.length) continue;
+    const priced = recs.filter((r) => r.market);
+    rows.push({
+      sport: sp,
+      label: SPORT_ROW_LABEL[sp] ?? sportOf(sp)!.name,
+      n: recs.length,
+      hit_rate: recs.reduce((x, r) => x + hit(r.model, r.outcome), 0) / recs.length,
+      same_games: priced.length
+        ? { n: priced.length, model: priced.reduce((x, r) => x + hit(r.model, r.outcome), 0) / priced.length, bookmaker: priced.reduce((x, r) => x + hit(r.market!, r.outcome), 0) / priced.length }
+        : null,
+      bookmaker_label: "ESPN's listed line",
+      period: 'the last 12 months, replayed on this phone',
+      measured: 'phone',
+      graded_on: sp === 'football' ? 'the most likely outcome' : 'the favourite (no draws)',
+      note: 'the model on its own; when ESPN lists a line, the forecast you see blends it in',
+    });
+  }
+  return rows;
+}
+
 async function accuracy(q: URLSearchParams) {
   const source = q.get('source') ?? 'all';
   const sportFilter = q.get('sport');
@@ -890,10 +941,24 @@ async function accuracy(q: URLSearchParams) {
         return { key: l.slug, name: l.name, n: c.n, new_log_loss: c.new.log_loss, previous_log_loss: c.previous?.log_loss ?? null, bookmaker_log_loss: c.bookmaker?.log_loss ?? null };
       })
     : [];
+  // per league: the model on all its matches, and model vs bookmakers on the matches with closing odds (Step 13)
+  const footballLeagues: LeagueVsBookmakers[] = fbRemote && ra!.backtest && source !== 'live'
+    ? MATCH_LEAGUES.filter((l) => l.sport === 'football' && ra!.backtest!.competitions[l.slug]).map((l) => {
+        const c = ra!.backtest!.competitions[l.slug];
+        const same = c.model_same_matches ?? null;
+        return { key: l.slug, name: l.name, n: c.n, hit_rate: c.new.accuracy, same_n: same?.n ?? null, model_same: same?.accuracy ?? null, bookmaker: same ? c.bookmaker?.accuracy ?? null : null };
+      })
+    : [];
   return {
     source,
     updated_at: new Date().toISOString(),
-    overall: combine('all', 'All sports', 'all', [row('all', 'All sports', 'all', items), ...fbLeagues]),
+    // a mix of sports with different numbers of outcomes: kept for older screens, not shown
+    overall: combine('all', 'All sports (mixed)', 'all', [row('all', 'All sports (mixed)', 'all', items), ...fbLeagues]),
+    // published rows need nothing on this phone, so every sport with one is listed; the rest once replayed here
+    vs_bookmakers: source === 'live' ? [] : vsBookmakers(sportFilter ? sports : PREDICTED_SPORTS),
+    football_groups: sports.includes('football') ? ra?.sports?.football?.groups ?? null : null,
+    football_leagues: footballLeagues,
+    odds_split: fbRemote && source !== 'backtest' ? ra!.live.odds_split ?? null : null,
     sports: sportRows,
     leagues: [...fbLeagues, ...MATCH_LEAGUES.filter((l) => !(fbRemote && l.sport === 'football')).map((l) => row(l.slug, l.name, l.sport, items.filter((i) => i.league === l.slug))).filter((r) => r.n)],
     football_backtest: footballBacktest,
@@ -919,7 +984,7 @@ async function accuracy(q: URLSearchParams) {
     })],
     source_evidence: weights,
     baseline_note:
-      'Backtest = every match of the last 12 months predicted only from results before it (cold starts skipped). Live = forecasts this phone saved before kick-off, scored after the final whistle. Hit rate = share of matches where the most likely outcome happened; Brier score and log loss measure probability quality (lower is better).',
+      "Other sports: backtest = every game of the last 12 months predicted on this phone only from results before it (cold starts skipped); live = forecasts this phone saved before kick-off, scored after the final whistle. Hit rate = share of games the call shown got right (in the US sports, the favourite); Brier score and log loss measure probability quality (lower is better).",
   };
 }
 

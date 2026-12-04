@@ -1,7 +1,8 @@
 """Command line for the scheduled data job.
 
     python -m mkdata sync [--comps eng.1,esp.1] [--seasons 2024-25,2025-26]   # history + current season
-    python -m mkdata upcoming                                                   # next fixtures + current odds
+    python -m mkdata upcoming                                                   # next fixtures + Tue/Fri odds (fixtures.csv)
+    python -m mkdata prekick                                                    # The Odds API, only for kick-offs due soon
     python -m mkdata link                                                       # IDs, canonical matches, conflicts
     python -m mkdata elo                                                        # our own ratings
     python -m mkdata crosscheck --out ../audit/results/step2_crosscheck.json    # measured source agreement
@@ -43,7 +44,10 @@ DEFAULT_SEASONS = {"split": ["2023-24", "2024-25", "2025-26", "2026-27"], "calen
 BACKFILL_SEASONS = {"split": [f"{y}-{str(y + 1)[2:]}" for y in range(2014, 2023)] + DEFAULT_SEASONS["split"],
                     "calendar": [str(y) for y in range(2015, 2023)] + DEFAULT_SEASONS["calendar"]}
 RESULT_SOURCES = ["football_data_org", "footballdata_uk", "openfootball", "balldontlie"]
-ODDS_SOURCES = ["the_odds_api", "footballdata_uk"]
+# The 6-hourly run's odds: football-data.co.uk's fixtures.csv (Tuesday/Friday prices for every league it covers),
+# fetched on every run. The Odds API is called only by the pre-kick-off job (`prekick`, mkdata.prekick): its free
+# plan has 500 credits a month and every call costs one.
+ODDS_SOURCES = ["footballdata_uk"]
 log = logging.getLogger("mkdata")
 
 
@@ -99,11 +103,57 @@ def cmd_upcoming(args) -> int:
     football = [c for c, v in comps.items() if v["sport"] == "football"]
     adapters = [ADAPTERS[n](http, comps) for n in ODDS_SOURCES]
     # an empty list is normal between rounds (the source has not published the next fixtures yet): not a failure
-    res = run_chain(store, "odds_current", "football", adapters, lambda a: a.fetch_upcoming(football), mode="first_success",
+    res = run_chain(store, "odds_current", "football", adapters, lambda a: a.fetch_upcoming(football), mode="collect_all",
                     validate=lambda r: None)
     _write(store, res, comps)
     print(json.dumps({"used": res.used, "failed": res.failed, "skipped": res.skipped, "degraded": res.degraded,
                       "matches": len(res.data.matches), "odds_rows": len(res.data.odds)}, indent=1))
+    return 0
+
+
+def cmd_prekick(args) -> int:
+    """Pre-kick-off odds (mkdata.prekick): plan from the store, and call The Odds API only if a kick-off is due.
+    With --github-output: due=true/false (--plan-only, --due-from), or fetched=true/false, comps=<the competitions
+    fetched> and ledger=true/false (whether any call was made or attempted, so the store must be saved)."""
+    from . import prekick
+
+    if args.dry_run:
+        start = time.time() if not args.start else datetime.fromisoformat(args.start).timestamp()
+        end = start + args.days * 86400
+        if args.fixtures:  # a published football_predictions.json
+            fixtures, source = prekick.load_published(args.fixtures), args.fixtures
+        else:  # a past period from the store (exact kick-offs only)
+            fixtures, source = prekick.fixtures_between(Store(args.db), start - 86400, end + 8 * 86400), "store (exact kick-offs)"
+        out = {"fixtures_from": source, **prekick.dry_run(fixtures, start, end)}
+        text = json.dumps(out, indent=1)
+        if args.out:
+            Path(args.out).write_text(text + "\n")
+        print(text)
+        return 0
+    outputs: dict[str, str] = {}
+    if args.due_from:  # no store, no key, nothing fetched
+        due = prekick.due_competitions(prekick.load_published(args.due_from), time.time())
+        print(json.dumps({"due": due}))
+        outputs = {"due": "true" if due else "false"}
+        if args.github_output:
+            with open(args.github_output, "a") as f:
+                f.writelines(f"{k}={v}\n" for k, v in outputs.items())
+        return 0
+    store, ids, http, comps = _ctx(args)
+    adapter = ADAPTERS["the_odds_api"](http, comps)
+    ok, why = adapter.usable()
+    if args.plan_only or not ok:
+        plan = prekick.plan_from_store(store, time.time())
+        print(json.dumps({"plan": plan.summary(), "fetched": None, "the_odds_api": why}, indent=1))
+        outputs = {"due": "true" if plan.fetch else "false"} if args.plan_only else {"fetched": "false", "comps": "", "ledger": "false"}
+    else:
+        plan, done = prekick.run(store, adapter)
+        print(json.dumps({"plan": plan.summary(), "fetched": done}, indent=1))
+        outputs = {"fetched": "true" if done["calls"] else "false", "comps": ",".join(done["competitions"]),
+                   "ledger": "true" if done["calls"] or done["failed"] else "false"}  # save the store: the ledger changed
+    if args.github_output:
+        with open(args.github_output, "a") as f:
+            f.writelines(f"{k}={v}\n" for k, v in outputs.items())
     return 0
 
 
@@ -215,6 +265,10 @@ def cmd_health(args) -> int:
     if args.status:
         Path(args.status).parent.mkdir(parents=True, exist_ok=True)
         Path(args.status).write_text(json.dumps(rep, indent=1))
+    b = rep["odds_api_credits"]
+    print(f"[credits] The Odds API {b['month']}: {b['used']} of {b['monthly_cap']} used ({b['calls_this_month']} calls), {b['left_under_cap']} left under the cap; "
+          f"The Odds API reports {'no call yet this month' if b['api_reports_remaining'] is None else str(b['api_reports_remaining']) + ' left'} "
+          f"of {b['plan_credits']} (reserve {b['reserve']})")
     for a in rep["alerts"]:
         print(f"[{a['severity']}] {a['kind']} {a['subject']}: {a['message']}")
     try:
@@ -253,6 +307,15 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--backfill", action="store_true", help="every season the models use (first run on a new machine)")
     s.add_argument("--missing", action="store_true", help="with --backfill: only seasons not in the store yet")
     sub.add_parser("upcoming")
+    s = sub.add_parser("prekick", help="pre-kick-off odds from The Odds API (plan, and fetch only what is due)")
+    s.add_argument("--github-output", help="append due=, or fetched= and comps=, here (the workflow's $GITHUB_OUTPUT)")
+    s.add_argument("--plan-only", action="store_true", help="only say whether a call is due; nothing is fetched")
+    s.add_argument("--due-from", help="a published football_predictions.json: is a covered kick-off in the window? (no store)")
+    s.add_argument("--dry-run", action="store_true", help="simulate the planner over --fixtures; nothing is fetched")
+    s.add_argument("--fixtures", help="with --dry-run: a football_predictions.json (default: the store's matches, for a past period)")
+    s.add_argument("--start", help="with --dry-run: ISO start time (default now)")
+    s.add_argument("--days", type=float, default=21)
+    s.add_argument("--out", help="with --dry-run: also write the summary here")
     s = sub.add_parser("link")
     s.add_argument("--comps")
     sub.add_parser("elo")
@@ -268,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--budget", type=int, default=4000, help="most thumbnails to download this run")
     s.add_argument("--max-minutes", type=float, default=40)
     args = p.parse_args(argv)
-    return {"sync": cmd_sync, "upcoming": cmd_upcoming, "link": cmd_link, "elo": cmd_elo, "crosscheck": cmd_crosscheck,
+    return {"sync": cmd_sync, "upcoming": cmd_upcoming, "prekick": cmd_prekick, "link": cmd_link, "elo": cmd_elo, "crosscheck": cmd_crosscheck,
             "snapshot": cmd_snapshot, "health": cmd_health, "registry-doc": cmd_registry_doc, "photos": cmd_photos}[args.cmd](args)
 
 

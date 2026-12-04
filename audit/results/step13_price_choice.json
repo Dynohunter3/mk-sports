@@ -1,0 +1,16 @@
+{
+ "generated_at": "2026-12-04T21:55:37+00:00",
+ "protocol": "docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md (A1)",
+ "store_odds_latest": "2026-12-03T20:00:00+00:00",
+ "matches_with_a_pre_kickoff_price": 82063,
+ "same_price": 82063,
+ "different_price": 0,
+ "price_only_now": 0,
+ "price_only_before": 0,
+ "matches_with_quotes_over_6h_apart": 0,
+ "chosen_price_source_now": {
+  "footballdata_uk": 82063
+ },
+ "examples": [],
+ "note": "price_only_now: the rule before Step 13 picked its preferred price first and then dropped it if it arrived after kick-off, leaving the match without one; the rule now only considers prices from before kick-off."
+}

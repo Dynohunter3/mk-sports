@@ -24,6 +24,7 @@ from .store import Store
 from .timeutil import result_available_at
 
 DEMOTE_RATE = 0.02  # a source that disagrees with the chosen score on >2% of shared finals is demoted there
+KICKOFF_ANCHOR_S = 20 * 60  # upcoming fixtures: same competition and kick-off within 20 minutes (exact times only)
 DEMOTE_MIN = 30
 # Naming authority = first source present for a competition. football-data.co.uk first: its names are
 # stable across seasons and it covers the most seasons; openfootball renames clubs between seasons.
@@ -112,6 +113,7 @@ class Linker:
                         self.ids.add_alias(src, "team", raw, scope, m[raw], "created")
             else:
                 self._anchor(src, by_src[src], by_src[creator], resolved[creator], m, comp_id, scope, sport)
+                self._anchor_kickoff(src, by_src, m, scope, sport)
                 for raw in names:
                     if raw in m:
                         continue
@@ -222,6 +224,65 @@ class Linker:
             if scored and scored[0][0] >= 0.75 and (len(scored) == 1 or scored[1][0] < 0.5):
                 m[raw] = scored[0][1]
                 self.ids.add_alias(src, "team", raw, scope, scored[0][1], "name-similarity", f"sim={scored[0][0]:.2f}")
+
+    def _anchor_kickoff(self, src, by_src, m, scope, sport) -> None:
+        """Upcoming fixtures have no score to line up, but their kick-off times are exact (The Odds API lists only
+        future games, so this is how its spellings get resolved). A fixture of ours that kicks off within
+        KICKOFF_ANCHOR_S of exactly one fixture another source lists for this competition names the team:
+          strong  our opponent is already resolved and plays in exactly one fixture at that time;
+          weak    neither side is resolved yet, and one fixture at that time is the clear best name match for both.
+        A spelling is adopted on one strong vote or two weak ones, and never against a contrary vote."""
+        mine = [r for r in by_src[src] if r["status"] == "scheduled" and r["kickoff_exact"]]
+        if not mine:
+            return
+        known: dict[tuple, tuple[float, str, str]] = {}
+        for other, rows in by_src.items():
+            if other == src:
+                continue
+            for r in rows:
+                if r["status"] != "scheduled" or not r["kickoff_exact"]:
+                    continue
+                h, a = self.ids.resolve(other, "team", r["home_raw"], sport, scope), self.ids.resolve(other, "team", r["away_raw"], sport, scope)
+                if h and a:
+                    known[(h, a, round(r["kickoff_utc"] / 600))] = (r["kickoff_utc"], h, a)
+        fixtures = list(known.values())
+        if not fixtures:
+            return
+        for _round in range(3):
+            strong: dict[str, Counter] = defaultdict(Counter)
+            weak: dict[str, Counter] = defaultdict(Counter)
+            for r in mine:
+                near = [f for f in fixtures if abs(f[0] - r["kickoff_utc"]) <= KICKOFF_ANCHOR_S]
+                h, a = m.get(r["home_raw"]), m.get(r["away_raw"])
+                if h and a or not near:
+                    continue
+                if h or a:
+                    opts = {f[2] for f in near if f[1] == h} if h else {f[1] for f in near if f[2] == a}
+                    if len(opts) == 1:
+                        strong[r["away_raw"] if h else r["home_raw"]][opts.pop()] += 1
+                    continue
+                scored = sorted(((similarity(r["home_raw"], self.ids.name(f[1]) or "") + similarity(r["away_raw"], self.ids.name(f[2]) or ""), f) for f in near),
+                                key=lambda x: -x[0])
+                if scored[0][0] >= 0.5 and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.25):
+                    f = scored[0][1]
+                    weak[r["home_raw"]][f[1]] += 1
+                    weak[r["away_raw"]][f[2]] += 1
+            progress = False
+            taken = set(m.values())
+            for raw in sorted(set(strong) | set(weak)):
+                votes = strong[raw] + weak[raw]
+                if raw in m or len(votes) != 1:
+                    continue  # nothing new, or votes for two different teams: leave it to review
+                eid = next(iter(votes))
+                if eid in taken or not (strong[raw][eid] >= 1 or weak[raw][eid] >= 2):
+                    continue
+                m[raw] = eid
+                taken.add(eid)
+                self.ids.add_alias(src, "team", raw, scope, eid, "kickoff-anchored",
+                                   f"strong={strong[raw][eid]} weak={weak[raw][eid]} fixtures within {KICKOFF_ANCHOR_S // 60} min")
+                progress = True
+            if not progress:
+                break
 
     # -- 2+3. canonical matches -------------------------------------------------------------
     def build(self, comp_id: str, resolved: dict[str, dict[str, str]], report: LinkReport) -> None:

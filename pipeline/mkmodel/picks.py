@@ -15,9 +15,12 @@ from __future__ import annotations
 import numpy as np
 
 OUTCOMES = ("home", "draw", "away")
-# Tuned on 2024-25 (see audit/results/step6_picks.json): call a draw when P(draw) >= MIN_DRAW and the
-# favourite's lead over the draw is at most MAX_GAP.
-DRAW_RULE = {"min_draw": 0.31, "max_gap": 0.12}
+# Call a draw when P(draw) >= min_draw and the favourite's lead over the draw is at most max_gap.
+# Step 13 (audit/results/step13.json): re-tuned on 2024-25 across all 20 published leagues (draw calls in >= 5% of
+# matches, highest hit rate of the call shown) and kept because 2025-26 was not worse: hit rate of the call shown
+# 50.34% -> 50.91% on 2024-25, 50.60% -> 50.70% on 2025-26. The rule before, tuned on the 11 original leagues
+# (Step 6, audit/results/step6_picks.json), was {"min_draw": 0.31, "max_gap": 0.12}.
+DRAW_RULE = {"min_draw": 0.30, "max_gap": 0.06}
 TIERS = (("strong", 0.65), ("likely", 0.50), ("lean", 0.40), ("toss-up", 0.0))
 PAIRS = (("home or draw", (0, 1)), ("away or draw", (1, 2)), ("home or away", (0, 2)))
 

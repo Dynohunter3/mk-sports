@@ -403,37 +403,70 @@ All figures are measured, not estimated. Football's three outcomes mean a random
 ### Published football model: backtest
 
 - **Period:** the 2024-25 and 2025-26 seasons (MLS 2024 and 2025), all 20 published competitions.
-- **Method:** every match predicted only from earlier data, graded on the last prediction before kick-off.
-- **Source:** `audit/results/step10.json`, shown in the app.
+- **Method:** every match predicted only from earlier data, graded on the call the app shows (draw calls included).
+- **Source:** `audit/results/step13.json` ([Step 13](docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md)), shown in the app.
 
 | | Matches | Right |
 |---|---|---|
-| **All calls** | 14,423 | **50.4%** |
-| Bookmakers' favourite, for comparison | 14,205 | 51.0% |
-| **Strong** calls (12% of matches) | 1,687 | **75.6%** |
-| Likely (29%) | 4,236 | 57.8% |
-| Lean (36%) | 5,237 | 44.6% |
-| Toss-up (23%) | 3,263 | 37.1% |
+| **All calls** | 14,423 | **50.8%** |
+| Bookmakers' favourite in the closing odds, for comparison (the model on the same matches: 50.7%) | 14,205 | 51.0% |
+| **Strong** calls (12% of matches) | 1,670 | **75.7%** |
+| Likely (30%) | 4,277 | 57.5% |
+| Lean (38%) | 5,534 | 44.6% |
+| Toss-up (20%) | 2,942 | 38.5% |
 | **Safer calls** (two outcomes) | 14,423 | **78.2%** |
-| Draw calls (7.4% of matches; draws happen 26.0% of the time) | 1,074 | 33.1% |
+| Draw calls (4.8% of matches; draws happen 26.0% of the time) | 693 | 33.2% |
 | Over/under 2.5 goals (11 competitions, Step 6) | 7,614 | 57.2% |
 
-The hit rate is lower than the 52.5% published for the original 11 competitions because lower leagues are harder to call, not because the model got worse: on those 11 it is unchanged.
+**Why this is lower than the 52.4% the app showed until 2.10:** more leagues are counted, not a worse model.
+- **Until 2.10:** the Accuracy screen counted the 11 original competitions, graded on the most likely outcome.
+- **Now:** all 20 published competitions, graded on the call the app shows.
+- **The 9 leagues added in 2.2** (lower divisions, Scotland, Belgium, Greece) are harder for everyone: the model gets 49.1% and the bookmakers 49.0% on the same 6,663 matches.
+- **On the 11 original competitions** the model gets 52.3%, or 52.2% against the bookmakers' 52.8% on the same 7,542 matches.
+
+**The draw rule (Step 13):** a draw is called when the model gives it at least 30% and the favourite is at most 6 points ahead of it (it was 31% and 12 points, chosen on the 11 original competitions).
+- It was re-chosen on 2024-25 across all 20 competitions and kept because 2025-26 was not worse: 50.70% against 50.60%.
+- Over both seasons the call shown went from 50.5% to 50.8% right. Fewer draws are called (4.8% of matches instead of 6.7%), and they come true just as often (33.2%).
+- Calling draws still doesn't raise the hit rate: always taking the most likely outcome scores 50.83%, against 50.81%. Draw calls stay because they come true more often than draws happen.
 
 **How good the probabilities are:**
 - **Ranked probability score (RPS):** 0.2035, against 0.2023 for the bookmakers' closing odds on the same matches (lower is better).
-- **Calibration:** calls given 70–80% won 76.5% of the time (average given 74.4%); calls given 80% or more won 85.7% (average given 83.9%).
+- **Calibration:** calls given 70–80% won 76.9% of the time (average given 74.3%); calls given 80% or more won 86.8% (average given 83.9%).
+
+### Model vs bookmakers, by sport (the Accuracy screen)
+
+The Accuracy screen shows one row per sport: the model's hit rate next to the bookmakers' favourite on the same games. There is no total across sports. A football match has three possible results and a US game two, so a combined figure would mostly show which sports were counted. Until 2.10 the screen's headline did mix them: about 55%, football's 52% mixed with NBA's 66% and any other sport the phone had opened.
+
+| Sport | Games | Model | Bookmakers | Measured on |
+|---|---|---|---|---|
+| Football (20 competitions) | 14,205 | **50.7%** | 51.0% | 2024-25 and 2025-26, the call shown (above) |
+| NBA | 1,322 | **68.5%** | 68.6% | 2025-26, against ESPN's closing line ([Step 12](docs/audit/STEP12_US_SPORTS.md)) |
+| NHL | 1,394 | **54.6%** | 55.5% | 2025-26 |
+| NFL | 284 | **64.1%** | 64.8% | 2025 |
+| MLB | — | — | — | no bookmaker comparison; the app shows its own replay of the last 12 months |
+
+- **The US sports' figures are the model on its own.** When ESPN lists a line, the forecast you see in the app leans about 90% on it.
+- **Per league:** `accuracy.json` also has every football league's model and bookmakers' hit rates on the same matches; the app lists them under "Football by league".
+
+### Odds just before kick-off (from when the key is set)
+
+- **What changes:** with the `THE_ODDS_API_KEY` secret set, a light job fetches bookmaker odds from The Odds API about 40 minutes before kick-off (36–56 in a replay of last season) and republishes.
+- **Which competitions:** 15 of the 20.
+  - Not the Champions League: our data has no prices for it, so the model couldn't be checked with odds there.
+  - Not LaLiga 2, Serie B, 2. Bundesliga and Ligue 2: they have no Odds API code in our competition list and keep football-data.co.uk's Tuesday/Friday odds.
+- **Expected gain:** at most about half a point of hit rate at kick-off. That is the closing odds on their own against our model with Tuesday/Friday odds, not a measured model gain.
+- **Live measurement:** historical Odds API data is paid, so it can't be backtested. `accuracy.json` compares the same matches predicted with the fresh odds and with the Tuesday/Friday odds (hit rate and RPS), and the app shows it once matches are graded.
 
 ### Published football model: live record
 
-Every prediction published since the pipeline went live, graded on its last version before kick-off: **28 matches** as of 25 Nov 2026.
-- calls 60.7% right (17 of 28);
-- safer calls 82.1%;
-- over/under 2.5 goals 71.4%;
-- live RPS 0.188.
+Every prediction published since the pipeline went live, graded on its last version before kick-off: **219 matches** as of 4 Dec 2026.
+- calls 50.7% right (111 of 219), inside the range chance allows around the tested 50.8% (44.2–57.4%);
+- safer calls 77.6%;
+- over/under 2.5 goals 60.7%;
+- live RPS 0.206.
 
-That is far too few matches to judge.
-- **The band:** the app draws the 95% range chance allows around the tested hit rate, about ±19 points at 28 matches.
+How to read it:
+- **The band:** the app draws the 95% range chance allows around the tested hit rate, about ±7 points at 219 matches.
 - **Too early under 100 matches:** until then it says it is too early to judge.
 - **From 100 matches:** a record outside the range is flagged in the app and raised as a warning in the pipeline's health check.
 
@@ -606,7 +639,7 @@ Code: `pipeline/mkdata/wikifacts.py`, `usePlayerFacts` in `mobile/src/data/photo
 A GitHub Actions workflow (`.github/workflows/data-pipeline.yml`) runs **every 6 hours** (00:17, 06:17, 12:17 and 18:17 UTC), or on demand. It runs on GitHub's free minutes, so no server is needed.
 
 1. **Install and test:** the pipeline's own test suite must pass first.
-2. **Fetch:** the current season from every permitted source, plus upcoming fixtures and current odds. Full history is fetched once for any competition added since the store was built (`sync --backfill --missing`), and skipped after that.
+2. **Fetch:** the current season from every permitted source, plus upcoming fixtures and football-data.co.uk's Tuesday/Friday odds (`fixtures.csv`, every run). Full history is fetched once for any competition added since the store was built (`sync --backfill --missing`), and skipped after that.
 3. **Link:** give every team and match one internal ID, cross-check sources and log every disagreement.
 4. **Ratings:** MK Sports' own Elo.
 5. **Retrain** the model on the 1st of the month, or when the model code changes.
@@ -625,7 +658,19 @@ A GitHub Actions workflow (`.github/workflows/data-pipeline.yml`) runs **every 6
    - **The proof index:** a second commit adds `proof.json`, mapping each prediction to the commit that first published it.
 12. **Health check:** a critical problem, such as stale results or failing sources, fails the job, and GitHub emails the repository owner.
 
-**Keys:** optional keys (`FOOTBALL_DATA_ORG_KEY`, `THE_ODDS_API_KEY`, `BALLDONTLIE_API_KEY`) live only in the repository's Actions secrets and reach the job as environment variables. A source without its key is skipped automatically, and none are set at present.
+**Odds just before kick-off** (`.github/workflows/prekick-odds.yml`, [Step 13](docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md)): off until the `THE_ODDS_API_KEY` secret is set.
+- **Every 30 minutes (:11 and :41), a light check:** it reads only the published fixtures. Is a match of a covered competition kicking off 20–65 minutes later? Usually not, and the run ends there: no store, no key, no credit.
+- **When one is due:**
+  - The job joins the data pipeline's concurrency group (never alongside it), restores its store and calls The Odds API once per competition with a match in that slot.
+  - Nothing else is downloaded. It then links, predicts and publishes as the 6-hourly run does.
+  - The 6-hourly run never calls The Odds API.
+- **Credits:** the free plan has 500 a month. The job stops at 450 and always keeps 50, and paces the month so busy weekends can't use it up.
+  - The health check shows credits used and left.
+  - Replayed over the 2025-26 season it would have used 267 credits per 30 days on average, 392 in the busiest month.
+- **Which price the model uses:** a price quoted more than 6 hours before the newest one for the match is set aside, then Pinnacle, the market average and Bet365 are preferred in that order. So a fresh snapshot beats a days-old Pinnacle price. Each prediction records which odds it used and when they were taken.
+- **The key stays secret:** only the step that calls The Odds API receives it, and it is removed from every URL, error and log line.
+
+**Keys:** optional keys (`FOOTBALL_DATA_ORG_KEY`, `THE_ODDS_API_KEY`, `BALLDONTLIE_API_KEY`) live only in the repository's Actions secrets and reach the jobs as environment variables. A source without its key is skipped automatically, and none are set at present.
 
 Run it locally from `pipeline/`:
 
@@ -654,7 +699,7 @@ The terms and robots.txt of every candidate source were read before use. A sourc
 | Wikidata | Player dates of birth, photos, ESPN IDs; height, place of birth, clubs, national team | **On** (CC0) |
 | Wikimedia Commons | Player photos | **On** (each photo's free licence, credited) |
 | football-data.org (free tier) | Fixtures, results, standings; full-time scores for server alerts | Off until a key is added (the pipeline and the alerts server share the one key) |
-| The Odds API (free plan) | Current odds | Off until a key is added |
+| The Odds API (free plan) | Odds just before kick-off, 15 competitions, at most 450 of the 500 monthly credits | Off until a key is added |
 | BALLDONTLIE (free tier) | NBA results | Off until a key is added |
 | ESPN APIs | — | **Not used by the pipeline:** the terms forbid automated extraction. The app reads ESPN on each phone. |
 | ClubElo, API-Football | — | Not used: terms could not be confirmed |

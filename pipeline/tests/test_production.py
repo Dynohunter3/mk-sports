@@ -192,3 +192,96 @@ def test_rps_and_live_record_check():
     assert record_check(400, 0.65, 0.52)["status"] == "above"
     assert record_check(RECORD_MIN - 1, 0.20, 0.52)["status"] == "too_few"
     assert record_check(0, None, 0.52)["status"] == "no_data"
+
+
+# -- Step 13 ------------------------------------------------------------------------------------------------------
+def test_fresh_odds_win_and_the_prediction_records_which_it_used(world):
+    b = _retrain(world)
+    _predict(world, b)
+    nxt = next(m for m in world["ms"] if m.t > world["now"])
+    db = sqlite3.connect(world["store"])
+    tue_fri, fresh = nxt.t - 30 * 3600, nxt.t - 45 * 60
+    db.executemany("INSERT INTO odds VALUES (?,?,?,?,?,?,?,?,?)", [
+        (f"footballdata_uk:{nxt.id}", "footballdata_uk", "pinnacle", "pre", 2.0, 3.4, 4.0, tue_fri, tue_fri),
+        (f"footballdata_uk:{nxt.id}", "the_odds_api", "bet365", "current", 1.7, 3.8, 5.0, fresh, fresh),
+        (f"footballdata_uk:{nxt.id}", "the_odds_api", "market_avg", "current", 1.72, 3.75, 4.9, fresh, fresh)])
+    db.commit()
+    _predict(world, b, now=fresh + 300)
+    row = db.execute("""SELECT reason, odds_source, odds_quoted_at, odds_fetched_at, variant FROM predictions WHERE match_id=?
+                        ORDER BY made_at DESC LIMIT 1""", (nxt.id,)).fetchone()
+    assert "bookmaker odds updated just before kick-off" in row[0]
+    assert row[1:] == ("the_odds_api:market_avg", fresh, fresh, "with odds")
+    doc = json.loads((world["pub"] / "football_predictions.json").read_text())
+    e = next(m for m in doc["matches"] if m["match_id"] == nxt.id)
+    assert e["odds"]["source"] == "the_odds_api" and e["odds"]["bookmaker"] == "market_avg"
+    assert set(e["odds"]) == {"source", "label", "bookmaker", "quoted_at", "fetched_at"}  # which price and when; never the price
+    assert all(m["odds"] is None for m in doc["matches"] if m["variant"] == "no odds yet")
+
+
+def test_a_new_draw_rule_re_versions_only_the_calls_it_changes(world, monkeypatch):
+    from mkmodel import picks
+
+    b = _retrain(world)
+    _predict(world, b)
+    db = sqlite3.connect(world["store"])
+    draws_before = db.execute("SELECT COUNT(*) FROM predictions WHERE pick='draw'").fetchone()[0]
+    monkeypatch.setattr(picks, "DRAW_RULE", {"min_draw": 0.0, "max_gap": 1.0})  # every match a draw call
+    out = _predict(world, b, now=world["now"] + 60)
+    assert out["new"] == out["considered"] - draws_before > 0
+    assert out["reasons"] == {"the rule for calling draws changed": out["new"]}
+    # the call the app shows is the stored one, which is the one graded
+    doc = json.loads((world["pub"] / "football_predictions.json").read_text())
+    last = {r[0]: r[1] for r in db.execute("""SELECT match_id, pick FROM predictions p WHERE made_at =
+                                              (SELECT MAX(made_at) FROM predictions q WHERE q.match_id=p.match_id)""")}
+    assert all(m["call"]["pick"] == last[m["match_id"]] == "draw" for m in doc["matches"])
+    assert _predict(world, b, now=world["now"] + 120)["new"] == 0
+
+
+def test_odds_split_compares_fresh_and_tuesday_friday_predictions_on_the_same_matches(tmp_path):
+    s = Store(tmp_path / "s.sqlite")
+    P.ensure_log_columns(s.db)
+    rows = [  # match, made_at, probabilities, pick, odds source, official, outcome
+        ("m1", 100, (0.50, 0.30, 0.20), "home", "footballdata_uk:pinnacle", 0, None),
+        ("m1", 200, (0.60, 0.25, 0.15), "home", "the_odds_api:market_avg", 1, "home"),
+        ("m2", 100, (0.30, 0.30, 0.40), "away", "footballdata_uk:pinnacle", 0, None),
+        ("m2", 200, (0.32, 0.36, 0.32), "draw", "the_odds_api:pinnacle", 1, "draw"),
+        ("m3", 100, (0.20, 0.30, 0.50), "away", "footballdata_uk:market_avg", 1, "away"),
+    ]
+    for mid, t, p, pick, src, off, outcome in rows:
+        s.db.execute("""INSERT INTO predictions (prediction_id, match_id, model_version, made_at, p_home, p_draw, p_away, inputs_hash, reason,
+                        pick, odds_source, official, outcome) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                     (f"{mid}@{t}", mid, "v", t, *p, "h", "r", pick, src, off, outcome))
+    s.db.commit()
+    out = P.odds_split(s.db)
+    assert out["matches"] == 2 and out["graded_by_odds_source"] == {"the_odds_api": 2, "footballdata_uk": 1}
+    assert out["fresh"]["hit_rate"] == 1.0 and out["tue_fri"]["hit_rate"] == 0.5
+    assert abs(out["fresh"]["rps"] - (P._rps((0.60, 0.25, 0.15), "home") + P._rps((0.32, 0.36, 0.32), "draw")) / 2) < 1e-12
+
+
+def test_accuracy_rows_per_sport_and_per_league_against_the_bookmakers():
+    """Step 13 (Task 3): one row per sport (no total across sports), football from all 20 leagues graded on the call
+    shown, per-league bookmakers' figures on the same matches, in the shape older app versions read."""
+    from mkmodel.data import APP_LEAGUES
+    from mkmodel.picks import DRAW_RULE
+
+    sp = P.sports_figures()
+    assert set(sp) == {"football", "basketball", "ice-hockey", "american-football"}  # rows only, never a mixed total
+    fb = sp["football"]
+    assert fb["competitions"] == len(APP_LEAGUES) == 20 and fb["model"]["n"] == 14423
+    assert fb["same_games"]["n"] <= fb["model"]["n"] and "call shown" in fb["graded_on"]
+    g = fb["groups"]
+    assert g["original_11"]["n"] + g["added_9"]["n"] == fb["model"]["n"]
+    assert g["original_11"]["same_games"]["n"] + g["added_9"]["same_games"]["n"] == fb["same_games"]["n"]
+    for s in ("basketball", "ice-hockey", "american-football"):
+        assert sp[s]["same_games"]["n"] <= sp[s]["model"]["n"] and 0.5 < sp[s]["same_games"]["bookmaker"] < 0.8
+    bt = P.backtest_figures()
+    assert bt["draw_rule"] == DRAW_RULE and set(bt["competitions"]) == set(APP_LEAGUES) | {"all"}
+    assert abs(bt["competitions"]["all"]["new"]["accuracy"] - fb["model"]["hit_rate"]) < 1e-12
+    for c, r in bt["competitions"].items():
+        assert {"accuracy", "log_loss", "brier"} <= set(r["new"])  # what versions before 2.11 read
+        assert r["previous"] is None or set(r["previous"]) == {"accuracy", "log_loss", "brier"}
+        if r["bookmaker"] is None:
+            assert r["model_same_matches"] is None
+        else:  # model and bookmakers on exactly the same matches
+            assert r["bookmaker"]["n"] == r["model_same_matches"]["n"] <= r["n"]
+    assert bt["competitions"]["uefa.champions"]["bookmaker"] is None  # no closing odds in the data

@@ -49,7 +49,7 @@ Keys are never stored in the app, the repository or logs.
 - **Terms status:** Permitted ([source](https://the-odds-api.com/terms-and-conditions.html))
 - **What we read:** Explicitly allows storing the data indefinitely, showing it in a mobile app (including commercially), deriving values from it, and training statistical/ML models. Forbids reselling or redistributing it as a raw data feed or API.
 - **Key:** server-side environment variable `THE_ODDS_API_KEY`
-- **Notes:** Current pre-match odds for every sport we cover, multiple bookmakers. The key travels in the query string, so it is only ever used server-side. Needs a free sign-up (you).
+- **Notes:** Pre-match odds from many bookmakers, fetched only for football matches kicking off in the next 20-65 minutes by the pre-kick-off job (mkdata.prekick, .github/workflows/prekick-odds.yml), one call per competition, capped at 450 credits a month with 50 kept in reserve (Step 13). The 6-hourly run never calls it and does not hold the key. The key travels in the query string, so it is only ever used server-side and redacted from every URL, error and log line; raw prices are stored but never published (only the predictions derived from them, and which bookmaker and when). Needs a free sign-up (you).
 
 ### BALLDONTLIE NBA API (free tier)
 

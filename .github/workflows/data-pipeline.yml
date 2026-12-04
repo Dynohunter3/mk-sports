@@ -5,6 +5,8 @@
 # Published for the app: GitHub Pages (primary, once switched on in Settings > Pages) and the `predictions`
 # branch (mirror; always written, so the app has a source even without Pages).
 # If the health check finds a critical problem the job fails and GitHub emails the repository owner.
+# Bookmaker odds just before kick-off come from prekick-odds.yml (every 30 minutes), which shares this workflow's
+# concurrency group and store cache; this run never calls The Odds API and is not given its key.
 name: data-pipeline
 
 on:
@@ -34,7 +36,6 @@ jobs:
         working-directory: pipeline
     env:
       FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
-      THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
       BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
       MK_ALERT_WEBHOOK: ${{ secrets.MK_ALERT_WEBHOOK }}
     steps:
@@ -57,7 +58,7 @@ jobs:
         run: python -m mkdata sync --backfill --missing
       - name: Fetch current season from every usable source
         run: python -m mkdata sync --current
-      - name: Upcoming fixtures and current odds
+      - name: Upcoming fixtures and Tuesday/Friday odds (fixtures.csv; The Odds API is only called by prekick-odds.yml)
         run: python -m mkdata upcoming
       - name: Internal IDs, canonical matches, conflicts
         run: python -m mkdata link
@@ -85,47 +86,15 @@ jobs:
         run: |
           python -m pip install --quiet -r requirements-photos.txt
           python -m mkdata photos --budget 4000 --max-minutes 40
-      - name: Prepare the public site
-        run: |
-          rm -rf ../site && mkdir -p ../site
-          cp -r ../pages/. ../site/   # the download page, the league-link page and the photo credits page
-          cp -r var/publish/. ../site/   # predictions, accuracy, simulations, elo/<competition>.json
-          cp var/models/current.json ../site/model.json
-          if [ -f var/photos/public/meta.json ]; then   # player photos: index, credits and face crops
-            mkdir -p ../site/photos && cp -r var/photos/public/. ../site/photos/
-            if [ -d var/photos/i ]; then cp -r var/photos/i ../site/photos/; fi
-          fi
-          # the latest app release, for the download page and the app's update notice: phones read this copy
-          # instead of GitHub's API, which allows 60 requests an hour per address (shared by many mobile users)
-          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > ../site/latest-release.json 2>/dev/null || rm -f ../site/latest-release.json
+      - name: Prepare the public site (shared with prekick-odds.yml)
+        run: bash ../.github/scripts/build-site.sh
         env:
           GH_TOKEN: ${{ github.token }}
-      # The predictions branch is the public, timestamped record: one commit per run on top of the last one, never
-      # force-pushed, so every published prediction stays in its history. proof.json maps each prediction to the
-      # first commit that published it (a second commit, since a commit cannot contain its own id).
       - name: Publish mirror (predictions branch, appended, never force-pushed)
         working-directory: site
         env:
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
-        run: |
-          git init -q -b predictions
-          git config user.name "mk-sports-pipeline"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote add origin "$REMOTE"
-          echo '{}' > ../proof.previous.json
-          if git fetch -q --depth 1 origin predictions; then
-            git reset -q FETCH_HEAD
-            git show FETCH_HEAD:proof.json > ../proof.previous.json 2>/dev/null || echo '{}' > ../proof.previous.json
-          fi
-          rm -f proof.json
-          git add -A -- . ':(exclude)photos' ':(exclude)proof.json'   # photos: Pages only
-          git commit -q -m "Predictions $(date -u +%Y-%m-%dT%H:%MZ) (run ${{ github.run_id }})" || echo "nothing new to publish"
-          python ../pipeline/mkmodel/proof.py --site . --previous ../proof.previous.json \
-            --commit "$(git rev-parse HEAD)" --at "$(git show -s --format=%cI HEAD)" \
-            --run "${{ github.run_id }}" --repo "${{ github.repository }}"
-          git add proof.json
-          git commit -q -m "Proof index for $(git rev-parse --short HEAD)" || echo "proof index unchanged"
-          git push -q origin HEAD:predictions
+        run: bash ../.github/scripts/publish-mirror.sh
       - name: Is GitHub Pages switched on?
         id: pages
         working-directory: .

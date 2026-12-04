@@ -74,6 +74,9 @@ CREATE TABLE IF NOT EXISTS fallback_events (
 CREATE TABLE IF NOT EXISTS alerts (
   id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, subject TEXT NOT NULL, severity TEXT NOT NULL,
   message TEXT NOT NULL, at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS odds_api_calls (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, at REAL NOT NULL, competition_id TEXT NOT NULL, sport_key TEXT NOT NULL,
+  ok INTEGER NOT NULL, cost INTEGER NOT NULL, used INTEGER, remaining INTEGER, events INTEGER, error TEXT);
 CREATE TABLE IF NOT EXISTS predictions (
   prediction_id TEXT PRIMARY KEY, match_id TEXT NOT NULL, model_version TEXT NOT NULL, made_at REAL NOT NULL,
   p_home REAL NOT NULL, p_draw REAL, p_away REAL NOT NULL, inputs_hash TEXT NOT NULL, reason TEXT NOT NULL,
@@ -164,6 +167,15 @@ class Store:
         self.db.execute(
             "INSERT INTO fallback_events (category, scope, failed_source, used_source, reason, at) VALUES (?,?,?,?,?,?)",
             (category, scope, failed, used, reason, self.clock()),
+        )
+        self.db.commit()
+
+    def log_odds_call(self, at: float, competition_id: str, sport_key: str, ok: bool, cost: int, used: int | None = None,
+                      remaining: int | None = None, events: int | None = None, error: str | None = None) -> None:
+        """The Odds API's credit ledger (mkdata.prekick): one row per call, never the request URL (it holds the key)."""
+        self.db.execute(
+            "INSERT INTO odds_api_calls (at, competition_id, sport_key, ok, cost, used, remaining, events, error) VALUES (?,?,?,?,?,?,?,?,?)",
+            (at, competition_id, sport_key, int(ok), cost, used, remaining, events, error),
         )
         self.db.commit()
 

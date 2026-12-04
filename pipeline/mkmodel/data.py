@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from mkdata.resolve import devig
+from mkdata.timeutil import fd_preclosing_collected_at
 
 STORE = Path(__file__).resolve().parents[1] / "var" / "mkdata.sqlite"
 # the competitions published until Step 10, and the lower divisions that fed their ratings (used by the Step 3-10 experiments)
@@ -22,6 +23,12 @@ APP_LEAGUES = APP_LEAGUES_STEP9 + STEP10_LEAGUES  # published
 # divisions that only feed ratings (none since Step 10: every division in the store is published)
 LOWER: list[str] = [c for c in LOWER_STEP9 if c not in STEP10_LEAGUES]
 DAY = 86400.0
+# Which pre-kick-off price the model uses (Step 13, A1; docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md): prices quoted more
+# than FRESH_WINDOW_S before the newest pre-kick-off quote for the match are set aside; among the rest the preferred
+# bookmaker wins (BOOK_RANK), then the newest. Before Step 13 the bookmaker came first, so a days-old Pinnacle price
+# beat a price from just before kick-off.
+FRESH_WINDOW_S = 6 * 3600
+BOOK_RANK = {"pinnacle": 0, "market_avg": 1, "bet365": 2}
 # Same evaluation windows as Step 1 ([from, to) UTC)
 EU = (datetime(2024, 7, 1, tzinfo=timezone.utc).timestamp(), datetime(2026, 7, 1, tzinfo=timezone.utc).timestamp())
 EVAL = {c: EU for c in APP_LEAGUES if c != "usa.1"}
@@ -42,7 +49,9 @@ class M:
     agreement: float
     stats: dict = field(default_factory=dict)  # side -> {shots, shots_on_target, ...}, available after result_at
     pre: tuple | None = None  # de-vigged pre-closing market probs (available before kick-off)
-    pre_at: float | None = None
+    pre_at: float | None = None  # when that price reached us (point in time)
+    pre_src: str | None = None  # "<source>:<bookmaker>" of the price used, e.g. "the_odds_api:pinnacle"
+    pre_quoted: float | None = None  # when the bookmaker's price was taken (football-data.co.uk: its Tue/Fri collection)
     close: tuple | None = None  # de-vigged closing probs: the benchmark; a feature only for LATER matches (market history)
     close_src: str | None = None
 
@@ -74,32 +83,52 @@ def load(path: Path = STORE, comps: list[str] | None = None, as_of: float | None
         m = out.get(r["match_id"])
         if m:
             m.stats[r["side"]] = json.loads(r["stats"])
-    best: dict[tuple, tuple] = {}
-    rank = {"pinnacle": 0, "market_avg": 1, "bet365": 2}
-    for r in db.execute("""SELECT sm.match_id, o.bookmaker, o.kind, o.home, o.draw, o.away, o.available_at FROM odds o
+    closing: dict[str, tuple] = {}
+    pre: dict[str, list[dict]] = {}
+    for r in db.execute("""SELECT sm.match_id, o.source, o.bookmaker, o.kind, o.home, o.draw, o.away, o.available_at FROM odds o
                            JOIN source_matches sm ON sm.mkey=o.match_key WHERE sm.match_id IS NOT NULL AND o.kind IN ('pre','current','closing')
                            AND o.draw IS NOT NULL"""):
         if as_of is not None and r["available_at"] >= as_of:
             continue
-        # 'current' (live pre-match odds, e.g. football-data.co.uk fixtures.csv) plays the role of 'pre'
-        kind = "pre" if r["kind"] in ("pre", "current") else "closing"
-        k = (r["match_id"], kind)
-        book_rank = rank.get(r["bookmaker"], 3)
-        if r["bookmaker"] == "market_max" or (kind == "closing" and book_rank == 3):
-            continue  # best-price-across-books is not a probability; closing benchmark uses known books only
-        # per kind: preferred bookmaker first, then the most recent snapshot
-        cand = (book_rank, -r["available_at"], devig(r["home"], r["draw"], r["away"]), r["available_at"], r["bookmaker"])
-        if k not in best or cand[:2] < best[k][:2]:
-            best[k] = cand
-    for (mid, kind), (_, _, p, at, book) in best.items():
-        m = out.get(mid)
+        m = out.get(r["match_id"])
         if not m:
             continue
-        if kind == "pre" and at < m.t:
-            m.pre, m.pre_at = p, at
-        elif kind == "closing":
-            m.close, m.close_src = p, book
+        book_rank = BOOK_RANK.get(r["bookmaker"], 3)
+        if r["bookmaker"] == "market_max":
+            continue  # best price across books is not a probability
+        if r["kind"] == "closing":
+            if book_rank == 3:
+                continue  # the closing benchmark uses known books only
+            cand = (book_rank, -r["available_at"])
+            if r["match_id"] not in closing or cand < closing[r["match_id"]][0]:
+                closing[r["match_id"]] = (cand, devig(r["home"], r["draw"], r["away"]), r["bookmaker"])
+            continue
+        # 'current' (live pre-match odds: football-data.co.uk fixtures.csv, The Odds API) plays the role of 'pre'
+        if r["available_at"] >= m.t:
+            continue
+        pre.setdefault(r["match_id"], []).append({**dict(r), "rank": book_rank, "quoted": quoted_at(r["source"], r["available_at"], m.t)})
+    for mid, (_, p, book) in closing.items():
+        out[mid].close, out[mid].close_src = p, book
+    for mid, rows in pre.items():
+        r = choose_pre(rows)
+        m = out[mid]
+        m.pre, m.pre_at, m.pre_src, m.pre_quoted = devig(r["home"], r["draw"], r["away"]), r["available_at"], f"{r['source']}:{r['bookmaker']}", r["quoted"]
     return sorted(out.values(), key=lambda m: (m.t, m.id))
+
+
+def quoted_at(source: str, available_at: float, kickoff: float) -> float:
+    """When a pre-kick-off price was taken: football-data.co.uk collects its prices on Tuesday/Friday afternoons
+    (fixtures.csv included), however late we download them; anything else is as fresh as our request."""
+    if source == "footballdata_uk":
+        return min(available_at, fd_preclosing_collected_at(kickoff))
+    return available_at
+
+
+def choose_pre(rows: list[dict]) -> dict:
+    """The freshness rule (FRESH_WINDOW_S above): drop quotes over 6 h older than the newest, then bookmaker, then newest."""
+    newest = max(r["quoted"] for r in rows)
+    fresh = [r for r in rows if r["quoted"] >= newest - FRESH_WINDOW_S]
+    return min(fresh, key=lambda r: (r["rank"], -r["quoted"], -r["available_at"]))
 
 
 def in_eval(m: M) -> bool:

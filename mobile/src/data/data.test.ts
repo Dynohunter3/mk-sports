@@ -196,6 +196,76 @@ test('accuracy: football comes from the published tracker when available', async
   setRemoteForTests(null, null);
 });
 
+test('accuracy: one row per sport against the bookmakers on the same games, never a total across sports', async () => {
+  const { setRemoteForTests } = await import('./remote');
+  const agg = { n: 10, correct: 6, hit_rate: 0.6, log_loss: 0.95, brier: 0.56, by_confidence: {} };
+  const comp = (n: number, acc: number, same: [number, number, number] | null) => ({
+    n,
+    new: { accuracy: acc, log_loss: 1, brier: 0.6, rps: 0.2, most_likely_outcome: acc },
+    previous: null,
+    bookmaker: same ? { accuracy: same[1], log_loss: 0.99, brier: 0.6, rps: 0.2, n: same[0] } : null,
+    model_same_matches: same ? { n: same[0], accuracy: same[2], log_loss: 1, rps: 0.2 } : null,
+  });
+  const group = (label: string, competitions: number, n: number, model: number, bookmaker: number) => ({ label, competitions, n, model, same_games: { n, model, bookmaker } });
+  const split = { definition: 'same matches', matches: 12, fresh: { hit_rate: 0.5, rps: 0.2 }, tue_fri: { hit_rate: 0.45, rps: 0.21 } };
+  setRemoteForTests(null, {
+    schema: 1, generated_at: new Date().toISOString(), model_version: 'fb-test', note: 'published',
+    live: { overall: agg, competitions: { 'eng.1': agg }, recent: [], odds_split: split },
+    backtest: { source: 'step13.json', period: 'p', competitions: { 'eng.1': comp(760, 0.55, [750, 0.57, 0.54]), 'uefa.champions': comp(250, 0.6, null), all: comp(1010, 0.56, [750, 0.57, 0.54]) } },
+    sports: {
+      football: {
+        label: 'Football', competitions: 20, period: '2024-25 and 2025-26', source: 'step13.json', graded_on: 'the call shown (draw rule included)',
+        model: { n: 14423, hit_rate: 0.508 }, same_games: { n: 14205, model: 0.507, bookmaker: 0.51 }, bookmaker_label: 'the favourite in the closing odds',
+        groups: { original_11: group('11', 11, 7542, 0.522, 0.528), added_9: group('9', 9, 6663, 0.491, 0.49) },
+      },
+      basketball: {
+        label: 'NBA', period: '2025-26 season', source: 'step12.json', graded_on: 'the favourite (no draws)', model: { n: 1326, hit_rate: 0.685 },
+        same_games: { n: 1322, model: 0.685, bookmaker: 0.686 }, bookmaker_label: 'the market favourite', model_note: 'the app\'s model on its own',
+      },
+      // NHL is not loaded on this phone, but its published row needs nothing from it
+      'ice-hockey': {
+        label: 'NHL', period: '2025-26 season', source: 'step12.json', graded_on: 'the favourite (no draws)', model: { n: 1394, hit_rate: 0.546 },
+        same_games: { n: 1394, model: 0.546, bookmaker: 0.555 }, bookmaker_label: "ESPN's closing line",
+      },
+    },
+  } as any);
+  const all: any = await handleLocal('GET', '/accuracy', null);
+  const rows = all.vs_bookmakers;
+  assert.deepEqual(rows.map((r: any) => r.sport), ['football', 'basketball', 'ice-hockey']);
+  const fb = rows[0];
+  assert.deepEqual([fb.label, fb.n, fb.hit_rate, fb.measured], ['Football · 20 leagues', 14423, 0.508, 'published']);
+  assert.deepEqual(fb.same_games, { n: 14205, model: 0.507, bookmaker: 0.51 });
+  assert.deepEqual([rows[1].label, rows[1].same_games.n, rows[1].note], ['NBA', 1322, "the app's model on its own"]);
+  assert.equal(all.football_groups.added_9.same_games.bookmaker, 0.49);
+  // the old mixed figure is still in the data for older screens, labelled as a mix
+  assert.equal(all.overall.name, 'All sports (mixed)');
+  // per league: the model on all matches, model vs bookmakers on the matches with closing odds
+  const bt: any = await handleLocal('GET', '/accuracy?source=backtest&sport=football', null);
+  const epl = bt.football_leagues.find((l: any) => l.key === 'eng.1');
+  assert.deepEqual([epl.n, epl.hit_rate, epl.same_n, epl.model_same, epl.bookmaker], [760, 0.55, 750, 0.54, 0.57]);
+  const ucl = bt.football_leagues.find((l: any) => l.key === 'uefa.champions');
+  assert.deepEqual([ucl.n, ucl.same_n, ucl.bookmaker], [250, null, null]);
+  assert.equal(bt.football_leagues.some((l: any) => l.key === 'all'), false);
+  // the fresh-odds split is a live measurement; the backtest has none
+  assert.equal(all.odds_split.matches, 12);
+  assert.equal(bt.odds_split, null);
+  const live: any = await handleLocal('GET', '/accuracy?source=live', null);
+  assert.deepEqual([live.vs_bookmakers, live.football_leagues], [[], []]);
+  assert.equal(live.odds_split.fresh.hit_rate, 0.5);
+  setRemoteForTests(null, null);
+});
+
+test('accuracy: a sport with no published figure is replayed on this phone against ESPN\'s line', async () => {
+  const { setRemoteForTests } = await import('./remote');
+  setRemoteForTests(null, null);
+  const all: any = await handleLocal('GET', '/accuracy?sport=basketball', null);
+  const nba = all.vs_bookmakers.find((r: any) => r.sport === 'basketball');
+  assert.ok(nba && nba.n > 0);
+  assert.equal(nba.measured, 'phone');
+  assert.equal(nba.bookmaker_label, "ESPN's listed line");
+  if (nba.same_games) assert.ok(nba.same_games.n <= nba.n && nba.same_games.model >= 0 && nba.same_games.bookmaker <= 1);
+});
+
 test('profile picture: kept on this phone, in backups, never in league cards', async () => {
   const { makeBackup } = await import('./backup');
   const photo = 'data:image/jpeg;base64,' + 'A'.repeat(4000);

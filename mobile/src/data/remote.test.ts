@@ -190,7 +190,7 @@ test('published predictions carry the draw note when a draw is close but not cal
   setRemoteForTests(file({ matches: [{ ...m, p: { home: 0.4, draw: 0.3, away: 0.3 }, call: { pick: 'home', pick_probability: 0.4, tier: 'lean', draw_call: false, double_chance: { call: 'home or draw', probability: 0.7 } } }] }));
   const p = predictEvent(ev('Manchester United', 'Arsenal'))!;
   assert.equal(p.call?.source, 'model');
-  assert.match(p.call?.draw_note ?? '', /real possibility \(30%\): 29% of matches rated like this ended level/);
+  assert.match(p.call?.draw_note ?? '', /real possibility \(30%\): 31% of matches rated like this ended level/);
   setRemoteForTests(file({ matches: [{ ...m, p: { home: 0.5, draw: 0.25, away: 0.25 }, call: { pick: 'home', pick_probability: 0.5, tier: 'likely', draw_call: false, double_chance: { call: 'home or draw', probability: 0.75 } } }] }));
   assert.equal(predictEvent(ev('Manchester United', 'Arsenal'))!.call?.draw_note, undefined);
 });

@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 
 from . import learners as L
-from .data import APP_LEAGUES, LOWER, STORE, M, load
+from .data import APP_LEAGUES, APP_LEAGUES_STEP9, LOWER, STEP10_LEAGUES, STORE, M, load
 from .experiment import GROUPS
 from .goals_experiment import NON_MARKET, fit_gbm_binary, logit
 from .picks import DRAW_RULE, describe
@@ -318,7 +318,7 @@ def ensure_log_columns(db: sqlite3.Connection) -> None:
     have = {r[1] for r in db.execute("PRAGMA table_info(predictions)")}
     for col, typ in (("inputs", "TEXT"), ("confidence", "REAL"), ("confidence_label", "TEXT"), ("confidence_reasons", "TEXT"),
                      ("variant", "TEXT"), ("official", "INTEGER"), ("pick", "TEXT"), ("tier", "TEXT"), ("dc_call", "TEXT"),
-                     ("p_over25", "REAL")):
+                     ("p_over25", "REAL"), ("odds_source", "TEXT"), ("odds_quoted_at", "REAL"), ("odds_fetched_at", "REAL")):
         if col not in have:
             db.execute(f"ALTER TABLE predictions ADD COLUMN {col} {typ}")
     db.commit()
@@ -332,7 +332,7 @@ def _inputs(m: M, x: np.ndarray, version: str) -> dict:
             "odds": {k: r(x[COL[k]]) for k in ("mk_h", "mk_d", "mk_a")}}
 
 
-def _reason(old: dict | None, new: dict) -> str:
+def _reason(old: dict | None, new: dict, odds_source: str | None = None) -> str:
     if old is None:
         return "first prediction"
     out = []
@@ -341,7 +341,10 @@ def _reason(old: dict | None, new: dict) -> str:
     if old["kickoff"] != new["kickoff"]:
         out.append("kick-off time changed")
     if old["odds"] != new["odds"]:
-        out.append("bookmaker odds published" if old["odds"]["mk_h"] is None else "bookmaker odds changed")
+        if (odds_source or "").startswith("the_odds_api:"):
+            out.append("bookmaker odds updated just before kick-off")
+        else:
+            out.append("bookmaker odds published" if old["odds"]["mk_h"] is None else "bookmaker odds changed")
     if old["ratings"] != new["ratings"] or old["form"] != new["form"]:
         out.append("new results updated the ratings")
     if old["schedule"] != new["schedule"]:
@@ -387,22 +390,31 @@ def predict(now: float, store: Path = STORE, bundle: Bundle | None = None, horiz
         score, why = confidence(Xu[j], comps, j, ctx)
         inputs = _inputs(m, Xu[j], bundle.version)
         h = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()[:16]
-        last = db.execute("SELECT inputs_hash, inputs FROM predictions WHERE match_id=? ORDER BY made_at DESC, prediction_id DESC LIMIT 1", (m.id,)).fetchone()
+        last = db.execute("SELECT inputs_hash, inputs, pick, dc_call FROM predictions WHERE match_id=? ORDER BY made_at DESC, prediction_id DESC LIMIT 1", (m.id,)).fetchone()
         p = [float(v) for v in Fp[j]]
         call = describe(Fp[j])
         over = float(p_over[j]) if np.isfinite(p_over[j]) else None
         variant = "with odds" if has_odds[j] else "no odds yet"
-        if last is not None and last["inputs_hash"] == h:
+        # which price the model used and when (Step 13): kept with the prediction, outside the inputs hash, so a
+        # re-download of the same price does not make a new version
+        odds_used = (m.pre_src, m.pre_quoted, m.pre_at) if has_odds[j] and m.pre_src else (None, None, None)
+        # same inputs but a different call (the draw rule changed, Step 13): a new version, so the call the app shows
+        # is always the stored one, which is the one graded
+        recalled = last is not None and last["inputs_hash"] == h and last["pick"] is not None and (
+            (last["pick"], last["dc_call"]) != (call["pick"], call["double_chance"]["call"]))
+        if last is not None and last["inputs_hash"] == h and not recalled:
             summary["unchanged"] += 1
         else:
-            reason = _reason(json.loads(last["inputs"]) if last is not None and last["inputs"] else None, inputs)
+            reason = ("the rule for calling draws changed" if recalled else
+                      _reason(json.loads(last["inputs"]) if last is not None and last["inputs"] else None, inputs, odds_used[0]))
             pid = f"{m.id}@{int(now)}:{h[:8]}"
             db.execute("""INSERT INTO predictions (prediction_id, match_id, model_version, made_at, p_home, p_draw, p_away, inputs_hash, reason,
-                          inputs, confidence, confidence_label, confidence_reasons, variant, official, pick, tier, dc_call, p_over25)
-                          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,?,?,?)""",
+                          inputs, confidence, confidence_label, confidence_reasons, variant, official, pick, tier, dc_call, p_over25,
+                          odds_source, odds_quoted_at, odds_fetched_at)
+                          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,?,?,?,?,?,?)""",
                        (pid, m.id, bundle.version, now, p[0], p[1], p[2], h, reason, json.dumps(inputs, sort_keys=True),
                         round(score, 4), label(score), json.dumps(why), variant, call["pick"], call["tier"],
-                        call["double_chance"]["call"], over))
+                        call["double_chance"]["call"], over, *odds_used))
             summary["new"] += 1
             summary["reasons"][reason] = summary["reasons"].get(reason, 0) + 1
         rnd = lambda v: None if not np.isfinite(v) else round(float(v), 4)  # noqa: E731
@@ -420,10 +432,11 @@ def predict(now: float, store: Path = STORE, bundle: Bundle | None = None, horiz
     for r in db.execute("SELECT entity_id, raw FROM aliases"):
         aliases.setdefault(r["entity_id"], set()).add(r["raw"])
     for e in published:
-        hist = db.execute("SELECT made_at, reason, p_home, p_draw, p_away, pick FROM predictions WHERE match_id=? ORDER BY made_at DESC, rowid DESC",
-                          (e["match_id"],)).fetchall()
+        hist = db.execute("""SELECT made_at, reason, p_home, p_draw, p_away, pick, odds_source, odds_quoted_at, odds_fetched_at FROM predictions
+                             WHERE match_id=? ORDER BY made_at DESC, rowid DESC""", (e["match_id"],)).fetchall()
         e["made_at"] = datetime.fromtimestamp(hist[0]["made_at"], timezone.utc).isoformat(timespec="seconds")
         e["last_change"] = hist[0]["reason"]
+        e["odds"] = odds_info(hist[0])
         e["versions"] = len(hist)
         if len(hist) > 1:  # the version before this one, so the app can show how the prediction moved
             q = hist[1]
@@ -445,7 +458,8 @@ def predict(now: float, store: Path = STORE, bundle: Bundle | None = None, horiz
              "confidence_reasons": json.loads(r["confidence_reasons"] or "[]"), "model_version": r["model_version"],
              "made_at": datetime.fromtimestamp(r["made_at"], timezone.utc).isoformat(timespec="seconds"), "last_change": r["reason"],
              "result": [r["home_score"], r["away_score"]] if r["status"] == "final" else None, "log_loss": r["log_loss"],
-             "call": _stored_call(r), "goals": {"over25": None if r["p_over25"] is None else round(r["p_over25"], 4), "btts": None}}
+             "call": _stored_call(r), "goals": {"over25": None if r["p_over25"] is None else round(r["p_over25"], 4), "btts": None},
+             "odds": odds_info(r)}
         for side in ("home", "away"):
             tid = e[f"{side}_id"]
             e[side] = {"id": tid, "name": names.get(tid, tid), "aliases": sorted(aliases.get(tid, set()) | {names.get(tid, tid)})}
@@ -459,6 +473,19 @@ def predict(now: float, store: Path = STORE, bundle: Bundle | None = None, horiz
                "recent": recent}
         (publish / "football_predictions.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False))
     return summary
+
+
+ODDS_SOURCES = {"the_odds_api": "The Odds API (just before kick-off)", "footballdata_uk": "football-data.co.uk (Tuesday/Friday)"}
+
+
+def odds_info(r) -> dict | None:
+    """Which bookmaker price a prediction used and when (no prices: the files carry predictions, not odds)."""
+    src = r["odds_source"] if "odds_source" in r.keys() else None
+    if not src:
+        return None
+    source, _, book = src.partition(":")
+    iso = lambda t: None if t is None else datetime.fromtimestamp(t, timezone.utc).isoformat(timespec="seconds")  # noqa: E731
+    return {"source": source, "label": ODDS_SOURCES.get(source, source), "bookmaker": book, "quoted_at": iso(r["odds_quoted_at"]), "fetched_at": iso(r["odds_fetched_at"])}
 
 
 def _stored_call(r) -> dict:
@@ -584,9 +611,29 @@ def record_check(n: int, live_hit: float | None, expected: float | None) -> dict
     return {"status": status, "n": n, "live": live_hit, "expected": expected, "band": band, "min_n": RECORD_MIN, "message": msg}
 
 
+def _over25(out: dict) -> None:
+    fg = AUDIT / "step6_goals.json"
+    if fg.exists():
+        g = json.loads(fg.read_text())["markets"]["over25"]
+        r = g["candidates"][g["chosen"]]["both"]
+        out["over25"] = {"n": r["n"], "hit_rate": r["accuracy"],
+                         "confident": {"n": round(r["n"] * r["confident_share"]), "hit_rate": r["confident_accuracy"], "share": r["confident_share"]}}
+
+
 def track_record() -> dict | None:
-    """Backtest hit rates of each kind of call (two seasons). Since Step 10 the calls are scored on every published
-    competition (audit/results/step10.json); over/under 2.5 and the draw note still come from Step 6."""
+    """Backtest hit rates of each kind of call (two seasons). Since Step 13 every figure is the call shown (with the
+    draw rule in use) on all 20 published competitions (audit/results/step13.json); over/under 2.5 still comes from
+    Step 6. Older results files are fallbacks."""
+    s13 = AUDIT / "step13.json"
+    if s13.exists():
+        d = json.loads(s13.read_text())["deployed"]
+        f = d["figures"]["both"]["all"]
+        out = dict(d["track_record"])
+        out.update(source="step13.json", rule=d["rule"], rps=f["model"]["rps"], log_loss=f["model"]["log_loss"],
+                   bookmaker_rps=f["same_matches"]["bookmaker"]["rps"], model_rps_same_matches=f["same_matches"]["model"]["rps"],
+                   pick_calibration=d["pick_calibration"])
+        _over25(out)
+        return out
     fp, fg = AUDIT / "step6_picks.json", AUDIT / "step6_goals.json"
     if not fp.exists():
         return None
@@ -629,6 +676,126 @@ def track_record() -> dict | None:
         out["over25"] = {"n": r["n"], "hit_rate": r["accuracy"],
                          "confident": {"n": round(r["n"] * r["confident_share"]), "hit_rate": r["confident_accuracy"], "share": r["confident_share"]}}
     return out
+
+
+def _engine_same_matches() -> dict[str, dict]:
+    """The on-device engine on exactly the matches of the Step 13 backtest: Step 6 replayed it on the 11 original
+    leagues and Step 10 on the 9 added ones (same seasons, same matches). App versions before 2.11 show it as the
+    "previous engine" column, so their table stays meaningful."""
+    out: dict[str, dict] = {}
+    f6, f10 = AUDIT / "step6.json", AUDIT / "step10.json"
+    if f6.exists():
+        out.update({c: v for c, v in json.loads(f6.read_text())["results"]["current engine v2"]["both"].items() if c != "all"})
+    if f10.exists():
+        out.update({c: v["both"]["engine_same_matches"] for c, v in json.loads(f10.read_text())["new_leagues"].items()})
+    return out
+
+
+def backtest_figures() -> dict | None:
+    """The football backtest per competition (audit/results/step13.json): 20 leagues, both seasons, graded on the call
+    shown, with the bookmakers' closing favourite on the same matches. Same shape as the Step 6 block older app versions
+    read ("new".accuracy is the league's hit rate; "previous" the on-device engine on the same matches), plus fields
+    they ignore."""
+    f = AUDIT / "step13.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text())
+    engine = _engine_same_matches()
+    trio = lambda v: {k: v[k] for k in ("accuracy", "log_loss", "brier")}  # noqa: E731
+    figs = d["deployed"]["figures"]["both"]
+    if all(c in engine and engine[c]["n"] == e["model"]["n"] for c, e in figs.items() if c != "all"):
+        rows = [engine[c] for c in figs if c != "all"]
+        n = sum(r["n"] for r in rows)
+        engine["all"] = {"n": n, **{k: sum(r[k] * r["n"] for r in rows) / n for k in ("accuracy", "log_loss", "brier")}}
+    comps = {}
+    for c, e in figs.items():
+        mdl, same = e["model"], e.get("same_matches")
+        prev = engine.get(c)
+        comps[c] = {"n": mdl["n"],
+                    "new": {"accuracy": mdl["call_hit_rate"], "log_loss": mdl["log_loss"], "brier": mdl["brier"], "rps": mdl["rps"],
+                            "most_likely_outcome": mdl["accuracy"]},
+                    "previous": trio(prev) if prev and prev["n"] == mdl["n"] else None,
+                    "bookmaker": None if not same else {"accuracy": same["bookmaker"]["accuracy"], "log_loss": same["bookmaker"]["log_loss"],
+                                                        "brier": same["bookmaker"]["brier"], "rps": same["bookmaker"]["rps"], "n": same["n"]},
+                    "model_same_matches": None if not same else {"n": same["n"], "accuracy": same["model"]["call_hit_rate"],
+                                                                 "log_loss": same["model"]["log_loss"], "rps": same["model"]["rps"]}}
+    return {"source": "step13.json", "period": d["period"], "graded_on": "the call shown (draw rule included)", "draw_rule": d["deployed"]["rule"],
+            "competitions": comps}
+
+
+# Step 12's shipped model per sport: NBA switched to the ratings blend; NHL and NFL kept the engine
+US_SPORTS = (("basketball", "nba", "NBA", "blend", "2025-26 season"), ("ice-hockey", "nhl", "NHL", "engine", "2025-26 season"),
+             ("american-football", "nfl", "NFL", "engine", "2025 season"))
+
+
+def _group(figs: dict, comps: list[str], label: str) -> dict:
+    """Hit rates of a group of leagues: the model on all their matches, and model vs bookmakers on the same matches."""
+    rows = [figs[c] for c in comps if c in figs]
+    same = [r["same_matches"] for r in rows if r.get("same_matches")]
+    n, m = sum(r["model"]["n"] for r in rows), sum(s["n"] for s in same)
+    return {"label": label, "competitions": len(rows), "n": n, "model": sum(r["model"]["call_hit_rate"] * r["model"]["n"] for r in rows) / n,
+            "same_games": {"n": m, "model": sum(s["model"]["call_hit_rate"] * s["n"] for s in same) / m,
+                           "bookmaker": sum(s["bookmaker"]["accuracy"] * s["n"] for s in same) / m}}
+
+
+def sports_figures() -> dict:
+    """One row per sport for the Accuracy screen: the model next to the bookmakers on the same games. No total across
+    sports (a three-way football result and a two-way US game are different questions)."""
+    out = {}
+    f13 = AUDIT / "step13.json"
+    if f13.exists():
+        d = json.loads(f13.read_text())
+        a = d["deployed"]["figures"]["both"]["all"]
+        figs = d["deployed"]["figures"]["both"]
+        out["football"] = {"label": "Football", "competitions": len(figs) - 1, "source": "step13.json",
+                           "period": "2024-25 and 2025-26 seasons (MLS 2024 and 2025), each match predicted only from earlier data",
+                           "graded_on": "the call shown (draw rule included)",
+                           "model": {"n": a["model"]["n"], "hit_rate": a["model"]["call_hit_rate"], "rps": a["model"]["rps"]},
+                           "same_games": {"n": a["same_matches"]["n"], "model": a["same_matches"]["model"]["call_hit_rate"],
+                                          "bookmaker": a["same_matches"]["bookmaker"]["accuracy"], "model_rps": a["same_matches"]["model"]["rps"],
+                                          "bookmaker_rps": a["same_matches"]["bookmaker"]["rps"]},
+                           "bookmaker_label": "the favourite in the closing odds",
+                           # why the figure fell in 2.11: the leagues published until Step 10 against the nine added then
+                           "groups": {"original_11": _group(figs, APP_LEAGUES_STEP9, "the 11 leagues published until version 2.10"),
+                                      "added_9": _group(figs, STEP10_LEAGUES, "the 9 leagues added in Step 10 (lower divisions, Scotland, Belgium, Greece)")}}
+    f12 = AUDIT / "step12.json"
+    if f12.exists():
+        d = json.loads(f12.read_text())
+        for sport, key, label, model, period in US_SPORTS:
+            t = d[key]["test"]
+            same = t["same_games_as_market"]
+            out[sport] = {"label": label, "period": period, "source": "step12.json", "graded_on": "the favourite (no draws)",
+                          "model": {"n": t[model]["n"], "hit_rate": t[model]["hit_rate"], "log_loss": t[model]["log_loss"]},
+                          "same_games": {"n": same["n"], "model": same[model]["hit_rate"], "bookmaker": same["market"]["hit_rate"],
+                                         "model_log_loss": same[model]["log_loss"], "bookmaker_log_loss": same["market"]["log_loss"]},
+                          "bookmaker_label": "ESPN's closing line",
+                          "model_note": "the app's model on its own; when ESPN lists a line, the forecast you see leans about 90% on it"}
+    return out
+
+
+def odds_split(db: sqlite3.Connection) -> dict:
+    """Step 13, A2: on the same matches, the last prediction before kick-off made with The Odds API's prices against the
+    last earlier one made with football-data.co.uk's Tuesday/Friday prices (RPS and the hit rate of the call shown)."""
+    fresh, tue = [], []
+    by_source: dict[str, int] = {}
+    for r in db.execute("""SELECT p.match_id, p.made_at, p.p_home, p.p_draw, p.p_away, p.pick, p.outcome, p.odds_source
+                           FROM predictions p WHERE p.official=1 AND p.outcome IS NOT NULL"""):
+        src = (r["odds_source"] or "none").split(":")[0]
+        by_source[src] = by_source.get(src, 0) + 1
+        if src != "the_odds_api":
+            continue
+        q = db.execute("""SELECT p_home, p_draw, p_away, pick FROM predictions WHERE match_id=? AND made_at < ? AND odds_source LIKE 'footballdata_uk:%'
+                          ORDER BY made_at DESC, rowid DESC LIMIT 1""", (r["match_id"], r["made_at"])).fetchone()
+        if q is None:
+            continue
+        for row, bucket in ((r, fresh), (q, tue)):
+            probs = {"home": row["p_home"], "draw": row["p_draw"], "away": row["p_away"]}
+            pick = row["pick"] or max(probs, key=probs.get)
+            bucket.append((int(pick == r["outcome"]), _rps((row["p_home"], row["p_draw"], row["p_away"]), r["outcome"])))
+    agg = lambda xs: {"hit_rate": sum(x[0] for x in xs) / len(xs), "rps": sum(x[1] for x in xs) / len(xs)} if xs else None  # noqa: E731
+    return {"definition": "same matches: the last prediction before kick-off made with The Odds API's prices (just before kick-off) vs the last "
+                          "earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
+            "matches": len(fresh), "fresh": agg(fresh), "tue_fri": agg(tue), "graded_by_odds_source": by_source}
 
 
 def publish_accuracy(store: Path = STORE, publish: Path = PUBLISH, now: float | None = None) -> dict:
@@ -683,8 +850,8 @@ def publish_accuracy(store: Path = STORE, publish: Path = PUBLISH, now: float | 
             Store(store).raise_alert("model_drift", "football", "warning", live["record_check"]["message"])
         except Exception:  # an alert must never stop publishing
             pass
-    backtest = None
-    for name in ("step6.json", "step5.json", "step3.json"):
+    backtest = backtest_figures()
+    for name in () if backtest else ("step6.json", "step5.json", "step3.json"):
         f = AUDIT / name
         if f.exists():
             r = json.loads(f.read_text())
@@ -700,12 +867,14 @@ def publish_accuracy(store: Path = STORE, publish: Path = PUBLISH, now: float | 
                     "previous": {k: old[k] for k in ("accuracy", "log_loss", "brier")} if old else None,
                     "bookmaker": {k: close[k] for k in ("accuracy", "log_loss", "brier")} if close else None}
             break
+    live["odds_split"] = odds_split(db)
     doc = {"schema": 1, "generated_at": datetime.fromtimestamp(now or time.time(), timezone.utc).isoformat(timespec="seconds"),
            "model_version": (current_bundle().version if current_bundle() else None), "live": live, "backtest": backtest,
-           "track_record": tr,
+           "track_record": tr, "sports": sports_figures(),
            "note": "Live = every prediction this service published, graded on its last version before kick-off. "
-                   "Backtest = the same model replayed on two past seasons. Hit rate = share where the most likely outcome happened; "
-                   "log loss and Brier score measure probability quality (lower is better)."}
+                   "Backtest = the same model replayed on two past seasons of all 20 leagues, each match predicted only from earlier data. "
+                   "Hit rate = share of matches where the call the app showed happened (draw calls included); "
+                   "log loss, Brier score and RPS measure probability quality (lower is better)."}
     publish.mkdir(parents=True, exist_ok=True)
     (publish / "accuracy.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False))
     return {"graded": len(graded), "backtest": backtest["source"] if backtest else None}

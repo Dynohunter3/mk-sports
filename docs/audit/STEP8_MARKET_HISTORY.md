@@ -10,7 +10,8 @@ Measured on the Step 6 predictions (two seasons, 7,740 matches):
 | Same matches, our model **without** odds | 51.6% | | |
 | Matches that never get pre-match odds (MLS, Champions League) | 49.5% | – | MLS closing: 48.0% |
 
-- **At kick-off, the only headroom is fresher odds: about +0.5 points.** An ensemble fed closing odds reached 53.6%.
+- **At kick-off, the only headroom is fresher odds: at most about +0.5 points.** The closing odds on their own reached 53.6% on these matches.
+  - *Corrected in Step 13:* this line used to say an ensemble fed closing odds reached 53.6%. No model in Step 6 or Step 8 was fed closing odds: 53.6% is the closing odds alone, so +0.5 points is an upper bound, not a measured model gain.
 - **Matches with no odds are not a model weakness.** They are mostly MLS, where even closing odds get 48.0% (us: 47.9%).
 - **The real gap is the prediction made before a match's odds are out.** That is what the app shows for most of the week: odds arrive on Tuesdays and Fridays, and 237 of the 266 published matches had none. There our model was 1.4 points behind the bookmakers.
 

@@ -1,0 +1,176 @@
+# Bookmaker odds just before kick-off (Step 13: docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md, mkdata/prekick.py).
+#
+# Every 30 minutes a light check reads only the published fixtures (football_predictions.json on the predictions
+# branch): is a match of a covered competition kicking off in the next 20-65 minutes? Usually not, and the run ends
+# there: no store, no key, no credit. When one is, a second job joins data-pipeline's concurrency group (it never
+# runs alongside data-pipeline), restores the same store cache, plans again with the credit ledger and calls The
+# Odds API once per competition with a match in that slot. Nothing else is downloaded. Then it links those
+# competitions, predicts and publishes exactly as data-pipeline does (.github/scripts), and saves the store.
+#
+# Credits: one per call; at most 450 a month of the free plan's 500, with 50 always kept (mkdata/prekick.py).
+# The 6-hourly health check shows credits used and left. Off until the THE_ODDS_API_KEY Actions secret is set;
+# only the step that calls The Odds API receives the key, and it is redacted from every URL, error and log line.
+name: prekick-odds
+
+on:
+  schedule:
+    # :11 and :41 - the last run that is surely in time for a kick-off fetches about 40-55 minutes before it,
+    # leaving room for GitHub's usual start delays and for publishing
+    - cron: "11,41 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # is a data-pipeline run waiting in the shared concurrency group?
+    outputs:
+      go: ${{ steps.guard.outputs.go }}
+    env:
+      HAS_KEY: ${{ secrets.THE_ODDS_API_KEY != '' }}
+    steps:
+      - name: Off until the THE_ODDS_API_KEY secret is set
+        if: env.HAS_KEY != 'true'
+        run: echo "THE_ODDS_API_KEY is not set, so there are no pre-kick-off odds to fetch."
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          sparse-checkout: pipeline
+      - name: The published fixtures (no store needed for this check)
+        if: env.HAS_KEY == 'true'
+        continue-on-error: true # no predictions branch yet: nothing is due
+        uses: actions/checkout@v4
+        with:
+          ref: predictions
+          path: published
+          sparse-checkout: football_predictions.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        if: env.HAS_KEY == 'true'
+        with:
+          python-version: "3.13"
+      - name: Is a covered kick-off 20-65 minutes away?
+        id: due
+        if: env.HAS_KEY == 'true'
+        working-directory: pipeline
+        run: |
+          if [ -f ../published/football_predictions.json ]; then
+            python -m mkdata prekick --due-from ../published/football_predictions.json --github-output "$GITHUB_OUTPUT"
+          else
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          fi
+      # A concurrency group holds one running and one waiting run; a new arrival replaces the waiting one. So when a
+      # data-pipeline run is waiting, this slot is skipped rather than knock it out (its matches keep Tue/Fri odds).
+      - name: Never displace a waiting data-pipeline run
+        id: guard
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          waiting=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow data-pipeline.yml --limit 10 --json status \
+            --jq '[.[] | select(.status == "pending" or .status == "queued" or .status == "waiting" or .status == "requested")] | length' || echo 0)
+          if [ "${waiting:-0}" = "0" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Pre-kick-off odds skipped::A data-pipeline run is waiting for the shared concurrency group."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  odds:
+    needs: check
+    if: needs.check.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: data-pipeline # the same group as data-pipeline.yml: one writer of the store at a time
+      cancel-in-progress: false
+    permissions:
+      contents: write # push the predictions mirror branch
+      pages: read # is GitHub Pages switched on?
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Restore the store (data-pipeline's cache)
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: pipeline/var
+          key: mkdata-${{ github.run_id }}
+          restore-keys: mkdata-
+      - name: The Odds API, once per competition with a kick-off due (plans again with the credit ledger)
+        id: odds
+        if: steps.restore.outputs.cache-matched-key != ''
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+        run: python -m mkdata prekick --github-output "$GITHUB_OUTPUT"
+      - name: Model libraries
+        if: steps.odds.outputs.fetched == 'true'
+        run: python -m pip install --quiet -r requirements-model.txt
+      - name: Link the fetched matches (those competitions only)
+        if: steps.odds.outputs.fetched == 'true'
+        env:
+          COMPS: ${{ steps.odds.outputs.comps }}
+        run: python -m mkdata link --comps "$COMPS"
+      - name: Predict (only predictions whose inputs changed are rewritten)
+        if: steps.odds.outputs.fetched == 'true'
+        run: python -m mkmodel.production predict
+      - name: Prepare the public site (shared with data-pipeline.yml)
+        if: steps.odds.outputs.fetched == 'true'
+        run: bash ../.github/scripts/build-site.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish mirror (predictions branch, appended, never force-pushed)
+        if: steps.odds.outputs.fetched == 'true'
+        working-directory: site
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: bash ../.github/scripts/publish-mirror.sh
+      - name: Is GitHub Pages switched on?
+        id: pages
+        if: steps.odds.outputs.fetched == 'true'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload Pages artifact
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      # saved whenever a call was made or attempted, even if a later step failed: the credit ledger must not be lost
+      - name: Save the store
+        if: always() && steps.odds.outputs.ledger == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: pipeline/var
+          key: mkdata-${{ github.run_id }}-${{ github.run_attempt }}
+
+  pages:
+    needs: odds
+    if: ${{ !cancelled() && needs.odds.outputs.pages == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

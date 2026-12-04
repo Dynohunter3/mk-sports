@@ -1,8 +1,8 @@
 /**
  * Call strength and the safer call, shared by both prediction paths (mirrors pipeline/mkmodel/picks.py).
- * The track records below were measured on two past seasons (7,740 league matches, each predicted only
- * from earlier data): audit/results/step6_picks.json (splits.both for the new model, device_engine for the
- * on-device engine, replayed on the same matches).
+ * The on-device engine's track record was measured on two past seasons (7,740 league matches, each predicted
+ * only from earlier data): audit/results/step6_picks.json (device_engine). The published model's draw note
+ * comes from Step 13 (all 20 leagues): audit/results/step13.json.
  */
 import type { Outcome } from './core';
 
@@ -41,8 +41,9 @@ export const DEVICE_TRACK = {
   drawNote: { min: 0.29, drawn: 0.29 },
 };
 
-/** The published model: matches it rates 29%+ draw without calling one (14% of matches) ended level 28.8% of
- * the time (audit/results/step6_picks.json, draw_note); used when the downloaded track record lacks it. */
-export const MODEL_DRAW_NOTE = { min: 0.29, drawn: 0.288 };
+/** The published model: matches it rates 29%+ draw without calling one (18% of the 14,423 matches of all 20
+ * leagues, two seasons, Step 13's draw rule) ended level 31.1% of the time (audit/results/step13.json,
+ * deployed.track_record.draw_note); used when the downloaded track record lacks it. */
+export const MODEL_DRAW_NOTE = { min: 0.29, drawn: 0.311 };
 
 export const drawNoteText = (pDraw: number, drawn: number) => `A draw is a real possibility (${Math.round(pDraw * 100)}%): ${Math.round(drawn * 100)}% of matches rated like this ended level`;
