@@ -420,7 +420,7 @@ async function matchDetail(id: string) {
     venue: fresh.venue ?? known?.venue ?? null,
     round: fresh.round ?? known?.round ?? null,
     market: fresh.market ?? known?.market ?? null,
-    details: fresh.details?.length ? fresh.details : known?.details ?? [],
+    details: espn.mergeDetails(fresh.details ?? [], known?.details ?? []), // goals from the newer copy, cards from both
   };
   await afterFetch(ev.league, [ev]);
   const sport = ev.sport;

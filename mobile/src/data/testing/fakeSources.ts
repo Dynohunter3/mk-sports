@@ -64,7 +64,13 @@ export function eventJson(slug: string, e: Ev) {
         status: { displayClock: "34'", period: 1, type: { name: e.name, state: e.state, completed: e.state === 'post' } },
         // real feed: prices only before kick-off (modern layout), [null] afterwards
         odds: e.odds && e.state === 'pre' ? [{ drawOdds: { moneyLine: e.odds[2] }, moneyline: { home: { close: { odds: String(e.odds[0]) } }, away: { close: { odds: `+${e.odds[1]}` } }, draw: { close: { odds: `+${e.odds[2]}` } } } }] : [null],
-        details: e.state !== 'pre' && e.hs ? [{ type: { text: 'Goal' }, clock: { displayValue: "12'" }, team: { id: String(100 + e.h) }, scoringPlay: true, athletesInvolved: [{ displayName: 'B. Saka' }] }] : [],
+        details:
+          e.state !== 'pre' && e.hs
+            ? [
+                { type: { text: 'Goal' }, clock: { value: 692, displayValue: "12'" }, team: { id: String(100 + e.h) }, scoringPlay: true, athletesInvolved: [{ displayName: 'B. Saka' }] },
+                { type: { text: 'Yellow Card' }, clock: { value: 1750, displayValue: "30'" }, team: { id: String(100 + e.a) }, scoringPlay: false, yellowCard: true, athletesInvolved: [{ displayName: 'D. Rice' }] },
+              ]
+            : [],
       },
     ],
   };
@@ -101,7 +107,11 @@ export const fakeFetch = (async (input: RequestInfo | URL) => {
     const ev = eventJson(slug, e);
     const series = list.filter((x) => x.state === 'post' && ((x.h === e.h && x.a === e.a) || (x.h === e.a && x.a === e.h))).slice(-3);
     const seasonseries = [{ type: 'head-to-head', events: series.map((x) => ({ id: x.id, date: new Date(x.t).toISOString(), statusType: { completed: true }, competitors: [{ homeAway: 'home', score: String(x.hs), team: { id: String(100 + x.h) } }, { homeAway: 'away', score: String(x.as), team: { id: String(100 + x.a) } }] })) }];
-    return ok({ header: { id: e.id, competitions: ev.competitions }, seasonseries, ...(slug === 'nba' ? { injuries: [{ team: { id: String(100 + e.h) }, injuries: [{ status: 'Out', athlete: { displayName: 'Star Player', position: { abbreviation: 'F' } }, details: { type: 'Knee' } }] }], leaders: [{ leaders: [{ leaders: [{ athlete: { displayName: 'Star Player' } }] }] }], predictor: { homeTeam: { gameProjection: '61.0' }, awayTeam: { gameProjection: '39.0' } } } : {}) });
+    // like the real summary: the header lists goals and red cards only, with no type, the player under participants
+    const header = (c: any) => ({ ...c, details: (c.details ?? []).filter((d: any) => d.scoringPlay || d.redCard).map(({ type: _type, athletesInvolved, yellowCard: _yellow, ...d }: any) => ({ ...d, penaltyKick: false, ownGoal: false, redCard: !!d.redCard, participants: (athletesInvolved ?? []).map((a: any) => ({ athlete: a })) })) });
+    // and keyEvents (the Timeline's list) has the yellow cards
+    const keyEvents = (ev.competitions[0].details ?? []).filter((d: any) => d.yellowCard).map((d: any) => ({ type: { type: 'yellow-card' }, clock: d.clock, team: d.team, participants: (d.athletesInvolved ?? []).map((a: any) => ({ athlete: a })) }));
+    return ok({ header: { id: e.id, competitions: m[1] === 'soccer' ? ev.competitions.map(header) : ev.competitions }, ...(m[1] === 'soccer' ? { keyEvents } : {}), seasonseries, ...(slug === 'nba' ? { injuries: [{ team: { id: String(100 + e.h) }, injuries: [{ status: 'Out', athlete: { displayName: 'Star Player', position: { abbreviation: 'F' } }, details: { type: 'Knee' } }] }], leaders: [{ leaders: [{ leaders: [{ athlete: { displayName: 'Star Player' } }] }] }], predictor: { homeTeam: { gameProjection: '61.0' }, awayTeam: { gameProjection: '39.0' } } } : {}) });
   }
   if (m[3] === 'standings') {
     const names = slug === 'nba' ? NBA : EPL;

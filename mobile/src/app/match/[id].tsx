@@ -599,7 +599,7 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
                   {e.clock ?? `${e.minute}'`}
                 </Text>
                 <Icon name={e.type.endsWith('goal') ? 'soccer' : 'card'} size={16} color={e.type === 'red_card' ? t.live : e.type === 'yellow_card' ? '#FACC15' : t.text} />
-                <Text v="small">
+                <Text v="small" numberOfLines={2} style={{ flexShrink: 1, textAlign: e.side === 'home' ? 'left' : 'right' }}>
                   {e.player}
                   {e.type === 'own_goal' ? ' (og)' : e.type === 'penalty_goal' ? ' (pen)' : ''}
                 </Text>

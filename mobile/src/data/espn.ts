@@ -14,7 +14,8 @@ const BASE_V2 = 'https://site.api.espn.com/apis/v2/sports';
 
 export type TeamInfo = { id: string; espnId: string; name: string; short: string; abbr: string; color: string; logo: string | null };
 export type MatchStatus = 'scheduled' | 'live' | 'finished' | 'postponed' | 'cancelled';
-export type EventDetail = { type: 'goal' | 'own_goal' | 'penalty_goal' | 'yellow_card' | 'red_card'; minute: number | null; clock: string | null; side: 'home' | 'away'; player: string | null };
+/** at: seconds into the match from the feed (stoppage time not counted), to order events within a minute */
+export type EventDetail = { type: 'goal' | 'own_goal' | 'penalty_goal' | 'yellow_card' | 'red_card'; minute: number | null; clock: string | null; side: 'home' | 'away'; player: string | null; at?: number | null };
 
 export type SEvent = {
   id: string; // `${league}~${espnEventId}`
@@ -136,6 +137,12 @@ export function parseMarket(odds: any, hasDraws: boolean): Probs | null {
   return impliedFromDecimal(prices as Record<string, number>);
 }
 
+/**
+ * Goals and cards. The scoreboard lists goals, yellow and red cards, naming the player in athletesInvolved. The
+ * match summary's header lists goals and red cards only, with no type, naming the player in participants (the
+ * scorer first, then the assist). An own goal is on the side of the team it counts for, named after the player
+ * who put it in.
+ */
 function parseDetails(comp: any, homeEspnId: string): EventDetail[] {
   const out: EventDetail[] = [];
   for (const d of comp?.details ?? []) {
@@ -146,15 +153,68 @@ function parseDetails(comp: any, homeEspnId: string): EventDetail[] {
     else if (d?.scoringPlay || text.includes('goal')) type = d?.ownGoal || text.includes('own goal') ? 'own_goal' : d?.penaltyKick || text.includes('penalty') ? 'penalty_goal' : 'goal';
     if (!type || d?.shootout) continue;
     const clock = d?.clock?.displayValue ?? null;
+    const who = d?.athletesInvolved?.[0] ?? d?.participants?.[0]?.athlete;
     out.push({
       type,
       minute: clock ? num(String(clock).split("'")[0]) : null,
       clock,
       side: String(d?.team?.id) === homeEspnId ? 'home' : 'away',
-      player: d?.athletesInvolved?.[0]?.displayName ?? d?.athletesInvolved?.[0]?.shortName ?? null,
+      player: who?.displayName ?? who?.shortName ?? null,
+      at: num(d?.clock?.value),
     });
   }
   return out;
+}
+
+/** Yellow cards from a summary's keyEvents (a second yellow comes as a red card, which the header has). */
+function keyEventYellows(keyEvents: any, homeEspnId: string): EventDetail[] {
+  const out: EventDetail[] = [];
+  for (const k of Array.isArray(keyEvents) ? keyEvents : []) {
+    if (k?.type?.type !== 'yellow-card' || !k?.team?.id) continue;
+    const clock = k?.clock?.displayValue ?? null;
+    const who = k?.participants?.[0]?.athlete;
+    out.push({
+      type: 'yellow_card',
+      minute: clock ? num(String(clock).split("'")[0]) : null,
+      clock,
+      side: String(k.team.id) === homeEspnId ? 'home' : 'away',
+      player: who?.displayName ?? who?.shortName ?? null,
+      at: num(k?.clock?.value),
+    });
+  }
+  return out;
+}
+
+const isGoal = (d: EventDetail) => d.type === 'goal' || d.type === 'own_goal' || d.type === 'penalty_goal';
+/** The same moment for the same team (the feeds write the minute the same way, e.g. 45'+2'). */
+const sameMoment = (a: EventDetail, b: EventDetail) => a.side === b.side && (a.clock && b.clock ? a.clock === b.clock : a.minute === b.minute);
+/** Order: the minute, then added time (45'+2' after 45'), then the seconds where the feed gives them. */
+function eventOrder(a: EventDetail, b: EventDetail): number {
+  const added = (d: EventDetail) => Number(/\+\s*(\d+)/.exec(d.clock ?? '')?.[1] ?? 0);
+  return (a.minute ?? 999) - (b.minute ?? 999) || added(a) - added(b) || (a.at ?? 0) - (b.at ?? 0);
+}
+
+/**
+ * The match page's goals and cards from its two copies of the match: `fresh` from the summary fetched for the page,
+ * `known` from the scoreboard (or the page's last visit). Goals come from the summary when it lists any, as the
+ * newer copy (a goal ruled out since then goes); cards come from both, shown once. A name missing from one copy is
+ * taken from the other. In match order.
+ */
+export function mergeDetails(fresh: EventDetail[], known: EventDetail[]): EventDetail[] {
+  const all = [...fresh, ...known];
+  // the same event in the other copy: any goal at that moment (the copies may disagree on a penalty), or the same card
+  const twin = (x: EventDetail, d: EventDetail) => (isGoal(d) ? isGoal(x) : x.type === d.type) && sameMoment(x, d);
+  const named = (d: EventDetail) => (d.player ? d : { ...d, player: all.find((x) => x.player && twin(x, d))?.player ?? null });
+  const goals = (fresh.some(isGoal) ? fresh : known).filter(isGoal);
+  const cards: EventDetail[] = [];
+  for (const c of all) {
+    if (!isGoal(c) && !cards.some((x) => twin(x, c))) cards.push(c);
+  }
+  return [...goals, ...cards]
+    .map(named)
+    .map((d, i) => ({ d, i }))
+    .sort((x, y) => eventOrder(x.d, y.d) || x.i - y.i)
+    .map(({ d }) => d);
 }
 
 /** One ESPN event (scoreboard item, or summary header) -> SEvent. */
@@ -264,6 +324,8 @@ export async function summary(eventId: string, ttl: number): Promise<SummaryExtr
   if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('summary', lg.slug, checkSummary(data, !!event));
   if (event && !event.market) event.market = parseMarket(data?.pickcenter, !!sportOf(lg.sport)?.hasDraws);
   if (event && !event.venue) event.venue = data?.gameInfo?.venue?.fullName ?? null;
+  // the header has no yellow cards; keyEvents (the Timeline's list) has them, written like the scoreboard's
+  if (event && !event.details.some((d) => d.type === 'yellow_card')) event.details = mergeDetails(event.details, keyEventYellows(data?.keyEvents, event.home.espnId));
   const homeId = event?.home.espnId;
 
   // Team news (ESPN publishes it for some sports/leagues only)

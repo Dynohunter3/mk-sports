@@ -82,6 +82,18 @@ test('match detail: multi-source blend, explanation, team news availability', as
   assert.equal(nba.prediction_full.call, undefined); // calls are football only
 });
 
+test('match events: scorers named from the summary, yellow cards kept from the scoreboard', async () => {
+  await handleLocal('GET', '/feed?tz=UTC', null); // the scoreboard copy of the live match
+  const d: any = await handleLocal('GET', '/matches/eng.1~9001', null);
+  assert.deepEqual(
+    d.events.map((e: any) => [e.clock, e.type, e.side, e.player]),
+    [
+      ["12'", 'goal', 'home', 'B. Saka'],
+      ["30'", 'yellow_card', 'away', 'D. Rice'],
+    ],
+  );
+});
+
 test('on-device football calls: strength, a safer call that contains the pick, no draw calls', async () => {
   const d: any = await handleLocal('GET', '/matches/eng.1~9002', null);
   const c = d.prediction_full.call;

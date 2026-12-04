@@ -104,6 +104,9 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 - **Header:** the score in a split of both teams' colours, with expected goals (xG) for football. The score always fits, even with large text sizes.
 - **Overview:**
   - the AI prediction and its call (see [section 7](#7-ai-predictions)), the goals outlook, form, head-to-head and the table;
+  - **Match events:** each goal with its scorer ("(pen)", "(og)") and each yellow and red card with the player, home on the left and away on the right, in match order with added time (45'+2').
+    - ESPN describes each match twice. The scoreboard lists goals and cards. The match summary lists goals and red cards in one place, naming the player in a different field, and yellow cards in another. The phone reads both and merges them: goals from the summary (the newer copy), cards from both, each shown once.
+    - **Fixed (Dec 2026):** goals from the summary used to show only the minute, with no scorer, and the yellow cards went missing.
   - a link to the prediction's entry in the public record on GitHub;
   - a share button that makes a 9:16 card of the prediction.
 - **Deserved result** (football with shot positions), for example "Arsenal won the xG 2.1–0.7 but lost 0–1":
@@ -739,7 +742,7 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the app and server counts on 4 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 145 tests
+cd mobile   && npm test && npx tsc --noEmit   # 153 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd pipeline && python -m pytest -q            # 88 tests
 cd engine   && python -m pytest -q            # 37 tests
@@ -749,7 +752,7 @@ PGHOST=… PGUSER=… supabase/tests/run.sh       # database rules and alert que
 PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 3 tests: the deploy script against a fake Supabase
 ```
 
-- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), the Quick Picks deck, the profile picture, private leagues, player photo matching, notifications, scorelines, published predictions, win probability, player xG, search, backup and restore, colour contrast, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
+- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), the Quick Picks deck, the profile picture, match events (goals and cards from ESPN's two copies of a match), private leagues, player photo matching, notifications, scorelines, published predictions, win probability, player xG, search, backup and restore, colour contrast, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
 - **Live leagues tests:** two phones against a fake Supabase (consent, create, join, sync, sessions, delete my data); on the server, who may read and change what, every alert query, and the weekly awards matching the app's on 2,000 random leagues.
 - **Pipeline tests:** adapters, the HTTP client's politeness rules, linking, models, picks, production (including RPS and the live record check), the season simulator, the Elo history and the proof index, photos, and player facts (Wikidata cleaning).
 
@@ -786,6 +789,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.0.0 "Matchday" | 24 Nov 2026 | New design; Quick Picks; you vs the AI; levels, badges, celebrations; My game |
 | 2.1.0 | 24–25 Nov 2026 | Private leagues; profiles with avatars; reliable alerts (exact alarms, live tracking); line-ups on a full pitch; goals outlook; player photos from Wikimedia Commons; pulsing favourite-team row; Contact us; download page; fixes (match score cut-off, finished matches failing to open) |
 | 2.2.0 | 25 Nov 2026 | Live win probability; player xG; search; My team home-screen widget; back up and restore, and Android Auto Backup that actually includes the data; weekly banker and season archive; league share reminder; contrast-aware text and TalkBack in Quick Picks; RPS, calibration and the live record band on the accuracy page; nine more leagues on the published model |
+| next | web app: 4 Dec 2026; Android: the next release | Match events name each goal's scorer and the players booked, with the yellow cards back |
 | 2.10.0 | 4 Dec 2026 | Players shown as shirts in their team's colours (no photos); your own profile picture; match Overview in separate, roomier cards, and the tab bar clear of the Android status bar; Quick Picks no longer jumps or repeats cards when the list refreshes, and says when it can't load matches; Private leagues buttons and Predictions calls no longer cut off; pages no longer wider than the screen in the iPhone web app |
 | 2.9.1 | 4 Dec 2026 | Player photos: names with letters such as ı, ø, æ, ð, ł or ß now match their photos (8 more players in the 14 leagues measured) |
 | 2.9.0 | 4 Dec 2026 | Live leagues: tables that update by themselves, no sign-up; friends' league alerts from the server (overtakes, Monday awards, Friday nudge) with a test button; kick-off and full-time alerts for the iPhone web app; delete my data from the server. Runs on a free Supabase project, set up by a GitHub workflow |
