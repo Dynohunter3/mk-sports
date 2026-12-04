@@ -41,8 +41,29 @@ async function api(method, path, body) {
 
 // what a fine-grained access token needs (from the Management API's own spec); a full-access token has them all
 const PERMISSIONS = 'database_write, auth_config_write, project_admin_read, project_admin_write, api_gateway_keys_read, api_gateway_keys_secret_read, api_gateway_keys_write, edge_functions_secrets_write, edge_functions_read, edge_functions_write';
-const TOKEN_HELP = `Supabase refused the access token. Make a new one at https://supabase.com/dashboard/account/tokens with full access, or, if you make a fine-grained token, with these permissions for the project: ${PERMISSIONS}. Then replace the SUPABASE_ACCESS_TOKEN secret and run again (docs/LIVE_SETUP.md, step 1).`;
-const READ_ONLY_HELP = `Supabase only let the access token read the database. ${TOKEN_HELP}`;
+const NEW_TOKEN = `Make a new access token at https://supabase.com/dashboard/account/tokens with full access, or, if you make a fine-grained token, with these permissions for the project: ${PERMISSIONS}. Then replace the SUPABASE_ACCESS_TOKEN secret and run again (docs/LIVE_SETUP.md, step 1).`;
+const TOKEN_HELP = `Supabase refused the access token. ${NEW_TOKEN}`;
+const READ_ONLY_HELP = `Supabase ran the change read-only (the diagnosis above says why). If the access token can only read: ${NEW_TOKEN}`;
+
+/** Why did a change run read-only? Only reads: the database role and settings, and which settings the token may read. */
+async function diagnoseReadOnly() {
+  const facts = [];
+  try {
+    const [r] = await api('POST', '/database/query', { query: "select current_user as role, current_setting('transaction_read_only') as tx, current_setting('default_transaction_read_only') as dflt", read_only: false });
+    facts.push(`database role: ${r?.role}; this query read-only: ${r?.tx}; project default read-only: ${r?.dflt}`);
+    if (r?.dflt === 'on') facts.push('=> the project itself is read-only (Supabase does this when the database disk is full), not the token');
+    else if (r?.tx === 'on' || /read_only/i.test(String(r?.role))) facts.push('=> Supabase made the token\'s queries read-only: the token has read permission only');
+  } catch (e) {
+    facts.push(`database: ${String(e.message).split('\n')[0]}`);
+  }
+  for (const [path, what] of [['/readonly', 'read-only mode setting'], ['/config/auth', 'auth settings'], ['/api-keys', 'API keys'], ['/functions', 'Edge Functions'], ['/secrets', 'function secrets']]) {
+    const r = await fetch(`${API}/v1/projects/${REF}${path}`, { headers: { Authorization: `Bearer ${TOKEN}` } }).catch(() => null);
+    let extra = '';
+    if (r?.ok && path === '/readonly') extra = ` (enabled: ${(await r.json().catch(() => ({}))).enabled})`;
+    facts.push(`token may read ${what}: ${r ? (r.ok ? 'yes' : `no (HTTP ${r.status})`) : 'no answer'}${extra}`);
+  }
+  console.log(['Diagnosis:', ...facts.map((f) => `  ${f}`)].join('\n'));
+}
 
 /** Run SQL as the database owner (never read-only). `parameters` keep secret values out of the query text. */
 const sql = (query, parameters) => api('POST', '/database/query', parameters ? { query, parameters, read_only: false } : { query, read_only: false });
@@ -50,7 +71,10 @@ const sql = (query, parameters) => api('POST', '/database/query', parameters ? {
 async function migrate() {
   await sql(`create schema if not exists mk_deploy;
     create table if not exists mk_deploy.migrations (version text primary key, name text not null, applied_at timestamptz not null default now());
-    revoke all on schema mk_deploy from public;`);
+    revoke all on schema mk_deploy from public;`).catch(async (e) => {
+    if (/read-only transaction/i.test(e.message)) await diagnoseReadOnly();
+    throw e;
+  });
   const done = new Set(((await sql('select version from mk_deploy.migrations')) ?? []).map((r) => r.version));
   const files = readdirSync(join(here, '..', 'migrations')).filter((f) => f.endsWith('.sql')).sort();
   for (const f of files) {
