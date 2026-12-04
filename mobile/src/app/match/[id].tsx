@@ -18,7 +18,7 @@ import { xgFor } from '@/engine/xg';
 import { chancesVerdict, Deserved, deservedLine, deservedResult } from '@/engine/xgresult';
 import { commitUrl, proofFor, RECORD_PAGE, useProof } from '@/data/published';
 import { WinProbabilityCard } from '@/components/winprob';
-import { Chip, Button, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { confirm, notify } from '@/lib/dialogs';
 import { dayLabel, kickoffTime, outcomeLabel, relative, rulesText } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
@@ -137,9 +137,9 @@ function MatchHero({ m, xg, deserved }: { m: MatchDetail; xg: MatchCentre['xg'];
           <TeamBadge team={tm} size={84} plate />
         </View>
       </Float>
-      <Text v="h2" color="#FFFFFF" style={{ textAlign: 'center', fontSize: 22, lineHeight: 25 }} numberOfLines={2}>
+      <FitText v="h2" color="#FFFFFF" size={22} min={14} upper style={{ alignSelf: 'stretch', textAlign: 'center' }} numberOfLines={2}>
         {tm.short_name.toUpperCase()}
-      </Text>
+      </FitText>
     </PressableScale>
   );
   return (

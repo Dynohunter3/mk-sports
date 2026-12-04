@@ -9,7 +9,7 @@ import { alpha, cardShadow, leagueColors, matchColors, onColor, type Palette, pa
 
 import { Crest } from './crest';
 import { CountUp, PressableScale, PulseDot, PulseGlow, useGrow } from './motion';
-import { Icon, Row, Text } from './ui';
+import { FitText, Icon, Row, Text } from './ui';
 
 /** Team crest (official logo from the data source; colours + initials while it loads or if it can't). */
 export const TeamBadge = memo(function TeamBadge({ team, size = 28, plate }: { team: TeamMini; size?: number; plate?: boolean }) {
@@ -278,17 +278,17 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
       </Row>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Row style={{ flex: 1, justifyContent: 'flex-end', minWidth: 0 }} gap={6}>
-          <Text v="h2" style={{ flexShrink: 1, textAlign: 'right', fontSize: m.home.short_name.length > 12 ? 17 : 20, lineHeight: 23, opacity: awayLead ? 0.65 : 1 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+          <FitText v="h2" size={m.home.short_name.length > 12 ? 17 : 20} style={{ flex: 1, textAlign: 'right', opacity: awayLead ? 0.65 : 1 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
             {m.home.short_name}
-          </Text>
+          </FitText>
           <TeamBadge team={m.home} size={36} />
         </Row>
         <View style={{ width: 80, alignItems: 'center' }}>{center}</View>
         <Row style={{ flex: 1, minWidth: 0 }} gap={6}>
           <TeamBadge team={m.away} size={36} />
-          <Text v="h2" style={{ flexShrink: 1, fontSize: m.away.short_name.length > 12 ? 17 : 20, lineHeight: 23, opacity: homeLead ? 0.65 : 1 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+          <FitText v="h2" size={m.away.short_name.length > 12 ? 17 : 20} style={{ flex: 1, opacity: homeLead ? 0.65 : 1 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
             {m.away.short_name}
-          </Text>
+          </FitText>
         </Row>
       </View>
       <View style={{ flexDirection: 'row', marginTop: 6 }}>

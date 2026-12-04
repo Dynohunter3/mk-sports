@@ -1,9 +1,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { ComponentProps, memo, ReactNode } from 'react';
+import { ComponentProps, memo, ReactNode, useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, Pressable, ScrollView, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { fitFontSize } from '@/lib/textfit';
 import { FONTS } from '@/theme/fonts';
 import { alpha, cardShadow, mix, onColor, radius, soft, softBorder, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
@@ -44,6 +45,31 @@ export function Text({ v = 'body', dim, muted, color, style, ...rest }: TextProp
     extra = flat;
   }
   return <RNText {...rest} style={[VARIANTS[v], { color: color ?? (muted ? t.textMuted : dim ? t.textDim : t.text) }, extra]} />;
+}
+
+/**
+ * Display text (a team name) sized so its longest word fits the width it is given, on every platform
+ * (adjustsFontSizeToFit does nothing on the web; see lib/textfit). Give it a width that does not depend on its text
+ * (flex: 1 in a row, or alignSelf: 'stretch' in a column), or it would only ever measure itself.
+ */
+export function FitText({
+  children,
+  size,
+  min = 13,
+  lineRatio = 1.15,
+  upper,
+  style,
+  ...rest
+}: Omit<ComponentProps<typeof Text>, 'children'> & { children: string; size: number; min?: number; lineRatio?: number; upper?: boolean }) {
+  const [width, setWidth] = useState(0);
+  const flat = StyleSheet.flatten(style) ?? {};
+  const letterSpacing = typeof flat.letterSpacing === 'number' ? flat.letterSpacing : (VARIANTS[rest.v ?? 'body'].letterSpacing ?? 0);
+  const fs = fitFontSize(children, width, size, min, { upper, letterSpacing });
+  return (
+    <Text {...rest} onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))} style={[style, { fontSize: fs, lineHeight: Math.round(fs * lineRatio) }]}>
+      {children}
+    </Text>
+  );
 }
 
 export function Screen({

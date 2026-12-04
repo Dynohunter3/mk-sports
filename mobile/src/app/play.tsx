@@ -16,7 +16,7 @@ import { useAuth } from '@/auth/auth';
 import { Backdrop } from '@/components/glass';
 import { TeamBadge } from '@/components/match';
 import { Confetti, Float, haptic, Pop, PressableScale } from '@/components/motion';
-import { Button, EmptyState, Icon, Loading, Row, Text } from '@/components/ui';
+import { Button, EmptyState, FitText, Icon, Loading, Row, Text } from '@/components/ui';
 import { DECK_LIMIT, dealDeck, viewDeck } from '@/lib/deck';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
 import { alpha, dark, forWhiteText, matchColors, mix, onColor, radius, space, useTheme } from '@/theme/theme';
@@ -74,9 +74,9 @@ function DeckCard({ m, drag }: { m: MatchCard; drag?: Animated.ValueXY }) {
             <Float distance={6} duration={side === 'home' ? 1700 : 2100}>
               <TeamBadge team={m[side]} size={92} plate />
             </Float>
-            <Text v="title" color="#fff" numberOfLines={2} adjustsFontSizeToFit style={{ textAlign: 'center', marginTop: space.md }}>
+            <FitText v="title" color="#fff" size={30} min={18} lineRatio={34 / 30} upper numberOfLines={2} adjustsFontSizeToFit style={{ alignSelf: 'stretch', textAlign: 'center', marginTop: space.md }}>
               {m[side].short_name}
-            </Text>
+            </FitText>
           </View>
         ))}
       </View>
