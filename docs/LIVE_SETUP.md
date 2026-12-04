@@ -119,7 +119,8 @@ version and run the **release** workflow as usual. Phones then pick up the updat
 
 Open the failed run and the step with the red cross. The last lines say what Supabase refused and what to do.
 
-- **"read-only transaction"** or **HTTP 401/403:** the access token can't make changes. Make a new token as in
+- **"read-only transaction"** (with `database role: supabase_read_only_user` in the Diagnosis lines above it) or
+  **HTTP 401/403:** the access token can't make changes. Make a new token as in
   step 1.3, put it in the `SUPABASE_ACCESS_TOKEN` secret (Secrets tab › the secret's pencil icon), and run the
   workflow again.
 - **"read-only mode":** the project itself is read-only, which Supabase does when the database disk is full.

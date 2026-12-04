@@ -60,7 +60,8 @@ function fakeSupabase({ acceptOnly, readOnlyToken = false, readOnlyProject = fal
     if (path === '/readonly' && req.method === 'GET') return send(200, { enabled: readOnlyProject, override_enabled: false, override_active_until: '' });
     if (path === '/database/query') {
       queries.push(b);
-      if (/transaction_read_only/.test(b.query)) return send(201, [{ role: 'postgres', tx: readOnlyToken ? 'on' : 'off', dflt: 'off' }]);
+      // what the real API answered for a read-only token (4 Dec 2026)
+      if (/transaction_read_only/.test(b.query)) return send(201, [readOnlyToken ? { role: 'supabase_read_only_user', tx: 'on', dflt: 'on' } : { role: 'postgres', tx: 'off', dflt: 'off' }]);
       if ((readOnlyToken || b.read_only !== false) && WRITES.test(b.query)) {
         return send(400, { message: 'Failed to run sql query: ERROR:  25006: cannot execute CREATE SCHEMA in a read-only transaction\n' });
       }
@@ -173,7 +174,7 @@ test('deploy: a token that may only read, or a read-only project, stops with wha
       await assert.rejects(deploy(fake.server.address().port, 'prepare'), (e) => {
         assert.equal(e.code, 1);
         assert.match(e.stderr, expect);
-        if (opts.readOnlyToken) assert.match(e.stdout, /Diagnosis:[\s\S]*this query read-only: on[\s\S]*read permission only[\s\S]*token may read API keys/);
+        if (opts.readOnlyToken) assert.match(e.stdout, /Diagnosis:[\s\S]*supabase_read_only_user[\s\S]*read permission only[\s\S]*token may read API keys/);
         return true;
       });
     } finally {

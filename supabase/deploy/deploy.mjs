@@ -43,7 +43,7 @@ async function api(method, path, body) {
 const PERMISSIONS = 'database_write, auth_config_write, project_admin_read, project_admin_write, api_gateway_keys_read, api_gateway_keys_secret_read, api_gateway_keys_write, edge_functions_secrets_write, edge_functions_read, edge_functions_write';
 const NEW_TOKEN = `Make a new access token at https://supabase.com/dashboard/account/tokens with full access, or, if you make a fine-grained token, with these permissions for the project: ${PERMISSIONS}. Then replace the SUPABASE_ACCESS_TOKEN secret and run again (docs/LIVE_SETUP.md, step 1).`;
 const TOKEN_HELP = `Supabase refused the access token. ${NEW_TOKEN}`;
-const READ_ONLY_HELP = `Supabase ran the change read-only (the diagnosis above says why). If the access token can only read: ${NEW_TOKEN}`;
+const READ_ONLY_HELP = `Supabase ran the change read-only (the diagnosis above says why). If the access token may only read (the usual cause): ${NEW_TOKEN}`;
 
 /** Why did a change run read-only? Only reads: the database role and settings, and which settings the token may read. */
 async function diagnoseReadOnly() {
@@ -51,8 +51,10 @@ async function diagnoseReadOnly() {
   try {
     const [r] = await api('POST', '/database/query', { query: "select current_user as role, current_setting('transaction_read_only') as tx, current_setting('default_transaction_read_only') as dflt", read_only: false });
     facts.push(`database role: ${r?.role}; this query read-only: ${r?.tx}; project default read-only: ${r?.dflt}`);
-    if (r?.dflt === 'on') facts.push('=> the project itself is read-only (Supabase does this when the database disk is full), not the token');
-    else if (r?.tx === 'on' || /read_only/i.test(String(r?.role))) facts.push('=> Supabase made the token\'s queries read-only: the token has read permission only');
+    // seen on 4 Dec 2026 with a token that may only read: role supabase_read_only_user, read-only on, default on
+    if (/read_only/i.test(String(r?.role))) facts.push('=> Supabase runs this token\'s queries as its read-only user: the token has read permission only');
+    else if (r?.dflt === 'on') facts.push('=> the project itself is read-only (Supabase does this when the database disk is full), not the token');
+    else if (r?.tx === 'on') facts.push('=> Supabase made the token\'s queries read-only: the token has read permission only');
   } catch (e) {
     facts.push(`database: ${String(e.message).split('\n')[0]}`);
   }
