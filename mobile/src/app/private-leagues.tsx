@@ -6,7 +6,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, Share, Switch, TextInput, View } from 'react-native';
+import { Platform, RefreshControl, ScrollView, Switch, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { invalidate, useApi } from '@/api/cache';
@@ -22,11 +22,19 @@ import { Button, Disclaimer, Icon, Loading, Row, SectionHeader, Segmented, Text 
 import { askLiveConsent } from '@/live/consent';
 import { confirm, notify } from '@/lib/dialogs';
 import { relative } from '@/lib/format';
+import { shareText, type ShareOutcome } from '@/lib/share';
 import { alpha, radius, space, TAP, useTheme } from '@/theme/theme';
 
 const MEDAL = ['🥇', '🥈', '🥉'];
 
 const input = fieldStyle;
+
+/** Say what happened when the share sheet didn't simply open (closing it yourself needs no message). */
+function afterShare(o: ShareOutcome, code: string) {
+  if (o === 'copied') notify('Invite copied', 'Paste it in your group chat.');
+  else if (o === 'blocked') notify('Tap Invite again', `The share sheet didn't open. Tap Invite to share the league, or tell your friends the code: ${code}.`);
+  else if (o === 'failed') notify('Could not open sharing', `Tell your friends the code instead: ${code}. They can join with it.`);
+}
 
 function LeagueCard({ l, meId, onChanged, liveAvailable }: { l: PrivateLeague; meId: string; onChanged: () => void; liveAvailable: boolean }) {
   const t = useTheme();
@@ -35,13 +43,16 @@ function LeagueCard({ l, meId, onChanged, liveAvailable }: { l: PrivateLeague; m
   const [goingLive, setGoingLive] = useState(false);
   const rows = view === 'season' ? l.members : l.week_table;
   const share = async () => {
+    let text: string;
     try {
-      const s = await api<{ text: string; url: string }>(`/pleagues/${l.code}/share`);
-      haptic.tap();
-      await Share.share({ message: s.text });
+      // made on the phone, without the server, so the share sheet still opens straight after the tap
+      text = (await api<{ text: string; url: string }>(`/pleagues/${l.code}/share`)).text;
     } catch {
       notify('Could not create the link');
+      return;
     }
+    haptic.tap();
+    afterShare(await shareText(text), l.code);
   };
   const leave = async () => {
     if (!(await confirm('Leave this league?', `"${l.name}" and its table will be removed from this phone. You can join again with code ${l.code}.`, 'Leave', true))) return;
@@ -59,7 +70,9 @@ function LeagueCard({ l, meId, onChanged, liveAvailable }: { l: PrivateLeague; m
       await api(`/pleagues/${l.code}/live`, { method: 'POST' });
       haptic.success();
       onChanged();
-      if (await confirm('Your league is live', 'Its table now updates by itself. Share the link once more so friends see it go live too (friends on older versions keep using links).', 'Share')) await share();
+      // on the web the share sheet must start from a tap, and this one came before the server's answer
+      if (Platform.OS === 'web') notify('Your league is live', 'Its table now updates by itself. Tap Invite to share the link once more, so friends see it go live too (friends on older versions keep using links).');
+      else if (await confirm('Your league is live', 'Its table now updates by itself. Share the link once more so friends see it go live too (friends on older versions keep using links).', 'Share')) await share();
     } catch (e) {
       notify('Could not make it live', e instanceof Error ? e.message : 'Please try again.');
     } finally {
@@ -197,6 +210,7 @@ export default function PrivateLeaguesScreen() {
   const [editProfile, setEditProfile] = useState(false);
   const [liveTable, setLiveTable] = useState(true);
   const [offerTaken, setOfferTaken] = useState(false);
+  const [created, setCreated] = useState<{ code: string; name: string; text: string } | null>(null);
   const d = data.data;
   const liveAvailable = !!d?.live?.available;
   const needsProfile = !me || me.display_name === 'You' || me.display_name === 'Player';
@@ -212,17 +226,30 @@ export default function PrivateLeaguesScreen() {
   const create = async () => {
     const live = liveAvailable && liveTable && (await askLiveConsent());
     setBusy(true);
+    let made: { code: string; name: string; text: string };
     try {
-      const r = await api<{ code: string }>('/pleagues', { method: 'POST', body: { name, live } });
+      const r = await api<{ code: string; name: string }>('/pleagues', { method: 'POST', body: { name, live } });
       setName('');
       refresh();
       const s = await api<{ text: string }>(`/pleagues/${r.code}/share`);
-      await Share.share({ message: s.text });
+      made = { code: r.code, name: r.name ?? name.trim(), text: s.text };
     } catch (e) {
       notify('Could not create the league', e instanceof Error ? e.message : undefined);
+      return;
     } finally {
       setBusy(false);
     }
+    haptic.success();
+    // Safari opens the share sheet only straight after a tap, and creating a live league waits for the server:
+    // on the web, show the new league with its own Invite button instead (the league is made either way)
+    if (Platform.OS === 'web') setCreated(made);
+    else afterShare(await shareText(made.text), made.code);
+  };
+  const inviteCreated = async () => {
+    if (!created) return;
+    const o = await shareText(created.text); // first thing the tap does
+    afterShare(o, created.code);
+    if (o === 'shared' || o === 'copied') setCreated(null);
   };
   const joinByCode = async () => {
     // a live league shows up at once; without live leagues on, a code joins a link league
@@ -332,6 +359,24 @@ export default function PrivateLeaguesScreen() {
                 <LeagueCard key={l.code} l={l} meId={d.me.id} onChanged={refresh} liveAvailable={liveAvailable} />
               ))}
             </>
+          ) : null}
+
+          {created ? (
+            <Pop>
+              <Glass style={{ marginTop: space.lg, borderWidth: 1, borderColor: alpha(t.brand, 0.5) }}>
+                <Row gap={space.sm}>
+                  <Icon name="check-circle" size={22} color={t.brand} />
+                  <Text style={{ fontWeight: '800', flex: 1 }}>"{created.name}" is ready</Text>
+                </Row>
+                <Text v="small" dim style={{ marginTop: 6 }}>
+                  Code {created.code}. Invite your friends: they join with the link or the code.
+                </Text>
+                <Row gap={space.sm} style={{ marginTop: space.md }}>
+                  <Button title="Invite friends" icon="share-variant" onPress={inviteCreated} style={{ flex: 1 }} />
+                  <Button title="Later" kind="secondary" onPress={() => setCreated(null)} style={{ minWidth: 96 }} />
+                </Row>
+              </Glass>
+            </Pop>
           ) : null}
 
           <SectionHeader title="Create a league" icon="plus-circle-outline" />
