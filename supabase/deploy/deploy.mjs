@@ -30,12 +30,22 @@ async function api(method, path, body) {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await r.text();
-  if (!r.ok) throw new Error(`${method} ${path.replace(/\?.*/, '')}: HTTP ${r.status} ${text.slice(0, 300)}`);
+  if (!r.ok) {
+    const where = `${method} ${path.replace(/\?.*/, '')}: HTTP ${r.status} ${text.slice(0, 300)}`;
+    if (/read-only transaction/i.test(text)) throw new Error(`${where}\n\n${READ_ONLY_HELP}`);
+    if (r.status === 401 || r.status === 403) throw new Error(`${where}\n\n${TOKEN_HELP}`);
+    throw new Error(where);
+  }
   return text ? JSON.parse(text) : null;
 }
 
-/** Run SQL as the database owner. `parameters` keep secret values out of the query text. */
-const sql = (query, parameters) => api('POST', '/database/query', parameters ? { query, parameters } : { query });
+// what a fine-grained access token needs (from the Management API's own spec); a full-access token has them all
+const PERMISSIONS = 'database_write, auth_config_write, project_admin_read, project_admin_write, api_gateway_keys_read, api_gateway_keys_secret_read, api_gateway_keys_write, edge_functions_secrets_write, edge_functions_read, edge_functions_write';
+const TOKEN_HELP = `Supabase refused the access token. Make a new one at https://supabase.com/dashboard/account/tokens with full access, or, if you make a fine-grained token, with these permissions for the project: ${PERMISSIONS}. Then replace the SUPABASE_ACCESS_TOKEN secret and run again (docs/LIVE_SETUP.md, step 1).`;
+const READ_ONLY_HELP = `Supabase only let the access token read the database. ${TOKEN_HELP}`;
+
+/** Run SQL as the database owner (never read-only). `parameters` keep secret values out of the query text. */
+const sql = (query, parameters) => api('POST', '/database/query', parameters ? { query, parameters, read_only: false } : { query, read_only: false });
 
 async function migrate() {
   await sql(`create schema if not exists mk_deploy;
@@ -77,6 +87,10 @@ function newVapid() {
 }
 
 async function prepare() {
+  // Supabase puts a project in read-only mode when its database disk is full; say so plainly (best effort: a token
+  // without permission to read this setting just skips the check)
+  const ro = await api('GET', '/readonly').catch(() => null);
+  if (ro?.enabled && !ro.override_enabled) throw new Error('The Supabase project is in read-only mode (Supabase does this when the database disk is full). See Database > Settings in the dashboard, then run again.');
   await migrate();
   await api('PATCH', '/config/auth', { external_anonymous_users_enabled: true });
   log('anonymous sign-ins: on');

@@ -28,8 +28,12 @@ create function cron.schedule(n text, s text, c text) returns bigint language sq
   insert into cron.job values (n, s, c) on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command returning 1::bigint $$;
 `;
 
-function fakeSupabase({ acceptOnly } = {}) {
+// like Supabase, a query not marked read_only: false (or any query, for a token that may only read) runs read-only
+const WRITES = /\b(create|insert|update|delete|alter|revoke|grant|drop)\b|vault\.(create|update)_secret|cron\.schedule/i;
+
+function fakeSupabase({ acceptOnly, readOnlyToken = false, readOnlyProject = false } = {}) {
   const calls = [];
+  const queries = [];
   const keys = [
     { type: 'publishable', name: 'default', api_key: 'sb_publishable_fake' },
     { type: 'secret', name: 'default', api_key: 'sb_secret_default_fake' },
@@ -53,7 +57,12 @@ function fakeSupabase({ acceptOnly } = {}) {
     const path = url.pathname.replace(`/v1/projects/${REF}`, '');
     calls.push(`${req.method} ${path}`);
     const b = body ? JSON.parse(body) : null;
+    if (path === '/readonly' && req.method === 'GET') return send(200, { enabled: readOnlyProject, override_enabled: false, override_active_until: '' });
     if (path === '/database/query') {
+      queries.push(b);
+      if ((readOnlyToken || b.read_only !== false) && WRITES.test(b.query)) {
+        return send(400, { message: 'Failed to run sql query: ERROR:  25006: cannot execute CREATE SCHEMA in a read-only transaction\n' });
+      }
       let q = b.query;
       if (b.parameters) q = q.replace(/\$(\d+)/g, (_, i) => lit(b.parameters[Number(i) - 1]));
       q = q.replace('create extension if not exists pg_cron; create extension if not exists pg_net;', 'select 1;');
@@ -81,7 +90,7 @@ function fakeSupabase({ acceptOnly } = {}) {
     }
     send(404, { message: `no route ${req.method} ${path}` });
   });
-  return { server, calls, keys, secrets, auth: () => auth };
+  return { server, calls, queries, keys, secrets, auth: () => auth };
 }
 
 async function deploy(port, step, extra = {}) {
@@ -110,6 +119,7 @@ test('deploy: migrations once, keys and secrets, the schedule, and the values th
     assert.equal(Buffer.from(vapid[0], 'base64url').length, 65);
     assert.equal(Buffer.from(vapid[1], 'base64url').length, 32);
     assert.ok(!p1.stdout.includes(vapid[1]) && !p1.stdout.includes('sb_secret_'), 'no secret in the log');
+    assert.ok(fake.queries.length > 5 && fake.queries.every((b) => b.read_only === false), 'every query is sent as a write');
 
     // a second run applies nothing and keeps the same Web Push keys
     const p2 = await deploy(port, 'prepare');
@@ -148,5 +158,24 @@ test('deploy: if the function does not accept the job\'s own key, the default se
   } finally {
     fake.server.close();
     psql(['-d', 'postgres', '-c', `drop database if exists ${DB} with (force)`]);
+  }
+});
+
+test('deploy: a token that may only read, or a read-only project, stops with what to do', { skip: !process.env.PGHOST && 'PGHOST not set' }, async () => {
+  for (const [opts, expect] of [
+    [{ readOnlyToken: true }, /only let the access token read the database[\s\S]*database_write[\s\S]*SUPABASE_ACCESS_TOKEN/],
+    [{ readOnlyProject: true }, /read-only mode/],
+  ]) {
+    const fake = fakeSupabase(opts);
+    await new Promise((r) => fake.server.listen(0, '127.0.0.1', r));
+    try {
+      await assert.rejects(deploy(fake.server.address().port, 'prepare'), (e) => {
+        assert.equal(e.code, 1);
+        assert.match(e.stderr, expect);
+        return true;
+      });
+    } finally {
+      fake.server.close();
+    }
   }
 });

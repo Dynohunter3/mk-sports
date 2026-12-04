@@ -41,8 +41,13 @@ Champions League and the World Cup. Goal alerts are not sent by the server: free
 2. Copy the **project ref**: the 20 letters in the project's address, `https://<ref>.supabase.co` (also under
    Project Settings › General › Project ID).
 3. Make a **personal access token** at [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens)
-   ("Generate new token", name it `mk-sports GitHub`). It can manage every project in your Supabase account, so
-   keep it only in GitHub. You can revoke it there at any time.
+   ("Generate new token", name it `mk-sports GitHub`). The deploy changes the database, so the token must be
+   allowed to **write**: a read-only token stops the deploy at its first step ("read-only transaction"). If
+   Supabase lets you choose, either give it full access, or make a fine-grained token for this project with these
+   permissions: `database_write`, `auth_config_write`, `project_admin_read`, `project_admin_write`,
+   `api_gateway_keys_read`, `api_gateway_keys_secret_read`, `api_gateway_keys_write`, `edge_functions_read`,
+   `edge_functions_write` and `edge_functions_secrets_write`. Keep it only in GitHub; you can revoke it on the same
+   page at any time.
 
 The Free plan allows two active projects per account. If you already have two, this needs one of those slots.
 
@@ -109,6 +114,17 @@ doesn't get friends' league alerts.
 
 Live settings and Firebase are built into the APK, so Android needs a new release after steps 4 and 5: bump the
 version and run the **release** workflow as usual. Phones then pick up the update notice.
+
+## If the deploy fails
+
+Open the failed run and the step with the red cross. The last lines say what Supabase refused and what to do.
+
+- **"read-only transaction"** or **HTTP 401/403:** the access token can't make changes. Make a new token as in
+  step 1.3, put it in the `SUPABASE_ACCESS_TOKEN` secret (Secrets tab › the secret's pencil icon), and run the
+  workflow again.
+- **"read-only mode":** the project itself is read-only, which Supabase does when the database disk is full.
+- A failed run leaves nothing half-done that matters: each database change is applied together with its record,
+  so the next run carries on from where this one stopped.
 
 ## Checking it works
 
