@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T21:03:15+00:00",
- "model_version": "fb-2026-12-ab8d5de9",
+ "generated_at": "2026-12-04T22:27:36+00:00",
+ "model_version": "fb-2026-12-6c2583e3",
  "live": {
   "overall": {
    "n": 219,
@@ -2980,40 +2980,94 @@
    "status": "within",
    "n": 219,
    "live": 0.5068493150684932,
-   "expected": 0.5039866879290023,
-   "band": 0.06622015801869002,
+   "expected": 0.5080773764126743,
+   "band": 0.06621362130733721,
    "min_n": 100,
-   "message": "Live hit rate 50.7% over 219 matches is within the tested range (43.8–57.0%)."
+   "message": "Live hit rate 50.7% over 219 matches is within the tested range (44.2–57.4%)."
+  },
+  "odds_split": {
+   "definition": "same matches: the last prediction before kick-off made with The Odds API's prices (just before kick-off) vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
+   "matches": 0,
+   "fresh": null,
+   "tue_fri": null,
+   "graded_by_odds_source": {
+    "none": 219
+   }
   }
  },
  "backtest": {
-  "source": "step6.json",
-  "period": "2024-25 and 2025-26 seasons (MLS 2024 and 2025), every match predicted only from earlier data",
+  "source": "step13.json",
+  "period": "2024-25 and 2025-26 seasons (MLS 2024 and 2025), every match predicted only from earlier data, graded at kick-off",
+  "graded_on": "the call shown (draw rule included)",
+  "draw_rule": {
+   "min_draw": 0.3,
+   "max_gap": 0.06
+  },
   "competitions": {
    "all": {
-    "n": 7740,
+    "n": 14423,
     "new": {
-     "accuracy": 0.5249354005167959,
-     "log_loss": 0.9819484783468427,
-     "brier": 0.585430977741803
+     "accuracy": 0.5080773764126743,
+     "log_loss": 0.9994855220867809,
+     "brier": 0.597537579849154,
+     "rps": 0.20359923067506455,
+     "most_likely_outcome": 0.5082853775220134
     },
     "previous": {
-     "accuracy": 0.49896640826873384,
-     "log_loss": 1.012924017764793,
-     "brier": 0.6063757354216365
+     "accuracy": 0.4824932399639465,
+     "log_loss": 1.029135721976891,
+     "brier": 0.6175733195428453
     },
     "bookmaker": {
-     "accuracy": 0.5277114823654203,
-     "log_loss": 0.9787962873174201,
-     "brier": 0.5835270046808125
+     "accuracy": 0.5101020767335446,
+     "log_loss": 0.9965168489921411,
+     "brier": 0.5954959671381129,
+     "rps": 0.20229759062998498,
+     "n": 14205
+    },
+    "model_same_matches": {
+     "n": 14205,
+     "accuracy": 0.507286166842661,
+     "log_loss": 1.0003596791228209,
+     "rps": 0.20350721743562997
+    }
+   },
+   "bel.1": {
+    "n": 623,
+    "new": {
+     "accuracy": 0.5040128410914928,
+     "log_loss": 1.0068045316882102,
+     "brier": 0.6020088335507962,
+     "rps": 0.2033096435308648,
+     "most_likely_outcome": 0.5008025682182986
+    },
+    "previous": {
+     "accuracy": 0.4606741573033708,
+     "log_loss": 1.039049975044744,
+     "brier": 0.6252912972548686
+    },
+    "bookmaker": {
+     "accuracy": 0.49759229534510435,
+     "log_loss": 1.0039830209287257,
+     "brier": 0.5997459460728091,
+     "rps": 0.20237171647532312,
+     "n": 623
+    },
+    "model_same_matches": {
+     "n": 623,
+     "accuracy": 0.5040128410914928,
+     "log_loss": 1.0068045316882102,
+     "rps": 0.2033096435308648
     }
    },
    "eng.1": {
     "n": 760,
     "new": {
-     "accuracy": 0.5171052631578947,
-     "log_loss": 0.9951015638768204,
-     "brier": 0.5960860889637165
+     "accuracy": 0.5184210526315789,
+     "log_loss": 0.9952129298912668,
+     "brier": 0.5961899789567151,
+     "rps": 0.2018837006799094,
+     "most_likely_outcome": 0.5184210526315789
     },
     "previous": {
      "accuracy": 0.49473684210526314,
@@ -3023,15 +3077,25 @@
     "bookmaker": {
      "accuracy": 0.5197368421052632,
      "log_loss": 0.9901455542656292,
-     "brier": 0.5921507559812579
+     "brier": 0.5921507559812579,
+     "rps": 0.200614312300401,
+     "n": 760
+    },
+    "model_same_matches": {
+     "n": 760,
+     "accuracy": 0.5184210526315789,
+     "log_loss": 0.9952129298912668,
+     "rps": 0.2018837006799094
     }
    },
    "eng.2": {
     "n": 1114,
     "new": {
-     "accuracy": 0.4649910233393178,
-     "log_loss": 1.0361720803259014,
-     "brier": 0.6241126528751093
+     "accuracy": 0.46409335727109513,
+     "log_loss": 1.0368069792212504,
+     "brier": 0.6247800763762016,
+     "rps": 0.21285738871519638,
+     "most_likely_outcome": 0.466786355475763
     },
     "previous": {
      "accuracy": 0.43087971274685816,
@@ -3041,15 +3105,81 @@
     "bookmaker": {
      "accuracy": 0.47101449275362317,
      "log_loss": 1.0334726724408902,
-     "brier": 0.6223442313648556
+     "brier": 0.6223442313648556,
+     "rps": 0.21172407086486475,
+     "n": 1104
+    },
+    "model_same_matches": {
+     "n": 1104,
+     "accuracy": 0.4673913043478261,
+     "log_loss": 1.0348236391308197,
+     "rps": 0.2122205137672825
+    }
+   },
+   "eng.3": {
+    "n": 1114,
+    "new": {
+     "accuracy": 0.5044883303411131,
+     "log_loss": 1.0147658741608416,
+     "brier": 0.607780690288051,
+     "rps": 0.2111782388342091,
+     "most_likely_outcome": 0.5053859964093357
+    },
+    "previous": {
+     "accuracy": 0.47666068222621183,
+     "log_loss": 1.0434321262129929,
+     "brier": 0.6275766763737253
+    },
+    "bookmaker": {
+     "accuracy": 0.5045289855072463,
+     "log_loss": 1.0120254831699,
+     "brier": 0.6056987878485377,
+     "rps": 0.21034192647696362,
+     "n": 1104
+    },
+    "model_same_matches": {
+     "n": 1104,
+     "accuracy": 0.5045289855072463,
+     "log_loss": 1.0144504689809994,
+     "rps": 0.21140061519415124
+    }
+   },
+   "eng.4": {
+    "n": 1106,
+    "new": {
+     "accuracy": 0.48282097649186256,
+     "log_loss": 1.041344123428189,
+     "brier": 0.6269887287788172,
+     "rps": 0.21573832465651943,
+     "most_likely_outcome": 0.4755877034358047
+    },
+    "previous": {
+     "accuracy": 0.46112115732368897,
+     "log_loss": 1.064506833837539,
+     "brier": 0.641762282543353
+    },
+    "bookmaker": {
+     "accuracy": 0.48188405797101447,
+     "log_loss": 1.0398996608917699,
+     "brier": 0.626098035084943,
+     "rps": 0.21515210454277195,
+     "n": 1104
+    },
+    "model_same_matches": {
+     "n": 1104,
+     "accuracy": 0.483695652173913,
+     "log_loss": 1.0405882609605626,
+     "rps": 0.21537921503423313
     }
    },
    "esp.1": {
     "n": 760,
     "new": {
-     "accuracy": 0.5421052631578948,
-     "log_loss": 0.9590567843000545,
-     "brier": 0.5677174730523448
+     "accuracy": 0.5447368421052632,
+     "log_loss": 0.9588756836569085,
+     "brier": 0.5677868891674155,
+     "rps": 0.19286522167998035,
+     "most_likely_outcome": 0.5421052631578948
     },
     "previous": {
      "accuracy": 0.5223684210526316,
@@ -3059,15 +3189,53 @@
     "bookmaker": {
      "accuracy": 0.5539473684210526,
      "log_loss": 0.9556800965117699,
-     "brier": 0.5654249210067064
+     "brier": 0.5654249210067064,
+     "rps": 0.1916542668136686,
+     "n": 760
+    },
+    "model_same_matches": {
+     "n": 760,
+     "accuracy": 0.5447368421052632,
+     "log_loss": 0.9588756836569085,
+     "rps": 0.19286522167998035
+    }
+   },
+   "esp.2": {
+    "n": 924,
+    "new": {
+     "accuracy": 0.4816017316017316,
+     "log_loss": 1.024799353294159,
+     "brier": 0.6148209747827038,
+     "rps": 0.21046265691126656,
+     "most_likely_outcome": 0.49134199134199136
+    },
+    "previous": {
+     "accuracy": 0.4588744588744589,
+     "log_loss": 1.047327125899686,
+     "brier": 0.6300773085502215
+    },
+    "bookmaker": {
+     "accuracy": 0.4945887445887446,
+     "log_loss": 1.0209064420888097,
+     "brier": 0.6123580218210228,
+     "rps": 0.2093110978250999,
+     "n": 924
+    },
+    "model_same_matches": {
+     "n": 924,
+     "accuracy": 0.4816017316017316,
+     "log_loss": 1.024799353294159,
+     "rps": 0.21046265691126656
     }
    },
    "fra.1": {
     "n": 612,
     "new": {
-     "accuracy": 0.5441176470588235,
-     "log_loss": 0.9652790362749962,
-     "brier": 0.5729399018823402
+     "accuracy": 0.5375816993464052,
+     "log_loss": 0.965126589703448,
+     "brier": 0.5730166839788136,
+     "rps": 0.2006336351726285,
+     "most_likely_outcome": 0.5375816993464052
     },
     "previous": {
      "accuracy": 0.5130718954248366,
@@ -3077,15 +3245,53 @@
     "bookmaker": {
      "accuracy": 0.5441176470588235,
      "log_loss": 0.9662126460428763,
-     "brier": 0.5737920227994066
+     "brier": 0.5737920227994066,
+     "rps": 0.20092387599348505,
+     "n": 612
+    },
+    "model_same_matches": {
+     "n": 612,
+     "accuracy": 0.5375816993464052,
+     "log_loss": 0.965126589703448,
+     "rps": 0.2006336351726285
+    }
+   },
+   "fra.2": {
+    "n": 611,
+    "new": {
+     "accuracy": 0.4664484451718494,
+     "log_loss": 1.0389934765190334,
+     "brier": 0.6239230605676221,
+     "rps": 0.21429185033691786,
+     "most_likely_outcome": 0.4795417348608838
+    },
+    "previous": {
+     "accuracy": 0.45499181669394434,
+     "log_loss": 1.0678147020359774,
+     "brier": 0.6450260283698117
+    },
+    "bookmaker": {
+     "accuracy": 0.4664484451718494,
+     "log_loss": 1.034680463214124,
+     "brier": 0.6210377230331796,
+     "rps": 0.2127691050600766,
+     "n": 611
+    },
+    "model_same_matches": {
+     "n": 611,
+     "accuracy": 0.4664484451718494,
+     "log_loss": 1.0389934765190334,
+     "rps": 0.21429185033691786
     }
    },
    "ger.1": {
     "n": 612,
     "new": {
      "accuracy": 0.5441176470588235,
-     "log_loss": 0.9708862772066265,
-     "brier": 0.5761201562066488
+     "log_loss": 0.9700047421502295,
+     "brier": 0.575939104454183,
+     "rps": 0.1955758098118252,
+     "most_likely_outcome": 0.5441176470588235
     },
     "previous": {
      "accuracy": 0.5,
@@ -3095,15 +3301,81 @@
     "bookmaker": {
      "accuracy": 0.545751633986928,
      "log_loss": 0.9692385740537776,
-     "brier": 0.5757395825964648
+     "brier": 0.5757395825964648,
+     "rps": 0.19589386779038426,
+     "n": 612
+    },
+    "model_same_matches": {
+     "n": 612,
+     "accuracy": 0.5441176470588235,
+     "log_loss": 0.9700047421502295,
+     "rps": 0.1955758098118252
+    }
+   },
+   "ger.2": {
+    "n": 612,
+    "new": {
+     "accuracy": 0.4738562091503268,
+     "log_loss": 1.0445672239875332,
+     "brier": 0.6286689081464818,
+     "rps": 0.21798556105328734,
+     "most_likely_outcome": 0.477124183006536
+    },
+    "previous": {
+     "accuracy": 0.4199346405228758,
+     "log_loss": 1.0779794735478514,
+     "brier": 0.6518968919001233
+    },
+    "bookmaker": {
+     "accuracy": 0.46568627450980393,
+     "log_loss": 1.0450278826845991,
+     "brier": 0.6288157158369415,
+     "rps": 0.21834803421400192,
+     "n": 612
+    },
+    "model_same_matches": {
+     "n": 612,
+     "accuracy": 0.4738562091503268,
+     "log_loss": 1.0445672239875332,
+     "rps": 0.21798556105328734
+    }
+   },
+   "gre.1": {
+    "n": 469,
+    "new": {
+     "accuracy": 0.5138592750533049,
+     "log_loss": 0.9670877417639431,
+     "brier": 0.5757165211351309,
+     "rps": 0.19468687526992218,
+     "most_likely_outcome": 0.5181236673773987
+    },
+    "previous": {
+     "accuracy": 0.511727078891258,
+     "log_loss": 1.0029368903646019,
+     "brier": 0.5986826271444636
+    },
+    "bookmaker": {
+     "accuracy": 0.5223880597014925,
+     "log_loss": 0.9528464918231055,
+     "brier": 0.5647251384744912,
+     "rps": 0.18994035438921997,
+     "n": 469
+    },
+    "model_same_matches": {
+     "n": 469,
+     "accuracy": 0.5138592750533049,
+     "log_loss": 0.9670877417639431,
+     "rps": 0.19468687526992218
     }
    },
    "ita.1": {
     "n": 760,
     "new": {
-     "accuracy": 0.5368421052631579,
-     "log_loss": 0.9650772455822397,
-     "brier": 0.5747201937292952
+     "accuracy": 0.55,
+     "log_loss": 0.9645837753701775,
+     "brier": 0.5743859645785724,
+     "rps": 0.18972075337448616,
+     "most_likely_outcome": 0.5381578947368421
     },
     "previous": {
      "accuracy": 0.5105263157894737,
@@ -3113,15 +3385,53 @@
     "bookmaker": {
      "accuracy": 0.5421052631578948,
      "log_loss": 0.9645174243397047,
-     "brier": 0.5748324195140635
+     "brier": 0.5748324195140635,
+     "rps": 0.1900331261856494,
+     "n": 760
+    },
+    "model_same_matches": {
+     "n": 760,
+     "accuracy": 0.55,
+     "log_loss": 0.9645837753701775,
+     "rps": 0.18972075337448616
+    }
+   },
+   "ita.2": {
+    "n": 768,
+    "new": {
+     "accuracy": 0.46875,
+     "log_loss": 1.0322302900275282,
+     "brier": 0.62035059985213,
+     "rps": 0.20186607295161094,
+     "most_likely_outcome": 0.4518229166666667
+    },
+    "previous": {
+     "accuracy": 0.4296875,
+     "log_loss": 1.0635518150393208,
+     "brier": 0.6416161761709862
+    },
+    "bookmaker": {
+     "accuracy": 0.4631578947368421,
+     "log_loss": 1.0282041731929938,
+     "brier": 0.6177220664700649,
+     "rps": 0.20005716694724895,
+     "n": 760
+    },
+    "model_same_matches": {
+     "n": 760,
+     "accuracy": 0.4697368421052632,
+     "log_loss": 1.0325094735997167,
+     "rps": 0.20179506955614826
     }
    },
    "ned.1": {
     "n": 612,
     "new": {
-     "accuracy": 0.5310457516339869,
-     "log_loss": 0.9610792793002312,
-     "brier": 0.5713950911589355
+     "accuracy": 0.5326797385620915,
+     "log_loss": 0.9611069689793211,
+     "brier": 0.5711052819448725,
+     "rps": 0.19113765118603254,
+     "most_likely_outcome": 0.5343137254901961
     },
     "previous": {
      "accuracy": 0.5065359477124183,
@@ -3131,15 +3441,25 @@
     "bookmaker": {
      "accuracy": 0.5424836601307189,
      "log_loss": 0.9575792014945577,
-     "brier": 0.5686414136601657
+     "brier": 0.5686414136601657,
+     "rps": 0.19001393695025948,
+     "n": 612
+    },
+    "model_same_matches": {
+     "n": 612,
+     "accuracy": 0.5326797385620915,
+     "log_loss": 0.9611069689793211,
+     "rps": 0.19113765118603254
     }
    },
    "por.1": {
     "n": 612,
     "new": {
-     "accuracy": 0.5669934640522876,
-     "log_loss": 0.9216093061644192,
-     "brier": 0.545499225668122
+     "accuracy": 0.5490196078431373,
+     "log_loss": 0.9221295079369747,
+     "brier": 0.5458188769725312,
+     "rps": 0.1786965759910263,
+     "most_likely_outcome": 0.565359477124183
     },
     "previous": {
      "accuracy": 0.5588235294117647,
@@ -3149,15 +3469,53 @@
     "bookmaker": {
      "accuracy": 0.565359477124183,
      "log_loss": 0.9129641747905878,
-     "brier": 0.5398318002189423
+     "brier": 0.5398318002189423,
+     "rps": 0.17584469867223307,
+     "n": 612
+    },
+    "model_same_matches": {
+     "n": 612,
+     "accuracy": 0.5490196078431373,
+     "log_loss": 0.9221295079369747,
+     "rps": 0.1786965759910263
+    }
+   },
+   "sco.1": {
+    "n": 456,
+    "new": {
+     "accuracy": 0.5394736842105263,
+     "log_loss": 0.9612383375438888,
+     "brier": 0.5697256833617008,
+     "rps": 0.19554580161401533,
+     "most_likely_outcome": 0.5372807017543859
+    },
+    "previous": {
+     "accuracy": 0.5263157894736842,
+     "log_loss": 0.9847869707828097,
+     "brier": 0.5847351002908445
+    },
+    "bookmaker": {
+     "accuracy": 0.5328947368421053,
+     "log_loss": 0.9632651401186941,
+     "brier": 0.5703534813210334,
+     "rps": 0.1959276403709926,
+     "n": 456
+    },
+    "model_same_matches": {
+     "n": 456,
+     "accuracy": 0.5394736842105263,
+     "log_loss": 0.9612383375438888,
+     "rps": 0.19554580161401533
     }
    },
    "tur.1": {
     "n": 648,
     "new": {
-     "accuracy": 0.5740740740740741,
-     "log_loss": 0.939740554504998,
-     "brier": 0.5566216172643776
+     "accuracy": 0.5709876543209876,
+     "log_loss": 0.9404067615755436,
+     "brier": 0.5570224521852255,
+     "rps": 0.18333891056267518,
+     "most_likely_outcome": 0.5709876543209876
     },
     "previous": {
      "accuracy": 0.5200617283950617,
@@ -3167,29 +3525,42 @@
     "bookmaker": {
      "accuracy": 0.5817901234567902,
      "log_loss": 0.9397472669187322,
-     "brier": 0.5561821079198609
+     "brier": 0.5561821079198609,
+     "rps": 0.18306805412909302,
+     "n": 648
+    },
+    "model_same_matches": {
+     "n": 648,
+     "accuracy": 0.5709876543209876,
+     "log_loss": 0.9404067615755436,
+     "rps": 0.18333891056267518
     }
    },
    "uefa.champions": {
     "n": 188,
     "new": {
      "accuracy": 0.601063829787234,
-     "log_loss": 0.9084755464026816,
-     "brier": 0.5317749473085605
+     "log_loss": 0.9119897690919961,
+     "brier": 0.5355594438495391,
+     "rps": 0.20477070638423717,
+     "most_likely_outcome": 0.6063829787234043
     },
     "previous": {
      "accuracy": 0.5957446808510638,
      "log_loss": 0.928777613009749,
      "brier": 0.5442616566738937
     },
-    "bookmaker": null
+    "bookmaker": null,
+    "model_same_matches": null
    },
    "usa.1": {
     "n": 1062,
     "new": {
-     "accuracy": 0.4792843691148776,
-     "log_loss": 1.0456521708724298,
-     "brier": 0.6283122810944131
+     "accuracy": 0.4717514124293785,
+     "log_loss": 1.0448544979053596,
+     "brier": 0.627974213251585,
+     "rps": 0.22055949078140982,
+     "most_likely_outcome": 0.4726930320150659
     },
     "previous": {
      "accuracy": 0.4708097928436911,
@@ -3199,7 +3570,15 @@
     "bookmaker": {
      "accuracy": 0.480225988700565,
      "log_loss": 1.0273466191480611,
-     "brier": 0.6167208372937745
+     "brier": 0.6167208372937745,
+     "rps": 0.2152850472084604,
+     "n": 1062
+    },
+    "model_same_matches": {
+     "n": 1062,
+     "accuracy": 0.4717514124293785,
+     "log_loss": 1.0448544979053596,
+     "rps": 0.22055949078140982
     }
    }
   }
@@ -3207,104 +3586,112 @@
  "track_record": {
   "tiers": {
    "strong": {
-    "n": 1687,
-    "hit_rate": 0.7557794902193242,
-    "share": 0.11696595715177148
+    "n": 1670,
+    "hit_rate": 0.7574850299401198,
+    "share": 0.11578728419884907
    },
    "likely": {
-    "n": 4236,
-    "hit_rate": 0.5779036827195467,
-    "share": 0.2936975663870207
+    "n": 4277,
+    "hit_rate": 0.5751695113397242,
+    "share": 0.29654024821465713
    },
    "lean": {
-    "n": 5237,
-    "hit_rate": 0.44605690280695054,
-    "share": 0.3631006032032171
+    "n": 5534,
+    "hit_rate": 0.44615106613661004,
+    "share": 0.38369271302780283
    },
    "toss-up": {
-    "n": 3263,
-    "hit_rate": 0.3708243947287772,
-    "share": 0.22623587325799072
+    "n": 2942,
+    "hit_rate": 0.38545207341944254,
+    "share": 0.20397975455869097
    }
   },
   "draw_calls": {
-   "n": 1074,
-   "hit_rate": 0.33147113594040967,
-   "share": 0.07446439714345143,
+   "n": 693,
+   "hit_rate": 0.3318903318903319,
+   "share": 0.04804825625736671,
    "base_rate": 0.2602093877834015
   },
   "all_matches": {
    "n": 14423,
-   "hit_rate": 0.5039866879290023
+   "hit_rate": 0.5080773764126743
   },
   "bookmaker": {
    "n": 14205,
    "hit_rate": 0.5101020767335446
   },
+  "model_same_matches": {
+   "n": 14205,
+   "hit_rate": 0.507286166842661
+  },
   "double_chance": {
    "n": 14423,
-   "hit_rate": 0.7815988351937877,
+   "hit_rate": 0.78187617000624,
    "strong": {
-    "n": 1687,
-    "hit_rate": 0.921161825726141,
-    "share": 0.11696595715177148
+    "n": 1670,
+    "hit_rate": 0.921556886227545,
+    "share": 0.11578728419884907
    }
   },
-  "source": "step10.json",
-  "rps": 0.2035489656794971,
-  "log_loss": 0.9992364317496467,
+  "draw_note": {
+   "min_draw": 0.29,
+   "n": 2647,
+   "share": 0.1835263121403314,
+   "ended_level": 0.31091802040045335
+  },
+  "source": "step13.json",
+  "rule": {
+   "min_draw": 0.3,
+   "max_gap": 0.06
+  },
+  "rps": 0.20359923067506455,
+  "log_loss": 0.9994855220867809,
   "bookmaker_rps": 0.20229759062998498,
-  "model_rps_same_matches": 0.20348088951716975,
+  "model_rps_same_matches": 0.20350721743562997,
   "pick_calibration": [
    {
     "lo": 0.3,
     "hi": 0.4,
-    "n": 2954,
-    "mean_p": 0.37577259026298504,
-    "hit_rate": 0.3849018280297901
+    "n": 2942,
+    "mean_p": 0.3669503669572787,
+    "hit_rate": 0.38545207341944254
    },
    {
     "lo": 0.4,
     "hi": 0.5,
-    "n": 5546,
-    "mean_p": 0.44607026546504774,
-    "hit_rate": 0.4446447890371439
+    "n": 5534,
+    "mean_p": 0.4456302194367968,
+    "hit_rate": 0.44615106613661004
    },
    {
     "lo": 0.5,
     "hi": 0.6,
-    "n": 3280,
-    "mean_p": 0.5484947280581489,
-    "hit_rate": 0.5625
+    "n": 3338,
+    "mean_p": 0.5472728820429208,
+    "hit_rate": 0.5614140203714799
    },
    {
     "lo": 0.6,
     "hi": 0.7,
-    "n": 1524,
-    "mean_p": 0.6421473108230444,
-    "hit_rate": 0.652230971128609
+    "n": 1497,
+    "mean_p": 0.6424921908820944,
+    "hit_rate": 0.6466265865063461
    },
    {
     "lo": 0.7,
     "hi": 0.8,
-    "n": 818,
-    "mean_p": 0.7439070169873758,
-    "hit_rate": 0.7652811735941321
+    "n": 825,
+    "mean_p": 0.7430332321433528,
+    "hit_rate": 0.7684848484848484
    },
    {
     "lo": 0.8,
     "hi": 1.0,
-    "n": 301,
-    "mean_p": 0.8394547580107903,
-    "hit_rate": 0.8571428571428571
+    "n": 287,
+    "mean_p": 0.8392049894347929,
+    "hit_rate": 0.867595818815331
    }
   ],
-  "draw_note": {
-   "min_draw": 0.29,
-   "n": 1115,
-   "share": 0.14405684754521964,
-   "ended_level": 0.2878923766816143
-  },
   "over25": {
    "n": 7614,
    "hit_rate": 0.5717100078802206,
@@ -3315,5 +3702,111 @@
    }
   }
  },
- "note": "Live = every prediction this service published, graded on its last version before kick-off. Backtest = the same model replayed on two past seasons. Hit rate = share where the most likely outcome happened; log loss and Brier score measure probability quality (lower is better)."
+ "sports": {
+  "football": {
+   "label": "Football",
+   "competitions": 20,
+   "source": "step13.json",
+   "period": "2024-25 and 2025-26 seasons (MLS 2024 and 2025), each match predicted only from earlier data",
+   "graded_on": "the call shown (draw rule included)",
+   "model": {
+    "n": 14423,
+    "hit_rate": 0.5080773764126743,
+    "rps": 0.20359923067506455
+   },
+   "same_games": {
+    "n": 14205,
+    "model": 0.507286166842661,
+    "bookmaker": 0.5101020767335446,
+    "model_rps": 0.20350721743562997,
+    "bookmaker_rps": 0.20229759062998498
+   },
+   "bookmaker_label": "the favourite in the closing odds",
+   "groups": {
+    "original_11": {
+     "label": "the 11 leagues published until version 2.10",
+     "competitions": 11,
+     "n": 7740,
+     "model": 0.5233850129198966,
+     "same_games": {
+      "n": 7542,
+      "model": 0.5220100769026783,
+      "bookmaker": 0.5277114823654203
+     }
+    },
+    "added_9": {
+     "label": "the 9 leagues added in Step 10 (lower divisions, Scotland, Belgium, Greece)",
+     "competitions": 9,
+     "n": 6683,
+     "model": 0.4903486458177465,
+     "same_games": {
+      "n": 6663,
+      "model": 0.4906198409125019,
+      "bookmaker": 0.49016959327630194
+     }
+    }
+   }
+  },
+  "basketball": {
+   "label": "NBA",
+   "period": "2025-26 season",
+   "source": "step12.json",
+   "graded_on": "the favourite (no draws)",
+   "model": {
+    "n": 1326,
+    "hit_rate": 0.6848,
+    "log_loss": 0.5979
+   },
+   "same_games": {
+    "n": 1322,
+    "model": 0.6846,
+    "bookmaker": 0.6861,
+    "model_log_loss": 0.5978,
+    "bookmaker_log_loss": 0.5767
+   },
+   "bookmaker_label": "ESPN's closing line",
+   "model_note": "the app's model on its own; when ESPN lists a line, the forecast you see leans about 90% on it"
+  },
+  "ice-hockey": {
+   "label": "NHL",
+   "period": "2025-26 season",
+   "source": "step12.json",
+   "graded_on": "the favourite (no draws)",
+   "model": {
+    "n": 1394,
+    "hit_rate": 0.5459,
+    "log_loss": 0.6863
+   },
+   "same_games": {
+    "n": 1394,
+    "model": 0.5459,
+    "bookmaker": 0.5545,
+    "model_log_loss": 0.6863,
+    "bookmaker_log_loss": 0.6808
+   },
+   "bookmaker_label": "ESPN's closing line",
+   "model_note": "the app's model on its own; when ESPN lists a line, the forecast you see leans about 90% on it"
+  },
+  "american-football": {
+   "label": "NFL",
+   "period": "2025 season",
+   "source": "step12.json",
+   "graded_on": "the favourite (no draws)",
+   "model": {
+    "n": 285,
+    "hit_rate": 0.6421,
+    "log_loss": 0.6255
+   },
+   "same_games": {
+    "n": 284,
+    "model": 0.6408,
+    "bookmaker": 0.6479,
+    "model_log_loss": 0.6258,
+    "bookmaker_log_loss": 0.6094
+   },
+   "bookmaker_label": "ESPN's closing line",
+   "model_note": "the app's model on its own; when ESPN lists a line, the forecast you see leans about 90% on it"
+  }
+ },
+ "note": "Live = every prediction this service published, graded on its last version before kick-off. Backtest = the same model replayed on two past seasons of all 20 leagues, each match predicted only from earlier data. Hit rate = share of matches where the call the app showed happened (draw calls included); log loss, Brier score and RPS measure probability quality (lower is better)."
 }
