@@ -1,25 +1,25 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T13:11:13+00:00",
+ "generated_at": "2026-12-04T14:15:37+00:00",
  "model_version": "fb-2026-12-ab8d5de9",
  "live": {
   "overall": {
-   "n": 218,
+   "n": 219,
    "correct": 111,
-   "hit_rate": 0.5091743119266054,
-   "log_loss": 0.9954802208250829,
-   "brier": 0.5932540970294837,
+   "hit_rate": 0.5068493150684932,
+   "log_loss": 0.9974412013435531,
+   "brier": 0.5948064168033866,
    "by_confidence": {
     "high": {
      "n": 191,
      "hit_rate": 0.5340314136125655
     },
     "medium": {
-     "n": 27,
-     "hit_rate": 0.3333333333333333
+     "n": 28,
+     "hit_rate": 0.32142857142857145
     }
    },
-   "rps": 0.20626833735477226
+   "rps": 0.20614019082939106
   },
   "competitions": {
    "bel.1": {
@@ -36,19 +36,19 @@
     }
    },
    "eng.1": {
-    "n": 21,
+    "n": 22,
     "correct": 9,
-    "hit_rate": 0.42857142857142855,
-    "log_loss": 1.060067555759162,
-    "brier": 0.6375023059562306,
+    "hit_rate": 0.4090909090909091,
+    "log_loss": 1.0766524375142026,
+    "brier": 0.6509436614815937,
     "by_confidence": {
      "high": {
       "n": 6,
       "hit_rate": 0.5
      },
      "medium": {
-      "n": 15,
-      "hit_rate": 0.4
+      "n": 16,
+      "hit_rate": 0.375
      }
     }
    },
@@ -282,8 +282,8 @@
     "hit_rate": 0.8571428571428571
    },
    "likely": {
-    "n": 71,
-    "hit_rate": 0.5352112676056338
+    "n": 72,
+    "hit_rate": 0.5277777777777778
    },
    "lean": {
     "n": 87,
@@ -299,14 +299,36 @@
    "hit_rate": null
   },
   "safer_call": {
-   "n": 218,
-   "hit_rate": 0.7752293577981652
+   "n": 219,
+   "hit_rate": 0.776255707762557
   },
   "over25": {
-   "n": 218,
-   "hit_rate": 0.6055045871559633
+   "n": 219,
+   "hit_rate": 0.6073059360730594
   },
   "recent": [
+   {
+    "match_id": "eng.1/2026-27/fb-eng-tottenham~fb-eng-fulham",
+    "competition": "eng.1",
+    "kickoff": "2026-12-03T20:00:00+00:00",
+    "made_at": "2026-12-02T03:01:56+00:00",
+    "p": {
+     "home": 0.5641,
+     "draw": 0.2405,
+     "away": 0.1953
+    },
+    "home": "Tottenham",
+    "away": "Fulham",
+    "score": "1-1",
+    "pick": "home",
+    "probability": 0.5641,
+    "correct": 0,
+    "confidence_label": "medium",
+    "tier": "likely",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
    {
     "match_id": "esp.1/2026-27/fb-esp-barcelona~fb-esp-ath-madrid",
     "competition": "esp.1",
@@ -2924,38 +2946,16 @@
     "safer_call": "home or draw",
     "safer_correct": 1,
     "over25_correct": 1
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-bromley~fb-eng-burton",
-    "competition": "eng.3",
-    "kickoff": "2026-11-28T15:00:00+00:00",
-    "made_at": "2026-11-27T21:28:48+00:00",
-    "p": {
-     "home": 0.4197,
-     "draw": 0.2648,
-     "away": 0.3155
-    },
-    "home": "Bromley",
-    "away": "Burton",
-    "score": "0-3",
-    "pick": "home",
-    "probability": 0.4197,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or away",
-    "safer_correct": 1,
-    "over25_correct": 1
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 173,
-    "hit_rate": 0.49710982658959535
+    "n": 174,
+    "hit_rate": 0.4942528735632184
    },
    "safer_call": {
-    "n": 173,
-    "hit_rate": 0.7861271676300579
+    "n": 174,
+    "hit_rate": 0.7873563218390804
    },
    "strong": {
     "n": 21,
@@ -2964,12 +2964,12 @@
   },
   "last_30_days": {
    "matches": {
-    "n": 218,
-    "hit_rate": 0.5091743119266054
+    "n": 219,
+    "hit_rate": 0.5068493150684932
    },
    "safer_call": {
-    "n": 218,
-    "hit_rate": 0.7752293577981652
+    "n": 219,
+    "hit_rate": 0.776255707762557
    },
    "strong": {
     "n": 28,
@@ -2978,12 +2978,12 @@
   },
   "record_check": {
    "status": "within",
-   "n": 218,
-   "live": 0.5091743119266054,
+   "n": 219,
+   "live": 0.5068493150684932,
    "expected": 0.5039866879290023,
-   "band": 0.06637186533783754,
+   "band": 0.06622015801869002,
    "min_n": 100,
-   "message": "Live hit rate 50.9% over 218 matches is within the tested range (43.8–57.0%)."
+   "message": "Live hit rate 50.7% over 219 matches is within the tested range (43.8–57.0%)."
   }
  },
  "backtest": {
