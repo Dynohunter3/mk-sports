@@ -183,3 +183,23 @@ test('accuracy: football comes from the published tracker when available', async
   assert.ok(bt.by_source.some((s: any) => s.label === 'Previous engine (football)'));
   setRemoteForTests(null, null);
 });
+
+test('profile picture: kept on this phone, in backups, never in league cards', async () => {
+  const { makeBackup } = await import('./backup');
+  const photo = 'data:image/jpeg;base64,' + 'A'.repeat(4000);
+  await handleLocal('PATCH', '/me', { display_name: 'Ann' });
+  let me: any = await handleLocal('PATCH', '/me', { photo });
+  assert.equal(me.photo, photo);
+  // anything that isn't a small JPEG data URI is ignored
+  for (const bad of ['https://example.com/x.jpg', 'data:image/png;base64,AAAA', 'data:image/jpeg;base64,' + 'A'.repeat(300_000), 42]) {
+    me = await handleLocal('PATCH', '/me', { photo: bad });
+    assert.equal(me.photo, photo);
+  }
+  assert.equal((await makeBackup(null)).game.profile.photo, photo);
+  // league cards carry the emoji, never the picture
+  await handleLocal('POST', '/pleagues', { name: 'Office' });
+  const leagues = JSON.stringify(await handleLocal('GET', '/pleagues', null));
+  assert.ok(leagues.includes('Office') && !leagues.includes('data:image'));
+  me = await handleLocal('PATCH', '/me', { photo: null });
+  assert.equal(me.photo, null);
+});

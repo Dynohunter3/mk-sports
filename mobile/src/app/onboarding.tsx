@@ -57,7 +57,7 @@ export default function Onboarding() {
   if (allSports.loading) return <Loading label="Loading sports…" />;
   const name = STEPS[step];
   return (
-    <View style={{ flex: 1, backgroundColor: t.bg }}>
+    <View style={{ flex: 1, backgroundColor: t.bg, overflow: 'hidden' }}>
     <Backdrop />
     <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
       <Row style={{ paddingHorizontal: space.lg, paddingTop: space.md, gap: 6 }}>
@@ -186,7 +186,7 @@ export default function Onboarding() {
             <Text dim>Their fixtures, results, news and stats come first, and they get their own tab.</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: t.glass, borderRadius: radius.md, borderWidth: 1, borderColor: t.glassBorder, paddingHorizontal: space.md }}>
               <Icon name="magnify" />
-              <TextInput value={search} onChangeText={setSearch} placeholder="Search teams" placeholderTextColor={t.textMuted} style={{ flex: 1, minHeight: TAP, color: t.text, paddingHorizontal: space.sm, fontSize: 15 }} accessibilityLabel="Search teams" />
+              <TextInput value={search} onChangeText={setSearch} placeholder="Search teams" placeholderTextColor={t.textMuted} style={{ flex: 1, minWidth: 0, minHeight: TAP, color: t.text, paddingHorizontal: space.sm, fontSize: 15 }} accessibilityLabel="Search teams" />
             </View>
             {teams.length ? (
               <Row style={{ flexWrap: 'wrap' }}>

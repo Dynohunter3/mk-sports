@@ -10,7 +10,7 @@ import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
 import { alpha, DarkSurface, forWhiteText, mix, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
-import { Crest, PlayerPhoto } from './crest';
+import { Crest, PlayerShirt } from './crest';
 import { matchTeam, useEloHistory } from '@/data/published';
 
 import { EloHistoryCard } from './elochart';
@@ -185,7 +185,7 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
               {list.map((p, i) => (
                 <Pressable key={p.id} onPress={() => router.push({ pathname: '/player/[id]', params: { id: p.id, league: h.league.id } })} accessibilityRole="button" style={{ borderTopWidth: i ? 1 : 0, borderColor: t.glassBorder }}>
                   <Row gap={10} style={{ paddingHorizontal: space.lg, paddingVertical: 10 }}>
-                    <PlayerPhoto url={p.headshot} jersey={p.jersey} color={h.team.color} size={36} who={h.sport === 'football' ? { id: p.id, name: p.name, dob: p.dob, team: h.team.id, league: h.league.id } : null} />
+                    <PlayerShirt jersey={p.jersey} color={h.team.color} size={36} />
                     <View style={{ flex: 1 }}>
                       <Text style={{ fontWeight: '700' }}>{p.name}</Text>
                       <Text v="tiny" muted>
@@ -239,7 +239,7 @@ export function TeamPicker({ onPick, title = 'Choose your team' }: { onPick: (f:
             onChangeText={setSearch}
             placeholder="Search teams (e.g. Arsenal, Lakers, Chiefs)"
             placeholderTextColor={t.textMuted}
-            style={{ flex: 1, minHeight: TAP, color: t.text, paddingHorizontal: space.sm, fontSize: 15 }}
+            style={{ flex: 1, minWidth: 0, minHeight: TAP, color: t.text, paddingHorizontal: space.sm, fontSize: 15 }}
             accessibilityLabel="Search teams"
             autoCorrect={false}
           />

@@ -65,6 +65,14 @@
       ],
       "./plugins/withAndroidRelease",
       "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "MK Sports uses a photo you choose as your profile picture. It stays on your phone.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
       "expo-background-task",
       [
         "expo-notifications",

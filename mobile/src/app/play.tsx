@@ -5,7 +5,7 @@
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Dimensions, PanResponder, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -17,6 +17,7 @@ import { Backdrop } from '@/components/glass';
 import { TeamBadge } from '@/components/match';
 import { Confetti, Float, haptic, Pop, PressableScale } from '@/components/motion';
 import { Button, EmptyState, Icon, Loading, Row, Text } from '@/components/ui';
+import { DECK_LIMIT, dealDeck, viewDeck } from '@/lib/deck';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
 import { alpha, forWhiteText, matchColors, mix, radius, space, useTheme } from '@/theme/theme';
 
@@ -98,7 +99,10 @@ export default function PlayScreen() {
   const { me, signedIn, acceptConsent } = useAuth();
   const list = useApi<PredictionsList>('/predictions?days=4', { maxAge: 120 });
   const gameApi = useApi<GameSummary>('/me/game', { maxAge: 10 });
-  const [index, setIndex] = useState(0);
+  const [dealt, setDealt] = useState<string[]>([]);
+  const [done, setDone] = useState<string[]>([]);
+  const [reopened, setReopened] = useState<string[]>([]);
+  const [limit, setLimit] = useState(DECK_LIMIT);
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const [made, setMade] = useState<{ id: string; pick: Outcome; ai: Outcome | null }[]>([]);
   const [burst, setBurst] = useState(0);
@@ -110,17 +114,26 @@ export default function PlayScreen() {
     return () => clearTimeout(id);
   }, [reveal]);
 
-  // the deck: upcoming matches with a prediction that you have not picked yet (frozen once loaded)
-  const deck = useMemo(() => (list.data?.items ?? []).filter((m) => m.prediction && !m.my_pick && !m.locked && !m.offline).slice(0, 25), [list.data]);
-  const current = deck[index];
+  // the deck (lib/deck.ts): cards keep their place when the list refreshes; new matches join at the back
+  const items = useMemo(() => list.data?.items ?? [], [list.data]);
+  useEffect(() => {
+    setDealt((d) => dealDeck(d, items, limit));
+  }, [items, limit]);
+  const { current, next, position, total } = viewDeck(dealt, done, items, reopened);
+  const more = dealDeck(dealt, items, dealt.length + 1).length > dealt.length; // matches left to deal after this deck
+  const currentRef = useRef(current);
+  currentRef.current = current;
+  // a new card starts in the middle (reset after it is on screen, so the old card doesn't flash back first)
+  useLayoutEffect(() => {
+    pos.setValue({ x: 0, y: 0 });
+  }, [current?.id, pos]);
   const hasDraw = (m?: MatchCard) => (m ? m.prediction?.draw !== null && m.prediction?.draw !== undefined : false);
 
+  // the decision is for the card that was swiped, whatever the list did meanwhile
   const decide = useCallback(
-    async (d: Decision) => {
-      const m = deck[index];
-      if (!m) return;
-      setIndex((i) => i + 1);
-      pos.setValue({ x: 0, y: 0 });
+    async (m: MatchCard, d: Decision) => {
+      setDone((x) => (x.includes(m.id) ? x : [...x, m.id]));
+      setReopened((x) => x.filter((id) => id !== m.id));
       if (d === 'skip') {
         haptic.select();
         return;
@@ -137,7 +150,7 @@ export default function PlayScreen() {
           `Saved: ${nameOf(m, d)}.` + (ai ? ` The AI picked ${nameOf(m, ai.pick)}.` : '') + (badges?.length ? ` Badge unlocked: ${badges.join(', ')}.` : ''),
         );
         invalidate((k) => k.startsWith('/feed') || k.startsWith('/matches') || k.startsWith('/me') || k.startsWith('/picks'));
-        if (badges.length || index + 1 >= deck.length) {
+        if (badges.length || total - position <= 0) {
           haptic.success();
           setBurst((b) => b + 1);
         }
@@ -145,7 +158,7 @@ export default function PlayScreen() {
         setReveal({ m, pick: d, saved: false, error: e instanceof Error ? e.message : 'Could not save' });
       }
     },
-    [deck, index, pos],
+    [position, total],
   );
 
   const undo = useCallback(async () => {
@@ -154,7 +167,8 @@ export default function PlayScreen() {
     try {
       await api(`/picks/${reveal.m.id}`, { method: 'DELETE' });
       setMade((x) => x.filter((p) => p.id !== reveal.m.id));
-      setIndex((i) => Math.max(0, i - 1));
+      setDone((x) => x.filter((id) => id !== reveal.m.id));
+      setReopened((x) => [...x, reveal.m.id]);
       setReveal(null);
       invalidate((k) => k.startsWith('/feed') || k.startsWith('/matches') || k.startsWith('/me') || k.startsWith('/picks'));
     } catch {
@@ -162,10 +176,18 @@ export default function PlayScreen() {
     }
   }, [reveal]);
 
+  // one card at a time: a second swipe or tap while a card flies away is ignored (it used to decide twice)
+  const flying = useRef(false);
   const fling = useCallback(
     (d: Decision) => {
+      const m = currentRef.current;
+      if (!m || flying.current) return;
+      flying.current = true;
       const to = d === 'home' ? { x: -W * 1.4, y: 40 } : d === 'away' ? { x: W * 1.4, y: 40 } : d === 'draw' ? { x: 0, y: -H } : { x: 0, y: H };
-      Animated.timing(pos, { toValue: to, duration: 260, useNativeDriver: false }).start(() => decide(d));
+      Animated.timing(pos, { toValue: to, duration: 260, useNativeDriver: false }).start(() => {
+        flying.current = false;
+        decide(m, d);
+      });
     },
     [decide, pos],
   );
@@ -177,7 +199,7 @@ export default function PlayScreen() {
   const pan = useMemo(
     () =>
       PanResponder.create({
-        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 6 || Math.abs(g.dy) > 6,
+        onMoveShouldSetPanResponder: (_, g) => !flying.current && (Math.abs(g.dx) > 6 || Math.abs(g.dy) > 6),
         onPanResponderMove: Animated.event([null, { dx: pos.x, dy: pos.y }], { useNativeDriver: false }),
         onPanResponderRelease: (_, g) => {
           if (g.dx > THRESH || g.vx > 0.9) flingRef.current('away');
@@ -197,9 +219,9 @@ export default function PlayScreen() {
       </PressableScale>
       <View style={{ alignItems: 'center' }}>
         <Text v="h2">QUICK PICKS</Text>
-        {deck.length ? (
+        {current ? (
           <Text v="tiny" dim style={{ fontWeight: '700' }}>
-            {Math.min(index + 1, deck.length)} of {deck.length} · free to play
+            {position} of {total} · free to play
           </Text>
         ) : null}
       </View>
@@ -230,6 +252,17 @@ export default function PlayScreen() {
     );
   } else if (list.loading && !list.data) {
     body = <Loading label="Shuffling the deck…" />;
+  } else if (!current && !made.length && (items.some((m) => m.offline) || (!items.length && (!!list.error || list.offline)))) {
+    // offline: the saved predictions can't be picked (no live fixture), so this isn't "all caught up"
+    body = (
+      <EmptyState
+        icon="wifi-off"
+        title="Can't load matches"
+        body="Quick Picks needs the live fixtures. Check your connection and try again."
+        action="Try again"
+        onAction={() => list.refresh()}
+      />
+    );
   } else if (!current) {
     const against = made.filter((p) => p.ai && p.ai !== p.pick).length;
     body = (
@@ -244,7 +277,8 @@ export default function PlayScreen() {
             ? `You made ${made.length} pick${made.length === 1 ? '' : 's'}${against ? `, ${against} against the AI. Bold.` : ', all with the AI.'} Results land here after full time.`
             : 'No open matches left to call right now. New fixtures appear as kick-offs approach.'}
         </Text>
-        <Button title="My game" icon="trophy-outline" onPress={() => router.replace('/leaderboard')} style={{ marginTop: space.xl }} />
+        {more ? <Button title="Deal more matches" icon="cards-outline" onPress={() => setLimit((l) => l + DECK_LIMIT)} style={{ marginTop: space.xl }} /> : null}
+        <Button title="My game" icon="trophy-outline" kind={more ? 'secondary' : undefined} onPress={() => router.replace('/leaderboard')} style={{ marginTop: more ? space.sm : space.xl }} />
         <Button title="Back home" kind="secondary" onPress={() => router.replace('/')} style={{ marginTop: space.sm }} />
       </View>
     );
@@ -254,9 +288,9 @@ export default function PlayScreen() {
       <View style={{ flex: 1 }}>
         <View style={{ flex: 1, marginHorizontal: space.lg, marginTop: space.md }}>
           {[2, 1].map((k) =>
-            deck[index + k] ? (
-              <View key={deck[index + k].id} pointerEvents="none" style={[StyleSheet.absoluteFill, { transform: [{ scale: 1 - k * 0.05 }, { translateY: k * 16 }], opacity: 1 - k * 0.25 }]}>
-                <DeckCard m={deck[index + k]} />
+            next[k - 1] ? (
+              <View key={next[k - 1].id} pointerEvents="none" style={[StyleSheet.absoluteFill, { transform: [{ scale: 1 - k * 0.05 }, { translateY: k * 16 }], opacity: 1 - k * 0.25 }]}>
+                <DeckCard m={next[k - 1]} />
               </View>
             ) : null,
           )}

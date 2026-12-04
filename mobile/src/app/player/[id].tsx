@@ -8,11 +8,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import type { PlayerPage } from '@/api/types';
-import { Crest, PlayerPhoto } from '@/components/crest';
+import { Crest, PlayerShirt } from '@/components/crest';
 import { Glass } from '@/components/glass';
 import { EmptyState, Icon, Loading, Row, SectionHeader, StatTile, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
-import { creditLine, type PlayerFacts, spellYears, usePlayerFacts, usePlayerPhoto, type Who } from '@/data/photos';
+import { type PlayerFacts, spellYears, usePlayerFacts, type Who } from '@/data/photos';
 import { usePlayerSeasonXg } from '@/data/playerxg';
 import { alpha, DarkSurface, LeagueTheme, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
 
@@ -88,7 +88,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
                 <Icon name="chevron-down" size={26} color="#fff" />
               </Pressable>
               <Row gap={space.lg} style={{ marginTop: space.md, alignItems: 'center' }}>
-                <PlayerPhoto url={p.headshot} jersey={p.jersey} color={ht.brand} size={104} ring={ht.brand} ringWidth={3} badge who={who} />
+                <PlayerShirt jersey={p.jersey} color={ht.brand} size={104} />
                 <View style={{ flex: 1 }}>
                   <Text v="title" color="#FFFFFF" numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
                     {p.name}
@@ -138,7 +138,6 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
                   ))}
                 </View>
               ) : null}
-              <PhotoCredit who={who} />
             </View>
           </SafeAreaView>
           </DarkSurface>
@@ -327,17 +326,6 @@ function Career({ facts }: { facts: PlayerFacts }) {
         ))}
       </Glass>
     </>
-  );
-}
-
-/** Wikimedia Commons photos are credited where they are shown large (their licences ask for attribution). */
-function PhotoCredit({ who }: { who: Who }) {
-  const photo = usePlayerPhoto(who);
-  if (!photo) return null;
-  return (
-    <Text v="tiny" color="rgba(255,255,255,0.7)" style={{ marginTop: space.sm }} numberOfLines={2}>
-      {creditLine(photo)}
-    </Text>
   );
 }
 

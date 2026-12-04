@@ -57,7 +57,7 @@ export function CallBadge({ p, home, away }: { p: PredictionMini; home: string; 
           {draw ? 'DRAW' : 'AI'}
         </Text>
       </View>
-      <Text v="small" style={{ fontWeight: '700', flexShrink: 1 }} numberOfLines={1}>
+      <Text v="small" style={{ fontWeight: '700', flexShrink: 1 }} numberOfLines={2}>
         {p.pick === 'home' ? home : p.pick === 'away' ? away : 'Draw'} · {pct(p.pick === 'home' ? p.home : p.pick === 'away' ? p.away : p.draw)}
         {p.draw_note && !draw ? ' · draw possible' : ''}
       </Text>

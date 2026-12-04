@@ -1,8 +1,8 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Linking, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
 import type { FormGame, Injury, LineupPlayer, MatchCentre, MatchDetail, TeamStat, TimelineItem } from '@/api/types';
@@ -11,7 +11,7 @@ import { Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
 import { ConfidencePill, finalLabel, FormPills, ProbabilityBar, StandingsTable, StatusChip, TeamBadge, TierPill } from '@/components/match';
 import { kitColors, MatchPitch, ShotMap } from '@/components/pitch';
-import { PlayerPhoto } from '@/components/crest';
+import { KitShirt } from '@/components/crest';
 import { Float, PressableScale } from '@/components/motion';
 import { goalsOutlook, goalsRead } from '@/engine/scorelines';
 import { xgFor } from '@/engine/xg';
@@ -47,6 +47,9 @@ function Match({ id }: { id: string }) {
   const m = detail.data;
   const centre = useApi<MatchCentre>(m ? `/matches/${id}/centre` : null, { maxAge: 20, poll, persist: m?.status !== 'live' });
   const [tabRaw, setTab] = useState<Tab | null>(null);
+  const insets = useSafeAreaInsets();
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const [heroH, setHeroH] = useState(0);
   // poll only while the match is in progress (and not in data-saver mode)
   useEffect(() => setPoll(m?.status === 'live' && !prefs.dataSaver ? 20 : 0), [m?.status, prefs.dataSaver]);
 
@@ -66,14 +69,28 @@ function Match({ id }: { id: string }) {
     detail.refresh();
     centre.refresh();
   };
+  const tabsTop = scrollY.interpolate({
+    inputRange: [Math.max(0, heroH - insets.top), Math.max(1, heroH)],
+    outputRange: [space.sm, space.sm + insets.top],
+    extrapolate: 'clamp',
+  });
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: space.xxl }} refreshControl={<RefreshControl refreshing={detail.refreshing} onRefresh={refresh} tintColor="#fff" />} stickyHeaderIndices={[1]}>
-        <MatchHero m={m} xg={c?.xg ?? null} deserved={deservedFor(m, c)} />
-        <View style={{ backgroundColor: t.bg, paddingHorizontal: space.lg, paddingTop: space.sm, paddingBottom: 4 }}>
-          <Segmented scroll options={tabs} value={tab} onChange={setTab} />
+      <Animated.ScrollView
+        contentContainerStyle={{ paddingBottom: space.xxl }}
+        refreshControl={<RefreshControl refreshing={detail.refreshing} onRefresh={refresh} tintColor="#fff" />}
+        stickyHeaderIndices={[1]}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })}
+        scrollEventThrottle={16}
+      >
+        <View onLayout={(e) => setHeroH(e.nativeEvent.layout.height)}>
+          <MatchHero m={m} xg={c?.xg ?? null} deserved={deservedFor(m, c)} />
         </View>
+        {/* once the tabs stick to the top they move down out of the status bar (Android draws the app under it) */}
+        <Animated.View style={{ backgroundColor: t.bg, paddingHorizontal: space.lg, paddingBottom: 4, paddingTop: tabsTop }}>
+          <Segmented scroll options={tabs} value={tab} onChange={setTab} />
+        </Animated.View>
         <View style={{ paddingHorizontal: space.lg }}>
           <StatusBanner error={detail.error ?? centre.error} offline={detail.offline} updatedAt={detail.updatedAt} onRetry={refresh} />
           {tab === 'overview' ? <Overview m={m} deserved={deservedFor(m, c)} /> : null}
@@ -90,7 +107,7 @@ function Match({ id }: { id: string }) {
           </Text>
           <Disclaimer />
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
     </View>
   );
 }
@@ -260,16 +277,20 @@ function FollowBell({ m }: { m: MatchDetail }) {
 
 function CallRow({ icon, color, title, value }: { icon: string; color: string; title: string; value: string }) {
   return (
-    <Row style={{ justifyContent: 'space-between', minHeight: 30 }}>
-      <Row gap={space.sm} style={{ flex: 1 }}>
+    <Row gap={space.md} style={{ alignItems: 'flex-start' }}>
+      <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(color, 0.14) }}>
         <Icon name={icon as never} size={18} color={color} />
-        <Text v="small" style={{ flex: 1 }} numberOfLines={1}>
+      </View>
+      <View style={{ flex: 1, gap: 2, paddingTop: value ? 0 : 6 }}>
+        <Text v="small" style={{ fontWeight: '700' }}>
           {title}
         </Text>
-      </Row>
-      <Text v="small" dim>
-        {value}
-      </Text>
+        {value ? (
+          <Text v="tiny" dim>
+            {value}
+          </Text>
+        ) : null}
+      </View>
     </Row>
   );
 }
@@ -370,7 +391,7 @@ function Movement({ mv, pick, now, home, away }: { mv: NonNullable<NonNullable<M
   return (
     <View>
       <CallRow icon={delta > 0 ? 'trending-up' : delta < 0 ? 'trending-down' : 'trending-neutral'} color={delta >= 0 ? t.win : t.loss} title={title} value={`since ${when}`} />
-      <Text v="tiny" muted style={{ marginLeft: 26, marginTop: -4 }}>
+      <Text v="tiny" muted style={{ marginLeft: 32 + space.md, marginTop: 4 }}>
         Why: {mv.reason}
       </Text>
     </View>
@@ -388,7 +409,7 @@ function Review({ m, p, hs, as, deserved }: { m: MatchDetail; p: NonNullable<Mat
   rows.push([`Safer call: ${call.safer.label}`, call.safer.pair.split(' or ').includes(o)]);
   if (p.goals) rows.push([p.goals.over25 >= 0.5 ? 'Over 2.5 goals' : 'Under 2.5 goals', p.goals.over25 >= 0.5 === hs + as > 2.5]);
   return (
-    <View style={{ marginTop: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: t.glass, borderWidth: 1, borderColor: t.glassBorder, gap: space.xs }}>
+    <View style={{ marginTop: space.lg, padding: space.md, borderRadius: radius.md, backgroundColor: t.glass, borderWidth: 1, borderColor: t.glassBorder, gap: space.sm }}>
       <Text v="tiny" muted style={{ fontWeight: '700' }}>
         HOW THE CALLS DID · FT {hs}-{as}
       </Text>
@@ -437,6 +458,8 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
   const t = useTheme();
   const p = m.prediction_full;
   const [shareCard, setShareCard] = useState(false);
+  // the two teams' colours (kept apart and readable), so "favours" arrows can be told apart
+  const factorColors = matchColors(m.home.color, m.away.color, t);
   return (
     <View>
       <PickCta m={m} />
@@ -448,9 +471,10 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
               <MatchShareCard m={m} />
             </ShareSheet>
           ) : null}
+          {/* the prediction itself */}
           <Glass>
-            <Row style={{ justifyContent: 'space-between', marginBottom: space.md }}>
-              <View style={{ flex: 1 }}>
+            <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: space.md }}>
+              <View style={{ flex: 1, gap: 2 }}>
                 <Text v="tiny" muted>
                   {m.status === 'scheduled' ? 'Most likely' : 'Predicted before kick-off'}
                 </Text>
@@ -458,7 +482,7 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
                   {outcomeLabel(m.prediction!.pick, m.home.short_name, m.away.short_name)} {p.predicted_score[0]}-{p.predicted_score[1]}
                 </Text>
               </View>
-              <View style={{ alignItems: 'flex-end', gap: 4 }}>
+              <View style={{ alignItems: 'flex-end', gap: 6 }}>
                 {p.call ? <TierPill tier={p.call.tier} /> : <ConfidencePill level={p.confidence} />}
                 {p.correct !== null ? (
                   <Text v="tiny" color={p.correct ? t.win : t.loss} style={{ fontWeight: '700' }}>
@@ -467,69 +491,95 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
                 ) : null}
               </View>
             </Row>
-            <ProbabilityBar p={{ home: p.probabilities.home ?? 0, draw: p.probabilities.draw ?? null, away: p.probabilities.away ?? 0 }} home={m.home.short_name} away={m.away.short_name} height={10} colors={[m.home.color, m.away.color]} />
-            <Text dim style={{ marginTop: space.md }}>
+            <View style={{ marginTop: space.lg }}>
+              <ProbabilityBar p={{ home: p.probabilities.home ?? 0, draw: p.probabilities.draw ?? null, away: p.probabilities.away ?? 0 }} home={m.home.short_name} away={m.away.short_name} height={10} colors={[m.home.color, m.away.color]} />
+            </View>
+            <Text dim style={{ marginTop: space.lg, lineHeight: 22 }}>
               {p.explanation.summary}
             </Text>
-            {p.call ? (
-              <View style={{ marginTop: space.md, gap: space.sm }}>
-                <CallRow
-                  icon={p.call.tier === 'strong' ? 'shield-check' : p.call.tier === 'likely' ? 'thumb-up-outline' : p.call.tier === 'lean' ? 'scale-balance' : 'help-circle-outline'}
-                  color={p.call.tier === 'strong' ? t.win : p.call.tier === 'likely' ? t.brand : p.call.tier === 'lean' ? t.pending : t.textMuted}
-                  title={p.call.tier_label}
-                  value={p.call.tier_hit_rate !== null ? `${Math.round(p.call.tier_hit_rate * 100)}% right in backtests` : ''}
-                />
-                <CallRow
-                  icon="shield-half-full"
-                  color={t.brand}
-                  title={`Safer call: ${p.call.safer.label}`}
-                  value={`${Math.round(p.call.safer.probability * 100)}%${p.call.safer.hit_rate !== null ? ` · ${Math.round(p.call.safer.hit_rate * 100)}% right` : ''}`}
-                />
-                {p.call.draw_note ? <CallRow icon="equal" color={t.accent2} title={p.call.draw_note} value="" /> : null}
-                {p.call.movement && m.prediction ? <Movement mv={p.call.movement} pick={m.prediction.pick} now={p.probabilities} home={m.home.short_name} away={m.away.short_name} /> : null}
-                {p.goals ? (
-                  <CallRow icon="soccer" color={t.pending} title={p.goals.over25 >= 0.5 ? 'Over 2.5 goals' : 'Under 2.5 goals'} value={`${Math.round(Math.max(p.goals.over25, 1 - p.goals.over25) * 100)}%`} />
-                ) : null}
-                {p.goals && p.goals.btts !== null ? (
-                  <CallRow icon="swap-horizontal" color={t.pending} title={p.goals.btts >= 0.5 ? 'Both teams to score' : 'At least one side kept out'} value={`${Math.round(Math.max(p.goals.btts, 1 - p.goals.btts) * 100)}%`} />
-                ) : null}
-              </View>
-            ) : null}
-            {p.call && m.status === 'finished' && m.home_score !== null && m.away_score !== null ? <Review m={m} p={p} hs={m.home_score} as={m.away_score} deserved={deserved} /> : null}
-            <ProofRow p={p} kickoff={m.start_time} />
-            <SectionHeader title="Key factors" />
-            <Row style={{ marginTop: -space.xs, marginBottom: space.sm, flexWrap: 'wrap' }} gap={space.md}>
-              {(
-                [
-                  ['home', t.brand, m.home.short_name],
-                  ['away', t.pending, m.away.short_name],
-                ] as const
-              ).map(([k, c, n]) => (
-                <Row key={k} gap={4}>
-                  <Icon name="arrow-up-bold" size={14} color={c} />
-                  <Text v="tiny" muted>
-                    favours {n}
-                  </Text>
-                </Row>
-              ))}
-            </Row>
-            {p.key_factors.map((f, i) => (
-              <Row key={i} style={{ alignItems: 'flex-start', marginBottom: space.sm }}>
-                <Icon name={f.favours === 'neutral' ? 'circle-small' : 'arrow-up-bold'} size={18} color={f.favours === 'home' ? t.brand : f.favours === 'away' ? t.pending : t.textMuted} style={{ marginTop: 1 }} />
-                <Text style={{ flex: 1 }}>{f.text}</Text>
-              </Row>
-            ))}
-            {p.sources?.length ? <Sources p={p} home={m.home.short_name} away={m.away.short_name} hasDraws={m.has_draws} /> : null}
-            <Explanation p={p} />
-            <Text v="tiny" muted style={{ marginTop: space.md }}>
-              {p.call?.source === 'model'
-                ? `MK Sports model ${p.model_version} · prediction made ${relative(new Date(p.created_at).getTime())}`
-                : p.call?.source === 'device'
-                  ? `On-device estimate (this match is not in the published model's file) · updated ${relative(new Date(p.created_at).getTime())}`
-                  : `${p.model} v${p.model_version} · updated ${relative(new Date(p.created_at).getTime())}`}
-              {p.trigger === 'team_news' ? ' after team news' : ''}
-            </Text>
           </Glass>
+
+          {/* the calls: how sure, the safer call, goals */}
+          {p.call ? (
+            <>
+              <SectionHeader title="The calls" icon="clipboard-check-outline" />
+              <Glass>
+                <View style={{ gap: space.lg }}>
+                  <CallRow
+                    icon={p.call.tier === 'strong' ? 'shield-check' : p.call.tier === 'likely' ? 'thumb-up-outline' : p.call.tier === 'lean' ? 'scale-balance' : 'help-circle-outline'}
+                    color={p.call.tier === 'strong' ? t.win : p.call.tier === 'likely' ? t.brand : p.call.tier === 'lean' ? t.pending : t.textMuted}
+                    title={p.call.tier_label}
+                    value={p.call.tier_hit_rate !== null ? `Calls like this were ${Math.round(p.call.tier_hit_rate * 100)}% right in backtests` : ''}
+                  />
+                  <CallRow
+                    icon="shield-half-full"
+                    color={t.brand}
+                    title={`Safer call: ${p.call.safer.label}`}
+                    value={`${Math.round(p.call.safer.probability * 100)}% chance${p.call.safer.hit_rate !== null ? ` · ${Math.round(p.call.safer.hit_rate * 100)}% right in backtests` : ''}`}
+                  />
+                  {p.call.draw_note ? <CallRow icon="equal" color={t.accent2} title={p.call.draw_note} value="" /> : null}
+                  {p.call.movement && m.prediction ? <Movement mv={p.call.movement} pick={m.prediction.pick} now={p.probabilities} home={m.home.short_name} away={m.away.short_name} /> : null}
+                  {p.goals ? (
+                    <CallRow icon="soccer" color={t.pending} title={p.goals.over25 >= 0.5 ? 'Over 2.5 goals' : 'Under 2.5 goals'} value={`${Math.round(Math.max(p.goals.over25, 1 - p.goals.over25) * 100)}% chance`} />
+                  ) : null}
+                  {p.goals && p.goals.btts !== null ? (
+                    <CallRow icon="swap-horizontal" color={t.pending} title={p.goals.btts >= 0.5 ? 'Both teams to score' : 'At least one side kept out'} value={`${Math.round(Math.max(p.goals.btts, 1 - p.goals.btts) * 100)}% chance`} />
+                  ) : null}
+                </View>
+                {m.status === 'finished' && m.home_score !== null && m.away_score !== null ? <Review m={m} p={p} hs={m.home_score} as={m.away_score} deserved={deserved} /> : null}
+                <ProofRow p={p} kickoff={m.start_time} />
+              </Glass>
+            </>
+          ) : (
+            <ProofRow p={p} kickoff={m.start_time} />
+          )}
+
+          {/* why: the key factors */}
+          {p.key_factors.length ? (
+            <>
+              <SectionHeader title="Key factors" icon="lightbulb-on-outline" />
+              <Glass>
+                <Row style={{ flexWrap: 'wrap', marginBottom: space.md }} gap={space.lg}>
+                  {(
+                    [
+                      ['home', factorColors[0], m.home.short_name],
+                      ['away', factorColors[1], m.away.short_name],
+                    ] as const
+                  ).map(([k, c, n]) => (
+                    <Row key={k} gap={4}>
+                      <Icon name="arrow-up-bold" size={14} color={c} />
+                      <Text v="tiny" muted>
+                        favours {n}
+                      </Text>
+                    </Row>
+                  ))}
+                </Row>
+                <View style={{ gap: space.md }}>
+                  {p.key_factors.map((f, i) => (
+                    <Row key={i} gap={space.sm} style={{ alignItems: 'flex-start' }}>
+                      <Icon name={f.favours === 'neutral' ? 'circle-small' : 'arrow-up-bold'} size={18} color={f.favours === 'home' ? factorColors[0] : f.favours === 'away' ? factorColors[1] : t.textMuted} style={{ marginTop: 2 }} />
+                      <Text style={{ flex: 1, lineHeight: 22 }}>{f.text}</Text>
+                    </Row>
+                  ))}
+                </View>
+              </Glass>
+            </>
+          ) : null}
+
+          {/* where it comes from: the sources, the method and the model */}
+          {p.sources?.length ? (
+            <>
+              <SectionHeader title={`Sources · ${p.sources.length}`} icon="scale-balance" />
+              <Glass>
+                <Sources p={p} home={m.home.short_name} away={m.away.short_name} hasDraws={m.has_draws} />
+                <ModelFooter p={p} />
+              </Glass>
+            </>
+          ) : (
+            <Glass style={{ marginTop: space.lg }}>
+              <ModelFooter p={p} />
+            </Glass>
+          )}
           {m.sport === 'football' && p.expected && p.expected[0] > 0 && p.expected[1] > 0 && (m.status === 'live' || m.status === 'finished') ? <WinProbabilityCard m={m} expected={[p.expected[0], p.expected[1]]} /> : null}
           {m.sport === 'football' && p.expected && p.expected[0] > 0 && p.expected[1] > 0 ? <GoalsOutlook m={m} p={p} /> : null}
         </>
@@ -651,22 +701,7 @@ function Lineups({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined
           return (
             <Pressable key={p.id || p.name} onPress={() => open(p)} accessibilityRole="button" accessibilityLabel={`${p.name}${p.subbedIn !== null ? `, came on ${p.subbedIn}${r ? ` for ${r.name}` : ''}` : ', unused substitute'}`} style={{ borderTopWidth: i ? 1 : 0, borderColor: t.glassBorder }}>
               <Row gap={8} style={{ paddingHorizontal: space.sm, paddingVertical: 7, opacity: p.subbedIn !== null ? 1 : 0.62 }}>
-                <PlayerPhoto
-                  url={p.headshot}
-                  jersey={p.jersey}
-                  color={kit}
-                  size={32}
-                  ring={alpha(t.text, 0.14)}
-                  ringWidth={1}
-                  who={{ id: p.id, name: p.name, team: l.teamId, league: m.league.id }}
-                  fallback={
-                    <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: kit, borderWidth: 2, borderColor: trim, alignItems: 'center', justifyContent: 'center' }}>
-                      <Text style={{ fontSize: 12, fontWeight: '900' }} color={onColor(kit)}>
-                        {p.jersey ?? ''}
-                      </Text>
-                    </View>
-                  }
-                />
+                <KitShirt size={32} color={kit} trim={trim} number={p.jersey} />
                 <View style={{ flex: 1 }}>
                   <Text v="small" style={{ fontWeight: p.subbedIn !== null ? '800' : '500' }} numberOfLines={1}>
                     {p.short}
@@ -1070,15 +1105,14 @@ function Sources({ p, home, away, hasDraws }: { p: NonNullable<MatchDetail['pred
   const t = useTheme();
   const list = [...(p.sources ?? [])].sort((a, b) => b.weight - a.weight);
   return (
-    <View style={{ marginTop: space.sm }}>
-      <SectionHeader title={`Sources · ${list.length}`} />
+    <View style={{ gap: space.lg }}>
       {list.map((s) => {
         const pr = s.probs;
         const fav = (['home', 'draw', 'away'] as const).reduce((b, k) => ((pr[k] ?? -1) > (pr[b] ?? -1) ? k : b), 'home');
         return (
-          <View key={s.source} style={{ marginBottom: space.md }}>
-            <Row style={{ justifyContent: 'space-between' }}>
-              <Text v="small" style={{ fontWeight: '700' }}>
+          <View key={s.source} style={{ gap: 4 }}>
+            <Row style={{ justifyContent: 'space-between' }} gap={space.sm}>
+              <Text v="small" style={{ fontWeight: '700', flex: 1 }}>
                 {s.label}
               </Text>
               <Text v="tiny" muted>
@@ -1088,7 +1122,7 @@ function Sources({ p, home, away, hasDraws }: { p: NonNullable<MatchDetail['pred
             <Text v="tiny" dim>
               {home} {Math.round((pr.home ?? 0) * 100)}%{hasDraws ? ` · draw ${Math.round((pr.draw ?? 0) * 100)}%` : ''} · {away} {Math.round((pr.away ?? 0) * 100)}% · favours {fav === 'home' ? home : fav === 'away' ? away : 'a draw'}
             </Text>
-            <View style={{ height: 4, borderRadius: 2, backgroundColor: alpha(t.text, 0.08), marginTop: 4, overflow: 'hidden' }}>
+            <View style={{ height: 4, borderRadius: 2, backgroundColor: alpha(t.text, 0.08), marginTop: 2, overflow: 'hidden' }}>
               <View style={{ width: `${Math.round(s.weight * 100)}%`, height: '100%', backgroundColor: t.brand }} />
             </View>
           </View>
@@ -1096,6 +1130,24 @@ function Sources({ p, home, away, hasDraws }: { p: NonNullable<MatchDetail['pred
       })}
       <Text v="tiny" muted>
         Weights favour the sources with the better track record on the same past matches.
+      </Text>
+    </View>
+  );
+}
+
+/** How the prediction was made (opens), and which model made it when. */
+function ModelFooter({ p }: { p: NonNullable<MatchDetail['prediction_full']> }) {
+  const t = useTheme();
+  return (
+    <View style={{ marginTop: space.md, paddingTop: space.sm, borderTopWidth: StyleSheet.hairlineWidth, borderColor: t.glassBorder }}>
+      <Explanation p={p} />
+      <Text v="tiny" muted style={{ marginTop: space.sm }}>
+        {p.call?.source === 'model'
+          ? `MK Sports model ${p.model_version} · prediction made ${relative(new Date(p.created_at).getTime())}`
+          : p.call?.source === 'device'
+            ? `On-device estimate (this match is not in the published model's file) · updated ${relative(new Date(p.created_at).getTime())}`
+            : `${p.model} v${p.model_version} · updated ${relative(new Date(p.created_at).getTime())}`}
+        {p.trigger === 'team_news' ? ' after team news' : ''}
       </Text>
     </View>
   );

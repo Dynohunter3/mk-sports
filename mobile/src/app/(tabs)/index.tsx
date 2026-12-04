@@ -15,6 +15,7 @@ import { GameChips, PlayHero, ResultsCelebration } from '@/components/game';
 import { FeedHealthBanner } from '@/components/feedhealth';
 import { UpdateCard } from '@/components/update';
 import { Confetti, FadeIn, PressableScale, Skeleton, stagger } from '@/components/motion';
+import { Avatar } from '@/components/profile';
 import { MatchRow, StatusChip, TeamBadge } from '@/components/match';
 import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
@@ -219,7 +220,7 @@ function Home() {
     <View style={{ paddingTop: space.sm }}>
       <Row style={{ justifyContent: 'space-between' }}>
         <PressableScale onPress={() => router.push('/profile')} accessibilityRole="button" accessibilityLabel="Profile" hitSlop={8} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: alpha(t.text, 0.1), alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name="account" size={22} color={t.text} />
+          {me?.photo ? <Avatar me={me} size={40} /> : <Icon name="account" size={22} color={t.text} />}
         </PressableScale>
         <Wordmark size={30} />
         <Row gap={8}>

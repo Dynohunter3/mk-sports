@@ -205,6 +205,8 @@ export type Me = {
   id: string;
   display_name: string;
   avatar?: string;
+  /** the player's own picture, only on this phone (data URI) */
+  photo?: string | null;
   email: string | null;
   phone: string | null;
   country: string | null;

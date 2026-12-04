@@ -82,8 +82,9 @@ export function GlassBar({ children, style, radius = R.xl }: { children: ReactNo
 /** Competition-coloured wash behind the top of a screen. */
 export function Backdrop({ height = 420 }: { height?: number }) {
   const t = useTheme();
+  // overflow hidden: the corner circle must not make the page wider than the screen (the web app could be dragged sideways)
   return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.bg }]}>
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, overflow: 'hidden' }]}>
       {/* vertical, so the wash is fully clear by the bottom edge everywhere (a diagonal one left a visible line) */}
       {t.mode === 'dark' ? (
         <LinearGradient colors={[alpha(t.heroFrom, 0.95), alpha(t.heroFrom, 0)]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={{ height }} />

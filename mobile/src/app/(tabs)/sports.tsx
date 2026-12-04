@@ -143,7 +143,7 @@ function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueI
           }}
           placeholder={`Filter by team (e.g. ${({ basketball: 'Lakers', 'american-football': 'Chiefs', 'ice-hockey': 'Maple Leafs', baseball: 'Yankees' } as Record<string, string>)[sport?.slug ?? ''] ?? 'Arsenal'})`}
           placeholderTextColor={t.textMuted}
-          style={{ flex: 1, minHeight: TAP, color: t.text, paddingHorizontal: space.sm, fontSize: 15 }}
+          style={{ flex: 1, minWidth: 0, minHeight: TAP, color: t.text, paddingHorizontal: space.sm, fontSize: 15 }}
           accessibilityLabel="Filter by team"
         />
         {team || search ? (

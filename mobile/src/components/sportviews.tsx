@@ -8,7 +8,7 @@ import type { CricketMatch, F1Board, F1Standing, LeaderCategory, RankRow, Tennis
 import { dayLabel, kickoffTime } from '@/lib/format';
 import { alpha, space, useTheme } from '@/theme/theme';
 
-import { PlayerPhoto } from './crest';
+import { PlayerShirt } from './crest';
 import { Glass } from './glass';
 import { TeamBadge } from './match';
 import { Chip, ChipRow, EmptyState, Icon, Row, Text } from './ui';
@@ -41,7 +41,7 @@ export function LeadersView({ categories, league }: { categories: LeaderCategory
                 {c.team_stat || !r.athlete_id ? (
                   r.team ? <TeamBadge team={r.team} size={30} /> : null
                 ) : (
-                  <PlayerPhoto url={r.headshot} jersey={r.position} color={r.team?.color ?? '#334155'} size={34} who={league ? { id: r.athlete_id, name: r.name, team: r.team?.id ?? null, league } : null} />
+                  <PlayerShirt jersey={null} color={r.team?.color ?? '#334155'} size={34} />
                 )}
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: i === 0 ? '800' : '600' }} numberOfLines={1}>

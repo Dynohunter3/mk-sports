@@ -1,14 +1,13 @@
 /** Line-ups (both teams on one pitch) and a shot map. */
 import { memo, useState } from 'react';
 import { LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Circle, Defs, G, Line, LinearGradient as SvgGradient, Path, Rect, Stop, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, G, Line, Path, Rect } from 'react-native-svg';
 
 import type { Lineup, LineupPlayer, Shot } from '@/api/types';
 import { xgFor } from '@/engine/xg';
-import { FONTS } from '@/theme/fonts';
-import { alpha, luminance, mix, onColor, useTheme } from '@/theme/theme';
+import { alpha, luminance, mix, useTheme } from '@/theme/theme';
 
-import { Crest, PlayerPhoto } from './crest';
+import { Crest, KitShirt } from './crest';
 import { Icon, Row, Text } from './ui';
 
 /** Two kit colours that can be told apart on the pitch. */
@@ -26,40 +25,13 @@ export function kitColors(home: string, away: string): [string, string] {
 }
 
 // ------------------------------------------------------------------ player cards
-/** A shirt in the kit's colours with the number on it: the card for players without a photo. */
-function KitShirt({ size, color, trim, number }: { size: number; color: string; trim: string; number: string | null }) {
-  const ink = onColor(color);
-  const d = 'M30 8 L42 4 Q50 12 58 4 L70 8 L92 26 L80 42 L72 36 L72 92 Q50 96 28 92 L28 36 L20 42 L8 26 Z';
-  // gradient ids are document-wide: one per kit colour, or every shirt would take the first team's colour
-  const gid = `shirt-${color.replace('#', '')}`;
-  return (
-    <Svg width={size} height={size} viewBox="0 0 100 100">
-      <Defs>
-        <SvgGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={mix(color, '#FFFFFF', 0.18)} />
-          <Stop offset="1" stopColor={mix(color, '#000000', 0.22)} />
-        </SvgGradient>
-      </Defs>
-      <Path d={d} fill={`url(#${gid})`} stroke={alpha('#000000', 0.35)} strokeWidth={2} strokeLinejoin="round" />
-      {/* sleeve cuffs and collar in the trim colour */}
-      <Path d="M8 26 L20 42 L24 39 L12 23 Z M92 26 L80 42 L76 39 L88 23 Z" fill={trim} opacity={0.95} />
-      <Path d="M42 4 Q50 12 58 4 L55 3 Q50 8 45 3 Z" fill={trim} />
-      {number ? (
-        <SvgText x={50} y={number.length > 1 ? 68 : 69} fontSize={number.length > 1 ? 34 : 38} fontFamily={FONTS.display} fill={ink} textAnchor="middle">
-          {number}
-        </SvgText>
-      ) : null}
-    </Svg>
-  );
-}
-
 const lastName = (p: LineupPlayer) => {
   const parts = p.short.split(' ');
   return parts.length > 1 && parts[0].endsWith('.') ? parts.slice(1).join(' ') : p.short;
 };
 
 /**
- * One player: photo (or a shirt in the kit's colours), then "number Name" on one line. What happened to him sits
+ * One player: a shirt in the kit's colours, then "number Name" on one line. What happened to him sits
  * small around the picture: the minute he went off, a card, goals and assists. His xG shows only when asked.
  */
 const PlayerToken = memo(function PlayerToken({ p, kit, trim, size, width, team, league, showXg, onPress }: { p: LineupPlayer; kit: string; trim: string; size: number; width: number; team: string; league?: string; showXg: boolean; onPress: (p: LineupPlayer) => void }) {
@@ -80,16 +52,7 @@ const PlayerToken = memo(function PlayerToken({ p, kit, trim, size, width, team,
   return (
     <Pressable onPress={() => onPress(p)} accessibilityRole="button" accessibilityLabel={label} style={{ alignItems: 'center', width }} hitSlop={4}>
       <View style={{ width: size, height: size }}>
-        <PlayerPhoto
-          url={p.headshot}
-          jersey={p.jersey}
-          color={kit}
-          size={size}
-          ring={alpha(t.text, 0.14)}
-          ringWidth={1}
-          who={{ id: p.id, name: p.name, team, league }}
-          fallback={<KitShirt size={size} color={kit} trim={trim} number={null} />}
-        />
+        <KitShirt size={size} color={kit} trim={trim} number={null} />
         {p.subbedOut !== null ? (
           <View style={[ps.sub, { backgroundColor: markBg }]}>
             <Text style={ps.subText} color={t.text}>

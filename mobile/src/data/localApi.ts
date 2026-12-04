@@ -5,6 +5,7 @@
  */
 import { ApiError, OfflineError } from '@/api/errors';
 import { argmax, Outcome, Probs, SOURCE_INFO, XG_MODEL } from '@/engine';
+import { isProfilePhoto } from '@/lib/photo';
 import { nbaZone, zoneOf } from './tables';
 
 import { clubEloFixtures } from './clubelo';
@@ -549,6 +550,7 @@ async function me() {
     id: 'device',
     display_name: st.profile.display_name,
     avatar: st.profile.avatar ?? '⚽',
+    photo: isProfilePhoto(st.profile.photo) ? st.profile.photo : null,
     email: null,
     phone: null,
     country: st.profile.country,
@@ -1221,6 +1223,7 @@ export async function handleLocal(method: string, fullPath: string, body: any): 
       ...(body?.display_name ? { display_name: String(body.display_name).slice(0, 40) } : {}),
       ...(body?.country ? { country: body.country } : {}),
       ...(body?.avatar && game.AVATARS.includes(String(body.avatar)) ? { avatar: String(body.avatar) } : {}),
+      ...(body?.photo === null ? { photo: null } : isProfilePhoto(body?.photo) ? { photo: body.photo } : {}),
     });
     return me();
   }

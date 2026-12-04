@@ -6,7 +6,6 @@ import { Linking, Platform, Pressable, ScrollView, Share, Switch, View } from 'r
 import { ProfileEditor } from '@/components/profile';
 import { BackupError, makeBackup, parseBackup, restoreBackup, summary as backupSummary } from '@/data/backup';
 import { CONTACT } from '@/data/contact';
-import { PHOTO_CREDITS_URL } from '@/data/photos';
 import { SITE } from '@/data/pleagues';
 import { openUpdate, UPDATES_SUPPORTED, useUpdateState } from '@/components/update';
 
@@ -382,7 +381,7 @@ export default function Settings() {
       <SectionHeader title="Data sources" />
       <Card style={{ gap: space.sm }}>
         <Text v="small" dim>
-          Football forecasts for the Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, MLS and the Champions League come from the MK Sports model, published daily and graded after every match. Football data: football-data.co.uk and openfootball (public domain); full-time results in server alerts: Football data provided by the Football-Data.org API. Fixtures, live scores, line-ups, match and player stats, tables, team news and headlines still come from ESPN's public sports feed, as do forecasts for other competitions and sports, and crests and photos. xG in the match centre is MK Sports' own estimate from shot positions.
+          Football forecasts for the Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, MLS and the Champions League come from the MK Sports model, published daily and graded after every match. Football data: football-data.co.uk and openfootball (public domain); full-time results in server alerts: Football data provided by the Football-Data.org API. Fixtures, live scores, line-ups, match and player stats, tables, team news and headlines still come from ESPN's public sports feed, as do forecasts for other competitions and sports, and team crests. xG in the match centre is MK Sports' own estimate from shot positions.
         </Text>
         <Item
           icon="scale-balance"
@@ -472,7 +471,6 @@ export default function Settings() {
         <Text v="small">The pick game is free to play: there are no real-money stakes, entry fees or cash prizes. MK Sports does not show bookmaker odds; if it ever does, an 18+ age check and responsible-gambling resources will be added first.</Text>
         <Text v="small">If gambling is affecting you or someone you know, seek support from a local responsible-gambling organisation.</Text>
         <Item icon="chart-bell-curve" title="How accurate is the model?" onPress={() => router.push('/accuracy')} />
-        <Item icon="image-multiple-outline" title="Player photo credits" sub="Wikimedia Commons photographers, free licences" onPress={() => Linking.openURL(PHOTO_CREDITS_URL).catch(() => notify(PHOTO_CREDITS_URL))} />
       </Card>
 
       <SectionHeader title="Contact us" icon="card-account-phone-outline" />

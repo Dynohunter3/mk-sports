@@ -57,6 +57,8 @@ export type Profile = {
   member_id?: string;
   /** an emoji shown next to the name */
   avatar?: string;
+  /** the player's own picture (a small JPEG data URI, lib/photo.ts). Only on this phone: league cards carry the emoji. */
+  photo?: string | null;
 };
 export const AVATARS = ['⚽', '🦁', '🐆', '🦅', '🔥', '⚡', '👑', '🎯', '🚀', '🐐', '🌍', '💎'];
 export type State = { profile: Profile; picks: Record<string, LocalPick>; badges: Record<string, string>; seen?: Record<string, string>; specials?: Record<string, SpecialPick> };

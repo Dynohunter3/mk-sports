@@ -19,7 +19,6 @@ Every competition appears in its own colours and every team with its real crest.
 |---|---|
 | **Download page** | https://dynohunter3.github.io/mk-sports/ |
 | **Current version** | 2.9.1 (Android 7.0 or newer; iPhone web app at dynohunter3.github.io/mk-sports/app) |
-| **Player photo credits** | https://dynohunter3.github.io/mk-sports/photo-credits.html |
 | **Privacy policy** | https://dynohunter3.github.io/mk-sports/privacy.html |
 | **Contact** | [Mksportz26@gmail.com](mailto:Mksportz26@gmail.com) · call +260 97 322 0276 · WhatsApp +260 76 050 8803 |
 
@@ -117,7 +116,7 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
   - Both teams on one pitch (redesigned in 2.8):
     - **Pitch:** a clean, flat surface in the competition's colour with thin markings.
     - **Clubs:** the home club and its formation above the pitch, the away club below.
-  - **Each player:** a photo, or a shirt in the colours actually worn in that match, then "number Name".
+  - **Each player:** a shirt in the colours actually worn in that match, then "number Name".
     - Small markers show the minute he went off, a card, goals and assists.
     - **Player xG** switches on each player's xG from his shots.
   - Substitutes for both sides, with who each one replaced, and the referee.
@@ -131,7 +130,7 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 | Screen | What it does |
 |---|---|
 | **Team page** (and My Team) | Next match, last result, the table, the **season forecast** ("Arsenal: 79% title chance, ▲2 since last week", every finishing place's chance, projected points) and **team strength**: the model's own rating since 2016-17 against the league average. |
-| **Player page** | Photo (with its credit), position, number, club, age, height, nation and place of birth; season stats in plain words, goals and assists first; recent matches; for football, **season xG** (xG, non-penalty xG, xG per 90 and goals minus xG, MK Sports' own estimate); **career** (senior clubs with loans, and the current national team, from Wikidata, see [section 9](#player-facts-from-wikidata)); and a table of every competition this season. |
+| **Player page** | A shirt in the team's colours with the number, position, number, club, age, height, nation and place of birth; season stats in plain words, goals and assists first; recent matches; for football, **season xG** (xG, non-penalty xG, xG per 90 and goals minus xG, MK Sports' own estimate); **career** (senior clubs with loans, and the current national team, from Wikidata, see [section 9](#player-facts-from-wikidata)); and a table of every competition this season. |
 | **Search** | Teams, players and competitions; opens their pages. |
 | **Predictions** | Every published football prediction for the coming days, with its call, strength and safer call. Filters for draw calls, strong calls, the safest calls and recent results. It works offline from the last saved copy. |
 | **How accurate is the model?** | The live record against the tested range; RPS and a calibration chart; the backtested record by call strength, competition and confidence. |
@@ -140,7 +139,7 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 | **Season recap** | Best pick, longest streak, the team you call best, and your season against the AI, with a share card. |
 | **F1 podium / tennis pick** | Pick the top three for a race, or a tennis winner and the number of sets. |
 | **Private leagues** | Create, join and share leagues with friends (see [section 4](#4-private-leagues)). |
-| **Settings** | Profile (name and avatar), favourite team, sports and competitions; notifications; dark or light theme; animations and vibration; data saver; data sources; player photo credits; the My team widget; contact us; privacy (back up, restore or delete your data; privacy policy); the app version, with a tap to check for a new one (Android). |
+| **Settings** | Profile (name, avatar and your own picture), favourite team, sports and competitions; notifications; dark or light theme; animations and vibration; data saver; data sources; the My team widget; contact us; privacy (back up, restore or delete your data; privacy policy); the app version, with a tap to check for a new one (Android). |
 | **Update notice** (Android, since 2.7) | When a newer version is published on GitHub, Home shows "MK Sports 2.9.0 is out" with **Update** (downloads the APK) and **Later** (hides that version). The app checks at most twice a day. |
 | **Live data check** (since 2.7) | If ESPN's data arrives in a shape the app can't read, Home and Scores say so, with **Report it**, which writes an email the user can send. |
 | **Home-screen widget** | "My team": your team's live score, or its next match and last result. Updated every 30 minutes, and every 30 seconds while live tracking runs during your matches. |
@@ -167,6 +166,8 @@ Details: [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md).
 
 **Making picks:**
 - **Quick Picks:** swipe left for the home team, right for the away team, up for a draw, down to skip; buttons do the same.
+  - The deck keeps each card in its place while the match list refreshes; new matches join at the back, and a card that kicks off drops out. **Deal more matches** appears at the end when there are more.
+  - Without the live fixtures it says it can't load matches, with **Try again**.
 - After each call the AI's call is revealed, with a 5-second undo.
 - Picks can also be made, with an optional exact score, from any match page.
 - Picks lock at kick-off and are settled automatically after the final whistle. Cancelled matches void the pick.
@@ -273,6 +274,7 @@ live leagues in `mobile/src/live/` and `supabase/`.
 ## 5. Your profile and your data
 
 - **Profile:** each phone has its own name, avatar (12 to choose from), picks, points, badges and leagues. No account is needed.
+  - **Your own picture** (Profile, or Settings › Profile): chosen from your photos, cut to a square and kept small (256 px) on the phone and in your backups. It is never uploaded: friends see your emoji in league tables.
 - **Storage:** everything is kept on the phone.
 - **Private leagues:** a score card leaves the phone only when you share a league link yourself, or when you turn on live leagues (then it's kept on MK Sports' server until you delete it; see the [privacy policy](https://dynohunter3.github.io/mk-sports/privacy.html)).
 - **Settings > Privacy:**
@@ -488,6 +490,8 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
 
 ### Player photos
 
+**Not shown in the app any more (Dec 2026):** only some players had a photo, which made line-ups and squads look unfinished next to the shirts of the rest. Every player is now a shirt in their team's colours. The pipeline still builds the photo index below, because it links each player to Wikidata for the [player facts](#player-facts-from-wikidata).
+
 **Why not ESPN's:** ESPN has photos for very few current players: 38 of the 605 players in Premier League squads (6%), measured on 24 Nov 2026.
 
 **Where they come from:** player photos come from **Wikimedia Commons**, found through **Wikidata**. Both are free to reuse with credit, and neither needs a key.
@@ -508,11 +512,7 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
   - The rest were refused: 32 group photos, 8 with no face found, 6 faces too small, 5 not freely licensed and 1 failed check.
 - **Rollout:** photos the old detector rejected are tried again once. A player with a crop can get a newer photo this way, because the newest usable photo always wins. Finished by 4 Dec 2026, with 1 player left to try.
 
-**How the phone uses them:**
-- It matches each player with the squad data it already loads.
-- If there is no photo, it shows ESPN's photo, then the shirt number.
-- Each photo is credited on the player page and on the [credits page](https://dynohunter3.github.io/mk-sports/photo-credits.html).
-- Only CC0, public domain, CC BY and CC BY-SA photos are used.
+**How the phone uses the index:** it matches each player with the squad data it already loads, to find their Wikidata entry for the player facts. (Until Dec 2026 it also showed the photo, credited on the player page and on the [credits page](https://dynohunter3.github.io/mk-sports/photo-credits.html); only CC0, public domain, CC BY and CC BY-SA photos were used.)
 
 **Coverage (measured 4 Dec 2026):**
 - **Scope:** the current squads of 14 leagues, 8,597 players, matched the way the phone matches them. Both columns use the same squads, saved on 3 Dec, so only the photos differ. The 4 Dec column includes the name-matching fix below.
@@ -739,7 +739,7 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the app and server counts on 4 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 137 tests
+cd mobile   && npm test && npx tsc --noEmit   # 145 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd pipeline && python -m pytest -q            # 88 tests
 cd engine   && python -m pytest -q            # 37 tests
@@ -749,7 +749,7 @@ PGHOST=… PGUSER=… supabase/tests/run.sh       # database rules and alert que
 PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 3 tests: the deploy script against a fake Supabase
 ```
 
-- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), private leagues, player photo matching, notifications, scorelines, published predictions, win probability, player xG, search, backup and restore, colour contrast, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
+- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), the Quick Picks deck, the profile picture, private leagues, player photo matching, notifications, scorelines, published predictions, win probability, player xG, search, backup and restore, colour contrast, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
 - **Live leagues tests:** two phones against a fake Supabase (consent, create, join, sync, sessions, delete my data); on the server, who may read and change what, every alert query, and the weekly awards matching the app's on 2,000 random leagues.
 - **Pipeline tests:** adapters, the HTTP client's politeness rules, linking, models, picks, production (including RPS and the live record check), the season simulator, the Elo history and the proof index, photos, and player facts (Wikidata cleaning).
 
@@ -786,6 +786,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.0.0 "Matchday" | 24 Nov 2026 | New design; Quick Picks; you vs the AI; levels, badges, celebrations; My game |
 | 2.1.0 | 24–25 Nov 2026 | Private leagues; profiles with avatars; reliable alerts (exact alarms, live tracking); line-ups on a full pitch; goals outlook; player photos from Wikimedia Commons; pulsing favourite-team row; Contact us; download page; fixes (match score cut-off, finished matches failing to open) |
 | 2.2.0 | 25 Nov 2026 | Live win probability; player xG; search; My team home-screen widget; back up and restore, and Android Auto Backup that actually includes the data; weekly banker and season archive; league share reminder; contrast-aware text and TalkBack in Quick Picks; RPS, calibration and the live record band on the accuracy page; nine more leagues on the published model |
+| next | web app: 4 Dec 2026; Android: the next release | Players shown as shirts in their team's colours (no photos); your own profile picture; match Overview in separate, roomier cards, and the tab bar clear of the Android status bar; Quick Picks no longer jumps or repeats cards when the list refreshes, and says when it can't load matches; Private leagues buttons and Predictions calls no longer cut off; pages no longer wider than the screen in the iPhone web app |
 | 2.9.1 | 4 Dec 2026 | Player photos: names with letters such as ı, ø, æ, ð, ł or ß now match their photos (8 more players in the 14 leagues measured) |
 | 2.9.0 | 4 Dec 2026 | Live leagues: tables that update by themselves, no sign-up; friends' league alerts from the server (overtakes, Monday awards, Friday nudge) with a test button; kick-off and full-time alerts for the iPhone web app; delete my data from the server. Runs on a free Supabase project, set up by a GitHub workflow |
 | 2.8.0 | 3 Dec 2026 | Tables with each competition's places, weekly movement, Short/Full/Form and home/away views; fixtures and results grouped by day; competition banners with the season; line-ups redesigned on a clean pitch in the competition's colours. First release published by the release workflow |
@@ -816,7 +817,6 @@ Release notes: [docs/RELEASE_2_8.md](docs/RELEASE_2_8.md), [docs/RELEASE_2_7.md]
 - **The xG table** downloads every league match report once (cached afterwards), which is a lot of data the first time.
 - **F1 and tennis picks** settle from ESPN's current scoreboards. A match that drops off the scoreboard before the app sees its result is void after 10 days.
 - **The public record starts on 26 Nov 2026.** Force pushes to the `predictions` branch are not blocked by a repository rule yet.
-- **Player photos:** 62% of Premier League squad players and 27% across 14 leagues have one (measured 4 Dec 2026), and many photos are years old (see [section 9](#player-photos)).
 - **Player facts** (height, birthplace, career) exist only for players with a photo, and come from volunteer-edited Wikidata: cleaned, but a recent transfer can take a while to appear.
 - **The Zambia Super League isn't covered,** because no free source has complete data.
 - **Predictions are probabilities, not certainties.** Even the strongest calls were wrong about a quarter of the time in testing.

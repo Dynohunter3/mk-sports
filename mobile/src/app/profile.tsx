@@ -8,6 +8,7 @@ import { usePaged } from '@/api/paged';
 import type { MatchCard, MyPick } from '@/api/types';
 import { useAuth } from '@/auth/auth';
 import { MatchRow } from '@/components/match';
+import { Avatar, choosePhoto } from '@/components/profile';
 import { Button, Card, Disclaimer, EmptyState, Icon, Row, SectionHeader, Segmented, StatTile, Text } from '@/components/ui';
 import { flag, initials, pct } from '@/lib/format';
 import { radius, space, TAP, useTheme } from '@/theme/theme';
@@ -75,11 +76,28 @@ export default function ProfileScreen() {
   const header = (
     <View style={{ paddingTop: space.md }}>
       <Row gap={space.md}>
-        <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: t.brand, alignItems: 'center', justifyContent: 'center' }}>
-          <Text v="h2" color={t.brandText}>
-            {initials(me.display_name)}
-          </Text>
-        </View>
+        {/* tap the picture to add or change it (it stays on this phone) */}
+        <Pressable
+          onPress={async () => {
+            if (await choosePhoto()) await refreshMe();
+          }}
+          accessibilityRole="button"
+          accessibilityLabel={me.photo ? 'Change your photo' : 'Add a photo'}
+          style={{ width: 60, height: 60 }}
+        >
+          {me.photo ? (
+            <Avatar me={me} size={60} />
+          ) : (
+            <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: t.brand, alignItems: 'center', justifyContent: 'center' }}>
+              <Text v="h2" color={t.brandText}>
+                {initials(me.display_name)}
+              </Text>
+            </View>
+          )}
+          <View style={{ position: 'absolute', right: -2, bottom: -2, width: 24, height: 24, borderRadius: 12, backgroundColor: t.surface2, borderWidth: 1, borderColor: t.glassBorder, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name={me.photo ? 'pencil' : 'camera-plus-outline'} size={13} color={t.text} />
+          </View>
+        </Pressable>
         <View style={{ flex: 1 }}>
           <Text v="h2">
             {me.display_name} {flag(me.country)}

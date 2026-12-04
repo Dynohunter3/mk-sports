@@ -117,7 +117,7 @@ export default function AccuracyScreen() {
                   .sort((a, b) => (a.kind === b.kind ? a.log_loss - b.log_loss : a.kind.localeCompare(b.kind)))
                   .map((r) => (
                     <Row key={`${r.source}-${r.kind}`} style={{ minHeight: 36 }}>
-                      <Text v="small" style={{ flex: 1 }} numberOfLines={1}>
+                      <Text v="small" style={{ flex: 1, paddingVertical: 4, paddingRight: space.sm }} numberOfLines={3}>
                         {r.label} <Text v="tiny" muted>{r.kind === 'live' ? 'live' : 'backtest'}</Text>
                       </Text>
                       <Text v="small" dim style={{ width: 52, textAlign: 'right' }}>
@@ -145,7 +145,7 @@ export default function AccuracyScreen() {
           <Card>
             {d.leagues.map((r) => (
               <Row key={r.key} style={{ minHeight: 40 }}>
-                <Text v="small" style={{ width: 130 }} numberOfLines={1}>
+                <Text v="small" style={{ width: 130, paddingVertical: 4 }} numberOfLines={2}>
                   {r.name}
                 </Text>
                 <Bar value={r.hit_rate} color={SPORT_COLORS[r.sport] ?? t.brand} />
@@ -240,7 +240,7 @@ export default function AccuracyScreen() {
                   const better = r.previous_log_loss !== null && r.new_log_loss < r.previous_log_loss;
                   return (
                     <Row key={r.key} style={{ minHeight: 34 }}>
-                      <Text v="small" style={{ flex: 1 }} numberOfLines={1}>
+                      <Text v="small" style={{ flex: 1, paddingVertical: 4, paddingRight: space.sm }} numberOfLines={2}>
                         {r.name} <Text v="tiny" muted>{r.n}</Text>
                       </Text>
                       <Text v="small" dim style={{ width: 58, textAlign: 'right' }}>
@@ -266,7 +266,7 @@ export default function AccuracyScreen() {
             {d.recent.map((r) => (
               <Row key={r.match_id} style={{ minHeight: 40 }}>
                 <Icon name={r.correct ? 'check-circle' : 'close-circle'} color={r.correct ? t.win : t.loss} />
-                <Text v="small" style={{ flex: 1 }} numberOfLines={1}>
+                <Text v="small" style={{ flex: 1, paddingVertical: 4, paddingRight: space.sm }} numberOfLines={2}>
                   {r.home} {r.score} {r.away}
                 </Text>
                 <Text v="tiny" dim>

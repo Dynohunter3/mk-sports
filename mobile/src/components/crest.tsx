@@ -1,14 +1,15 @@
 /**
- * Team crests and player photos from the data source's image CDN, requested at the size they
- * are drawn (small files) and cached on disk. Anything that fails to load falls back to the
- * team's colours and initials, so a slow network never leaves a blank hole.
+ * Team crests from the data source's image CDN, requested at the size they are drawn (small files) and cached
+ * on disk; a crest that fails to load falls back to the team's colours and initials, so a slow network never
+ * leaves a blank hole. Players are shown as a shirt in their team's colours.
  */
 import { Image } from 'expo-image';
-import { memo, ReactNode, useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { PixelRatio, View } from 'react-native';
+import Svg, { Defs, LinearGradient as SvgGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
 
-import { usePlayerPhoto, type Who } from '@/data/photos';
-import { onColor, useTheme } from '@/theme/theme';
+import { FONTS } from '@/theme/fonts';
+import { alpha, luminance, mix, onColor, useTheme } from '@/theme/theme';
 
 import { Text } from './ui';
 
@@ -67,46 +68,44 @@ export const Crest = memo(function Crest({ team, size = 28 }: { team: CrestTeam;
   return img;
 });
 
-/**
- * Round player photo. For football players (`who` given) a current face crop from Wikimedia Commons
- * (data/photos.ts) comes first; then the data source's photo; then the shirt number.
- */
-export const PlayerPhoto = memo(function PlayerPhoto({ url, jersey, color, size = 44, ring, ringWidth = 2, badge, who, fallback }: { url: string | null; jersey: string | null; color: string; size?: number; ring?: string; ringWidth?: number; badge?: boolean; who?: Who | null; fallback?: ReactNode }) {
-  const t = useTheme();
-  const own = usePlayerPhoto(who);
-  const [failed, setFailed] = useState(0); // 1: the Commons crop failed to load, 2: the source photo too
-  useEffect(() => setFailed(0), [url, own?.uri]);
-  const border = { borderWidth: ringWidth, borderColor: ring ?? t.glassBorder };
-  // while a football player's crop is being looked up, show the number rather than flash the old photo
-  const src = own && failed < 1 ? own.uri : own === undefined && who ? null : url && failed < 2 ? sizedImage(url, pxFor(size)) : null;
-  if (!src) {
-    if (fallback) return <>{fallback}</>;
-    return (
-      <View style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: color, alignItems: 'center', justifyContent: 'center' }, border]}>
-        <Text style={{ fontSize: size * 0.4, fontWeight: '900', color: onColor(color) }}>{jersey ?? ''}</Text>
-      </View>
-    );
-  }
+/** A shirt in the kit's colours, with the number on it if given. */
+export function KitShirt({ size, color, trim, number }: { size: number; color: string; trim: string; number: string | null }) {
+  const ink = onColor(color);
+  const d = 'M30 8 L42 4 Q50 12 58 4 L70 8 L92 26 L80 42 L72 36 L72 92 Q50 96 28 92 L28 36 L20 42 L8 26 Z';
+  // gradient ids are document-wide: one per kit colour, or every shirt would take the first team's colour
+  const gid = `shirt-${color.replace('#', '')}`;
   return (
-    <View>
-      <Image
-        source={{ uri: src }}
-        style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: '#E8EDF3' }, border]}
-        contentFit="cover"
-        contentPosition={own && failed < 1 ? 'center' : 'top'}
-        cachePolicy="disk"
-        recyclingKey={src}
-        transition={own ? 150 : 0}
-        onError={() => setFailed((f) => (own && f < 1 ? 1 : 2))}
-        accessibilityIgnoresInvertColors
-      />
-      {badge && jersey ? (
-        <View style={{ position: 'absolute', right: -6, bottom: -4, minWidth: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3, borderWidth: 1, borderColor: '#fff', backgroundColor: '#0B1430' }}>
-          <Text style={{ fontSize: 10, fontWeight: '900' }} color="#fff">
-            {jersey}
-          </Text>
-        </View>
+    <Svg width={size} height={size} viewBox="0 0 100 100">
+      <Defs>
+        <SvgGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor={mix(color, '#FFFFFF', 0.18)} />
+          <Stop offset="1" stopColor={mix(color, '#000000', 0.22)} />
+        </SvgGradient>
+      </Defs>
+      <Path d={d} fill={`url(#${gid})`} stroke={alpha('#000000', 0.35)} strokeWidth={2} strokeLinejoin="round" />
+      {/* sleeve cuffs and collar in the trim colour */}
+      <Path d="M8 26 L20 42 L24 39 L12 23 Z M92 26 L80 42 L76 39 L88 23 Z" fill={trim} opacity={0.95} />
+      <Path d="M42 4 Q50 12 58 4 L55 3 Q50 8 45 3 Z" fill={trim} />
+      {number ? (
+        <SvgText x={50} y={number.length > 1 ? 68 : 69} fontSize={number.length > 1 ? 34 : 38} fontFamily={FONTS.display} fill={ink} textAnchor="middle">
+          {number}
+        </SvgText>
       ) : null}
+    </Svg>
+  );
+}
+
+/**
+ * A player: a shirt in the team's colours with the number on it. Player photos are no longer shown: only some
+ * players had one, which made line-ups and squads look unfinished.
+ */
+export const PlayerShirt = memo(function PlayerShirt({ jersey, color, size = 44, trim }: { jersey: string | null; color: string; size?: number; trim?: string }) {
+  const c = /^#[0-9a-f]{6}$/i.test(color) ? color : '#334155';
+  // a trim that stands out from the shirt: white on dark kits, dark on light ones
+  const edge = trim ?? (luminance(c) > 0.55 ? '#111827' : '#FFFFFF');
+  return (
+    <View accessibilityElementsHidden importantForAccessibility="no">
+      <KitShirt size={size} color={c} trim={edge} number={jersey && /^\d{1,3}$/.test(jersey) ? jersey : null} />
     </View>
   );
 });

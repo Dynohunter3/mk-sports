@@ -47,17 +47,18 @@ const PredictionRow = memo(function PredictionRow({ m, showLeague }: { m: MatchC
         <View style={{ marginTop: 6 }}>
           <ProbabilityBar p={p} home={m.home.code} away={m.away.code} height={6} showLabels={false} colors={[m.home.color, m.away.color]} />
         </View>
-        <Row style={{ justifyContent: 'space-between', marginTop: space.sm }} gap={space.sm}>
+        {/* the call and the safer call on their own lines, so neither is cut off on a narrow phone */}
+        <View style={{ marginTop: space.sm, gap: 6 }}>
           <CallBadge p={p} home={m.home.short_name} away={m.away.short_name} />
           {p.safer ? (
-            <Row gap={4} style={{ flexShrink: 1 }}>
-              <Icon name="shield-half-full" size={14} color={t.textMuted} />
-              <Text v="tiny" dim numberOfLines={1} style={{ flexShrink: 1 }}>
-                {p.safer} {pct(p.safer_p)}
+            <Row gap={6} style={{ alignItems: 'flex-start' }}>
+              <Icon name="shield-half-full" size={14} color={t.textMuted} style={{ marginTop: 1 }} />
+              <Text v="tiny" dim numberOfLines={2} style={{ flex: 1 }}>
+                Safer call: {p.safer} · {pct(p.safer_p)}
               </Text>
             </Row>
           ) : null}
-        </Row>
+        </View>
       </Glass>
     </PressableScale>
   );
@@ -84,23 +85,23 @@ const ResultRow = memo(function ResultRow({ r }: { r: GradedCall }) {
       <Text style={{ fontWeight: '800' }} numberOfLines={1}>
         {r.home} {r.score} {r.away}
       </Text>
-      <Row style={{ justifyContent: 'space-between', marginTop: 6 }} gap={space.sm}>
-        <Row gap={6} style={{ flexShrink: 1 }}>
+      <View style={{ marginTop: 6, gap: 6 }}>
+        <Row gap={6} style={{ alignItems: 'flex-start' }}>
           <Icon name={ok ? 'check-circle' : 'close-circle'} size={18} color={ok ? t.win : t.loss} />
-          <Text v="small" style={{ fontWeight: '700', flexShrink: 1 }} numberOfLines={1}>
+          <Text v="small" style={{ fontWeight: '700', flex: 1 }} numberOfLines={2}>
             {OUTCOME_NAME(r.pick, r.home, r.away)} · {pct(r.probability)}
           </Text>
         </Row>
         {r.safer_call ? (
-          <Row gap={4} style={{ flexShrink: 1 }}>
-            <Icon name="shield-half-full" size={14} color={r.safer_correct ? t.win : t.loss} />
-            <Text v="tiny" dim numberOfLines={1} style={{ flexShrink: 1 }}>
-              {r.safer_call === 'home or away' ? `${r.home} or ${r.away} (no draw)` : r.safer_call === 'home or draw' ? `${r.home} or draw` : `${r.away} or draw`}{' '}
-              {r.safer_correct ? '✓' : '✗'}
+          <Row gap={6} style={{ alignItems: 'flex-start' }}>
+            <Icon name="shield-half-full" size={14} color={r.safer_correct ? t.win : t.loss} style={{ marginTop: 1 }} />
+            <Text v="tiny" dim numberOfLines={2} style={{ flex: 1 }}>
+              Safer call: {r.safer_call === 'home or away' ? `${r.home} or ${r.away} (no draw)` : r.safer_call === 'home or draw' ? `${r.home} or draw` : `${r.away} or draw`}{' '}
+              {r.safer_correct ? '✓ right' : '✗ wrong'}
             </Text>
           </Row>
         ) : null}
-      </Row>
+      </View>
     </Glass>
   );
 });

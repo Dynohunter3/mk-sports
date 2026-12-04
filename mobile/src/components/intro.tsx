@@ -235,7 +235,8 @@ export function IntroSplash({ start, ready, animate, onDone }: { start: boolean;
 }
 
 const styles = StyleSheet.create({
-  root: { backgroundColor: BRAND.ink, zIndex: 1000, elevation: 1000 },
+  // overflow hidden: the name block is wider than a narrow phone; clipped to the screen it can't make the page scroll
+  root: { backgroundColor: BRAND.ink, zIndex: 1000, elevation: 1000, overflow: 'hidden' },
   centre: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   slot: {
     width: BOX,
