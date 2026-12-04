@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
+from mkdata.prekick import COMPETITIONS as ODDS_API_COMPETITIONS
 from mkdata.resolve import devig
 from mkdata.timeutil import fd_preclosing_collected_at
 
@@ -105,6 +106,10 @@ def load(path: Path = STORE, comps: list[str] | None = None, as_of: float | None
             continue
         # 'current' (live pre-match odds: football-data.co.uk fixtures.csv, The Odds API) plays the role of 'pre'
         if r["available_at"] >= m.t:
+            continue
+        # The Odds API's prices only where Step 13 (A3) checked the with-odds model: not the Champions League, which the
+        # 6-hourly run priced once before Step 13 took The Odds API out of it
+        if r["source"] == "the_odds_api" and m.comp not in ODDS_API_COMPETITIONS:
             continue
         pre.setdefault(r["match_id"], []).append({**dict(r), "rank": book_rank, "quoted": quoted_at(r["source"], r["available_at"], m.t)})
     for mid, (_, p, book) in closing.items():

@@ -285,3 +285,23 @@ def test_accuracy_rows_per_sport_and_per_league_against_the_bookmakers():
         else:  # model and bookmakers on exactly the same matches
             assert r["bookmaker"]["n"] == r["model_same_matches"]["n"] <= r["n"]
     assert bt["competitions"]["uefa.champions"]["bookmaker"] is None  # no closing odds in the data
+
+
+def test_odds_api_prices_reach_only_the_competitions_step13_cleared(tmp_path):
+    """Step 13, A3: the Champions League has never been checked with prices, so prices The Odds API gave for it (the
+    6-hourly run fetched them once, before Step 13) never reach its predictions; a cleared league's do."""
+    from mkdata.prekick import COMPETITIONS
+
+    assert "uefa.champions" not in COMPETITIONS and "eng.1" in COMPETITIONS
+    ms = synthetic(seasons=1, seed=5)
+    ucl, epl = ms[-1], ms[-2]
+    ucl.comp = "uefa.champions"
+    s = make_store(tmp_path / "s.sqlite", ms, ms[0].t)
+    for m in (ucl, epl):
+        s.db.execute("INSERT INTO odds VALUES (?,?,?,?,?,?,?,?,?)",
+                     (f"footballdata_uk:{m.id}", "the_odds_api", "pinnacle", "current", 1.9, 3.5, 4.2, m.t - 3600, m.t - 3600))
+    s.db.commit()
+    s.close()
+    got = {m.id: m for m in load(tmp_path / "s.sqlite", comps=["eng.1", "uefa.champions"])}
+    assert got[epl.id].pre is not None and got[epl.id].pre_src == "the_odds_api:pinnacle"
+    assert got[ucl.id].pre is None and got[ucl.id].pre_src is None

@@ -448,9 +448,9 @@ The Accuracy screen shows one row per sport: the model's hit rate next to the bo
 - **The US sports' figures are the model on its own.** When ESPN lists a line, the forecast you see in the app leans about 90% on it.
 - **Per league:** `accuracy.json` also has every football league's model and bookmakers' hit rates on the same matches; the app lists them under "Football by league".
 
-### Odds just before kick-off (from when the key is set)
+### Odds just before kick-off
 
-- **What changes:** with the `THE_ODDS_API_KEY` secret set, a light job fetches bookmaker odds from The Odds API about 40 minutes before kick-off (36–56 in a replay of last season) and republishes.
+- **What changes:** since 4 Dec 2026 (when the `THE_ODDS_API_KEY` secret was set), a light job fetches bookmaker odds from The Odds API about 40 minutes before kick-off (36–56 in a replay of last season) and republishes.
 - **Which competitions:** 15 of the 20.
   - Not the Champions League: our data has no prices for it, so the model couldn't be checked with odds there.
   - Not LaLiga 2, Serie B, 2. Bundesliga and Ligue 2: they have no Odds API code in our competition list and keep football-data.co.uk's Tuesday/Friday odds.
@@ -658,7 +658,7 @@ A GitHub Actions workflow (`.github/workflows/data-pipeline.yml`) runs **every 6
    - **The proof index:** a second commit adds `proof.json`, mapping each prediction to the commit that first published it.
 12. **Health check:** a critical problem, such as stale results or failing sources, fails the job, and GitHub emails the repository owner.
 
-**Odds just before kick-off** (`.github/workflows/prekick-odds.yml`, [Step 13](docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md)): off until the `THE_ODDS_API_KEY` secret is set.
+**Odds just before kick-off** (`.github/workflows/prekick-odds.yml`, [Step 13](docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md)): on since 4 Dec 2026, when the `THE_ODDS_API_KEY` secret was set.
 - **Every 30 minutes (:11 and :41), a light check:** it reads only the published fixtures. Is a match of a covered competition kicking off 20–65 minutes later? Usually not, and the run ends there: no store, no key, no credit.
 - **When one is due:**
   - The job joins the data pipeline's concurrency group (never alongside it), restores its store and calls The Odds API once per competition with a match in that slot.
@@ -670,7 +670,7 @@ A GitHub Actions workflow (`.github/workflows/data-pipeline.yml`) runs **every 6
 - **Which price the model uses:** a price quoted more than 6 hours before the newest one for the match is set aside, then Pinnacle, the market average and Bet365 are preferred in that order. So a fresh snapshot beats a days-old Pinnacle price. Each prediction records which odds it used and when they were taken.
 - **The key stays secret:** only the step that calls The Odds API receives it, and it is removed from every URL, error and log line.
 
-**Keys:** optional keys (`FOOTBALL_DATA_ORG_KEY`, `THE_ODDS_API_KEY`, `BALLDONTLIE_API_KEY`) live only in the repository's Actions secrets and reach the jobs as environment variables. A source without its key is skipped automatically, and none are set at present.
+**Keys:** optional keys (`FOOTBALL_DATA_ORG_KEY`, `THE_ODDS_API_KEY`, `BALLDONTLIE_API_KEY`) live only in the repository's Actions secrets and reach the jobs as environment variables. A source without its key is skipped automatically. `THE_ODDS_API_KEY` is set (since 4 Dec 2026).
 
 Run it locally from `pipeline/`:
 
@@ -699,7 +699,7 @@ The terms and robots.txt of every candidate source were read before use. A sourc
 | Wikidata | Player dates of birth, photos, ESPN IDs; height, place of birth, clubs, national team | **On** (CC0) |
 | Wikimedia Commons | Player photos | **On** (each photo's free licence, credited) |
 | football-data.org (free tier) | Fixtures, results, standings; full-time scores for server alerts | Off until a key is added (the pipeline and the alerts server share the one key) |
-| The Odds API (free plan) | Odds just before kick-off, 15 competitions, at most 450 of the 500 monthly credits | Off until a key is added |
+| The Odds API (free plan) | Odds just before kick-off, 15 competitions, at most 450 of the 500 monthly credits | **On** (since 4 Dec 2026) |
 | BALLDONTLIE (free tier) | NBA results | Off until a key is added |
 | ESPN APIs | — | **Not used by the pipeline:** the terms forbid automated extraction. The app reads ESPN on each phone. |
 | ClubElo, API-Football | — | Not used: terms could not be confirmed |
@@ -841,7 +841,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.0.0 "Matchday" | 24 Nov 2026 | New design; Quick Picks; you vs the AI; levels, badges, celebrations; My game |
 | 2.1.0 | 24–25 Nov 2026 | Private leagues; profiles with avatars; reliable alerts (exact alarms, live tracking); line-ups on a full pitch; goals outlook; player photos from Wikimedia Commons; pulsing favourite-team row; Contact us; download page; fixes (match score cut-off, finished matches failing to open) |
 | 2.2.0 | 25 Nov 2026 | Live win probability; player xG; search; My team home-screen widget; back up and restore, and Android Auto Backup that actually includes the data; weekly banker and season archive; league share reminder; contrast-aware text and TalkBack in Quick Picks; RPS, calibration and the live record band on the accuracy page; nine more leagues on the published model |
-| 2.11.0 | 4 Dec 2026 | An honest Accuracy screen: one row per sport, the model next to the bookmakers on the same games, no total across sports; football counts all 20 competitions on the call the app shows (50.8%, against 52.4% for the 11 original ones before), with the reason on screen and a per-league table; draws called only when the favourite is at most 6 points ahead (slightly more calls right); bookmaker odds just before kick-off once a free The Odds API key is added; match events name each goal's scorer and the players booked, with the yellow cards back; light mode crisper and more colourful (clean off-white page, solid highlights, clean pastels instead of greyed tints, your team's card in its colours); long team names (Bournemouth, Galatasaray) shrink to fit on match cards, the match header and Quick Picks instead of being cut off or split mid-word |
+| 2.11.0 | 4 Dec 2026 | An honest Accuracy screen: one row per sport, the model next to the bookmakers on the same games, no total across sports; football counts all 20 competitions on the call the app shows (50.8%, against 52.4% for the 11 original ones before), with the reason on screen and a per-league table; draws called only when the favourite is at most 6 points ahead (slightly more calls right); bookmaker odds just before kick-off (The Odds API's free plan); match events name each goal's scorer and the players booked, with the yellow cards back; light mode crisper and more colourful (clean off-white page, solid highlights, clean pastels instead of greyed tints, your team's card in its colours); long team names (Bournemouth, Galatasaray) shrink to fit on match cards, the match header and Quick Picks instead of being cut off or split mid-word |
 | 2.10.0 | 4 Dec 2026 | Players shown as shirts in their team's colours (no photos); your own profile picture; match Overview in separate, roomier cards, and the tab bar clear of the Android status bar; Quick Picks no longer jumps or repeats cards when the list refreshes, and says when it can't load matches; Private leagues buttons and Predictions calls no longer cut off; pages no longer wider than the screen in the iPhone web app |
 | 2.9.1 | 4 Dec 2026 | Player photos: names with letters such as ı, ø, æ, ð, ł or ß now match their photos (8 more players in the 14 leagues measured) |
 | 2.9.0 | 4 Dec 2026 | Live leagues: tables that update by themselves, no sign-up; friends' league alerts from the server (overtakes, Monday awards, Friday nudge) with a test button; kick-off and full-time alerts for the iPhone web app; delete my data from the server. Runs on a free Supabase project, set up by a GitHub workflow |

@@ -1,7 +1,7 @@
 # MK Sports 2.11: an honest Accuracy screen
 
-2.11 changes how the app reports its own accuracy, calls draws a little more carefully, and is ready for bookmaker
-odds taken just before kick-off. It also brings three changes the iPhone web app has had since 4 December 2026:
+2.11 changes how the app reports its own accuracy and calls draws a little more carefully, and the predictions now use
+bookmaker odds taken just before kick-off. It also brings three changes the iPhone web app has had since 4 December 2026:
 named goal scorers in match events, a crisper light mode, and long team names that fit.
 
 Measured figures and how they were chosen: [docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md](audit/STEP13_ODDS_DRAWS_ACCURACY.md).
@@ -54,15 +54,15 @@ was 31% and 12 points, chosen when the app had 11 competitions.
 - **Upcoming matches** whose call changes get a new version of their prediction, marked "the rule for calling draws
   changed". Predictions made before kick-off are never rewritten.
 
-## Bookmaker odds just before kick-off (off until a key is added)
+## Bookmaker odds just before kick-off
 
 The model uses bookmaker odds when they're out. Until now they came from football-data.co.uk on Tuesdays and Fridays,
 so they were often a day or more old by kick-off.
-- **What's ready:** a light job that takes odds from The Odds API about 40 minutes before kick-off, for 15 of the 20
+- **What's new:** a light job that takes odds from The Odds API about 40 minutes before kick-off, for 15 of the 20
   competitions, and republishes the predictions.
 - **What it costs:** nothing. The Odds API's free plan gives 500 credits a month. The job stops at 450 and always keeps
   50; replayed over last season it would have used about 270 a month.
-- **Off for now:** it starts when the free key is added to the project's settings. Until then nothing changes.
+- **On:** the free key was added on 4 December 2026, so it runs from the next matches.
 - **Expected gain:** at most about half a point of hit rate. That is a ceiling, not a measured gain, and it can't be
   backtested (historical odds from The Odds API are paid). The Accuracy screen will compare predictions made with these
   odds and with the Tuesday/Friday odds on the same matches once matches are graded.

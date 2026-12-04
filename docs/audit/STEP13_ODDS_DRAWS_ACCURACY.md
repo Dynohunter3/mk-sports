@@ -196,12 +196,19 @@ Log loss on MLS (lower is better):
   - The fresh-odds split, once there are graded matches.
   - The mixed headline tiles and the "By source" table are gone. The mixed figure stays in the data, labelled "All sports (mixed)", but is not shown.
 
+### After merging: the key was already set
+
+- **The secret was added before this change reached main.** The 6-hourly run, still on the old code, called The Odds API at 20:51–20:52 UTC on 4 December 2026: 16 calls (1 credit each), one per competition with a code, the Champions League included. That run's `fixtures.csv` was skipped, as the request predicted. The run at 20:58 took the same responses from its 3-hour cache and made no calls.
+- **Since this change,** the 6-hourly run no longer receives the key (the 22:19 run made no call and fetched `fixtures.csv` again), and only `prekick-odds.yml` calls The Odds API.
+- **Credits:** the planner's ledger starts empty, so it doesn't count those 16. The Odds API's own balance, recorded with every call and checked before each one, still stops calls at 50 left, so the plan's limit holds.
+- **The Champions League:** those calls left prices for 18 of its matches in the store, and the model would have used them, against A3. `mkmodel/data.py` now takes The Odds API's prices only for the 15 competitions in `mkdata/prekick.py` (tested), so the Champions League stays on its no-odds prediction.
+
 ### What could not be done
 
-- **Nothing was run against The Odds API.** There is no key yet.
+- **Nothing in this step called The Odds API before merging.**
   - The adapter and the planner are tested with recorded responses and fakes.
   - The workflows are checked with actionlint and by tests that read them (only the one step that calls The Odds API gets the key; the 6-hourly run never calls it).
-  - The first real calls happen once `THE_ODDS_API_KEY` is set.
+  - The key is set (see above), so the first pre-kick-off calls come with the first covered kick-off after the merge. They should be watched.
 - **The key stays out of logs:** every new path that could carry the request URL goes through `redact()`. That covers errors, the call ledger, run logs and the health check, and tests check that no key appears anywhere after successful and failed calls.
 - **Fresh odds can't be backtested** (historical Odds API data is paid). A2 measures them live; until a few hundred matches are graded, there is no result to report.
 - **The pre-kick-off workflow's store cache:** GitHub's cache API is blocked from this development environment, so how the two workflows' caches interleave was checked by reading the workflows, not by watching real runs. The first real runs should be watched once the key is set.
