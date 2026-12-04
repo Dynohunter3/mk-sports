@@ -148,7 +148,8 @@ In the Supabase dashboard: **Edge Functions › alerts › Logs** shows each 5-m
 and the dashboard's Cron page (under Integrations) lists the `mk-alerts` job.
 
 In the app: **Settings › Live leagues & server alerts** appears, and Private leagues offers "Live table" when you
-create a league.
+create a league. With an alert switched on, **Send me a test alert** there should bring "MK Sports test alert ✅"
+within about 5 minutes, even with the app closed.
 
 ## Free plan limits
 
