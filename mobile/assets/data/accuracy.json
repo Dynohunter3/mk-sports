@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T21:03:15+00:00",
- "model_version": "fb-2026-12-ab8d5de9",
+ "generated_at": "2026-12-04T22:54:10+00:00",
+ "model_version": "fb-2026-12-07126f0e",
  "live": {
   "overall": {
    "n": 219,
@@ -2989,7 +2989,10 @@
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices (just before kick-off) vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
    "matches": 0,
    "fresh": null,
-   "tue_fri": null
+   "tue_fri": null,
+   "graded_by_odds_source": {
+    "none": 219
+   }
   }
  },
  "backtest": {
@@ -3699,7 +3702,6 @@
    }
   }
  },
- "note": "Live = every prediction this service published, graded on its last version before kick-off. Backtest = the same model replayed on two past seasons of all 20 leagues, each match predicted only from earlier data. Hit rate = share of matches where the call the app showed happened (draw calls included); log loss, Brier score and RPS measure probability quality (lower is better).",
  "sports": {
   "football": {
    "label": "Football",
@@ -3805,5 +3807,6 @@
    "bookmaker_label": "ESPN's closing line",
    "model_note": "the app's model on its own; when ESPN lists a line, the forecast you see leans about 90% on it"
   }
- }
+ },
+ "note": "Live = every prediction this service published, graded on its last version before kick-off. Backtest = the same model replayed on two past seasons of all 20 leagues, each match predicted only from earlier data. Hit rate = share of matches where the call the app showed happened (draw calls included); log loss, Brier score and RPS measure probability quality (lower is better)."
 }
