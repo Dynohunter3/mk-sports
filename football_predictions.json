@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T19:08:23+00:00",
+ "generated_at": "2026-12-04T19:58:41+00:00",
  "model_version": "fb-2026-12-ab8d5de9",
  "data_version": "a1f1e769d48f",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,380 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "ger.1/2026-27/fb-ger-bayern-munchen~fb-ger-paderborn",
-   "competition": "ger.1",
-   "kickoff": "2026-12-04T19:30:00+00:00",
-   "home_id": "fb-ger-bayern-munchen",
-   "away_id": "fb-ger-paderborn",
-   "p": {
-    "home": 0.8215,
-    "draw": 0.1138,
-    "away": 0.0647
-   },
-   "expected_goals": [
-    3.2622,
-    0.9364
-   ],
-   "elo": [
-    1768.3675,
-    1417.3084
-   ],
-   "components": {
-    "elo": [
-     0.8384,
-     0.1061,
-     0.0555
-    ],
-    "dc": [
-     0.8158,
-     0.115,
-     0.0691
-    ],
-    "dcx": [
-     0.8401,
-     0.1096,
-     0.0503
-    ],
-    "gbm_nomkt": [
-     0.8096,
-     0.1599,
-     0.0305
-    ],
-    "market": [
-     0.82,
-     0.1055,
-     0.0745
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.8215,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.9353
-    }
-   },
-   "goals": {
-    "over25": 0.7987,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-04T19:08:23+00:00",
-   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
-   "versions": 7,
-   "previous": {
-    "p": {
-     "home": 0.8886,
-     "draw": 0.0772,
-     "away": 0.0342
-    },
-    "pick": "home",
-    "made_at": "2026-12-01T02:39:17+00:00"
-   },
-   "home": {
-    "id": "fb-ger-bayern-munchen",
-    "name": "Bayern Munich",
-    "aliases": [
-     "Bayern Munich",
-     "Bayern München",
-     "Bayern München (GER)",
-     "FC Bayern München",
-     "FC Bayern München (GER)"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-paderborn",
-    "name": "Paderborn",
-    "aliases": [
-     "Paderborn",
-     "SC Paderborn 07"
-    ]
-   }
-  },
-  {
-   "match_id": "ita.2/2026-27/fb-ita-pisa~fb-ita-sampdoria",
-   "competition": "ita.2",
-   "kickoff": "2026-12-04T19:30:00+00:00",
-   "home_id": "fb-ita-pisa",
-   "away_id": "fb-ita-sampdoria",
-   "p": {
-    "home": 0.4899,
-    "draw": 0.273,
-    "away": 0.2371
-   },
-   "expected_goals": [
-    1.8826,
-    0.9266
-   ],
-   "elo": [
-    1277.5954,
-    1213.4136
-   ],
-   "components": {
-    "elo": [
-     0.5183,
-     0.2608,
-     0.2209
-    ],
-    "dc": [
-     0.5875,
-     0.2421,
-     0.1703
-    ],
-    "dcx": [
-     0.4955,
-     0.2814,
-     0.2231
-    ],
-    "gbm_nomkt": [
-     0.5527,
-     0.2483,
-     0.1989
-    ],
-    "market": [
-     0.4852,
-     0.2754,
-     0.2394
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4899,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7629
-    }
-   },
-   "goals": {
-    "over25": 0.4918,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-04T19:08:23+00:00",
-   "last_change": "first prediction",
-   "versions": 1,
-   "home": {
-    "id": "fb-ita-pisa",
-    "name": "Pisa",
-    "aliases": [
-     "AC Pisa",
-     "AC Pisa 1909",
-     "Pisa",
-     "Pisa SC"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-sampdoria",
-    "name": "Sampdoria",
-    "aliases": [
-     "Sampdoria",
-     "UC Sampdoria"
-    ]
-   }
-  },
-  {
-   "match_id": "fra.1/2026-27/fb-fra-toulouse~fb-fra-paris-sg",
-   "competition": "fra.1",
-   "kickoff": "2026-12-04T19:45:00+00:00",
-   "home_id": "fb-fra-toulouse",
-   "away_id": "fb-fra-paris-sg",
-   "p": {
-    "home": 0.1484,
-    "draw": 0.1891,
-    "away": 0.6625
-   },
-   "expected_goals": [
-    1.0402,
-    1.9038
-   ],
-   "elo": [
-    1554.7881,
-    1775.4622
-   ],
-   "components": {
-    "elo": [
-     0.1841,
-     0.2411,
-     0.5749
-    ],
-    "dc": [
-     0.2007,
-     0.2267,
-     0.5727
-    ],
-    "dcx": [
-     0.2529,
-     0.2367,
-     0.5104
-    ],
-    "gbm_nomkt": [
-     0.1969,
-     0.2483,
-     0.5549
-    ],
-    "market": [
-     0.1461,
-     0.1851,
-     0.6689
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.6625,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.8516
-    }
-   },
-   "goals": {
-    "over25": 0.6181,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-04T19:08:23+00:00",
-   "last_change": "kick-off time changed; bookmaker odds published; schedule changed (rest days / congestion)",
-   "versions": 7,
-   "previous": {
-    "p": {
-     "home": 0.1658,
-     "draw": 0.235,
-     "away": 0.5993
-    },
-    "pick": "away",
-    "made_at": "2026-12-01T02:39:17+00:00"
-   },
-   "home": {
-    "id": "fb-fra-toulouse",
-    "name": "Toulouse",
-    "aliases": [
-     "Toulouse",
-     "Toulouse FC"
-    ]
-   },
-   "away": {
-    "id": "fb-fra-paris-sg",
-    "name": "Paris SG",
-    "aliases": [
-     "Paris SG",
-     "Paris Saint-Germain",
-     "Paris Saint-Germain (FRA)",
-     "Paris Saint-Germain FC",
-     "Paris Saint-Germain FC (FRA)"
-    ]
-   }
-  },
-  {
-   "match_id": "ita.1/2026-27/fb-ita-bologna~fb-ita-roma",
-   "competition": "ita.1",
-   "kickoff": "2026-12-04T19:45:00+00:00",
-   "home_id": "fb-ita-bologna",
-   "away_id": "fb-ita-roma",
-   "p": {
-    "home": 0.2083,
-    "draw": 0.2491,
-    "away": 0.5426
-   },
-   "expected_goals": [
-    0.9988,
-    1.6456
-   ],
-   "elo": [
-    1527.761,
-    1692.5031
-   ],
-   "components": {
-    "elo": [
-     0.2346,
-     0.2666,
-     0.4988
-    ],
-    "dc": [
-     0.2265,
-     0.2514,
-     0.5221
-    ],
-    "dcx": [
-     0.3976,
-     0.2654,
-     0.337
-    ],
-    "gbm_nomkt": [
-     0.3518,
-     0.2602,
-     0.388
-    ],
-    "market": [
-     0.2071,
-     0.2546,
-     0.5383
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.5426,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.7917
-    }
-   },
-   "goals": {
-    "over25": 0.5178,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-04T19:08:23+00:00",
-   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
-   "versions": 9,
-   "previous": {
-    "p": {
-     "home": 0.2152,
-     "draw": 0.2605,
-     "away": 0.5243
-    },
-    "pick": "away",
-    "made_at": "2026-12-01T09:56:32+00:00"
-   },
-   "home": {
-    "id": "fb-ita-bologna",
-    "name": "Bologna",
-    "aliases": [
-     "Bologna",
-     "Bologna FC",
-     "Bologna FC 1909",
-     "Bologna FC 1909 (ITA)"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-roma",
-    "name": "Roma",
-    "aliases": [
-     "AS Roma",
-     "AS Roma (ITA)",
-     "Roma"
-    ]
-   }
-  },
   {
    "match_id": "eng.2/2026-27/fb-eng-sheffield-united~fb-eng-west-ham",
    "competition": "eng.2",
@@ -27366,120 +26992,6 @@
  ],
  "recent": [
   {
-   "match_id": "ger.1/2026-27/fb-ger-werder-bremen~fb-ger-monchengladbach",
-   "competition": "ger.1",
-   "kickoff": "2026-11-27T19:30:00+00:00",
-   "home_id": "fb-ger-werder-bremen",
-   "away_id": "fb-ger-monchengladbach",
-   "p": {
-    "home": 0.5458,
-    "draw": 0.2581,
-    "away": 0.1961
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-26T12:51:27+00:00",
-   "last_change": "new model version (fb-2026-11-e082619a -> fb-2026-11-8beba951)",
-   "result": [
-    3,
-    3
-   ],
-   "log_loss": 1.3542704919193695,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5458,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8039
-    }
-   },
-   "goals": {
-    "over25": 0.6265,
-    "btts": null
-   },
-   "home": {
-    "id": "fb-ger-werder-bremen",
-    "name": "Werder Bremen",
-    "aliases": [
-     "SV Werder Bremen",
-     "Werder Bremen"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-monchengladbach",
-    "name": "M'gladbach",
-    "aliases": [
-     "Bor. Mönchengladbach",
-     "Bor. Mönchengladbach (GER)",
-     "Borussia Mönchengladbach",
-     "M'gladbach"
-    ]
-   }
-  },
-  {
-   "match_id": "fra.1/2026-27/fb-fra-brest~fb-fra-paris",
-   "competition": "fra.1",
-   "kickoff": "2026-11-27T19:45:00+00:00",
-   "home_id": "fb-fra-brest",
-   "away_id": "fb-fra-paris",
-   "p": {
-    "home": 0.2793,
-    "draw": 0.2885,
-    "away": 0.4321
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-26T12:51:27+00:00",
-   "last_change": "new model version (fb-2026-11-e082619a -> fb-2026-11-8beba951)",
-   "result": [
-    1,
-    0
-   ],
-   "log_loss": 1.275342405500107,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4321,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.7207
-    }
-   },
-   "goals": {
-    "over25": 0.5049,
-    "btts": null
-   },
-   "home": {
-    "id": "fb-fra-brest",
-    "name": "Brest",
-    "aliases": [
-     "Brest",
-     "Stade Brestois 29",
-     "Stade Brestois 29 (FRA)"
-    ]
-   },
-   "away": {
-    "id": "fb-fra-paris",
-    "name": "Paris FC",
-    "aliases": [
-     "Paris FC"
-    ]
-   }
-  },
-  {
    "match_id": "por.1/2026-27/fb-por-maritimo~fb-por-nacional",
    "competition": "por.1",
    "kickoff": "2026-11-27T20:15:00+00:00",
@@ -27648,64 +27160,6 @@
      "Racing Santander",
      "Real Racing Club de Santander",
      "Santander"
-    ]
-   }
-  },
-  {
-   "match_id": "ita.1/2026-27/fb-ita-venezia~fb-ita-bologna",
-   "competition": "ita.1",
-   "kickoff": "2026-11-27T19:45:00+00:00",
-   "home_id": "fb-ita-venezia",
-   "away_id": "fb-ita-bologna",
-   "p": {
-    "home": 0.2681,
-    "draw": 0.2863,
-    "away": 0.4457
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-26T12:51:27+00:00",
-   "last_change": "new model version (fb-2026-11-e082619a -> fb-2026-11-8beba951)",
-   "result": [
-    0,
-    0
-   ],
-   "log_loss": 1.2508207668375997,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4457,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.7319
-    }
-   },
-   "goals": {
-    "over25": 0.4736,
-    "btts": null
-   },
-   "home": {
-    "id": "fb-ita-venezia",
-    "name": "Venezia",
-    "aliases": [
-     "Venezia",
-     "Venezia FC"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-bologna",
-    "name": "Bologna",
-    "aliases": [
-     "Bologna",
-     "Bologna FC",
-     "Bologna FC 1909",
-     "Bologna FC 1909 (ITA)"
     ]
    }
   },
@@ -36901,6 +36355,221 @@
     "aliases": [
      "Fulham",
      "Fulham FC"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-bayern-munchen~fb-ger-paderborn",
+   "competition": "ger.1",
+   "kickoff": "2026-12-04T19:30:00+00:00",
+   "home_id": "fb-ger-bayern-munchen",
+   "away_id": "fb-ger-paderborn",
+   "p": {
+    "home": 0.8215,
+    "draw": 0.1138,
+    "away": 0.0647
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-ab8d5de9",
+   "made_at": "2026-12-04T19:08:23+00:00",
+   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.8215,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.9353
+    }
+   },
+   "goals": {
+    "over25": 0.7987,
+    "btts": null
+   },
+   "home": {
+    "id": "fb-ger-bayern-munchen",
+    "name": "Bayern Munich",
+    "aliases": [
+     "Bayern Munich",
+     "Bayern München",
+     "Bayern München (GER)",
+     "FC Bayern München",
+     "FC Bayern München (GER)"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-paderborn",
+    "name": "Paderborn",
+    "aliases": [
+     "Paderborn",
+     "SC Paderborn 07"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.2/2026-27/fb-ita-pisa~fb-ita-sampdoria",
+   "competition": "ita.2",
+   "kickoff": "2026-12-04T19:30:00+00:00",
+   "home_id": "fb-ita-pisa",
+   "away_id": "fb-ita-sampdoria",
+   "p": {
+    "home": 0.4899,
+    "draw": 0.273,
+    "away": 0.2371
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-ab8d5de9",
+   "made_at": "2026-12-04T19:08:23+00:00",
+   "last_change": "first prediction",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4899,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7629
+    }
+   },
+   "goals": {
+    "over25": 0.4918,
+    "btts": null
+   },
+   "home": {
+    "id": "fb-ita-pisa",
+    "name": "Pisa",
+    "aliases": [
+     "AC Pisa",
+     "AC Pisa 1909",
+     "Pisa",
+     "Pisa SC"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-sampdoria",
+    "name": "Sampdoria",
+    "aliases": [
+     "Sampdoria",
+     "UC Sampdoria"
+    ]
+   }
+  },
+  {
+   "match_id": "fra.1/2026-27/fb-fra-toulouse~fb-fra-paris-sg",
+   "competition": "fra.1",
+   "kickoff": "2026-12-04T19:45:00+00:00",
+   "home_id": "fb-fra-toulouse",
+   "away_id": "fb-fra-paris-sg",
+   "p": {
+    "home": 0.1484,
+    "draw": 0.1891,
+    "away": 0.6625
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-ab8d5de9",
+   "made_at": "2026-12-04T19:08:23+00:00",
+   "last_change": "kick-off time changed; bookmaker odds published; schedule changed (rest days / congestion)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.6625,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.8516
+    }
+   },
+   "goals": {
+    "over25": 0.6181,
+    "btts": null
+   },
+   "home": {
+    "id": "fb-fra-toulouse",
+    "name": "Toulouse",
+    "aliases": [
+     "Toulouse",
+     "Toulouse FC"
+    ]
+   },
+   "away": {
+    "id": "fb-fra-paris-sg",
+    "name": "Paris SG",
+    "aliases": [
+     "Paris SG",
+     "Paris Saint-Germain",
+     "Paris Saint-Germain (FRA)",
+     "Paris Saint-Germain FC",
+     "Paris Saint-Germain FC (FRA)"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-bologna~fb-ita-roma",
+   "competition": "ita.1",
+   "kickoff": "2026-12-04T19:45:00+00:00",
+   "home_id": "fb-ita-bologna",
+   "away_id": "fb-ita-roma",
+   "p": {
+    "home": 0.2083,
+    "draw": 0.2491,
+    "away": 0.5426
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-ab8d5de9",
+   "made_at": "2026-12-04T19:08:23+00:00",
+   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.5426,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.7917
+    }
+   },
+   "goals": {
+    "over25": 0.5178,
+    "btts": null
+   },
+   "home": {
+    "id": "fb-ita-bologna",
+    "name": "Bologna",
+    "aliases": [
+     "Bologna",
+     "Bologna FC",
+     "Bologna FC 1909",
+     "Bologna FC 1909 (ITA)"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-roma",
+    "name": "Roma",
+    "aliases": [
+     "AS Roma",
+     "AS Roma (ITA)",
+     "Roma"
     ]
    }
   }
