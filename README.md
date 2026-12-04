@@ -506,7 +506,7 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
   - About 5 are poor: dark, pixelated or blurred in the original.
   - 48 were cut from the 960 px thumbnail.
   - The rest were refused: 32 group photos, 8 with no face found, 6 faces too small, 5 not freely licensed and 1 failed check.
-- **Rollout:** photos the old detector rejected are tried again once. A player with a crop can get a newer photo this way, because the newest usable photo always wins.
+- **Rollout:** photos the old detector rejected are tried again once. A player with a crop can get a newer photo this way, because the newest usable photo always wins. Finished by 4 Dec 2026, with 1 player left to try.
 
 **How the phone uses them:**
 - It matches each player with the squad data it already loads.
@@ -514,21 +514,30 @@ Code: `engine/scripts/collect_shots.py`, `fit_xg.py`.
 - Each photo is credited on the player page and on the [credits page](https://dynohunter3.github.io/mk-sports/photo-credits.html).
 - Only CC0, public domain, CC BY and CC BY-SA photos are used.
 
-**Coverage before the detector change (measured 3 Dec 2026):**
-- **Scope:** the current squads of 14 leagues, 8,597 players, matched the way the phone matches them.
-- **Wikimedia photos:** 17% overall:
-  - Premier League 45%;
-  - LaLiga 26%, Serie A 27%, Bundesliga 28%, Ligue 1 20%;
-  - Championship 22%, Scottish Premiership 13%;
-  - Greece 11%, and 5 to 12% in the lower divisions.
-- **ESPN photos:** 3%.
-- **Published:** 7,406 players, out of 11,514 candidates.
+**Coverage (measured 4 Dec 2026):**
+- **Scope:** the current squads of 14 leagues, 8,597 players, matched the way the phone matches them. Both columns use the same squads, saved on 3 Dec, so only the photos differ.
+
+| Squad players with a Wikimedia photo | 3 Dec, before the detector change | 4 Dec, after it |
+|---|---|---|
+| Premier League | 45% | 62% |
+| LaLiga, Serie A, Bundesliga, Ligue 1 | 26%, 27%, 28%, 20% | 34%, 37%, 39%, 31% |
+| Championship, Scottish Premiership | 22%, 13% | 38%, 19% |
+| Greece | 11% | 28% |
+| Other lower divisions (League One, League Two, 2. Bundesliga, Serie B, LaLiga 2, Ligue 2) | 5 to 12% | 11 to 24% |
+| **All 14 leagues** | **17% (1,474 players)** | **27% (2,349 players)** |
+
+- **With ESPN's photos as well:** 28% of squad players have a photo of some kind. ESPN has one for 3%, mostly the same players. (The ESPN figure comes from the saved squads, so it is from 3 Dec.)
+- **Published:** 12,422 players, up from 7,406; the pipeline found 13,245 candidates. Players it couldn't make a photo for, by why their last photo was refused: a group photo 553, no face found 253, the face too small for a sharp crop 157, not freely licensed 118, the finished crop failed its check 76. 1 player is still to be tried.
+- **What's left:** 6,248 squad players have no Wikimedia photo.
+  - 853 of them have no birth date in ESPN's squad data, so the phone can match them only by ESPN ID.
+  - Most of the rest aren't in the photo index at all, and the pipeline has tried every candidate it found, so further gains depend on Wikidata and Wikimedia Commons (an entry for the player, and a freely licensed photo). Which of those is missing for each player wasn't measured.
+  - The phone's name matching misses a few: of 2,594 players who share a birth date with someone in the index, a check for a shared name word flagged 30, and about 25 of those look like the same person spelt differently (Bayındır and Bayindir, Mæhle and Maehle, Diop and Dioo). Spelling out letters like ø, æ, ð and ı would match 8 more players (2,357 instead of 2,349).
 - **Correction:** the 64% figure for Premier League squads given here before could not be reproduced with this method.
 
-**How current they are (measured on all 7,046):**
-- 21% were taken in 2024 or later, and 30% in 2022 or later;
-- half were taken in 2018 or earlier;
-- 182 photos are undated.
+**How current they are (measured on all 12,422, 4 Dec 2026):**
+- 20% were taken in 2024 or later, and 30% in 2022 or later;
+- more than half (55%) were taken in 2018 or earlier;
+- 255 photos are undated.
 
 Photos are only as current as Wikimedia's, so many are years old even though the newest photo of each player is always chosen.
 
@@ -805,7 +814,7 @@ Release notes: [docs/RELEASE_2_8.md](docs/RELEASE_2_8.md), [docs/RELEASE_2_7.md]
 - **The xG table** downloads every league match report once (cached afterwards), which is a lot of data the first time.
 - **F1 and tennis picks** settle from ESPN's current scoreboards. A match that drops off the scoreboard before the app sees its result is void after 10 days.
 - **The public record starts on 26 Nov 2026.** Force pushes to the `predictions` branch are not blocked by a repository rule yet.
-- **Player photos:** about two-thirds coverage in the Premier League, and many photos are years old (see [section 9](#player-photos)).
+- **Player photos:** 62% of Premier League squad players and 27% across 14 leagues have one (measured 4 Dec 2026), and many photos are years old (see [section 9](#player-photos)).
 - **Player facts** (height, birthplace, career) exist only for players with a photo, and come from volunteer-edited Wikidata: cleaned, but a recent transfer can take a while to appear.
 - **The Zambia Super League isn't covered,** because no free source has complete data.
 - **Predictions are probabilities, not certainties.** Even the strongest calls were wrong about a quarter of the time in testing.
