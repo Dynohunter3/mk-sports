@@ -7,6 +7,9 @@
 #   variable SUPABASE_PROJECT_REF    the 20-letter id in the project URL (https://<ref>.supabase.co)
 #   secret   FCM_SERVICE_ACCOUNT     optional: Firebase service account JSON, for alerts on Android
 #   secret   FOOTBALL_DATA_ORG_KEY   optional: football-data.org free key, for full-time results
+#   secret   PIPELINE_DISPATCH_TOKEN optional: the pipeline timer's GitHub token (fine-grained, this repository only,
+#                                    "Actions: read and write"), so pg_cron starts prekick-odds and data-pipeline on
+#                                    time; GitHub's own schedule runs hours late here (docs/LIVE_SETUP.md, step 7)
 # Nothing secret is printed: the job summary shows only the project URL and the publishable key (both public),
 # which the app builds need as the variables SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.
 name: supabase-deploy
@@ -82,6 +85,7 @@ jobs:
           SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
           FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
           FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
+          PIPELINE_DISPATCH_TOKEN: ${{ secrets.PIPELINE_DISPATCH_TOKEN }}
         run: node supabase/deploy/deploy.mjs prepare
 
       - name: Alerts function
@@ -98,4 +102,5 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+          PIPELINE_DISPATCH_TOKEN: ${{ secrets.PIPELINE_DISPATCH_TOKEN }}
         run: node supabase/deploy/deploy.mjs finish

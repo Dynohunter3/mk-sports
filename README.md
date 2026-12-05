@@ -455,7 +455,8 @@ The Accuracy screen shows one row per sport: the model's hit rate next to the bo
   - Not the Champions League: our data has no prices for it, so the model couldn't be checked with odds there.
   - Not LaLiga 2, Serie B, 2. Bundesliga and Ligue 2: they have no Odds API code in our competition list and keep football-data.co.uk's Tuesday/Friday odds.
 - **Expected gain:** at most about half a point of hit rate at kick-off. That is the closing odds on their own against our model with Tuesday/Friday odds, not a measured model gain.
-- **Live measurement:** historical Odds API data is paid, so it can't be backtested. `accuracy.json` compares the same matches predicted with the fresh odds and with the Tuesday/Friday odds (hit rate and RPS), and the app shows it once matches are graded.
+- **Live measurement:** historical Odds API data is paid, so it can't be backtested. `accuracy.json` compares the same matches predicted with the fresh odds (fetched at most 90 minutes before kick-off) and with the Tuesday/Friday odds (hit rate and RPS), and the app shows it once matches are graded.
+- **First weekend (5 Dec 2026):** GitHub started the check in time for one slot of four by 14:00 UTC (Monza v Como, priced 45 minutes before kick-off). The pipeline timer ([section 11](#11-the-data-pipeline)) is the fix; until it's set up, most slots keep the Tuesday/Friday odds.
 
 ### Published football model: live record
 
@@ -638,9 +639,11 @@ Code: `pipeline/mkdata/wikifacts.py`, `usePlayerFacts` in `mobile/src/data/photo
 
 A GitHub Actions workflow (`.github/workflows/data-pipeline.yml`) runs **every 6 hours** (00:17, 06:17, 12:17 and 18:17 UTC), or on demand. It runs on GitHub's free minutes, so no server is needed.
 
+**Starting on time.** GitHub starts this repository's scheduled workflows 1.5–3.5 hours late and skips more than half of them (16 of 41 six-hourly slots ran from 25 Nov to 5 Dec 2026). The optional **pipeline timer** has the live server's scheduler start data-pipeline and the pre-kick-off check on time, with GitHub's schedule kept as a fallback; a late scheduled start whose slot was already covered does nothing. It needs a GitHub token that may only start workflows ([docs/LIVE_SETUP.md, step 7](docs/LIVE_SETUP.md#7-the-pipeline-timer-optional-5-minutes)). Until that token is added, the workflows run whenever GitHub starts them.
+
 1. **Install and test:** the pipeline's own test suite must pass first.
-2. **Fetch:** the current season from every permitted source, plus upcoming fixtures and football-data.co.uk's Tuesday/Friday odds (`fixtures.csv`, every run). Full history is fetched once for any competition added since the store was built (`sync --backfill --missing`), and skipped after that.
-3. **Link:** give every team and match one internal ID, cross-check sources and log every disagreement.
+2. **Fetch:** the current season from every permitted source, plus upcoming fixtures and football-data.co.uk's Tuesday/Friday odds (`fixtures.csv`, every run). Full history is fetched once for any competition added since the store was built (`sync --backfill --missing`), and skipped after that. football-data.org's free plan has only the current season (at most the one before), so older seasons aren't asked for there.
+3. **Link:** give every team and match one internal ID, cross-check sources and log every disagreement. The Odds API only adds prices: it never creates a team or a match, and its rows join only fixtures another source lists.
 4. **Ratings:** MK Sports' own Elo.
 5. **Retrain** the model on the 1st of the month, or when the model code changes.
 6. **Predict** the next 21 days. Only predictions whose inputs changed are rewritten, and each keeps its history.
@@ -659,7 +662,7 @@ A GitHub Actions workflow (`.github/workflows/data-pipeline.yml`) runs **every 6
 12. **Health check:** a critical problem, such as stale results or failing sources, fails the job, and GitHub emails the repository owner.
 
 **Odds just before kick-off** (`.github/workflows/prekick-odds.yml`, [Step 13](docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md)): on since 4 Dec 2026, when the `THE_ODDS_API_KEY` secret was set.
-- **Every 30 minutes (:11 and :41), a light check:** it reads only the published fixtures. Is a match of a covered competition kicking off 20–65 minutes later? Usually not, and the run ends there: no store, no key, no credit.
+- **Every 30 minutes (:11 and :41), a light check** (started on time by the pipeline timer once it's set up, otherwise whenever GitHub gets to it): it reads only the published fixtures. Is a match of a covered competition kicking off 20–65 minutes later? Usually not, and the run ends there: no store, no key, no credit.
 - **When one is due:**
   - The job joins the data pipeline's concurrency group (never alongside it), restores its store and calls The Odds API once per competition with a match in that slot.
   - Nothing else is downloaded. It then links, predicts and publishes as the 6-hourly run does.
@@ -670,7 +673,7 @@ A GitHub Actions workflow (`.github/workflows/data-pipeline.yml`) runs **every 6
 - **Which price the model uses:** a price quoted more than 6 hours before the newest one for the match is set aside, then Pinnacle, the market average and Bet365 are preferred in that order. So a fresh snapshot beats a days-old Pinnacle price. Each prediction records which odds it used and when they were taken.
 - **The key stays secret:** only the step that calls The Odds API receives it, and it is removed from every URL, error and log line.
 
-**Keys:** optional keys (`FOOTBALL_DATA_ORG_KEY`, `THE_ODDS_API_KEY`, `BALLDONTLIE_API_KEY`) live only in the repository's Actions secrets and reach the jobs as environment variables. A source without its key is skipped automatically. `THE_ODDS_API_KEY` is set (since 4 Dec 2026).
+**Keys:** optional keys (`FOOTBALL_DATA_ORG_KEY`, `THE_ODDS_API_KEY`, `BALLDONTLIE_API_KEY`) live only in the repository's Actions secrets and reach the jobs as environment variables. A source without its key is skipped automatically. `THE_ODDS_API_KEY` is set (since 4 Dec 2026). The pipeline timer's `PIPELINE_DISPATCH_TOKEN` is a GitHub token, not a data key; it goes from the Actions secrets to the live server's Vault ([docs/LIVE_SETUP.md, step 7](docs/LIVE_SETUP.md#7-the-pipeline-timer-optional-5-minutes)).
 
 Run it locally from `pipeline/`:
 
@@ -866,6 +869,8 @@ Release notes: [docs/RELEASE_2_11.md](docs/RELEASE_2_11.md), [docs/RELEASE_2_10.
 - **Alerts:** goal alerts for matches during which the app was never opened would need a paid live-data feed.
 - **Live leagues and server alerts are new** (2.9): test alerts arrived on an Android phone and an iPhone (4 Dec 2026), but the real alerts (overtakes, Monday awards, Friday nudges, results) haven't been seen in use yet. Points come from each phone, so a determined person could still fake them.
 - **Full-time results from the server are delayed** (football-data.org's free tier); how late is not measured yet.
+- **GitHub's schedule runs hours late** in this repository, so without the pipeline timer (section 11) the 6-hourly run is late and most pre-kick-off odds slots are missed.
+- **Champions League predictions** need football-data.org's free plan for fixtures. From late November 2026 that source was skipped after refusing old seasons (fixed on 5 Dec; it shows once the source's six-hour pause ends). The Champions League fixtures published on 4–5 Dec came from a stray odds call, not a fixture source, and are no longer published.
 - **Fixtures for the nine leagues added in 2.2** reach the published model only 2–4 days ahead; further out the app uses its on-device estimate.
 - **The widget** refreshes every 30 minutes, or about every 30 seconds while live tracking runs for your matches; otherwise a live score can lag.
 - **Win probability** ignores tactics, injuries and substitutions, and assumes goals are equally likely in every minute.

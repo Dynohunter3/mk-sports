@@ -7,6 +7,10 @@
 # Odds API once per competition with a match in that slot. Nothing else is downloaded. Then it links those
 # competitions, predicts and publishes exactly as data-pipeline does (.github/scripts), and saves the store.
 #
+# Starts: the pipeline timer (Supabase pg_cron, docs/LIVE_SETUP.md step 7) starts this workflow at :11 and :41, within
+# about a minute; GitHub's own schedule below is the fallback, and in this repository it runs hours late and skips
+# most slots. Two starts for one slot cost nothing extra: the second plans after the first saved the store, sees the
+# fresh snapshot and calls nothing.
 # Credits: one per call; at most 450 a month of the free plan's 500, with 50 always kept (mkdata/prekick.py).
 # The 6-hourly health check shows credits used and left. Off until the THE_ODDS_API_KEY Actions secret is set;
 # only the step that calls The Odds API receives the key, and it is redacted from every URL, error and log line.
@@ -14,8 +18,8 @@ name: prekick-odds
 
 on:
   schedule:
-    # :11 and :41 - the last run that is surely in time for a kick-off fetches about 40-55 minutes before it,
-    # leaving room for GitHub's usual start delays and for publishing
+    # :11 and :41 (the pipeline timer uses the same times) - a kick-off is fetched about 20-65 minutes before it,
+    # leaving time to predict and publish
     - cron: "11,41 * * * *"
   workflow_dispatch: {}
 

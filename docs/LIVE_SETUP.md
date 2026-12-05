@@ -29,8 +29,8 @@ Champions League and the World Cup. Goal alerts are not sent by the server: free
   to be public. The database only lets each phone read and change what its own rules allow (its own card, the
   leagues it's in), and the tests in `supabase/tests/` check those rules.
 - **Secret, only in GitHub secrets and the Supabase project:** the access token, the secret keys, the Web Push
-  private key (made by the deploy and kept in the project's Vault), the Firebase service account and the
-  football-data.org key. The workflows never print them.
+  private key (made by the deploy and kept in the project's Vault), the Firebase service account, the
+  football-data.org key and the pipeline timer's GitHub token (step 7). The workflows never print them.
 
 ## 1. Create the Supabase project (5 minutes)
 
@@ -115,6 +115,41 @@ doesn't get friends' league alerts.
 Live settings and Firebase are built into the APK, so Android needs a new release after steps 4 and 5: bump the
 version and run the **release** workflow as usual. Phones then pick up the update notice.
 
+## 7. The pipeline timer (optional, 5 minutes)
+
+GitHub starts this repository's scheduled workflows hours late, and skips more than half of them: from 25 November
+to 5 December 2026, 16 of the data pipeline's 41 six-hourly slots ran, 83 to 213 minutes late, and the
+pre-kick-off odds check ran twice in its first 40 half-hourly slots (22:17 UTC on 4 December to 18:15 on 5 December). A workflow started with "Run workflow" starts within
+about a minute. The pipeline timer has the server's scheduler (pg_cron, which already runs the alerts) start
+**prekick-odds** at :11 and :41 every hour and **data-pipeline** at 00:17, 06:17, 12:17 and 18:17 UTC, which are
+the times those workflows are meant to run. GitHub's own schedule stays on as a fallback. A late scheduled start of
+data-pipeline does nothing if its slot was already covered, so nothing is downloaded twice.
+
+It needs a GitHub token that may start this repository's workflows, and nothing more:
+
+1. On GitHub: your picture › **Settings › Developer settings › Personal access tokens › Fine-grained tokens ›
+   Generate new token.**
+   - Name: `MK Sports pipeline timer`. Expiration: your choice (GitHub suggests a limit; a year is fine).
+   - Repository access: **Only select repositories** › `mk-sports`.
+   - Permissions › Repository permissions › **Actions: Read and write.** Leave everything else at No access
+     (GitHub adds Metadata: Read-only itself).
+   - Generate, and copy the token (`github_pat_…`).
+2. In this repository: **Settings › Secrets and variables › Actions › Secrets tab › New repository secret.**
+   Name `PIPELINE_DISPATCH_TOKEN`, value: the token.
+3. **Actions › supabase-deploy › Run workflow.** Its Summary should say `Pipeline timer (…): ok`.
+
+Within half an hour, **Actions › prekick-odds** shows runs started by "workflow_dispatch" at :11 and :41.
+
+- **Where the token lives:** in this repository's secrets and in the Supabase project's Vault. pg_cron reads it
+  there to call GitHub; it is never printed, and no app or phone can reach it (only the database owner may run the
+  function that uses it, which can start only those two workflows, on `main`).
+- **What it can do if it leaks:** start, cancel or re-run this repository's workflows and delete their runs and
+  caches. It can't read or change code, secrets or settings. Revoke it on the same GitHub page.
+- **When it expires:** the workflows fall back to GitHub's schedule, and each data-pipeline run warns "The pipeline
+  timer hasn't started prekick-odds in 3 hours". Make a new token, replace the secret, run supabase-deploy.
+- **Turning it off:** delete the `PIPELINE_DISPATCH_TOKEN` secret and run supabase-deploy (the summary says
+  `off`), then revoke the token on GitHub.
+
 ## If the deploy fails
 
 Open the failed run and the step with the red cross. The last lines say what Supabase refused and what to do.
@@ -145,7 +180,8 @@ The **supabase-deploy** Summary shows the check:
   numbers.
 
 In the Supabase dashboard: **Edge Functions › alerts › Logs** shows each 5-minute run (what was due and sent),
-and the dashboard's Cron page (under Integrations) lists the `mk-alerts` job.
+and the dashboard's Cron page (under Integrations) lists the `mk-alerts` job, and the pipeline timer's
+`mk-prekick-odds` and `mk-data-pipeline` (they do nothing until step 7's token is stored).
 
 In the app: **Settings › Live leagues & server alerts** appears, and Private leagues offers "Live table" when you
 create a league. With an alert switched on, **Send me a test alert** there should bring "MK Sports test alert ✅"
@@ -158,6 +194,9 @@ within about 5 minutes, even with the app closed.
 - **Pausing:** Supabase pauses a Free project after a week with too little activity. The 5-minute job uses the
   database, and the data pipeline also reads from it every 6 hours, which should keep it awake. If it ever pauses,
   restore it from the dashboard; phones keep their leagues meanwhile and catch up afterwards.
+- **The pipeline timer:** 52 small requests a day from the database to GitHub (no Edge Function calls). GitHub
+  Actions minutes are free for public repositories; the pre-kick-off check takes about 20 seconds when nothing is
+  due.
 - **football-data.org:** 10 calls a minute on the free tier, shared with the data pipeline. The server makes at
   most one call per 5-minute run, and only when a result is due. A refused call is retried at the next run.
 
@@ -176,4 +215,7 @@ within about 5 minutes, even with the app closed.
   `cd supabase && npm ci && npm test`.
 - Deploy: `supabase/deploy/deploy.mjs` (Management API, no database password), tested against a fake API in
   `supabase/tests/deploy.test.mjs`.
+- Pipeline timer: `supabase/migrations/20261205000000_pipeline_timer.sql` (`pipeline_dispatch`), scheduled by
+  `deploy.mjs finish` with the workflows' own cron lines (a test checks they match); the guard against a late
+  duplicate start is the `slot` job in `.github/workflows/data-pipeline.yml`.
 - App: `mobile/src/live/` (client, sync, push, watch list), with tests against a fake Supabase.

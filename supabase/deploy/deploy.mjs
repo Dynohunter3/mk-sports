@@ -4,9 +4,10 @@
 //   node supabase/deploy/deploy.mjs prepare   migrations, anonymous sign-ins, the alerts job's key, the Web Push
 //                                             key pair (made once), function secrets
 //   (the workflow deploys the alerts function with the Supabase CLI here)
-//   node supabase/deploy/deploy.mjs finish    the 5-minute schedule, a check of every part, and the values the app
+//   node supabase/deploy/deploy.mjs finish    the 5-minute schedule, the pipeline timer, a check of every part, and the values the app
 //                                             build needs (the project URL and the publishable key, both public)
-// Needs SUPABASE_ACCESS_TOKEN and SUPABASE_PROJECT_REF; FCM_SERVICE_ACCOUNT and FOOTBALL_DATA_ORG_KEY are optional.
+// Needs SUPABASE_ACCESS_TOKEN and SUPABASE_PROJECT_REF; FCM_SERVICE_ACCOUNT, FOOTBALL_DATA_ORG_KEY and
+// PIPELINE_DISPATCH_TOKEN (the pipeline timer's GitHub token) are optional.
 // Secret values are never printed (and are masked in the GitHub log).
 import { generateKeyPairSync } from 'node:crypto';
 import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
@@ -19,6 +20,13 @@ const TOKEN = process.env.SUPABASE_ACCESS_TOKEN ?? '';
 const API = (process.env.MK_SUPABASE_API ?? 'https://api.supabase.com').replace(/\/+$/, '');
 const PROJECT_URL = (process.env.MK_PROJECT_URL ?? `https://${REF}.supabase.co`).replace(/\/+$/, '');
 const CRON_KEY_NAME = 'mk_alerts_cron';
+const GH_API = (process.env.MK_GITHUB_API ?? 'https://api.github.com').replace(/\/+$/, '');
+const REPO = process.env.GITHUB_REPOSITORY || 'Dynohunter3/mk-sports';
+// the pipeline timer starts these workflows on their own schedules (keep in step with their `cron:` lines)
+const TIMER_JOBS = [
+  ['mk-prekick-odds', '11,41 * * * *', 'prekick-odds.yml'],
+  ['mk-data-pipeline', '17 */6 * * *', 'data-pipeline.yml'],
+];
 const log = (s) => console.log(s);
 const mask = (v) => v && process.env.GITHUB_ACTIONS && console.log(`::add-mask::${v}`);
 const summary = (s) => (process.env.GITHUB_STEP_SUMMARY ? appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + '\n') : log(s));
@@ -143,6 +151,31 @@ async function prepare() {
   }
   if (secrets.length) await api('POST', '/secrets', secrets);
   log(`function secrets set: ${secrets.map((s) => s.name).join(', ') || 'none'} (Android alerts need FCM_SERVICE_ACCOUNT, results need FOOTBALL_DATA_ORG_KEY)`);
+  // the pipeline timer (migration 20261205000000): a GitHub token that may start this repository's workflows
+  const dispatch = (process.env.PIPELINE_DISPATCH_TOKEN ?? '').trim();
+  if (dispatch) {
+    mask(dispatch);
+    await vaultPut('mk_github_dispatch_token', dispatch);
+    await vaultPut('mk_github_repo', REPO);
+    log(`pipeline timer: GitHub token stored in Vault (starts ${TIMER_JOBS.map((j) => j[2]).join(' and ')} on time)`);
+  } else {
+    // the secret was removed: turn the timer off (no Vault entry is made when there never was one)
+    await sql("select vault.update_secret(id, 'off') from vault.secrets where name = 'mk_github_dispatch_token'");
+    log('pipeline timer: off (no PIPELINE_DISPATCH_TOKEN secret; GitHub starts the workflows on its own schedule)');
+  }
+}
+
+/** Can the timer's token see this repository's workflows? (Reading needs the same token and permission as starting.) */
+async function timerCheck() {
+  const t = (process.env.PIPELINE_DISPATCH_TOKEN ?? '').trim();
+  if (!t) return 'off (no PIPELINE_DISPATCH_TOKEN secret)';
+  const r = await fetch(`${GH_API}/repos/${REPO}/actions/workflows/prekick-odds.yml`, {
+    headers: { Authorization: `Bearer ${t}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'mk-sports-deploy' },
+  }).catch(() => null);
+  if (!r) return 'GitHub did not answer: check again later';
+  if (r.ok) return 'ok';
+  const why = { 401: 'GitHub rejected the token (expired or mistyped): make a new one', 403: 'the token lacks the Actions permission', 404: `the token cannot see ${REPO} (choose it under Repository access)` };
+  return `${why[r.status] ?? `HTTP ${r.status}`} (docs/LIVE_SETUP.md, step 7)`;
 }
 
 async function check(key) {
@@ -162,6 +195,13 @@ async function finish() {
       timeout_milliseconds := 60000)
   $job$)`);
   log('schedule: every 5 minutes');
+  // the pipeline timer: scheduled always; pipeline_dispatch does nothing until a token is stored
+  for (const [name, when, workflow] of TIMER_JOBS) {
+    await sql(`select cron.schedule('${name}', '${when}', $job$ select public.pipeline_dispatch('${workflow}') $job$)`);
+  }
+  const timer = await timerCheck();
+  log(`pipeline timer: ${timer}`);
+  if (!/^(ok|off)/.test(timer) && process.env.GITHUB_ACTIONS) console.log(`::warning::Pipeline timer: ${timer}`);
 
   let key = await cronKey();
   let c = await check(key);
@@ -194,6 +234,7 @@ async function finish() {
   const pub = keys.find((x) => x.type === 'publishable' && x.name === 'default') ?? keys.find((x) => x.type === 'publishable');
   summary('## MK Sports server');
   summary(`- Alerts function check: HTTP ${c.status}`);
+  summary(`- Pipeline timer (on-time starts of ${TIMER_JOBS.map((j) => j[2]).join(' and ')}): ${timer}`);
   summary('```json\n' + c.body.slice(0, 2000) + '\n```');
   summary('### For the app builds (public values: add them as repository *variables*, not secrets)');
   summary(`- \`SUPABASE_URL\` = \`${PROJECT_URL}\``);

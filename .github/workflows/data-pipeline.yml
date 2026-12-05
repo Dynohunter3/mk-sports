@@ -26,7 +26,52 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  slot:
+    # The pipeline timer (Supabase pg_cron, docs/LIVE_SETUP.md step 7) starts this workflow on time; GitHub's own
+    # schedule still starts it too, usually 1.5-3.5 hours late. A scheduled start whose slot a successful run has
+    # already covered does nothing, so sources aren't downloaded twice. Any other start runs.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - name: Has a run already covered this slot?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at) || created=""
+          if [ -z "$created" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          c=$(date -u -d "$created" +%s)
+          # the "17 */6 * * *" slot (00:17, 06:17, 12:17, 18:17 UTC) this start belongs to: the last one before it
+          slot=$(( (c - 1020) / 21600 * 21600 + 1020 ))
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/data-pipeline.yml/runs?status=success&per_page=20" \
+                --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select((.run_started_at | fromdateiso8601) >= $((slot - 600)))] | length") || n=0
+          if [ "${n:-0}" -gt 0 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::The $(date -u -d "@$slot" +%H:%M) UTC slot was already covered by an earlier run (the pipeline timer's, or a manual one): nothing to do."
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Is the pipeline timer starting prekick-odds?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_TIMER: ${{ secrets.PIPELINE_DISPATCH_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TIMER" != "true" ]; then echo "Pipeline timer: off (no PIPELINE_DISPATCH_TOKEN secret)."; exit 0; fi
+          since=$(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/prekick-odds.yml/runs?event=workflow_dispatch&created=%3E%3D$since&per_page=20" --jq '.total_count') || n=""
+          if [ -z "$n" ]; then echo "Pipeline timer: couldn't check."
+          elif [ "$n" -gt 0 ]; then echo "Pipeline timer: $n on-time starts of prekick-odds in the last 3 hours."
+          else echo "::warning::The pipeline timer hasn't started prekick-odds in 3 hours (it should every 30 minutes). Its GitHub token may have expired: run supabase-deploy, whose summary checks it (docs/LIVE_SETUP.md, step 7)."
+          fi
+
   sync:
+    needs: slot
+    if: needs.slot.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 100 # the first run backfills 13 seasons (about 20 minutes of polite downloads)
     outputs:

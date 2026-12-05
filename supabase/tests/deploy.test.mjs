@@ -33,6 +33,7 @@ const WRITES = /\b(create|insert|update|delete|alter|revoke|grant|drop)\b|vault\
 
 function fakeSupabase({ acceptOnly, readOnlyToken = false, readOnlyProject = false } = {}) {
   const calls = [];
+  const githubCalls = [];
   const queries = [];
   const keys = [
     { type: 'publishable', name: 'default', api_key: 'sb_publishable_fake' },
@@ -48,6 +49,11 @@ function fakeSupabase({ acceptOnly, readOnlyToken = false, readOnlyProject = fal
       res.writeHead(status, { 'Content-Type': 'application/json' });
       res.end(obj === undefined ? '' : JSON.stringify(obj));
     };
+    if (url.pathname.startsWith('/repos/')) { // GitHub, for the pipeline timer's token check
+      githubCalls.push(`${req.method} ${url.pathname}`);
+      if (url.pathname !== '/repos/owner/repo/actions/workflows/prekick-odds.yml') return send(404, { message: 'Not Found' });
+      return req.headers.authorization === 'Bearer github_pat_fake' ? send(200, { name: 'prekick-odds', state: 'active' }) : send(401, { message: 'Bad credentials' });
+    }
     if (url.pathname === '/functions/v1/alerts') {
       const k = req.headers.apikey;
       const ok = acceptOnly ? k === acceptOnly : keys.some((x) => x.type === 'secret' && x.api_key === k);
@@ -92,12 +98,13 @@ function fakeSupabase({ acceptOnly, readOnlyToken = false, readOnlyProject = fal
     }
     send(404, { message: `no route ${req.method} ${path}` });
   });
-  return { server, calls, queries, keys, secrets, auth: () => auth };
+  return { server, calls, githubCalls, queries, keys, secrets, auth: () => auth };
 }
 
 async function deploy(port, step, extra = {}) {
   return run('node', [join(here, '..', 'deploy', 'deploy.mjs'), step], {
-    env: { ...process.env, SUPABASE_PROJECT_REF: REF, SUPABASE_ACCESS_TOKEN: 'sbp_token', MK_SUPABASE_API: `http://127.0.0.1:${port}`, MK_PROJECT_URL: `http://127.0.0.1:${port}`, GITHUB_ACTIONS: '', GITHUB_STEP_SUMMARY: '', ...extra },
+    env: { ...process.env, SUPABASE_PROJECT_REF: REF, SUPABASE_ACCESS_TOKEN: 'sbp_token', MK_SUPABASE_API: `http://127.0.0.1:${port}`, MK_PROJECT_URL: `http://127.0.0.1:${port}`,
+      MK_GITHUB_API: `http://127.0.0.1:${port}`, GITHUB_REPOSITORY: 'owner/repo', PIPELINE_DISPATCH_TOKEN: '', GITHUB_ACTIONS: '', GITHUB_STEP_SUMMARY: '', ...extra },
   });
 }
 
@@ -142,6 +149,9 @@ test('deploy: migrations once, keys and secrets, the schedule, and the values th
     assert.match(job, /^\*\/5 \* \* \* \* \|/);
     assert.match(job, /\/functions\/v1\/alerts/);
     assert.match(job, /mk_alerts_cron_key/);
+    assert.match(p1.stdout, /pipeline timer: off/);
+    assert.match(f.stdout, /pipeline timer: off/);
+    assert.equal(fake.githubCalls.length, 0, 'no GitHub call without a token');
   } finally {
     fake.server.close();
     psql(['-d', 'postgres', '-c', `drop database if exists ${DB} with (force)`]);
@@ -183,5 +193,44 @@ test('deploy: a token that may only read, or a read-only project, stops with wha
     } finally {
       fake.server.close();
     }
+  }
+});
+
+test('deploy: the pipeline timer stores its GitHub token, starts both workflows on their own schedules, and turns off', { skip: !process.env.PGHOST && 'PGHOST not set' }, async () => {
+  const { readFileSync } = await import('node:fs');
+  psql(['-d', 'postgres', '-c', `drop database if exists ${DB}`, '-c', `create database ${DB}`]);
+  psql(['-d', DB, '-f', join(here, 'shim.sql')]);
+  psql(['-d', DB, '-c', STANDINS]);
+  const fake = fakeSupabase();
+  await new Promise((r) => fake.server.listen(0, '127.0.0.1', r));
+  const port = fake.server.address().port;
+  try {
+    const p = await deploy(port, 'prepare', { PIPELINE_DISPATCH_TOKEN: ' github_pat_fake\n' });
+    assert.match(p.stdout, /pipeline timer: GitHub token stored in Vault/);
+    const v = (name) => psql(['-d', DB, '-c', `select decrypted_secret from vault.decrypted_secrets where name = '${name}'`]).trim();
+    assert.equal(v('mk_github_dispatch_token'), 'github_pat_fake');
+    assert.equal(v('mk_github_repo'), 'owner/repo');
+    const f = await deploy(port, 'finish', { PIPELINE_DISPATCH_TOKEN: 'github_pat_fake' });
+    assert.match(f.stdout, /pipeline timer: ok/);
+    assert.match(f.stdout, /Pipeline timer \(on-time starts of prekick-odds\.yml and data-pipeline\.yml\): ok/);
+    assert.ok(!p.stdout.includes('github_pat_fake') && !f.stdout.includes('github_pat_fake'), 'the token is never printed');
+    // the timer's schedules are the workflows' own
+    const jobs = Object.fromEntries(psql(['-d', DB, '-c', "select jobname || '|' || schedule || '|' || command from cron.job where jobname like 'mk-%pipeline%' or jobname = 'mk-prekick-odds'"])
+      .trim().split('\n').map((l) => l.split('|')).map(([n, s, c]) => [n, { s, c }]));
+    const cron = (wf) => /cron: "([^"]+)"/.exec(readFileSync(join(here, '..', '..', '.github', 'workflows', wf), 'utf8'))[1];
+    assert.equal(jobs['mk-prekick-odds'].s, cron('prekick-odds.yml'));
+    assert.equal(jobs['mk-data-pipeline'].s, cron('data-pipeline.yml'));
+    assert.match(jobs['mk-prekick-odds'].c, /public\.pipeline_dispatch\('prekick-odds\.yml'\)/);
+    assert.match(jobs['mk-data-pipeline'].c, /public\.pipeline_dispatch\('data-pipeline\.yml'\)/);
+    // a wrong or expired token: the deploy still succeeds and says what to do
+    const bad = await deploy(port, 'finish', { PIPELINE_DISPATCH_TOKEN: 'github_pat_expired' });
+    assert.match(bad.stdout, /pipeline timer: GitHub rejected the token/);
+    // the secret removed: off
+    const p2 = await deploy(port, 'prepare');
+    assert.match(p2.stdout, /pipeline timer: off/);
+    assert.equal(v('mk_github_dispatch_token'), 'off');
+  } finally {
+    fake.server.close();
+    psql(['-d', 'postgres', '-c', `drop database if exists ${DB} with (force)`]);
   }
 });
