@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-05T20:05:32+00:00",
+ "generated_at": "2026-12-05T20:45:19+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "live": {
   "overall": {
@@ -2950,12 +2950,12 @@
   ],
   "last_7_days": {
    "matches": {
-    "n": 79,
-    "hit_rate": 0.5569620253164557
+    "n": 78,
+    "hit_rate": 0.5641025641025641
    },
    "safer_call": {
-    "n": 79,
-    "hit_rate": 0.810126582278481
+    "n": 78,
+    "hit_rate": 0.8076923076923077
    },
    "strong": {
     "n": 12,
