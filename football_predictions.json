@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T23:04:17+00:00",
+ "generated_at": "2026-12-05T03:51:56+00:00",
  "model_version": "fb-2026-12-07126f0e",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -2263,8 +2263,8 @@
    "home_id": "fb-eng-aston-villa",
    "away_id": "fb-eng-crystal-palace",
    "p": {
-    "home": 0.5796,
-    "draw": 0.2412,
+    "home": 0.5797,
+    "draw": 0.2411,
     "away": 0.1792
    },
    "expected_goals": [
@@ -2292,9 +2292,9 @@
      0.2676
     ],
     "gbm_nomkt": [
-     0.5668,
-     0.2598,
-     0.1734
+     0.5681,
+     0.2603,
+     0.1716
     ],
     "market": [
      0.5794,
@@ -2304,7 +2304,7 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5796,
+    "pick_probability": 0.5797,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
@@ -14478,9 +14478,9 @@
    "home_id": "fb-eng-aston-villa",
    "away_id": "fb-fra-paris-sg",
    "p": {
-    "home": 0.3393,
+    "home": 0.3392,
     "draw": 0.2605,
-    "away": 0.4001
+    "away": 0.4003
    },
    "expected_goals": [
     1.347,
@@ -14507,9 +14507,9 @@
      null
     ],
     "gbm_nomkt": [
-     0.3823,
-     0.2491,
-     0.3686
+     0.3819,
+     0.2489,
+     0.3692
     ],
     "market": [
      null,
@@ -14519,7 +14519,7 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4001,
+    "pick_probability": 0.4003,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
@@ -28986,9 +28986,9 @@
    "home_id": "fb-eng-chelsea",
    "away_id": "fb-eng-aston-villa",
    "p": {
-    "home": 0.4328,
-    "draw": 0.2763,
-    "away": 0.2909
+    "home": 0.4326,
+    "draw": 0.2767,
+    "away": 0.2907
    },
    "expected_goals": [
     1.8564,
@@ -29027,12 +29027,12 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4328,
+    "pick_probability": 0.4326,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7237
+     "probability": 0.7233
     }
    },
    "goals": {
