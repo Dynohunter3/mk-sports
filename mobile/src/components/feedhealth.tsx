@@ -5,7 +5,7 @@ import { Linking, Platform, Pressable, View } from 'react-native';
 
 import { Icon, Text } from '@/components/ui';
 import { CONTACT } from '@/data/contact';
-import { feedProblems, onFeedHealth, reportEmail } from '@/data/feedhealth';
+import { feedProblems, onFeedHealth, problemLine, reportEmail } from '@/data/feedhealth';
 import { radius, space, useTheme } from '@/theme/theme';
 
 export function FeedHealthBanner() {
@@ -24,6 +24,19 @@ export function FeedHealthBanner() {
         <Text v="small" style={{ flex: 1 }}>
           Some live data arrived in a form MK Sports doesn't recognise, so scores or tables may be missing. ESPN may have changed its feed.
         </Text>
+      </View>
+      {/* what failed, so a screenshot or the report says where to look */}
+      <View style={{ paddingLeft: 32, gap: 2 }}>
+        {found.slice(0, 3).map((p) => (
+          <Text key={`${p.feed}|${p.where}`} v="tiny" muted>
+            {problemLine(p)}
+          </Text>
+        ))}
+        {found.length > 3 ? (
+          <Text v="tiny" muted>
+            and {found.length - 3} more
+          </Text>
+        ) : null}
       </View>
       <Pressable onPress={report} accessibilityRole="button" accessibilityLabel="Report the problem by email" hitSlop={8} style={{ alignSelf: 'flex-end' }}>
         <Text v="small" color={t.pending} style={{ fontWeight: '800' }}>

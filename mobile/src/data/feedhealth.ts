@@ -7,6 +7,8 @@
  * button that writes an email the user can send: nothing is sent automatically, and no server ever fetches ESPN
  * (the project's rule, from ESPN's terms). Developers can run the same checks by hand: `npm run espn-check`.
  */
+import { LEAGUE_BY_SLUG } from './leagues';
+
 export type Feed = 'scoreboard' | 'summary' | 'standings' | 'teams';
 export type FeedProblem = { feed: Feed; where: string; detail: string; at: number };
 
@@ -79,6 +81,13 @@ export function checkTeams(data: unknown, teams: { name: string }[]): string | n
   if (!Array.isArray(list) || !list.length) return 'no teams list';
   if (!teams.filter((t) => t.name && t.name !== 'TBD').length) return 'no team could be read';
   return null;
+}
+
+const FEED_LABEL: Record<Feed, string> = { scoreboard: 'scores', summary: 'match page', standings: 'table', teams: 'team list' };
+
+/** One problem in plain words for the banner, e.g. "Premier League scores: only 3 of 10 matches could be read". */
+export function problemLine(p: FeedProblem): string {
+  return `${LEAGUE_BY_SLUG[p.where]?.name ?? p.where} ${FEED_LABEL[p.feed]}: ${p.detail}`;
 }
 
 /** The email a user can send from the banner: the app version and what failed, nothing personal. */

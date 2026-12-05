@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { beforeEach, test } from 'node:test';
 
 import { scoreboardCurrent, standings, summary, teams } from './espn';
-import { feedProblems, reportEmail, resetFeedHealth } from './feedhealth';
+import { feedProblems, problemLine, reportEmail, resetFeedHealth } from './feedhealth';
 import { setFetch } from './http';
 
 // real ESPN responses saved once from a developer machine (29 Nov 2026), trimmed: the app's parsers must keep
@@ -73,4 +73,11 @@ test('the problem report holds the app version and the checks, nothing else', ()
   const r = reportEmail([{ feed: 'scoreboard', where: 'eng.1', detail: 'none of 3 matches could be read', at: Date.UTC(2026, 10, 30, 12, 5) }], '2.7.0', 'android');
   assert.equal(r.subject, 'MK Sports 2.7.0: live data problem');
   assert.match(r.body, /- scoreboard eng\.1: none of 3 matches could be read \(2026-11-30 12:05 UTC\)/);
+});
+
+test('the banner names the league and the data that failed', () => {
+  const at = Date.UTC(2026, 11, 5, 20);
+  assert.equal(problemLine({ feed: 'scoreboard', where: 'eng.1', detail: 'only 3 of 10 matches could be read', at }), 'Premier League scores: only 3 of 10 matches could be read');
+  assert.equal(problemLine({ feed: 'standings', where: 'nba', detail: 'no table entries', at }), 'NBA table: no table entries');
+  assert.equal(problemLine({ feed: 'summary', where: 'no.such', detail: 'no match header', at }), 'no.such match page: no match header');
 });
