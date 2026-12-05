@@ -40,20 +40,20 @@ jobs:
       - name: Off until the THE_ODDS_API_KEY secret is set
         if: env.HAS_KEY != 'true'
         run: echo "THE_ODDS_API_KEY is not set, so there are no pre-kick-off odds to fetch."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.HAS_KEY == 'true'
         with:
           sparse-checkout: pipeline
       - name: The published fixtures (no store needed for this check)
         if: env.HAS_KEY == 'true'
         continue-on-error: true # no predictions branch yet: nothing is due
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: predictions
           path: published
           sparse-checkout: football_predictions.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: env.HAS_KEY == 'true'
         with:
           python-version: "3.13"
@@ -101,13 +101,13 @@ jobs:
       run:
         working-directory: pipeline
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Restore the store (data-pipeline's cache)
         id: restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: pipeline/var
           key: mkdata-${{ github.run_id }}
@@ -154,13 +154,13 @@ jobs:
           fi
       - name: Upload Pages artifact
         if: steps.pages.outputs.enabled == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
       # saved whenever a call was made or attempted, even if a later step failed: the credit ledger must not be lost
       - name: Save the store
         if: always() && steps.odds.outputs.ledger == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: pipeline/var
           key: mkdata-${{ github.run_id }}-${{ github.run_attempt }}
@@ -177,4 +177,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

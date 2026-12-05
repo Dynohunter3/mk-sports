@@ -84,12 +84,12 @@ jobs:
       BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
       MK_ALERT_WEBHOOK: ${{ secrets.MK_ALERT_WEBHOOK }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13" # same as the machine the models were built and verified on
       - name: Restore store, models and HTTP cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: pipeline/var
           key: mkdata-${{ github.run_id }}
@@ -154,14 +154,14 @@ jobs:
           fi
       - name: Upload Pages artifact
         if: steps.pages.outputs.enabled == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - name: Health (fails the job on critical alerts)
         run: python -m mkdata health --status var/status.json --baselines config/baselines.json
       - name: Keep reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mkdata-reports
           path: |
@@ -184,7 +184,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # Supabase pauses a free project after a week without use; a small read every 6 hours keeps live leagues awake
   # through quiet weeks. Skipped until the server is set up (docs/LIVE_SETUP.md); never fails the pipeline.
