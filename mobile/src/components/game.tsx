@@ -204,6 +204,67 @@ export function GameChips({ game }: { game: GameSummary | undefined }) {
 }
 
 /** Survivor on Home and My game: your run, the AI's, and whether this week's team is in. Tapping opens Survivor. */
+const INK = '#0B1222';
+const HUB_TILES = {
+  game: ['#FFD45C', '#FF8A3D'],
+  leagues: ['#FF92C8', '#A77BFF'],
+  survivor: ['#5BE7FF', '#2CF59A'],
+} as const;
+
+/**
+ * Home's shortcuts as three bright tiles (the same in light and dark mode, dark text on each): My game with your
+ * points, private leagues, and Survivor with your run, marked when this week's team is still needed.
+ */
+export function GameHub({ game, survivor }: { game: GameSummary | undefined; survivor: SurvivorSummary | undefined }) {
+  const run = survivor?.run;
+  const needsPick = !!survivor?.alive && !survivor.this_week;
+  const tiles = [
+    { key: 'game', href: '/leaderboard', icon: 'trophy', title: 'MY GAME', stat: game ? `${game.level.points} PTS · LV ${game.level.level}` : 'Points & badges', colors: HUB_TILES.game, dot: false },
+    { key: 'leagues', href: '/private-leagues', icon: 'account-group', title: 'LEAGUES', stat: 'With friends', colors: HUB_TILES.leagues, dot: false },
+    {
+      key: 'survivor',
+      href: '/survivor',
+      icon: survivor?.alive ? 'shield-check' : 'shield-outline',
+      title: 'SURVIVOR',
+      stat: !run ? 'Beat the AI' : !survivor?.alive ? 'Out · go again' : needsPick ? 'Pick this week' : `${run.weeks} WK${run.weeks === 1 ? '' : 'S'} · IN`,
+      colors: HUB_TILES.survivor,
+      dot: needsPick,
+    },
+  ] as const;
+  return (
+    <Row style={{ marginTop: space.sm, alignItems: 'stretch' }} gap={space.sm}>
+      {tiles.map((x) => (
+        <PressableScale
+          key={x.key}
+          onPress={() => router.push(x.href)}
+          accessibilityRole="button"
+          accessibilityLabel={`${x.title.toLowerCase()}: ${x.stat}${x.dot ? ', needs this week’s team' : ''}`}
+          scaleTo={0.95}
+          style={{ flex: 1, borderRadius: 22, shadowColor: x.colors[1], shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 }}
+        >
+          <LinearGradient colors={[...x.colors]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: 12, minHeight: 116, justifyContent: 'space-between', overflow: 'hidden' }}>
+            <View pointerEvents="none" style={{ position: 'absolute', right: -18, bottom: -20 }}>
+              <Icon name={x.icon} size={84} color="rgba(255,255,255,0.28)" />
+            </View>
+            <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.42)', alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name={x.icon} size={20} color={INK} />
+            </View>
+            <View style={{ marginTop: space.md }}>
+              <Text v="h2" color={INK} numberOfLines={1} style={{ fontSize: 19, lineHeight: 22 }}>
+                {x.title}
+              </Text>
+              <Text v="tiny" color={INK} numberOfLines={1} style={{ fontWeight: '800' }}>
+                {x.stat}
+              </Text>
+            </View>
+            {x.dot ? <View style={{ position: 'absolute', top: 10, right: 10, width: 12, height: 12, borderRadius: 6, backgroundColor: '#E11D48', borderWidth: 2, borderColor: '#FFFFFF' }} /> : null}
+          </LinearGradient>
+        </PressableScale>
+      ))}
+    </Row>
+  );
+}
+
 export function SurvivorStrip({ s, style }: { s: SurvivorSummary | undefined; style?: object }) {
   const t = useTheme();
   if (!s) return null;

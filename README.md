@@ -93,7 +93,7 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 
 | Tab | What it does |
 |---|---|
-| **Home** | Search (teams, players, competitions). Your team's live, next and last match. Quick Picks, with shortcuts to **My game** and **Private leagues**. The model's record. "Results are in" celebrations. The live strip, trending headlines, top predictions, coming up and latest results. League chips filter the feed and switch the screen to that competition's colours. |
+| **Home** | Search (teams, players, competitions). Your team's live, next and last match. Quick Picks, then three tiles: **My game** (your points), **Leagues** and **Survivor** (your run, marked when this week's team is still needed). The model's record. "Results are in" celebrations. The live strip, trending headlines, top predictions, coming up and latest results. League chips filter the feed and switch the screen to that competition's colours. |
 | **Scores** | Any day, any sport: football, basketball, American football, ice hockey and baseball. Tennis (ATP and WTA draws with set scores), Formula 1 (race weekends with session results) and cricket (live, results and upcoming). |
 | **My Team** | The favourite-team hub: next match with prediction, results, form, table position, top players, squad and team news. |
 | **News** | Live matches across the top, then the latest headlines from your competitions and your team. Articles open in the in-app browser. |
@@ -212,7 +212,7 @@ Details: [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md).
 - **Settling:** from ESPN's results. A pick still unresolved 10 days after the start is void.
 - **Points:** they count towards your level. There are no AI predictions for these sports, so they are not part of you vs the AI.
 
-**Survivor (since 2.12):** a free weekly game against the AI (My game, or the Survivor strip on Home).
+**Survivor (since 2.12):** a free weekly game against the AI (My game, or the Survivor tile on Home).
 - **The rules:** each week (Monday to Sunday) pick one football team to win. A win and you survive to the next week; a draw, a defeat or a week with no pick ends your run. You can't pick the same team twice in a run.
 - **Called off:** a match that is postponed, cancelled or moved to another week doesn't count. Pick again if there's time; if not, you survive that week.
 - **The AI plays too:** when you make a week's pick, the AI makes its own from that week's matches that haven't kicked off, taking the team the model rates most likely to win among those it hasn't used. Whoever lasts longer wins the run.

@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
@@ -9,12 +9,13 @@ import { usePaged } from '@/api/paged';
 import type { CricketMatch, F1Board, League, MatchCard, Sport, Team, TennisBoard } from '@/api/types';
 import { Backdrop } from '@/components/glass';
 import { MatchRow } from '@/components/match';
+import { PressableScale } from '@/components/motion';
 import { CricketView, F1View, TennisView } from '@/components/sportviews';
 import { FeedHealthBanner } from '@/components/feedhealth';
 import { Chip, ChipRow, EmptyState, Icon, Loading, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
 import { addDays, dateKey, dayLabel, deviceTimeZone } from '@/lib/format';
 import { usePrefs } from '@/state/prefs';
-import { LeagueTheme, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, LeagueTheme, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
 const DAYS = [-2, -1, 0, 1, 2, 3, 4, 5, 6];
 
@@ -51,6 +52,43 @@ function OtherSport({ slug }: { slug: string }) {
       {slug === 'formula1' && f1.data ? <F1View board={f1.data} /> : null}
       {slug === 'cricket' && cricket.data ? <CricketView matches={cricket.data} /> : null}
     </View>
+  );
+}
+
+/** The days to browse as a calendar strip: weekday over the date, today marked with a dot, the chosen day filled. */
+function DateStrip({ offset, onChange }: { offset: number; onChange: (d: number) => void }) {
+  const t = useTheme();
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: space.sm, paddingRight: space.lg }} style={{ marginTop: space.xs }}>
+      {DAYS.map((d) => {
+        const date = addDays(new Date(), d);
+        const on = offset === d;
+        const fg = on ? t.brandText : t.text;
+        return (
+          <PressableScale
+            key={d}
+            onPress={() => onChange(d)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={`${dayLabel(date)}, ${date.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })}`}
+            scaleTo={0.94}
+            style={[
+              { width: 54, height: 68, borderRadius: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+              on ? { backgroundColor: t.brand, borderColor: t.brand } : { backgroundColor: t.glass, borderColor: d === 0 ? alpha(t.brand, 0.7) : t.glassBorder },
+              on ? { shadowColor: t.brand, shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 } : cardShadow(t),
+            ]}
+          >
+            <Text v="tiny" color={on ? fg : t.textDim} style={{ fontWeight: '800', letterSpacing: 0.6 }}>
+              {d === 0 ? 'TODAY' : date.toLocaleDateString([], { weekday: 'short' }).toUpperCase().replace('.', '')}
+            </Text>
+            <Text v="h2" color={fg} style={{ fontSize: 24, lineHeight: 28 }}>
+              {date.getDate()}
+            </Text>
+            <View style={{ width: 5, height: 5, borderRadius: 3, marginTop: 1, backgroundColor: d === 0 ? (on ? fg : t.brand) : 'transparent' }} />
+          </PressableScale>
+        );
+      })}
+    </ScrollView>
   );
 }
 
@@ -163,11 +201,7 @@ function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueI
       ) : null}
 
       {!team ? (
-        <ChipRow>
-          {DAYS.map((d) => (
-            <Chip key={d} label={dayLabel(addDays(new Date(), d))} selected={offset === d} onPress={() => setOffset(d)} color={sport?.color} />
-          ))}
-        </ChipRow>
+        <DateStrip offset={offset} onChange={setOffset} />
       ) : (
         <Text v="small" dim style={{ marginTop: space.sm }}>
           Recent and upcoming matches for {team.name}

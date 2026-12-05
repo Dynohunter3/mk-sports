@@ -12,7 +12,7 @@ import { Wordmark } from '@/components/brand';
 import { Crest } from '@/components/crest';
 import { ArticleRow, MatchStrip } from '@/components/feed';
 import { Backdrop, Glass } from '@/components/glass';
-import { GameChips, PlayHero, ResultsCelebration, SurvivorStrip } from '@/components/game';
+import { GameChips, GameHub, PlayHero, ResultsCelebration } from '@/components/game';
 import { FeedHealthBanner } from '@/components/feedhealth';
 import { UpdateCard } from '@/components/update';
 import { Confetti, FadeIn, PressableScale, Skeleton, stagger } from '@/components/motion';
@@ -22,7 +22,7 @@ import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, Status
 import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
 import { dayLabel, deviceTimeZone, kickoffTime, pct } from '@/lib/format';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
-import { alpha, cardShadow, contrastRatio, dark, forWhiteText, LeagueTheme, mix, type Palette, soft, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, forWhiteText, LeagueTheme, mix, type Palette, soft, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
 
 const SECTION_ICONS: Record<string, string> = {
   my_teams: 'star',
@@ -38,9 +38,6 @@ function roundButton(t: Palette): ViewStyle[] {
   if (t.mode === 'dark') return [base, { backgroundColor: alpha(t.text, 0.1) }];
   return [base, { backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: t.glassBorder }, cardShadow(t) ?? {}];
 }
-
-/** White or black, for an icon on a solid colour (icons need 3:1, so white stays on mid-tone colours). */
-const iconOn = (c: string) => (contrastRatio(c, '#FFFFFF') >= 3 ? '#FFFFFF' : '#0B0F14');
 
 export default function HomeScreen() {
   const { prefs } = usePrefs();
@@ -283,36 +280,7 @@ function Home() {
       {!league ? <UpdateCard /> : null}
       {!league ? <ResultsCelebration game={gameData} onCelebrate={celebrate} /> : null}
       {!league ? <PlayHero game={gameData} next={callable} /> : null}
-      {!league ? (
-        <Row style={{ marginTop: space.sm }} gap={space.sm}>
-          {(
-            [
-              ['trophy-outline', 'My game', '/leaderboard', t.gold, dark.gold],
-              ['account-group', 'Private leagues', '/private-leagues', t.hot, dark.hot],
-            ] as const
-          ).map(([icon, label, href, color, vivid]) =>
-            t.mode === 'light' ? (
-              // light: a white tile with a solid, bright icon badge
-              <PressableScale key={href} onPress={() => router.push(href)} accessibilityLabel={label} style={[{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 10, paddingVertical: 10, borderRadius: 18, backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: t.glassBorder }, cardShadow(t)]}>
-                <View style={{ width: 28, height: 28, borderRadius: 9, backgroundColor: vivid, alignItems: 'center', justifyContent: 'center' }}>
-                  <Icon name={icon} size={17} color={iconOn(vivid)} />
-                </View>
-                <Text v="h2" style={{ flexShrink: 1, fontSize: 17, lineHeight: 20 }} numberOfLines={1}>
-                  {label.toUpperCase()}
-                </Text>
-              </PressableScale>
-            ) : (
-              <PressableScale key={href} onPress={() => router.push(href)} accessibilityLabel={label} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, padding: space.md, borderRadius: 18, backgroundColor: alpha(color, 0.14), borderWidth: 1, borderColor: alpha(color, 0.45) }}>
-                <Icon name={icon} size={20} color={color} />
-                <Text v="h2" style={{ fontSize: 17, lineHeight: 20 }} numberOfLines={1}>
-                  {label.toUpperCase()}
-                </Text>
-              </PressableScale>
-            ),
-          )}
-        </Row>
-      ) : null}
-      {!league && me ? <SurvivorStrip s={survivor.data} /> : null}
+      {!league ? <GameHub game={gameData} survivor={survivor.data} /> : null}
       {!league ? <MyTeamCard fav={fav} items={myTeamItems} /> : null}
       <StatusBanner error={feed.error} offline={feed.offline} updatedAt={feed.updatedAt} onRetry={feed.refresh} />
       <FeedHealthBanner />
@@ -332,26 +300,40 @@ function Home() {
           <MatchStrip items={liveItems} />
         </>
       ) : null}
-      <PressableScale onPress={() => router.push('/predictions')} accessibilityRole="button" accessibilityLabel="All predictions, including draw calls" scaleTo={0.97} style={{ marginTop: space.md }}>
-        <Glass>
+      <PressableScale onPress={() => router.push('/predictions')} accessibilityRole="button" accessibilityLabel="All predictions, including draw calls" scaleTo={0.97} style={[{ marginTop: space.md, borderRadius: 22 }, cardShadow(t)]}>
+        {/* a deep violet banner in both modes, white text on it */}
+        <LinearGradient colors={['#5B2FD6', '#2A1B78']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: space.lg, overflow: 'hidden' }}>
+          <View pointerEvents="none" style={{ position: 'absolute', right: -24, top: -30 }}>
+            <Icon name="crystal-ball" size={130} color="rgba(255,255,255,0.10)" />
+          </View>
           <Row gap={space.md}>
-            <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: soft(t, t.violet, 0.22), alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="crystal-ball" size={26} color={t.violet} />
+            <View style={{ width: 50, height: 50, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)', alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="crystal-ball" size={28} color="#FFFFFF" />
             </View>
             <View style={{ flex: 1 }}>
-              <Text v="h2">AI PREDICTIONS</Text>
-              <Text v="small" dim>
+              <Text v="h2" color="#FFFFFF">
+                AI PREDICTIONS
+              </Text>
+              <Text v="small" color="rgba(255,255,255,0.86)">
                 Every football call this week: wins, draws and safer calls
               </Text>
-              {rec30 && rec30.n >= 10 ? (
-                <Text v="tiny" color={t.brand} style={{ fontWeight: '700', marginTop: 2 }}>
-                  Last 30 days: {Math.round((rec30.hit_rate ?? 0) * 100)}% right · {rec30.n} matches graded
-                </Text>
-              ) : null}
             </View>
-            <Icon name="chevron-right" size={22} color={t.textMuted} />
+            <Icon name="chevron-right" size={24} color="#FFFFFF" />
           </Row>
-        </Glass>
+          {rec30 && rec30.n >= 10 ? (
+            <Row style={{ marginTop: space.md }} gap={space.sm}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.14)' }}>
+                <Icon name="check-decagram" size={14} color="#7CFFC4" />
+                <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '800' }}>
+                  Last 30 days: {Math.round((rec30.hit_rate ?? 0) * 100)}% right
+                </Text>
+              </View>
+              <Text v="tiny" color="rgba(255,255,255,0.8)" style={{ fontWeight: '700' }}>
+                {rec30.n} matches graded
+              </Text>
+            </Row>
+          ) : null}
+        </LinearGradient>
       </PressableScale>
       {strongCalls.length ? (
         <>

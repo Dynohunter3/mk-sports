@@ -15,7 +15,7 @@ import { CallBadge, ProbabilityBar, TeamBadge, TierPill } from '@/components/mat
 import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { ListSkeleton } from '@/components/skeletons';
 import { dayLabel, kickoffTime, pct, relative } from '@/lib/format';
-import { space, useTheme } from '@/theme/theme';
+import { alpha, matchColors, pastel, space, textOn, useTheme } from '@/theme/theme';
 
 type Filter = 'all' | 'draws' | 'strong' | 'safer' | 'results';
 type Item = MatchCard | GradedCall;
@@ -24,6 +24,7 @@ const isResult = (x: Item): x is GradedCall => 'score' in x && 'correct' in x;
 const PredictionRow = memo(function PredictionRow({ m, showLeague }: { m: MatchCard; showLeague: boolean }) {
   const t = useTheme();
   const p = m.prediction!;
+  const [hc, ac] = matchColors(m.home.color, m.away.color, t);
   return (
     <PressableScale onPress={m.offline ? undefined : () => router.push(`/match/${m.id}`)} disabled={m.offline} accessibilityRole="button" accessibilityLabel={`${m.home.short_name} against ${m.away.short_name}`} scaleTo={0.975}>
       <Glass style={{ marginBottom: space.sm }}>
@@ -34,17 +35,38 @@ const PredictionRow = memo(function PredictionRow({ m, showLeague }: { m: MatchC
           </Text>
           {p.tier ? <TierPill tier={p.tier} /> : null}
         </Row>
-        {(['home', 'away'] as const).map((side) => (
-          <Row key={side} gap={space.sm} style={{ minHeight: 30 }}>
-            <TeamBadge team={m[side]} size={24} />
-            <Text style={{ flex: 1, fontWeight: p.pick === side ? '800' : '500' }} numberOfLines={1}>
-              {m[side].short_name}
-            </Text>
-            <Text v="small" dim>
-              {pct(p[side])}
-            </Text>
-          </Row>
-        ))}
+        {/* a face-off: home, draw and away, each with its chance; the model's pick stands out in its colour */}
+        <Row style={{ alignItems: 'stretch', marginTop: 2 }} gap={6}>
+          {(['home', 'draw', 'away'] as const).map((side) => {
+            const on = p.pick === side;
+            const color = side === 'home' ? hc : side === 'away' ? ac : t.textDim;
+            return (
+              <View
+                key={side}
+                style={[
+                  { flex: side === 'draw' ? 0.75 : 1, alignItems: 'center', paddingVertical: 8, borderRadius: 16, borderWidth: 1, borderColor: 'transparent' },
+                  on && { backgroundColor: t.mode === 'dark' ? alpha(color, 0.14) : pastel(color, 0.93), borderColor: alpha(color, 0.45) },
+                ]}
+              >
+                {side === 'draw' ? (
+                  <View style={{ height: 40, justifyContent: 'center' }}>
+                    <Text v="label" muted style={{ fontSize: 13 }}>
+                      Draw
+                    </Text>
+                  </View>
+                ) : (
+                  <TeamBadge team={m[side]} size={40} />
+                )}
+                <Text v="small" numberOfLines={1} style={{ fontWeight: on ? '800' : '600', marginTop: 4, maxWidth: '96%' }}>
+                  {side === 'draw' ? ' ' : m[side].short_name}
+                </Text>
+                <Text v="h2" color={on ? (t.mode === 'dark' ? color : textOn(color, pastel(color, 0.93))) : t.textMuted} style={{ fontSize: on ? 28 : 22, lineHeight: 32 }}>
+                  {pct(side === 'draw' ? p.draw : p[side])}
+                </Text>
+              </View>
+            );
+          })}
+        </Row>
         <View style={{ marginTop: 6 }}>
           <ProbabilityBar p={p} home={m.home.code} away={m.away.code} height={6} showLabels={false} colors={[m.home.color, m.away.color]} />
         </View>

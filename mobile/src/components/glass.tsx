@@ -5,8 +5,9 @@
  * browser's backdrop blur is added).
  */
 import { LinearGradient } from 'expo-linear-gradient';
-import { ReactNode } from 'react';
+import { ReactNode, useId } from 'react';
 import { Platform, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 
 import { alpha, cardShadow, DarkSurface, pastel, radius as R, useTheme } from '@/theme/theme';
 
@@ -79,17 +80,45 @@ export function GlassBar({ children, style, radius = R.xl }: { children: ReactNo
   );
 }
 
-/** Competition-coloured wash behind the top of a screen (dark mode; light mode keeps the page a clean, flat off-white). */
+type Glow = { c: string; o: number; cx: string; cy: string; rx: string; ry: string };
+
+/**
+ * The colour behind the top of a screen: soft glows (an aurora) that fade into the page. Dark mode: the competition's
+ * deep colour from the top left, with the brand green and violet at the edges. Light mode: faint glows of the bright
+ * colours only (a see-through deep colour over the off-white turned it a dull lavender-grey).
+ */
 export function Backdrop({ height = 420 }: { height?: number }) {
   const t = useTheme();
-  // light: no wash. Any see-through deep colour over the off-white turned it a dull lavender-grey.
-  if (t.mode === 'light') return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.bg }]} />;
-  // overflow hidden: the corner circle must not make the page wider than the screen (the web app could be dragged sideways)
+  const id = useId().replace(/[^A-Za-z0-9]/g, '');
+  const glows: Glow[] =
+    t.mode === 'dark'
+      ? [
+          { c: t.heroFrom, o: 1, cx: '18%', cy: '0%', rx: '95%', ry: '60%' },
+          { c: t.brand, o: 0.38, cx: '100%', cy: '12%', rx: '72%', ry: '36%' },
+          { c: t.violet, o: 0.32, cx: '0%', cy: '50%', rx: '66%', ry: '34%' },
+        ]
+      : [
+          { c: t.brand, o: 0.13, cx: '100%', cy: '0%', rx: '75%', ry: '42%' },
+          { c: t.accent2, o: 0.1, cx: '0%', cy: '8%', rx: '65%', ry: '36%' },
+          { c: t.violet, o: 0.06, cx: '45%', cy: '58%', rx: '65%', ry: '26%' },
+        ];
+  // overflow hidden: nothing may make the page wider than the screen (the web app could be dragged sideways)
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, overflow: 'hidden' }]}>
-      {/* vertical, so the wash is fully clear by the bottom edge everywhere (a diagonal one left a visible line) */}
-      <LinearGradient colors={[alpha(t.heroFrom, 0.95), alpha(t.heroFrom, 0)]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={{ height }} />
-      <View style={{ position: 'absolute', top: -120, right: -80, width: 260, height: 260, borderRadius: 130, backgroundColor: alpha(t.brand, 0.12) }} />
+      <Svg width="100%" height={height}>
+        <Defs>
+          {glows.map((g, i) => (
+            <RadialGradient key={i} id={`${id}g${i}`}>
+              <Stop offset="0" stopColor={g.c} stopOpacity={g.o} />
+              <Stop offset="0.55" stopColor={g.c} stopOpacity={g.o * 0.4} />
+              <Stop offset="1" stopColor={g.c} stopOpacity={0} />
+            </RadialGradient>
+          ))}
+        </Defs>
+        {glows.map((g, i) => (
+          <Ellipse key={i} cx={g.cx} cy={g.cy} rx={g.rx} ry={g.ry} fill={`url(#${id}g${i})`} />
+        ))}
+      </Svg>
     </View>
   );
 }

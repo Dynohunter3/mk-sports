@@ -5,7 +5,7 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import type { CallTier, Confidence, MatchCard as MatchCardT, PredictionMini, StandingRow, TeamMini } from '@/api/types';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
-import { alpha, cardShadow, leagueColors, matchColors, onColor, type Palette, pastel, radius, readable, space, SPORT_COLORS, TAP, textOn, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, forWhiteText, leagueColors, matchColors, onColor, type Palette, pastel, radius, readable, space, SPORT_COLORS, TAP, textOn, useTheme } from '@/theme/theme';
 
 import { Crest } from './crest';
 import { CountUp, PressableScale, PulseDot, PulseGlow, useGrow } from './motion';
@@ -186,6 +186,37 @@ export function StatusChip({ m }: { m: Pick<MatchCardT, 'status' | 'clock' | 'st
   );
 }
 
+/** The match's state as a pill: solid red LIVE with the minute, a quiet FT, or the kick-off (just the day with `dayOnly`). */
+export function StatusPill({ m, dayOnly }: { m: Pick<MatchCardT, 'status' | 'clock' | 'start_time'>; dayOnly?: boolean }) {
+  const t = useTheme();
+  if (m.status === 'live') {
+    return (
+      <View style={[s.statusPill, { backgroundColor: forWhiteText(t.live, 4.5), paddingLeft: 3 }]} accessibilityLabel={`Live, ${m.clock ?? ''}`}>
+        <PulseDot color="#FFFFFF" size={4} />
+        <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '900', letterSpacing: 0.4 }}>
+          {m.clock ?? 'LIVE'}
+        </Text>
+      </View>
+    );
+  }
+  const day = dayLabel(new Date(m.start_time));
+  const [label, color] =
+    m.status === 'finished'
+      ? [finalLabel(m.clock), t.textDim]
+      : m.status === 'postponed'
+        ? ['Postponed', t.pending]
+        : m.status === 'cancelled'
+          ? ['Cancelled', t.loss]
+          : [dayOnly ? day : day === 'Today' ? kickoffTime(m.start_time) : `${day} · ${kickoffTime(m.start_time)}`, t.textDim];
+  return (
+    <View style={[s.statusPill, { backgroundColor: alpha(t.text, t.mode === 'dark' ? 0.1 : 0.07) }]}>
+      <Text v="tiny" color={color} style={{ fontWeight: '800', letterSpacing: 0.4 }}>
+        {label}
+      </Text>
+    </View>
+  );
+}
+
 function PickTag({ m }: { m: MatchCardT }) {
   const t = useTheme();
   const p = m.my_pick;
@@ -267,6 +298,11 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
           style={StyleSheet.absoluteFill}
         />
       ) : null}
+      {/* each team's colour along its half of the top edge */}
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 3, flexDirection: 'row' }}>
+        <View style={{ flex: 1, backgroundColor: hc }} />
+        <View style={{ flex: 1, backgroundColor: ac }} />
+      </View>
       <Row style={{ justifyContent: 'center', marginBottom: 6 }} gap={6}>
         <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: accent }} />
         {showLeague ? (
@@ -298,13 +334,7 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
       <View style={{ flexDirection: 'row', marginTop: 6 }}>
         <View style={{ flex: 1, gap: 2, paddingRight: 6 }}>{scorers('home')}</View>
         <View style={{ width: midW, alignItems: 'center' }}>
-          {m.status === 'scheduled' ? (
-            <Text v="tiny" dim style={{ fontWeight: '700' }}>
-              {dayLabel(new Date(m.start_time))}
-            </Text>
-          ) : (
-            <StatusChip m={m} />
-          )}
+          <StatusPill m={m} dayOnly />
         </View>
         <View style={{ flex: 1, gap: 2, paddingLeft: 6 }}>{scorers('away')}</View>
       </View>
@@ -577,6 +607,7 @@ export function TableLegend({ rows, movement }: { rows: StandingRow[]; movement?
 }
 
 const s = StyleSheet.create({
+  statusPill: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 8, height: 22, borderRadius: 11 },
   row: { borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth * 2, padding: space.md, marginBottom: space.sm, minHeight: TAP + 24, overflow: 'hidden' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 7, paddingVertical: 3, borderRadius: radius.pill, borderWidth: 1 },
   pickTag: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: space.sm, paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.pill, borderWidth: 1 },

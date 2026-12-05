@@ -94,3 +94,17 @@ export function padToColumns<T>(items: T[], columns: number): (T | null)[] {
   const gap = (columns - (items.length % columns)) % columns;
   return gap ? [...items, ...Array<null>(gap).fill(null)] : items;
 }
+
+/**
+ * How far a live football match has gone, 0 to 1, from ESPN's clock ("34'", "45'+2", "HT", "90'+4"), for the
+ * progress line on live tiles. Other sports' clocks (periods, quarters) aren't comparable, so they get null.
+ */
+export function matchProgress(sport: string, clock: string | null | undefined): number | null {
+  if (sport !== 'football' || !clock) return null;
+  if (/^HT$/i.test(clock.trim())) return 0.5;
+  const m = /^(\d+)/.exec(clock.trim());
+  if (!m) return null;
+  const min = Number(m[1]);
+  // extra time runs on to 120 minutes
+  return Math.max(0, Math.min(1, min > 90 ? min / 120 : min / 90));
+}

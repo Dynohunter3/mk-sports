@@ -253,23 +253,36 @@ export function Segmented<T extends string>({ options, value, onChange, scroll }
   );
 }
 
+/** A section's title: its icon on a coloured tile and the title in the display face, with an optional action pill. */
 export function SectionHeader({ title, action, onAction, icon, color }: { title: string; action?: string; onAction?: () => void; icon?: string; color?: string }) {
   const t = useTheme();
   const c = color ?? t.brand;
+  const light = t.mode === 'light';
   return (
     <View style={styles.sectionHeader}>
-      {/* light mode: solid (the fade read as a grey smudge on the off-white) */}
-      <LinearGradient colors={t.mode === 'light' ? [c, c] : [c, alpha(c, 0.15)]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ width: 4, height: 20, borderRadius: 2 }} />
-      {icon ? <Icon name={icon} size={18} color={c} /> : null}
-      <Text v="label" style={{ flex: 1 }}>
+      {icon ? (
+        // light mode: a solid tile with a white or black icon; dark mode: a glowing tint of the colour
+        <View style={{ width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: light ? c : alpha(c, 0.16), borderWidth: light ? 0 : 1, borderColor: alpha(c, 0.4) }}>
+          <Icon name={icon} size={17} color={light ? onColor(c) : c} />
+        </View>
+      ) : (
+        <View style={{ width: 4, height: 22, borderRadius: 2, backgroundColor: c }} />
+      )}
+      <Text v="h2" numberOfLines={1} style={{ flex: 1, fontSize: 21, lineHeight: 25, textTransform: 'uppercase' }} accessibilityRole="header">
         {title}
       </Text>
       {action ? (
-        <PressableScale onPress={onAction} hitSlop={12} accessibilityRole="button" feedback="select" style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-          <Text v="small" color={t.brand} style={{ fontWeight: '800' }}>
+        <PressableScale
+          onPress={onAction}
+          hitSlop={8}
+          accessibilityRole="button"
+          feedback="select"
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 2, paddingLeft: 10, paddingRight: 6, paddingVertical: 5, borderRadius: 14, backgroundColor: light ? soft(t, t.brand, 0.12) : alpha(t.brand, 0.12) }}
+        >
+          <Text v="tiny" color={t.brand} style={{ fontWeight: '800' }}>
             {action}
           </Text>
-          <Icon name="chevron-right" size={16} color={t.brand} />
+          <Icon name="chevron-right" size={15} color={t.brand} />
         </PressableScale>
       ) : null}
     </View>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { clampScore, dayLabel, flag, initials, outcomeLabel, padToColumns, pct, relative, rulesText } from './format';
+import { clampScore, dayLabel, flag, initials, matchProgress, outcomeLabel, padToColumns, pct, relative, rulesText } from './format';
 
 test('relative times', () => {
   const now = Date.UTC(2026, 10, 3, 12, 0, 0);
@@ -41,4 +41,16 @@ test('a grid row is filled with empty cells so the last tiles keep their width',
   assert.deepEqual(padToColumns([1, 2, 3, 4, 5], 3), [1, 2, 3, 4, 5, null]);
   assert.deepEqual(padToColumns([1, 2, 3], 3), [1, 2, 3]);
   assert.deepEqual(padToColumns([], 3), []);
+});
+
+test('a live football clock becomes the share of the match played', () => {
+  assert.equal(matchProgress('football', "45'"), 0.5);
+  assert.equal(matchProgress('football', "45'+2"), 0.5);
+  assert.equal(matchProgress('football', 'HT'), 0.5);
+  assert.equal(matchProgress('football', "90'+4"), 1);
+  assert.equal(matchProgress('football', "105'"), 105 / 120);
+  assert.ok(Math.abs((matchProgress('football', "34'") ?? 0) - 34 / 90) < 1e-9);
+  assert.equal(matchProgress('football', null), null);
+  assert.equal(matchProgress('basketball', 'Q3 5:12'), null);
+  assert.equal(matchProgress('football', 'Postponed'), null);
 });

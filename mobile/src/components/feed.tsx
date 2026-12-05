@@ -7,10 +7,12 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { Article, MatchCard } from '@/api/types';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
-import { alpha, leagueColors, mix, radius, space, useTheme } from '@/theme/theme';
+import { kickoffTime, matchProgress, pct } from '@/lib/format';
+import { alpha, cardShadow, matchColors, mix, pastel, radius, space, useTheme } from '@/theme/theme';
+import { FONTS } from '@/theme/fonts';
 
-import { Glass } from './glass';
-import { StatusChip, TeamBadge } from './match';
+import { ProbabilityBar, StatusPill, TeamBadge } from './match';
+import { PressableScale } from './motion';
 import { Icon, Row, Text } from './ui';
 
 export function timeAgo(iso: string): string {
@@ -34,39 +36,88 @@ export async function openArticle(a: Article) {
   }
 }
 
-/** Compact live / upcoming match tile for horizontal strips. */
+/** One side of a strip tile: the crest and the team's short name. */
+function TileTeam({ team, dim }: { team: MatchCard['home']; dim: boolean }) {
+  return (
+    <View style={{ flex: 1, alignItems: 'center', gap: 4, opacity: dim ? 0.6 : 1 }}>
+      <TeamBadge team={team} size={42} />
+      <Text v="h3" numberOfLines={1} style={{ fontFamily: FONTS.display, fontSize: 16, lineHeight: 19, letterSpacing: 0.3, maxWidth: 76, textAlign: 'center' }}>
+        {team.short_name}
+      </Text>
+    </View>
+  );
+}
+
+/**
+ * Live or upcoming match for horizontal strips, as a small scoreboard: each team's colour glows from its side, the
+ * crests sit either side of the score (or the kick-off), and a live football match fills a line as the clock runs.
+ */
 export const MatchTile = memo(function MatchTile({ m }: { m: MatchCard }) {
   const t = useTheme();
-  const lc = leagueColors(m.league.id);
+  const [hc, ac] = matchColors(m.home.color, m.away.color, t);
   const started = m.status === 'live' || m.status === 'finished';
+  const live = m.status === 'live';
+  const hs = m.home_score ?? 0;
+  const as = m.away_score ?? 0;
+  const score = `${hs}–${as}`;
+  const progress = live ? matchProgress(m.sport, m.clock) : null;
+  const p = m.prediction;
+  const dark = t.mode === 'dark';
+  const pick = p ? (p.pick === 'home' ? m.home.short_name : p.pick === 'away' ? m.away.short_name : 'Draw') : null;
+  const pickP = p ? (p.pick === 'home' ? p.home : p.pick === 'away' ? p.away : p.draw) : null;
   return (
-    <Glass onPress={() => router.push(`/match/${m.id}`)} accessibilityLabel={`${m.home.name} versus ${m.away.name}`} tint={lc?.primary ?? null} style={{ width: 236 }} padded={false}>
-      <View style={{ padding: space.md, gap: 8 }}>
+    <PressableScale
+      onPress={() => router.push(`/match/${m.id}`)}
+      accessibilityRole="button"
+      accessibilityLabel={`${m.home.name} versus ${m.away.name}${started ? `, ${hs} to ${as}` : ''}`}
+      scaleTo={0.97}
+      style={[{ width: 252, borderRadius: radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: live ? alpha(t.live, 0.6) : t.glassBorder, backgroundColor: dark ? t.surface : t.surface }, cardShadow(t)]}
+    >
+      <LinearGradient
+        pointerEvents="none"
+        colors={dark ? [alpha(hc, 0.42), alpha(hc, 0.06), alpha(ac, 0.06), alpha(ac, 0.42)] : [pastel(hc, 0.82), pastel(hc, 0.97), pastel(ac, 0.97), pastel(ac, 0.82)]}
+        locations={[0, 0.45, 0.55, 1]}
+        start={{ x: 0, y: 0.5 }}
+        end={{ x: 1, y: 0.5 }}
+        style={StyleSheet.absoluteFill}
+      />
+      <View style={{ padding: space.md, paddingBottom: space.md - 2 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <Text v="tiny" dim numberOfLines={1} style={{ flex: 1, fontWeight: '700' }}>
+          <Text v="tiny" dim numberOfLines={1} style={{ flex: 1, fontWeight: '800', letterSpacing: 0.4, textTransform: 'uppercase' }}>
             {m.league.short_name}
           </Text>
-          <StatusChip m={m} />
+          <StatusPill m={m} dayOnly />
         </Row>
-        {[m.home, m.away].map((tm, i) => {
-          const sc = i === 0 ? m.home_score : m.away_score;
-          const other = i === 0 ? m.away_score : m.home_score;
-          const lead = started && (sc ?? 0) > (other ?? 0);
-          return (
-            <Row key={tm.id} gap={8}>
-              <TeamBadge team={tm} size={24} />
-              <Text style={{ flex: 1, fontWeight: lead ? '800' : '600' }} numberOfLines={1}>
-                {tm.short_name}
+        <Row style={{ marginTop: 10, alignItems: 'center' }} gap={0}>
+          <TileTeam team={m.home} dim={started && hs < as} />
+          <View style={{ width: 92, alignItems: 'center' }}>
+            {started ? (
+              <Text v="score" color={live ? t.brand : t.text} numberOfLines={1} style={{ fontSize: score.length <= 3 ? 32 : score.length <= 5 ? 26 : 22, lineHeight: 36 }}>
+                {score}
               </Text>
-              <Text v="mono" color={started ? (lead ? t.text : t.textDim) : t.textMuted}>
-                {started ? sc ?? 0 : ''}
+            ) : (
+              <Text v="h2" numberOfLines={1} style={{ fontSize: 24, lineHeight: 28 }}>
+                {kickoffTime(m.start_time)}
               </Text>
-            </Row>
-          );
-        })}
+            )}
+          </View>
+          <TileTeam team={m.away} dim={started && as < hs} />
+        </Row>
+        {!started && p && pick && pickP !== null ? (
+          <View style={{ marginTop: 10 }}>
+            <ProbabilityBar p={p} home={m.home.code} away={m.away.code} height={5} showLabels={false} colors={[m.home.color, m.away.color]} />
+            <Text v="tiny" dim numberOfLines={1} style={{ marginTop: 6, fontWeight: '700' }}>
+              AI: {pick} · {pct(pickP)}
+            </Text>
+          </View>
+        ) : null}
       </View>
-      {m.status === 'live' ? <View style={{ height: 3, backgroundColor: t.live }} /> : <View style={{ height: 3, backgroundColor: alpha(lc?.accent ?? t.brand, 0.7) }} />}
-    </Glass>
+      {live ? (
+        <View style={{ height: 4, backgroundColor: alpha(t.live, 0.25) }}>
+          <View style={{ height: 4, width: `${Math.round((progress ?? 1) * 100)}%`, backgroundColor: t.live }} />
+        </View>
+      ) : null}
+    </PressableScale>
   );
 });
 
