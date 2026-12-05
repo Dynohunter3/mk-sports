@@ -240,20 +240,28 @@ def test_a_new_draw_rule_re_versions_only_the_calls_it_changes(world, monkeypatc
 def test_odds_split_compares_fresh_and_tuesday_friday_predictions_on_the_same_matches(tmp_path):
     s = Store(tmp_path / "s.sqlite")
     P.ensure_log_columns(s.db)
-    rows = [  # match, made_at, probabilities, pick, odds source, official, outcome
-        ("m1", 100, (0.50, 0.30, 0.20), "home", "footballdata_uk:pinnacle", 0, None),
-        ("m1", 200, (0.60, 0.25, 0.15), "home", "the_odds_api:market_avg", 1, "home"),
-        ("m2", 100, (0.30, 0.30, 0.40), "away", "footballdata_uk:pinnacle", 0, None),
-        ("m2", 200, (0.32, 0.36, 0.32), "draw", "the_odds_api:pinnacle", 1, "draw"),
-        ("m3", 100, (0.20, 0.30, 0.50), "away", "footballdata_uk:market_avg", 1, "away"),
+    ko = 100_000
+    rows = [  # match, made_at, probabilities, pick, odds source, fetched, official, outcome
+        ("m1", 100, (0.50, 0.30, 0.20), "home", "footballdata_uk:pinnacle", 50, 0, None),
+        ("m1", ko - 2400, (0.60, 0.25, 0.15), "home", "the_odds_api:market_avg", ko - 2500, 1, "home"),
+        ("m2", 100, (0.30, 0.30, 0.40), "away", "footballdata_uk:pinnacle", 50, 0, None),
+        ("m2", ko - 2400, (0.32, 0.36, 0.32), "draw", "the_odds_api:pinnacle", ko - 2500, 1, "draw"),
+        ("m3", 100, (0.20, 0.30, 0.50), "away", "footballdata_uk:market_avg", 50, 1, "away"),
+        # The Odds API's prices from 15 hours before kick-off (the one-off call of 4 Dec 2026): not fresh, left out
+        ("m4", 100, (0.40, 0.30, 0.30), "home", "footballdata_uk:pinnacle", 50, 0, None),
+        ("m4", ko - 15 * 3600 + 60, (0.45, 0.30, 0.25), "home", "the_odds_api:pinnacle", ko - 15 * 3600, 1, "away"),
     ]
-    for mid, t, p, pick, src, off, outcome in rows:
+    for mid, t, p, pick, src, fetched, off, outcome in rows:
         s.db.execute("""INSERT INTO predictions (prediction_id, match_id, model_version, made_at, p_home, p_draw, p_away, inputs_hash, reason,
-                        pick, odds_source, official, outcome) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                     (f"{mid}@{t}", mid, "v", t, *p, "h", "r", pick, src, off, outcome))
+                        pick, odds_source, odds_fetched_at, official, outcome) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                     (f"{mid}@{t}", mid, "v", t, *p, "h", "r", pick, src, fetched, off, outcome))
+    for mid in ("m1", "m2", "m3", "m4"):
+        s.db.execute("INSERT INTO matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (mid, "football", "eng.1", "2026-27", ko, "a", "b", "final", 1, 0, ko + 9000, "[]", 1.0, ko))
     s.db.commit()
     out = P.odds_split(s.db)
-    assert out["matches"] == 2 and out["graded_by_odds_source"] == {"the_odds_api": 2, "footballdata_uk": 1}
+    assert out["matches"] == 2 and out["graded_by_odds_source"] == {"the_odds_api": 3, "footballdata_uk": 1}
+    assert out["odds_api_older_left_out"] == 1 and "90 minutes" in out["definition"]
     assert out["fresh"]["hit_rate"] == 1.0 and out["tue_fri"]["hit_rate"] == 0.5
     assert abs(out["fresh"]["rps"] - (P._rps((0.60, 0.25, 0.15), "home") + P._rps((0.32, 0.36, 0.32), "draw")) / 2) < 1e-12
 

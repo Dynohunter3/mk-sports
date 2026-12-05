@@ -172,3 +172,65 @@ def test_wrong_early_kickoff_in_one_source_cannot_leak_the_result(store, ids, co
     m = store.q("SELECT kickoff_utc, result_available_at FROM matches WHERE match_id LIKE '%fb-eng-arsenal~fb-eng-wolverhampton'")[0]
     assert m["kickoff_utc"] == T0 + 14 * DAY  # football-data.co.uk's time wins
     assert m["result_available_at"] >= m["kickoff_utc"] + 2 * 3600
+
+
+# -- odds-only sources (The Odds API): prices join a fixture another source lists, and never make a team or a match --
+
+def _upcoming(store, day=160):
+    """football-data.co.uk lists Arsenal v Wolves at an exact time after the season's games."""
+    store.upsert_source_matches([row("footballdata_uk", day, "Arsenal", "Wolves"), row("openfootball", day, FULL["Arsenal"], FULL["Wolves"])])
+
+
+def _matches(store, comp="eng.1", day=160):
+    k = T0 + day * DAY
+    return [dict(r) for r in store.q("SELECT match_id, sources FROM matches WHERE competition_id=? AND kickoff_utc BETWEEN ? AND ?", comp, k - DAY, k + DAY)]
+
+
+def test_a_team_an_odds_source_created_elsewhere_is_forgotten_and_its_prices_join_the_real_fixture(store, ids, comps):
+    league(store)
+    _upcoming(store)
+    # the state of 4 Dec 2026: The Odds API created 'Arsenal London' while the Champions League was linked
+    ids.ensure("fb-int-arsenal-london", "team", "football", "Arsenal London", None, "the_odds_api")
+    ids.add_alias("the_odds_api", "team", "Arsenal London", "", "fb-int-arsenal-london", "created")
+    store.upsert_source_matches([row("the_odds_api", 160, "Arsenal London", "Wolverhampton Wanderers"),
+                                 row("the_odds_api", 165, "Arsenal London", "Club Brugge", comp="uefa.champions", season="2026-27")])
+    Linker(store, ids, comps, now=T0 + 150 * DAY).run()
+    assert store.q("SELECT COUNT(*) n FROM entities WHERE created_by='the_odds_api'")[0]["n"] == 0
+    got = _matches(store)
+    assert len(got) == 1 and json.loads(got[0]["sources"]) == ["footballdata_uk", "openfootball", "the_odds_api"]
+    al = store.q("SELECT entity_id, method FROM aliases WHERE source='the_odds_api' AND raw='Arsenal London'")
+    assert [(r["entity_id"], r["method"]) for r in al] == [("fb-eng-arsenal", "kickoff-anchored")]
+    # the Champions League price row has no fixture to join: no match, no team
+    assert store.q("SELECT COUNT(*) n FROM matches WHERE competition_id='uefa.champions'")[0]["n"] == 0
+
+
+def test_an_odds_name_matching_an_old_club_record_is_matched_again_by_kickoff(store, ids, comps):
+    league(store)
+    _upcoming(store)
+    # football-data.co.uk spelled the club 'Wolves BB' in an earlier season: a separate, older team record
+    store.upsert_source_matches([row("footballdata_uk", d - 365, h if h != "Wolves" else "Wolves BB", a if a != "Wolves" else "Wolves BB",
+                                     hs, as_, season="2024-25") for d, h, a, hs, as_ in BASE])
+    store.upsert_source_matches([row("the_odds_api", 160, "Arsenal", "Wolves BB")])
+    Linker(store, ids, comps, now=T0 + 150 * DAY).run()
+    got = _matches(store)
+    assert len(got) == 1 and "the_odds_api" in json.loads(got[0]["sources"])
+    old = store.q("SELECT id FROM entities WHERE name='Wolves BB'")[0]["id"]  # the older record is still there...
+    assert store.q("SELECT entity_id FROM aliases WHERE source='the_odds_api' AND raw='Wolves BB'")[0]["entity_id"] == "fb-eng-wolverhampton" != old
+
+
+def test_prices_for_a_game_no_fixture_source_lists_make_no_match(store, ids, comps):
+    league(store)
+    _upcoming(store)
+    store.upsert_source_matches([row("the_odds_api", 161, "Spurs", "Man United"), row("the_odds_api", 160, "Arsenal", "Wolves")])
+    rep = Linker(store, ids, comps, now=T0 + 150 * DAY).run()
+    assert len(_matches(store)) == 1  # Arsenal v Wolves, with its prices; Spurs v Man United is listed by nobody else
+    assert rep.per_comp["eng.1"]["odds_only_left_out"] == 1
+    orphan = store.q("SELECT match_id FROM source_matches WHERE source='the_odds_api' AND home_raw='Spurs'")[0]["match_id"]
+    assert orphan is None
+
+
+def test_a_competition_with_nothing_but_prices_gets_no_teams_and_no_matches(store, ids, comps):
+    store.upsert_source_matches([row("the_odds_api", 160, "Inter Milan", "Borussia Dortmund", comp="uefa.champions", season="2026-27")])
+    Linker(store, ids, comps, now=T0 + 150 * DAY).run()
+    assert store.q("SELECT COUNT(*) n FROM entities")[0]["n"] == 0
+    assert store.q("SELECT COUNT(*) n FROM matches")[0]["n"] == 0

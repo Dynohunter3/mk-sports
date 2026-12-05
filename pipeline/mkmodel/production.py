@@ -774,15 +774,24 @@ def sports_figures() -> dict:
 
 
 def odds_split(db: sqlite3.Connection) -> dict:
-    """Step 13, A2: on the same matches, the last prediction before kick-off made with The Odds API's prices against the
-    last earlier one made with football-data.co.uk's Tuesday/Friday prices (RPS and the hit rate of the call shown)."""
+    """Step 13, A2: on the same matches, the last prediction before kick-off made with The Odds API's prices fetched just
+    before kick-off (at most FRESH_S before it, as the planner defines fresh) against the last earlier one made with
+    football-data.co.uk's Tuesday/Friday prices (RPS and the hit rate of the call shown). The Odds API's prices fetched
+    earlier (the one-off call of 4 Dec 2026, or a slot no run caught in time) are left out and counted."""
+    from mkdata.prekick import FRESH_S
+
     fresh, tue = [], []
     by_source: dict[str, int] = {}
-    for r in db.execute("""SELECT p.match_id, p.made_at, p.p_home, p.p_draw, p.p_away, p.pick, p.outcome, p.odds_source
-                           FROM predictions p WHERE p.official=1 AND p.outcome IS NOT NULL"""):
+    older = 0
+    for r in db.execute("""SELECT p.match_id, p.made_at, p.p_home, p.p_draw, p.p_away, p.pick, p.outcome, p.odds_source, p.odds_fetched_at,
+                                  m.kickoff_utc
+                           FROM predictions p LEFT JOIN matches m USING (match_id) WHERE p.official=1 AND p.outcome IS NOT NULL"""):
         src = (r["odds_source"] or "none").split(":")[0]
         by_source[src] = by_source.get(src, 0) + 1
         if src != "the_odds_api":
+            continue
+        if r["odds_fetched_at"] is None or r["kickoff_utc"] is None or r["kickoff_utc"] - r["odds_fetched_at"] > FRESH_S:
+            older += 1
             continue
         q = db.execute("""SELECT p_home, p_draw, p_away, pick FROM predictions WHERE match_id=? AND made_at < ? AND odds_source LIKE 'footballdata_uk:%'
                           ORDER BY made_at DESC, rowid DESC LIMIT 1""", (r["match_id"], r["made_at"])).fetchone()
@@ -793,9 +802,11 @@ def odds_split(db: sqlite3.Connection) -> dict:
             pick = row["pick"] or max(probs, key=probs.get)
             bucket.append((int(pick == r["outcome"]), _rps((row["p_home"], row["p_draw"], row["p_away"]), r["outcome"])))
     agg = lambda xs: {"hit_rate": sum(x[0] for x in xs) / len(xs), "rps": sum(x[1] for x in xs) / len(xs)} if xs else None  # noqa: E731
-    return {"definition": "same matches: the last prediction before kick-off made with The Odds API's prices (just before kick-off) vs the last "
-                          "earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
-            "matches": len(fresh), "fresh": agg(fresh), "tue_fri": agg(tue), "graded_by_odds_source": by_source}
+    return {"definition": f"same matches: the last prediction before kick-off made with The Odds API's prices fetched at most {FRESH_S // 60} minutes "
+                          "before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, "
+                          "and RPS (lower is better)",
+            "matches": len(fresh), "fresh": agg(fresh), "tue_fri": agg(tue), "graded_by_odds_source": by_source,
+            "odds_api_older_left_out": older}
 
 
 def publish_accuracy(store: Path = STORE, publish: Path = PUBLISH, now: float | None = None) -> dict:

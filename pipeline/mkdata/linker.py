@@ -6,6 +6,8 @@
    unique strong name match. Anything left goes to the review queue.
 2. Rows for the same pair of teams within +-1 day become one canonical match. A source's stale
    'scheduled' row for a game it later reports final on another date is dropped as superseded.
+   Odds-only sources (ODDS_ONLY) never create a team or a match: their rows only join a fixture
+   another source lists, and their names count only for teams listed in that competition.
 3. Fields are decided by mkdata.resolve; every disagreement goes to the conflicts table.
 """
 
@@ -29,6 +31,11 @@ DEMOTE_MIN = 30
 # Naming authority = first source present for a competition. football-data.co.uk first: its names are
 # stable across seasons and it covers the most seasons; openfootball renames clubs between seasons.
 AUTHORITY = ["footballdata_uk", "football_data_org", "openfootball", "balldontlie", "the_odds_api"]
+# Sources that list only upcoming games, with prices. They never name a team or make a match: a name of theirs counts
+# only for a team that another source lists in that competition and season, and a row of theirs only adds odds to a
+# fixture another source lists. (On 4 Dec 2026 The Odds API's 'Inter Milan', linked first in the Champions League,
+# became a second Inter in Serie A, and its 'Erzurum BB' an old club record; each such row became a second fixture.)
+ODDS_ONLY = frozenset({"the_odds_api"})
 _CC = re.compile(r"^(.*\S)\s*\(([A-Z]{3})\)$")
 FIFA_TO_SCOPE = {"ENG": "eng", "ESP": "esp", "ITA": "ita", "GER": "ger", "FRA": "fra", "NED": "ned", "POR": "por", "TUR": "tur", "USA": "usa"}
 
@@ -71,9 +78,10 @@ class Linker:
         for r in rows:
             by_src[r["source"]].append(r)
         order = [s for s in AUTHORITY if s in by_src] + sorted(s for s in by_src if s not in AUTHORITY)
+        order = [s for s in order if s not in ODDS_ONLY] + [s for s in order if s in ODDS_ONLY]
         resolved: dict[str, dict[str, str]] = {}
-        if not order:
-            return resolved
+        if not order or order[0] in ODDS_ONLY:
+            return resolved  # nothing but prices: no fixture to put them on
         creator = order[0]
         creator_seasons = {r["season"] for r in by_src[creator]}
         for src in order:
@@ -111,6 +119,8 @@ class Linker:
                         base, cc = split_country(raw) if not scope else (raw, None)
                         m[raw] = self.ids.new_team(base, sport, scope or cc, created_by=src)
                         self.ids.add_alias(src, "team", raw, scope, m[raw], "created")
+            elif src in ODDS_ONLY:
+                self._odds_only_names(src, by_src, resolved, creator, m, comp_id, scope, sport)
             else:
                 self._anchor(src, by_src[src], by_src[creator], resolved[creator], m, comp_id, scope, sport)
                 self._anchor_kickoff(src, by_src, m, scope, sport)
@@ -129,6 +139,33 @@ class Linker:
                     self.ids.note_unresolved(src, "team", raw, scope, guess, round(sc, 3))
         self.s.db.commit()
         return resolved
+
+    def _odds_only_names(self, src, by_src, resolved, creator, m, comp_id, scope, sport) -> None:
+        """A name from an odds-only source counts only for a team another source lists in this competition, in the
+        seasons the odds cover. A stored alias pointing anywhere else (a team another competition created, a club record
+        from earlier seasons) is set aside, and the name is matched again by kick-off time, then by a unique strong name
+        match. Nothing is ever created; what is left goes to the review queue."""
+        seasons = {r["season"] for r in by_src[src]}
+        listed = {resolved[o].get(r[side]) for o in resolved if o not in ODDS_ONLY
+                  for r in by_src[o] if r["season"] in seasons for side in ("home_raw", "away_raw")} - {None}
+        for raw in [raw for raw, eid in m.items() if eid not in listed]:
+            del m[raw]
+        self._anchor(src, by_src[src], by_src[creator], {k: v for k, v in resolved[creator].items() if v in listed}, m, comp_id, scope, sport)
+        self._anchor_kickoff(src, by_src, m, scope, sport)
+        for raw in [raw for raw, eid in m.items() if eid not in listed]:
+            del m[raw]
+
+    def _forget_odds_only_teams(self) -> None:
+        """Teams an odds-only source created before it was barred from doing so (The Odds API's Champions League names,
+        4 Dec 2026), with their aliases: their names are matched again against the teams fixture sources list."""
+        marks = ",".join("?" * len(ODDS_ONLY))
+        for (eid,) in self.s.q(f"SELECT id FROM entities WHERE kind='team' AND created_by IN ({marks})", *ODDS_ONLY):
+            self.s.db.execute("DELETE FROM aliases WHERE entity_id=?", (eid,))
+            self.s.db.execute("UPDATE source_matches SET match_id=NULL, home_id=NULL, away_id=NULL WHERE home_id=? OR away_id=?", (eid, eid))
+            # matches of competitions this run doesn't rebuild go too; the next run that links them rebuilds them
+            self.s.db.execute("DELETE FROM conflicts WHERE match_id IN (SELECT match_id FROM matches WHERE home_id=? OR away_id=?)", (eid, eid))
+            self.s.db.execute("DELETE FROM matches WHERE home_id=? OR away_id=?", (eid, eid))
+            self.s.db.execute("DELETE FROM entities WHERE id=?", (eid,))
 
     def _adopt_provisional(self, src, by_src, order, m, names, sport, scope) -> None:
         """A team ID created earlier by a non-authority source (from a season the authority lacks) is
@@ -290,6 +327,8 @@ class Linker:
         # rebuilt from scratch every run (IDs are deterministic, so they come back the same)
         self.s.db.execute("DELETE FROM conflicts WHERE match_id IN (SELECT match_id FROM matches WHERE competition_id=?)", (comp_id,))
         self.s.db.execute("DELETE FROM matches WHERE competition_id=?", (comp_id,))
+        # a row that no longer makes or joins a match must not keep pointing at one (odds are joined through match_id)
+        self.s.db.execute("UPDATE source_matches SET match_id=NULL, home_id=NULL, away_id=NULL WHERE competition_id=?", (comp_id,))
         rows = []
         for r in self.s.q("SELECT * FROM source_matches WHERE competition_id=?", comp_id):
             r = dict(r)
@@ -338,12 +377,17 @@ class Linker:
                         break
         stats = Counter()
         for (season, h, a), cls in groups.items():
+            # prices for a game no fixture source lists are left out (they would be a second, phantom fixture)
+            stats["odds_only_left_out"] += sum(1 for c in cls if not {x["source"] for x in c} - ODDS_ONLY)
+            cls = [c for c in cls if {x["source"] for x in c} - ODDS_ONLY]
             cls.sort(key=lambda c: min(x["local_date"] for x in c))
             for i, cl in enumerate(cls):
                 mid = f"{comp_id}/{season}/{h}~{a}" + (f"#{i + 1}" if i else "")
                 self._write(mid, comp, comp_id, season, h, a, cl, report)
                 stats["canonical"] += 1
                 stats[f"sources={len({x['source'] for x in cl})}"] += 1
+        if not stats["odds_only_left_out"]:
+            del stats["odds_only_left_out"]
         per_src = Counter(r["source"] for r in rows)
         per_src_ok = Counter(r["source"] for r in ok)
         report.per_comp[comp_id] = {
@@ -413,6 +457,7 @@ class Linker:
         # domestic leagues first so international competitions can reuse their team IDs
         todo = sorted((c for c in present if (comp_ids is None or c in comp_ids) and c in self.comps),
                       key=lambda c: (self.comps[c].get("country") is None, c))
+        self._forget_odds_only_teams()
         for comp_id in todo:
             resolved = self.resolve_names(comp_id)
             self.build(comp_id, resolved, report)
