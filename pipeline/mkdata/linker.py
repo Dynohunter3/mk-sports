@@ -157,7 +157,17 @@ class Linker:
 
     def _forget_odds_only_teams(self) -> None:
         """Teams an odds-only source created before it was barred from doing so (The Odds API's Champions League names,
-        4 Dec 2026), with their aliases: their names are matched again against the teams fixture sources list."""
+        4 Dec 2026), with their aliases: their names are matched again against the teams fixture sources list. Also
+        The Odds API's rows for competitions it is no longer fetched for (that day's Champions League prices, which no
+        prediction may use, A3) with their prices and review-queue entries: they could never join a fixture again."""
+        from .prekick import COMPETITIONS as FETCHED
+
+        comps = ",".join("?" * len(FETCHED))
+        self.s.db.execute(f"""DELETE FROM odds WHERE source='the_odds_api' AND match_key IN (SELECT mkey FROM source_matches
+                              WHERE source='the_odds_api' AND competition_id NOT IN ({comps}))""", FETCHED)
+        self.s.db.execute(f"DELETE FROM source_matches WHERE source='the_odds_api' AND competition_id NOT IN ({comps})", FETCHED)
+        scopes = sorted({(self.comps[c].get("country") or "") for c in FETCHED if c in self.comps})
+        self.s.db.execute(f"DELETE FROM unresolved WHERE source='the_odds_api' AND scope NOT IN ({','.join('?' * len(scopes))})", scopes)
         marks = ",".join("?" * len(ODDS_ONLY))
         for (eid,) in self.s.q(f"SELECT id FROM entities WHERE kind='team' AND created_by IN ({marks})", *ODDS_ONLY):
             self.s.db.execute("DELETE FROM aliases WHERE entity_id=?", (eid,))

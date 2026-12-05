@@ -200,8 +200,10 @@ def test_a_team_an_odds_source_created_elsewhere_is_forgotten_and_its_prices_joi
     assert len(got) == 1 and json.loads(got[0]["sources"]) == ["footballdata_uk", "openfootball", "the_odds_api"]
     al = store.q("SELECT entity_id, method FROM aliases WHERE source='the_odds_api' AND raw='Arsenal London'")
     assert [(r["entity_id"], r["method"]) for r in al] == [("fb-eng-arsenal", "kickoff-anchored")]
-    # the Champions League price row has no fixture to join: no match, no team
+    # the Champions League price row has no fixture to join, and The Odds API isn't fetched there any more: removed
     assert store.q("SELECT COUNT(*) n FROM matches WHERE competition_id='uefa.champions'")[0]["n"] == 0
+    assert store.q("SELECT COUNT(*) n FROM source_matches WHERE source='the_odds_api' AND competition_id='uefa.champions'")[0]["n"] == 0
+    assert store.q("SELECT COUNT(*) n FROM unresolved WHERE source='the_odds_api'")[0]["n"] == 0
 
 
 def test_an_odds_name_matching_an_old_club_record_is_matched_again_by_kickoff(store, ids, comps):
@@ -230,7 +232,7 @@ def test_prices_for_a_game_no_fixture_source_lists_make_no_match(store, ids, com
 
 
 def test_a_competition_with_nothing_but_prices_gets_no_teams_and_no_matches(store, ids, comps):
-    store.upsert_source_matches([row("the_odds_api", 160, "Inter Milan", "Borussia Dortmund", comp="uefa.champions", season="2026-27")])
+    store.upsert_source_matches([row("the_odds_api", 160, "Inter Milan", "Ajax", comp="ned.1", season="2026-27")])
     Linker(store, ids, comps, now=T0 + 150 * DAY).run()
     assert store.q("SELECT COUNT(*) n FROM entities")[0]["n"] == 0
     assert store.q("SELECT COUNT(*) n FROM matches")[0]["n"] == 0
