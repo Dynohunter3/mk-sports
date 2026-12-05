@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { invalidate } from '@/api/cache';
 import { api } from '@/api/client';
-import type { GamePick, GameSummary, MatchCard } from '@/api/types';
+import type { GamePick, GameSummary, MatchCard, SurvivorSummary } from '@/api/types';
 import { alpha, dark, matchColors, onColor, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
 
 import { TeamBadge } from './match';
@@ -200,5 +200,54 @@ export function GameChips({ game }: { game: GameSummary | undefined }) {
         </View>
       ) : null}
     </Row>
+  );
+}
+
+/** Survivor on Home and My game: your run, the AI's, and whether this week's team is in. Tapping opens Survivor. */
+export function SurvivorStrip({ s, style }: { s: SurvivorSummary | undefined; style?: object }) {
+  const t = useTheme();
+  if (!s) return null;
+  const run = s.run;
+  const needsPick = s.alive && !s.this_week;
+  const title = !run
+    ? 'SURVIVOR'
+    : !s.alive
+      ? 'SURVIVOR · OUT'
+      : run.weeks
+        ? `SURVIVOR · ${run.weeks} WEEK${run.weeks === 1 ? '' : 'S'}`
+        : 'SURVIVOR · WEEK 1';
+  const line = !run
+    ? 'One team a week. Never the same team twice. Can you outlast the AI?'
+    : s.alive
+      ? needsPick
+        ? "You need this week's team. A week without one ends your run."
+        : `This week: ${s.this_week!.team.name} to win. AI: ${run.ai_alive ? (run.ai_weeks ? `still in (${run.ai_weeks})` : 'still in') : 'out'}.`
+      : run.verdict === 'you'
+        ? 'You outlasted the AI. Start a new run with any team.'
+        : 'Start a new run: pick any team this week.';
+  const accent = needsPick ? t.pending : t.accent2;
+  return (
+    <PressableScale onPress={() => router.push('/survivor')} accessibilityRole="button" accessibilityLabel={`${title}. ${line}`} style={[{ marginTop: space.sm }, style]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.lg, backgroundColor: alpha(accent, t.mode === 'light' ? 0.1 : 0.16), borderWidth: 1, borderColor: alpha(accent, 0.5) }}>
+        <Icon name={s.alive ? 'shield-check' : 'shield-outline'} size={28} color={accent} />
+        <View style={{ flex: 1 }}>
+          <Text v="h2" style={{ fontSize: 17, lineHeight: 20 }} numberOfLines={1}>
+            {title}
+          </Text>
+          <Text v="small" dim numberOfLines={2}>
+            {line}
+          </Text>
+        </View>
+        {needsPick ? (
+          <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, backgroundColor: t.mode === 'light' ? dark.pending : alpha(t.pending, 0.25) }}>
+            <Text v="tiny" color={t.mode === 'light' ? onColor(dark.pending) : t.pending} style={{ fontWeight: '800' }}>
+              PICK
+            </Text>
+          </View>
+        ) : (
+          <Icon name="chevron-right" size={22} color={t.textMuted} />
+        )}
+      </View>
+    </PressableScale>
   );
 }

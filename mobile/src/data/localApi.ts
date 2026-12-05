@@ -13,6 +13,7 @@ import { clubEloFixtures } from './clubelo';
 import * as espn from './espn';
 import type { SEvent, TeamInfo } from './espn';
 import * as game from './game';
+import * as sv from './survivor';
 import * as pl from './pleagues';
 import * as live from '../live/sync';
 import { LiveError } from '../live/client';
@@ -61,6 +62,7 @@ async function afterFetch(slug: string, list: SEvent[]) {
   ingest(slug, list);
   scoreFinished(list);
   if (await game.settle(list)) notify();
+  if ((await sv.survivorSettle(list)).changed) notify();
 }
 
 async function fetchLeague(slug: string, from: number, to: number): Promise<SEvent[]> {
@@ -589,6 +591,7 @@ async function myCard(): Promise<pl.Card> {
     at: Math.floor(Date.now() / 1000),
     pw: prev?.points ?? 0,
     pwk: prevKey,
+    ...sv.cardFields(st.survivor),
   };
 }
 
@@ -762,9 +765,51 @@ async function myPicks(q: URLSearchParams) {
 }
 
 /** Settle picks whose matches finished while the app was closed. */
+// ------------------------------------------------------------------ Survivor (data/survivor.ts)
+/** The model's win chances for Survivor (the same prediction the match card shows). */
+const survivorChance: sv.ChanceFn = (ev) => {
+  const p = predictionFor(ev);
+  return p ? { home: p.probabilities.home ?? 0, away: p.probabilities.away ?? 0 } : null;
+};
+
+/** This week's football matches that haven't kicked off, from every competition with predictions. */
+async function survivorWeek(now: number): Promise<SEvent[]> {
+  const wk = sv.weekOf(now);
+  const all = await fetchLeagues(PREDICTION_LEAGUES, now - 3 * 3600 * 1000, sv.weekEnd(wk));
+  return [...new Map(all.map((e) => [e.id, e])).values()]
+    .filter((e) => e.sport === 'football' && e.status === 'scheduled' && Date.parse(e.start) > now && sv.weekOf(e.start) === wk)
+    .sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+}
+
+/** The Survivor picker: this week's matches, each team's chance of winning, and the teams already used in this run. */
+async function survivorOptions() {
+  const now = Date.now();
+  const list = await survivorWeek(now);
+  const st = await game.loadGame();
+  const run = st.survivor ? sv.currentRun(st.survivor) : null;
+  const usedIn = new Map<string, string>();
+  for (const p of run?.picks ?? []) if (p.status !== 'void' && p.week !== sv.weekOf(now)) usedIn.set(p.team.id, p.week);
+  const items = list.map((e) => {
+    const c = card(e);
+    const ch = survivorChance(e);
+    return { ...c, chance: ch, used: { home: usedIn.get(e.home.id) ?? null, away: usedIn.get(e.away.id) ?? null } };
+  });
+  const counts = new Map<string, number>();
+  for (const c of items) counts.set(c.league.id, (counts.get(c.league.id) ?? 0) + 1);
+  return {
+    week: sv.weekOf(now),
+    week_ends: new Date(sv.weekEnd(sv.weekOf(now))).toISOString(),
+    items,
+    leagues: PREDICTION_LEAGUES.filter((l) => counts.has(l)).map((l) => ({ slug: l, short_name: LEAGUE_BY_SLUG[l].shortName, n: counts.get(l)! })),
+  };
+}
+
 export async function settlePending(): Promise<void> {
   const st = await game.loadGame();
-  const pending = Object.values(st.picks).filter((p) => p.status === 'pending' && Date.parse(p.kickoff) < Date.now());
+  const pending = [
+    ...Object.values(st.picks).filter((p) => p.status === 'pending'),
+    ...sv.pendingPicks(), // Survivor: yours and the AI's
+  ].filter((p) => Date.parse(p.kickoff) < Date.now());
   const byLeague = new Map<string, number[]>();
   for (const p of pending) byLeague.set(p.league, [...(byLeague.get(p.league) ?? []), Date.parse(p.kickoff)]);
   await Promise.allSettled([...byLeague.entries()].map(([slug, ts]) => fetchLeague(slug, Math.min(...ts) - DAY, Math.max(...ts) + DAY)));
@@ -1221,8 +1266,42 @@ export async function handleLocal(method: string, fullPath: string, body: any): 
       return ids.map((id) => st.picks[id]).filter(Boolean);
     }
     if (path === '/local/points') return game.pointsByPeriod(await game.loadGame());
+    if (path === '/survivor') {
+      void settlePending().catch(() => undefined);
+      return { consented: !!(await game.loadGame()).profile.consented_at, ...(await sv.survivorSummary()) };
+    }
+    if (path === '/survivor/options') return survivorOptions();
     if (path === '/accuracy') return accuracy(q);
     if (path === '/auth/config') return { mode: 'device', methods: [] };
+  }
+  if (method === 'PUT' && path === '/survivor/pick') {
+    const id = String(body?.match_id ?? '');
+    const side = body?.side === 'away' ? 'away' : body?.side === 'home' ? 'home' : null;
+    if (!side) throw new ApiError(400, 'bad_side', 'Pick the home or the away team');
+    const now = Date.now();
+    await survivorWeek(now).catch(() => undefined); // this week's matches, for the AI's choice (cached)
+    const ev = events.get(id) ?? (await matchDetail(id).then(() => events.get(id)));
+    if (!ev) throw new ApiError(404, 'not_found', 'Match not found');
+    try {
+      const wk = sv.weekOf(now);
+      const pool = [...events.values()].filter((e) => e.sport === 'football' && sv.weekOf(e.start) === wk);
+      const r = await sv.survivorPick(ev, side, pool, survivorChance, now);
+      notify();
+      return { pick: r.pick, ai: r.ai, started: r.started };
+    } catch (e) {
+      if (e instanceof game.PickError) throw new ApiError(e.status, e.code, e.message, { code: e.code, message: e.message });
+      throw e;
+    }
+  }
+  if (method === 'DELETE' && path === '/survivor/pick') {
+    try {
+      await sv.survivorRemove();
+      notify();
+      return null;
+    } catch (e) {
+      if (e instanceof game.PickError) throw new ApiError(e.status, e.code, e.message, { code: e.code, message: e.message });
+      throw e;
+    }
   }
   if (method === 'PUT' && seg[0] === 'picks') {
     const id = decodeURIComponent(seg[1]);

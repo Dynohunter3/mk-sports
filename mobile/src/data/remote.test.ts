@@ -147,8 +147,14 @@ test('a draw call from the service is shown as a draw with a drawn score', async
   assert.equal(mini(p).tier, 'toss-up');
   assert.equal(p.call?.tier_hit_rate, 0.37);
   assert.equal(p.call?.safer.label, 'Manchester or draw');
-  assert.deepEqual(p.goals, { over25: 0.44, btts: 0.52 });
+  assert.deepEqual(p.goals, { over25: 0.44, btts: 0.52 }); // no over/under track record in this file: no hit rate
   assert.ok(p.explanation.summary.startsWith('Draw called'));
+  // with one, the over/under call carries how often it was right in backtests (shown under the goals outlook)
+  setRemoteForTests(f, {
+    schema: 1, generated_at: new Date().toISOString(), model_version: 'fb-test', note: '', live: { overall: { n: 0, correct: 0, hit_rate: null, log_loss: null, brier: null, by_confidence: {} }, competitions: {}, recent: [] }, backtest: null,
+    track_record: { over25: { n: 7614, hit_rate: 0.5717, confident: { n: 2320, hit_rate: 0.64, share: 0.3 } } },
+  } as unknown as Parameters<typeof setRemoteForTests>[1]);
+  assert.deepEqual(predictEvent(ev('Manchester United', 'Arsenal'))!.goals, { over25: 0.44, btts: 0.52, hit_rate: 0.5717 });
   // without a call (older file) the plain most-likely outcome is used
   setRemoteForTests(file());
   assert.equal(predictEvent(ev('Manchester United', 'Arsenal'))!.pick, 'away');

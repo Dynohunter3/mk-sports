@@ -131,7 +131,7 @@ export type PredictionFull = {
     movement?: { from: { home: number; draw: number; away: number }; from_pick: Outcome | null; at: string; reason: string };
     published?: { match_id: string; made_at: string };
   };
-  goals?: { over25: number; btts: number | null };
+  goals?: { over25: number; btts: number | null; hit_rate?: number | null };
   versions: number;
   correct: boolean | null;
   /** Each independent forecast and its weight in the blend (device mode). */
@@ -483,8 +483,37 @@ export type SeasonRecap = {
 export type SeasonRecord = { season: string; current: boolean; points: number; picks: number; correct: number; accuracy: number | null; exact: number; best_streak: number; bankers: number; bankers_won: number };
 
 // ------------------------------------------------------------------ private leagues
-export type LeagueCard = { id: string; name: string; avatar: string; points: number; week: number; wk: string; correct: number; settled: number; streak: number; at: number; pw?: number; pwk?: string };
-export type LeagueAward = { key: 'sharpshooter' | 'climber' | 'streak'; emoji: string; title: string; winners: { id: string; name: string; avatar: string }[]; detail: string };
+export type LeagueCard = { id: string; name: string; avatar: string; points: number; week: number; wk: string; correct: number; settled: number; streak: number; at: number; pw?: number; pwk?: string; sv?: number; svb?: number };
+export type LeagueAward = { key: 'sharpshooter' | 'climber' | 'streak' | 'survivor'; emoji: string; title: string; winners: { id: string; name: string; avatar: string }[]; detail: string };
 export type LeagueRow = LeagueCard & { rank: number; score: number };
 export type PrivateLeague = { code: string; name: string; created_at: string; live?: boolean; synced_at?: number | null; members: LeagueRow[]; week_table: LeagueRow[]; my_rank: number | null; awards?: { last_week: { week: string; items: LeagueAward[] }; this_week: { week: string; items: LeagueAward[] } } };
 export type PrivateLeagues = { me: LeagueCard; week: string; live?: { available: boolean; active: boolean }; leagues: PrivateLeague[] };
+
+// ------------------------------------------------------------------ Survivor (data/survivor.ts)
+export type SvTeam = { id: string; name: string; code: string; color: string; logo: string | null };
+export type SvPick = {
+  week: string; matchId: string; league: string; kickoff: string; side: 'home' | 'away'; team: SvTeam; opponent: SvTeam;
+  prob: number | null; status: 'pending' | 'won' | 'lost' | 'void'; score: [number, number] | null; made_at: string;
+};
+export type SvEnd = { week: string; reason: 'lost' | 'draw' | 'missed' };
+export type SvRunSummary = {
+  id: string; started: string; alive: boolean; weeks: number; ai_weeks: number; ai_alive: boolean; ended: SvEnd | null; ai_ended: SvEnd | null;
+  verdict: 'you' | 'ai' | 'level' | null;
+};
+export type SurvivorSummary = {
+  consented: boolean;
+  week: string;
+  week_ends: string;
+  alive: boolean;
+  run: (SvRunSummary & { picks: SvPick[]; ai: SvPick[] }) | null;
+  this_week: SvPick | null;
+  ai_this_week: SvPick | null;
+  used: string[];
+  best: number;
+  runs: number;
+  beat_ai: number;
+  lost_to_ai: number;
+  history: SvRunSummary[];
+};
+export type SurvivorOption = MatchCard & { chance: { home: number; away: number } | null; used: { home: string | null; away: string | null } };
+export type SurvivorOptions = { week: string; week_ends: string; items: SurvivorOption[]; leagues: { slug: string; short_name: string; n: number }[] };

@@ -84,6 +84,27 @@ test('cards carry last week too, and old-format links still decode', () => {
   assert.equal(d2.cards[0].pw, undefined);
 });
 
+test('cards carry the Survivor run (2.12); links from older versions decode without it', () => {
+  const l = { code: 'ABC234', name: 'L' };
+  const d = decodeLeague(encodeLeague(l, [card('member01', { sv: 4, svb: 6 }), card('member02')]));
+  assert.equal(d.cards[0].sv, 4);
+  assert.equal(d.cards[0].svb, 6);
+  assert.equal(d.cards[1].sv, undefined, 'no Survivor run: nothing added');
+  // a 2.11 link: twelve fields per member
+  const old = { v: 1, c: 'ABC234', n: 'L', m: [['member03', 'Old', '⚽', 12, 3, '2026-W48', 4, 6, 1, 99, 2, '2026-W47']] };
+  const d2 = decodeLeague(toB64url(JSON.stringify(old)));
+  assert.equal(d2.cards[0].pw, 2);
+  assert.equal(d2.cards[0].sv, undefined);
+  // an edited link can't claim an absurd run
+  const big = { v: 1, c: 'ABC234', n: 'L', m: [['member04', 'Big', '⚽', 1, 1, '2026-W48', 1, 1, 1, 9, 0, '', 99999, 99999]] };
+  assert.equal(decodeLeague(toB64url(JSON.stringify(big))).cards[0].sv, 1000);
+  // the "last one standing" award: the longest run going on, from 2 weeks
+  const award = weeklyAwards([card('aaaaaaaa', { sv: 3 }), card('bbbbbbbb', { sv: 1 })], '2026-W48', true).find((x) => x.key === 'survivor');
+  assert.deepEqual(award?.winners.map((w) => w.id), ['aaaaaaaa']);
+  assert.equal(award?.detail, '3 weeks in Survivor');
+  assert.equal(weeklyAwards([card('aaaaaaaa', { sv: 1 })], '2026-W48', true).find((x) => x.key === 'survivor'), undefined);
+});
+
 test('matchweek awards: sharpshooter of the week and biggest climber, from cards that cover the week', () => {
   const wk = '2026-W47';
   const members = [

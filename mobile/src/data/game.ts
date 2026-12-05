@@ -7,6 +7,7 @@ import { Outcome, outcomeOf } from '@/engine';
 import type { SEvent } from './espn';
 import { readKV, removeKV, writeKV } from './kv';
 import { sportOf, SportSlug } from './leagues';
+import type { SurvivorState } from './survivor';
 
 export type LocalPick = {
   matchId: string;
@@ -61,7 +62,15 @@ export type Profile = {
   photo?: string | null;
 };
 export const AVATARS = ['⚽', '🦁', '🐆', '🦅', '🔥', '⚡', '👑', '🎯', '🚀', '🐐', '🌍', '💎'];
-export type State = { profile: Profile; picks: Record<string, LocalPick>; badges: Record<string, string>; seen?: Record<string, string>; specials?: Record<string, SpecialPick> };
+export type State = {
+  profile: Profile;
+  picks: Record<string, LocalPick>;
+  badges: Record<string, string>;
+  seen?: Record<string, string>;
+  specials?: Record<string, SpecialPick>;
+  /** the Survivor game (data/survivor.ts) */
+  survivor?: SurvivorState;
+};
 
 const KEY = 'game:v1';
 let state: State | null = null;
@@ -77,6 +86,10 @@ export const BADGES = [
   { slug: 'centurion', name: 'Centurion', description: 'Scored 100 points', icon: 'trophy' },
   { slug: 'multi-sport', name: 'All-Rounder', description: 'Correct picks in two different sports', icon: 'medal' },
   { slug: 'beat-the-ai', name: 'Beat the AI', description: "Correct pick that went against the AI's favourite", icon: 'robot-confused' },
+  // Survivor (data/survivor.ts awards these)
+  { slug: 'survivor-3', name: 'Survivor', description: 'Survived 3 weeks in a Survivor run', icon: 'shield-check' },
+  { slug: 'survivor-10', name: 'Last One Standing', description: 'Survived 10 weeks in a Survivor run', icon: 'shield-crown' },
+  { slug: 'survivor-ai', name: 'Outlasted the AI', description: 'Lasted longer than the AI in a Survivor run', icon: 'robot-dead' },
 ];
 
 export async function loadGame(): Promise<State> {
@@ -91,6 +104,8 @@ export async function loadGame(): Promise<State> {
 }
 
 const save = () => writeKV(KEY, state);
+/** Save the game state after a change made elsewhere (Survivor keeps its runs here). */
+export const persistGame = () => save();
 
 // ------------------------------------------------------------------ rules
 export type Rules = { result_points: number; exact_score_bonus: number; margin_bonus: number; margin_tolerance: number; max_points: number };
@@ -488,7 +503,7 @@ export async function updateProfile(patch: Partial<Profile>) {
 
 /** Restore from a backup: replaces the game state on this phone. */
 export async function replaceGame(next: State) {
-  state = { profile: next.profile, picks: next.picks ?? {}, badges: next.badges ?? {}, seen: next.seen ?? {}, specials: next.specials ?? {} };
+  state = { profile: next.profile, picks: next.picks ?? {}, badges: next.badges ?? {}, seen: next.seen ?? {}, specials: next.specials ?? {}, ...(next.survivor?.runs ? { survivor: next.survivor } : {}) };
   await save();
 }
 

@@ -121,7 +121,7 @@ function LeagueCard({ l, meId, onChanged, liveAvailable }: { l: PrivateLeague; m
                     {me ? ' (you)' : ''}
                   </Text>
                   <Text v="tiny" muted numberOfLines={1}>
-                    {r.correct}/{r.settled} correct{r.streak >= 2 ? ` · 🔥${r.streak}` : ''}
+                    {r.correct}/{r.settled} correct{r.streak >= 2 ? ` · 🔥${r.streak}` : ''}{(r.sv ?? 0) >= 1 ? ` · 🛡️${r.sv}` : ''}
                     {me || r.at < 1e9 ? '' : ` · updated ${relative(r.at * 1000)}`}
                   </Text>
                 </View>
@@ -191,7 +191,7 @@ function Awards({ l }: { l: PrivateLeague }) {
         Matchweek awards
       </Text>
       {last.map((a) => row(a, 'last week'))}
-      {now.map((a) => row(a, a.key === 'streak' ? 'now' : 'this week so far'))}
+      {now.map((a) => row(a, a.key === 'streak' || a.key === 'survivor' ? 'now' : 'this week so far'))}
       <Text v="tiny" muted>
         Worked out from members&apos; shared score cards, so they count once everyone has shared after the weekend.
       </Text>

@@ -285,3 +285,23 @@ test('profile picture: kept on this phone, in backups, never in league cards', a
   me = await handleLocal('PATCH', '/me', { photo: null });
   assert.equal(me.photo, null);
 });
+
+test('Survivor through the app: this week\'s matches, a pick with the AI\'s, a card field, removal', async () => {
+  const { weekOf } = await import('./survivor');
+  const opts: any = await handleLocal('GET', '/survivor/options', null);
+  assert.ok(opts.items.every((m: any) => weekOf(m.start_time) === weekOf(Date.now()) && Date.parse(m.start_time) > Date.now()), 'only this week, not kicked off');
+  const m = opts.items[0];
+  if (!m) return; // the fake fixtures fall in next week (late on a Sunday): nothing to pick from this week
+  assert.ok(m.chance && m.chance.home > 0 && m.chance.away > 0, 'each team has the model\'s chance of winning');
+  const r: any = await handleLocal('PUT', '/survivor/pick', { match_id: m.id, side: 'home' });
+  assert.equal(r.pick.team.id, m.home.id);
+  assert.equal(r.started, true);
+  assert.ok(r.ai, 'the AI picks at the same moment');
+  const s: any = await handleLocal('GET', '/survivor', null);
+  assert.equal(s.alive, true);
+  assert.equal(s.this_week.matchId, m.id);
+  await assert.rejects(handleLocal('PUT', '/survivor/pick', { match_id: m.id, side: 'sideways' }), (e: any) => e.code === 'bad_side');
+  await handleLocal('DELETE', '/survivor/pick', null);
+  const after: any = await handleLocal('GET', '/survivor', null);
+  assert.equal(after.run, null, 'the only pick removed: no run');
+});

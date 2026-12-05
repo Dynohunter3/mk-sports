@@ -6,6 +6,7 @@
 import type { SEvent } from '@/data/espn';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { weekKey } from '@/data/game';
+import { weekStart } from '@/data/survivor';
 
 export type Seen = { s: SEvent['status']; h: number | null; a: number | null; t: number };
 export type Alert = { id: string; matchId: string; kind: 'kickoff' | 'goal' | 'fulltime'; title: string; body: string };
@@ -92,9 +93,21 @@ export function shareReminderAt(picks: { kickoff: string; status: string }[], no
 }
 
 
+/**
+ * Survivor: a run that is still in needs this week's team, or it ends on Sunday night. One reminder, at the first of
+ * Friday 16:00, Saturday 09:00 or Sunday 09:00 UTC (18:00 / 11:00 in Lusaka) still ahead. Null once picked or out.
+ */
+export function survivorReminderAt(alive: boolean, picked: boolean, now: number): number | null {
+  if (!alive || picked) return null;
+  const mon = weekStart(weekKey(new Date(now)));
+  const H = 3_600_000;
+  for (const at of [mon + 4 * 24 * H + 16 * H, mon + 5 * 24 * H + 9 * H, mon + 6 * 24 * H + 9 * H]) if (at > now + 60_000) return at;
+  return null;
+}
+
 /** iOS keeps at most 64 scheduled notifications per app (the soonest; the rest are dropped without telling us).
  * Each kind gets a share of 60, soonest first, so nothing is silently lost and each run doesn't re-add them. */
-export const IOS_SCHEDULE_BUDGET: Record<string, number> = { 'ko:': 30, 'kick:': 28, 'plshare:': 2 };
+export const IOS_SCHEDULE_BUDGET: Record<string, number> = { 'ko:': 30, 'kick:': 28, 'plshare:': 1, 'svpick:': 1 };
 export function soonestWithin<T extends { at: number }>(want: T[], max: number): T[] {
   return want.length <= max ? want : [...want].sort((a, b) => a.at - b.at).slice(0, max);
 }

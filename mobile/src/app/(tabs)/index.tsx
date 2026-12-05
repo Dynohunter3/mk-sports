@@ -6,13 +6,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
-import type { Feed, GameSummary, MatchCard, ModelRecord, NewsFeed } from '@/api/types';
+import type { Feed, GameSummary, MatchCard, ModelRecord, NewsFeed, SurvivorSummary } from '@/api/types';
 import { useAuth } from '@/auth/auth';
 import { Wordmark } from '@/components/brand';
 import { Crest } from '@/components/crest';
 import { ArticleRow, MatchStrip } from '@/components/feed';
 import { Backdrop, Glass } from '@/components/glass';
-import { GameChips, PlayHero, ResultsCelebration } from '@/components/game';
+import { GameChips, PlayHero, ResultsCelebration, SurvivorStrip } from '@/components/game';
 import { FeedHealthBanner } from '@/components/feedhealth';
 import { UpdateCard } from '@/components/update';
 import { Confetti, FadeIn, PressableScale, Skeleton, stagger } from '@/components/motion';
@@ -205,6 +205,7 @@ function Home() {
   const news = useApi<NewsFeed>('/news' + qs({ leagues: newsLeagues, team: fav?.id, team_league: fav?.leagues?.[0], limit: 5 }), { maxAge: 600 });
   const record = useApi<ModelRecord>('/model/record', { maxAge: 600 }).data;
   const gameData = useApi<GameSummary>('/me/game', { maxAge: 15 }).data;
+  const survivor = useApi<SurvivorSummary>('/survivor', { maxAge: 60 });
   const [burst, setBurst] = useState(0);
   const celebrate = useCallback(() => setBurst((b) => b + 1), []);
   const rec30 = record?.last_30_days?.matches;
@@ -311,6 +312,7 @@ function Home() {
           )}
         </Row>
       ) : null}
+      {!league && me ? <SurvivorStrip s={survivor.data} /> : null}
       {!league ? <MyTeamCard fav={fav} items={myTeamItems} /> : null}
       <StatusBanner error={feed.error} offline={feed.offline} updatedAt={feed.updatedAt} onRetry={feed.refresh} />
       <FeedHealthBanner />

@@ -36,6 +36,9 @@ export type Card = {
   /** points in the ISO week before `wk` (for the matchweek awards; cards from older versions lack them) */
   pw?: number;
   pwk?: string;
+  /** Survivor (2.12): weeks survived in the run going on (0 when out or not playing), and the best run */
+  sv?: number;
+  svb?: number;
 };
 export type League = {
   code: string;
@@ -117,12 +120,12 @@ export function fromB64url(s: string): string {
 
 // two fields were added at the end in 2.3 (previous week's points and its key); older versions ignore them.
 // L (2.9): the league is live on the server; older versions ignore it and keep using links.
-type Wire = { v: 1; c: string; n: string; L?: 1; m: [string, string, string, number, number, string, number, number, number, number, number?, string?][] };
+type Wire = { v: 1; c: string; n: string; L?: 1; m: [string, string, string, number, number, string, number, number, number, number, number?, string?, number?, number?][] };
 
 export function encodeLeague(l: Pick<League, 'code' | 'name' | 'live'>, cards: Card[]): string {
   const w: Wire = {
     v: 1, c: l.code, n: l.name, ...(l.live ? { L: 1 as const } : {}),
-    m: cards.slice(0, MAX_MEMBERS).map((x) => [x.id, x.name, x.avatar, x.points, x.week, x.wk, x.correct, x.settled, x.streak, x.at, x.pw ?? 0, x.pwk ?? '']),
+    m: cards.slice(0, MAX_MEMBERS).map((x) => [x.id, x.name, x.avatar, x.points, x.week, x.wk, x.correct, x.settled, x.streak, x.at, x.pw ?? 0, x.pwk ?? '', x.sv ?? 0, x.svb ?? 0]),
   };
   return toB64url(JSON.stringify(w));
 }
@@ -138,6 +141,8 @@ export function decodeLeague(d: string): { code: string; name: string; cards: Ca
       id: r[0].slice(0, 24), name: String(r[1] ?? 'Player').slice(0, 30), avatar: String(r[2] ?? '⚽').slice(0, 4), points: num(r[3]), week: num(r[4]),
       wk: String(r[5] ?? '').slice(0, 10), correct: num(r[6]), settled: num(r[7]), streak: num(r[8]), at: num(r[9]),
       ...(r.length > 10 && r[11] ? { pw: num(r[10]), pwk: String(r[11]).slice(0, 10) } : {}),
+      // Survivor, from 2.12 (older versions ignore these and send cards without them)
+      ...(r.length > 13 && (r[12] || r[13]) ? { sv: Math.min(num(r[12]), 1000), svb: Math.min(num(r[13]), 1000) } : {}),
     }));
   return { code: w.c, name: String(w.n || w.c).slice(0, 40), cards, live: w.L === 1 };
 }
@@ -247,7 +252,7 @@ export async function refreshMine(me: Card) {
   let changed = false;
   for (const l of Object.values(s.leagues)) {
     const cur = l.members[me.id];
-    if (!cur || cur.points !== me.points || cur.week !== me.week || cur.wk !== me.wk || cur.correct !== me.correct || cur.name !== me.name || cur.avatar !== me.avatar || cur.streak !== me.streak || cur.pw !== me.pw || cur.pwk !== me.pwk) {
+    if (!cur || cur.points !== me.points || cur.week !== me.week || cur.wk !== me.wk || cur.correct !== me.correct || cur.name !== me.name || cur.avatar !== me.avatar || cur.streak !== me.streak || cur.pw !== me.pw || cur.pwk !== me.pwk || cur.sv !== me.sv || cur.svb !== me.svb) {
       l.members[me.id] = me;
       changed = true;
     }
@@ -256,7 +261,7 @@ export async function refreshMine(me: Card) {
 }
 
 // ------------------------------------------------------------------ matchweek awards
-export type Award = { key: 'sharpshooter' | 'climber' | 'streak'; emoji: string; title: string; winners: { id: string; name: string; avatar: string }[]; detail: string };
+export type Award = { key: 'sharpshooter' | 'climber' | 'streak' | 'survivor'; emoji: string; title: string; winners: { id: string; name: string; avatar: string }[]; detail: string };
 
 /** A member's points in ISO week `wk`, if their card says (it carries this week and the one before). */
 export function pointsIn(c: Card, wk: string): number | null {
@@ -306,6 +311,8 @@ export function weeklyAwards(members: Card[], wk: string, streakNow = false): Aw
   if (streakNow) {
     const s = Math.max(0, ...members.map((c) => c.streak));
     if (s >= 3) out.push({ key: 'streak', emoji: '🔥', title: 'On fire', winners: members.filter((c) => c.streak === s).map(who), detail: `${s} right in a row` });
+    const sv = Math.max(0, ...members.map((c) => c.sv ?? 0));
+    if (sv >= 2) out.push({ key: 'survivor', emoji: '🛡️', title: 'Last one standing', winners: members.filter((c) => (c.sv ?? 0) === sv).map(who), detail: `${sv} weeks in Survivor` });
   }
   return out;
 }

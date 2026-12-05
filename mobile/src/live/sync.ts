@@ -45,7 +45,7 @@ function need(): LiveClient {
 }
 
 /** The card without its timestamp: unchanged points shouldn't upload again just because time passed. */
-const cardHash = (c: pl.Card) => JSON.stringify([c.id, c.name, c.avatar, c.points, c.week, c.wk, c.correct, c.settled, c.streak, c.pw ?? 0, c.pwk ?? '']);
+const cardHash = (c: pl.Card) => JSON.stringify([c.id, c.name, c.avatar, c.points, c.week, c.wk, c.correct, c.settled, c.streak, c.pw ?? 0, c.pwk ?? '', c.sv ?? 0, c.svb ?? 0]);
 
 /** Upload my score card if it changed since the last upload (and this phone has an account). */
 export async function pushCard(me: pl.Card, force = false): Promise<boolean> {

@@ -300,9 +300,18 @@ function CallRow({ icon, color, title, value }: { icon: string; color: string; t
 function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['prediction_full']> }) {
   const t = useTheme();
   const [lh, la] = p.expected;
-  const o = goalsOutlook(lh, la);
+  // with the published model's over/under, the score grid is matched to it and to the call's result chances, so the
+  // likeliest scores, the over/under and the clean sheets tell the same story (engine/scorelines.ts, matchGrid). On
+  // 11,595 past matches this also predicted the actual score better (audit/results/scoreline_experiment.json).
+  const pr = p.probabilities;
+  const o = goalsOutlook(
+    lh,
+    la,
+    p.goals && pr.home !== undefined && pr.away !== undefined ? { p: { home: pr.home, draw: pr.draw ?? 0, away: pr.away }, over25: p.goals.over25 } : undefined,
+  );
   const [hc, ac] = matchColors(m.home.color, m.away.color, t);
-  const over = p.goals?.over25 ?? o.over25;
+  const over = o.over25;
+  const maxTotal = Math.max(...o.totals, 0.01);
   const maxXg = Math.max(lh, la, 0.1);
   const bar = (v: number, c: string) => (
     <View style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: alpha(t.text, 0.06), overflow: 'hidden' }}>
@@ -355,7 +364,7 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
         <Row style={{ marginTop: space.md }} gap={space.sm}>
           {(
             [
-              ['Over 2.5 goals', over],
+              [over >= 0.5 ? 'Over 2.5 goals' : 'Under 2.5 goals', Math.max(over, 1 - over)],
               [`${m.home.code} clean sheet`, o.homeCleanSheet],
               [`${m.away.code} clean sheet`, o.awayCleanSheet],
             ] as const
@@ -370,8 +379,28 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
             </View>
           ))}
         </Row>
+        <Text v="label" style={{ marginTop: space.md }}>
+          Total goals
+        </Text>
+        <Row style={{ marginTop: 6, alignItems: 'flex-end' }} gap={6}>
+          {o.totals.map((v, k) => (
+            <View key={k} style={{ flex: 1, alignItems: 'center' }} accessible accessibilityLabel={`${k === 5 ? '5 or more' : k} goals: ${Math.round(v * 100)}%`}>
+              <Text v="tiny" dim style={{ fontWeight: '700' }}>
+                {Math.round(v * 100)}%
+              </Text>
+              <View style={{ width: '70%', height: 4 + 40 * (v / maxTotal), borderRadius: 4, marginTop: 2, backgroundColor: k >= 3 ? alpha(t.accent2, 0.85) : alpha(t.brand, 0.85) }} />
+              <Text v="small" style={{ fontWeight: '800', marginTop: 2 }}>
+                {k === 5 ? '5+' : k}
+              </Text>
+            </View>
+          ))}
+        </Row>
         <Text v="tiny" muted style={{ marginTop: space.sm }}>
-          Model estimates from the expected goals. Even the most likely score usually doesn't happen{p.goals ? '; over/under 2.5 was right 57% of the time in backtests' : ''}.
+          {p.goals
+            ? `Model estimates: scores from the expected goals, matched to the model's result and over/under chances. Low scores are each the likeliest, but 3+ goals can be likelier in total, spread over many scores. Even the most likely score usually doesn't happen${
+                p.goals.hit_rate ? `; over/under 2.5 was right ${Math.round(p.goals.hit_rate * 100)}% of the time in backtests` : ''
+              }.`
+            : "Model estimates from the expected goals. Even the most likely score usually doesn't happen."}
         </Text>
       </Glass>
     </>

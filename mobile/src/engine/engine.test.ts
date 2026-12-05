@@ -140,4 +140,28 @@ test('goals outlook: a proper score grid, sensible over/under and clean sheets',
   assert.deepEqual([low.top[0].h, low.top[0].a], [0, 0]);
   assert.match(goalsRead(1.9, 0.8, 'Arsenal', 'Fulham'), /Arsenal expected to create more/);
   assert.match(goalsRead(0.9, 0.9, 'A', 'B'), /tight, low-scoring.*little between/);
+  // the total-goals row covers every outcome
+  assert.ok(Math.abs(o.totals.reduce((a, b) => a + b, 0) - 1) < 1e-9);
+  assert.equal(o.totals.length, 6);
+});
+
+test('goals outlook matched to the published chances: the scores agree with the over/under and the call', async () => {
+  const { goalsOutlook } = await import('./scorelines');
+  // Napoli v Lecce, 5 Dec 2026: 1.8 v 0.5 expected goals, but the published over 2.5 was 51%
+  const raw = goalsOutlook(1.84, 0.54);
+  assert.ok(raw.over25 < 0.45, `the grid alone says ${raw.over25}`);
+  const m = goalsOutlook(1.84, 0.54, { p: { home: 0.66, draw: 0.21, away: 0.13 }, over25: 0.51 });
+  assert.ok(Math.abs(m.over25 - 0.51) < 1e-6, String(m.over25));
+  const sumTop = (o: typeof m, f: (h: number, a: number) => boolean) => o.top.filter((c) => f(c.h, c.a)).length;
+  assert.ok(sumTop(m, (h, a) => h + a >= 3) > sumTop(raw, (h, a) => h + a >= 3), 'more 3+ goal scores among the likeliest');
+  // the result chances held too (within the grid's 8-goal cap)
+  const res = { home: 0, draw: 0, away: 0 };
+  const { matchGrid, scoreGrid } = await import('./scorelines');
+  matchGrid(scoreGrid(1.84, 0.54), { p: { home: 0.66, draw: 0.21, away: 0.13 }, over25: 0.51 }).forEach((row, h) =>
+    row.forEach((v, a) => (res[h > a ? 'home' : h === a ? 'draw' : 'away'] += v)),
+  );
+  assert.ok(Math.abs(res.home - 0.66) < 1e-3 && Math.abs(res.draw - 0.21) < 1e-3, JSON.stringify(res));
+  // no target, or an unusable one: unchanged
+  assert.deepEqual(goalsOutlook(1.84, 0.54, {}).top, raw.top);
+  assert.deepEqual(goalsOutlook(1.84, 0.54, { over25: Number.NaN }).top, raw.top);
 });

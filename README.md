@@ -138,7 +138,8 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 | **Predictions** | Every published football prediction for the coming days, with its call, strength and safer call. Filters for draw calls, strong calls, the safest calls and recent results. It works offline from the last saved copy. |
 | **How accurate is the model?** | The live record against the tested range; RPS and a calibration chart; the backtested record by call strength, competition and confidence. |
 | **Quick Picks** | A swipeable deck of upcoming matches (see [section 3](#3-the-game-quick-picks-points-levels-and-badges)). |
-| **My game** | Level ring, you vs the AI, share my week, probability picks (Brier score against the AI), the season recap, this week's banker, F1 and tennis picks, streak, accuracy, exact scores, the badge cabinet, recent results, points by week and the season archive. |
+| **Survivor** (since 2.12) | One team a week to win, never the same team twice, against the AI (see [section 3](#3-the-game-quick-picks-points-levels-and-badges)). |
+| **My game** | Level ring, you vs the AI, Survivor, share my week, probability picks (Brier score against the AI), the season recap, this week's banker, F1 and tennis picks, streak, accuracy, exact scores, the badge cabinet, recent results, points by week and the season archive. |
 | **Season recap** | Best pick, longest streak, the team you call best, and your season against the AI, with a share card. |
 | **F1 podium / tennis pick** | Pick the top three for a race, or a tennis winner and the number of sets. |
 | **Private leagues** | Create, join and share leagues with friends (see [section 4](#4-private-leagues)). |
@@ -210,6 +211,16 @@ Details: [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md).
 - **Tennis:** tap an upcoming match in Scores > Tennis and pick the winner (3 points) and the number of sets (2 more). Men's Grand Slam singles are best of five sets.
 - **Settling:** from ESPN's results. A pick still unresolved 10 days after the start is void.
 - **Points:** they count towards your level. There are no AI predictions for these sports, so they are not part of you vs the AI.
+
+**Survivor (since 2.12):** a free weekly game against the AI (My game, or the Survivor strip on Home).
+- **The rules:** each week (Monday to Sunday) pick one football team to win. A win and you survive to the next week; a draw, a defeat or a week with no pick ends your run. You can't pick the same team twice in a run.
+- **Called off:** a match that is postponed, cancelled or moved to another week doesn't count. Pick again if there's time; if not, you survive that week.
+- **The AI plays too:** when you make a week's pick, the AI makes its own from that week's matches that haven't kicked off, taking the team the model rates most likely to win among those it hasn't used. Whoever lasts longer wins the run.
+- **The picker** lists this week's matches from every competition with predictions, with each team's chance of winning from the model; teams already used in the run are greyed out with the week they were used.
+- **Badges:** Survivor (3 weeks), Last One Standing (10 weeks) and Outlasted the AI.
+- **Friends:** private-league tables show each member's run (🛡️ and the weeks survived), and the matchweek awards add "Last one standing" for the longest run going on (from 2 weeks). Live leagues carry it too.
+- **Reminder:** with alerts on, a run that's still in without this week's team gets one reminder: Friday 16:00 UTC, or the next weekend morning (09:00 UTC) if that has passed.
+- Survivor gives no points towards levels; it has its own record (best run, runs, and runs won against the AI). Code: `mobile/src/data/survivor.ts` (with tests), `mobile/src/app/survivor.tsx`.
 
 **Season recap:** best pick (the least likely call that came off, by the AI's own numbers when you picked), longest streak, the team you call best (most right on its matches, from at least three picks), and your season against the AI.
 
@@ -354,10 +365,14 @@ Code: `mobile/src/notify/`, `mobile/src/live/push.ts`, `supabase/functions/alert
 - **Goals outlook:**
   - each team's expected goals;
   - the five most likely scores;
-  - over/under 2.5;
-  - each side's clean-sheet chance.
+  - over or under 2.5 goals, whichever is likelier;
+  - each side's clean-sheet chance;
+  - the chance of 0, 1, 2, 3, 4 and 5+ goals in the match (since 2.12).
 
   It comes from a Poisson score grid with the Dixon-Coles low-score adjustment.
+  - **Matched to the call (since 2.12):** for a match with a published prediction, the grid is rescaled until its home/draw/away and over/under 2.5 chances equal the published ones (iterative proportional fitting, `matchGrid` in `mobile/src/engine/scorelines.ts`). Before, the scores came from the expected goals alone and the over/under from the goals model, so they could disagree: Napoli v Lecce on 5 Dec 2026 showed "Over 2.5 goals 51%" beside four likely scores of two goals or fewer (the grid alone put over 2.5 at 42%).
+  - **Measured** on the Step 13 replay (`pipeline/mkmodel/scoreline_experiment.py`, results in `audit/results/scoreline_experiment.json`), chosen on 2024-25 and checked on 2025-26 (5,779 matches): exact-score log loss 2.924 → 2.881, the top score right 12.4% → 12.7% of the time, the actual score among the five likeliest 50.0% → 51.4%.
+  - **Low scores stay the likeliest single scores,** even when over 2.5 is near 50%: three or more goals are spread over many scores. On average 1.45 of the five likeliest scores have three or more goals, matched or not. The total-goals row shows the in-between.
 - **The reasons:** key factors (ratings, the goals model, the betting market) and a step-by-step breakdown of each model's view.
 - **Movement:** if the prediction changed, from what, when and why (for example, when bookmaker odds were published).
 - **After the match:** the result is graded, and the call is marked right or wrong.
@@ -807,7 +822,7 @@ PGHOST=… PGUSER=… supabase/tests/run.sh       # database rules and alert que
 PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 3 tests: the deploy script against a fake Supabase
 ```
 
-- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), the Quick Picks deck, the profile picture, match events (goals and cards from ESPN's two copies of a match), private leagues, player photo matching, notifications, scorelines, published predictions, win probability, player xG, search, backup and restore, colour contrast (and the light-mode pastels and solid fills), fitting long team names, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
+- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), Survivor (the rules, the AI's pick, called-off matches, league cards and backups), the Quick Picks deck, the profile picture, match events (goals and cards from ESPN's two copies of a match), private leagues, player photo matching, notifications, scorelines (including matching the grid to the published chances), published predictions, win probability, player xG, search, backup and restore, colour contrast (and the light-mode pastels and solid fills), fitting long team names, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
 - **Live leagues tests:** two phones against a fake Supabase (consent, create, join, sync, sessions, delete my data); on the server, who may read and change what, every alert query, and the weekly awards matching the app's on 2,000 random leagues.
 - **Pipeline tests:** adapters, the HTTP client's politeness rules, linking, models, picks, production (including RPS and the live record check), the season simulator, the Elo history and the proof index, photos, and player facts (Wikidata cleaning).
 
@@ -868,6 +883,7 @@ Release notes: [docs/RELEASE_2_11.md](docs/RELEASE_2_11.md), [docs/RELEASE_2_10.
 - **Live data comes from ESPN's unofficial feed.** It is fine for a free app; a commercial launch needs a licensed provider.
 - **Alerts:** goal alerts for matches during which the app was never opened would need a paid live-data feed.
 - **Live leagues and server alerts are new** (2.9): test alerts arrived on an Android phone and an iPhone (4 Dec 2026), but the real alerts (overtakes, Monday awards, Friday nudges, results) haven't been seen in use yet. Points come from each phone, so a determined person could still fake them.
+- **Survivor is new** (2.12): runs settle from the results each phone sees, like the rest of the game, so a run shown in a league table could be faked. The AI makes its week's pick only when you make yours, so it plays only the weeks you play.
 - **Full-time results from the server are delayed** (football-data.org's free tier); how late is not measured yet.
 - **GitHub's schedule runs hours late** in this repository, so without the pipeline timer (section 11) the 6-hourly run is late and most pre-kick-off odds slots are missed.
 - **Champions League predictions** need football-data.org's free plan for fixtures. From late November 2026 that source was skipped after refusing old seasons (fixed on 5 Dec; it shows once the source's six-hour pause ends). The Champions League fixtures published on 4–5 Dec came from a stray odds call, not a fixture source, and are no longer published.

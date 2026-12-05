@@ -1,0 +1,67 @@
+{
+ "generated_at": "2026-12-05T19:21:24+00:00",
+ "scores_beyond_grid": 1,
+ "candidates": {
+  "dc": {
+   "selection": {
+    "n": 5816,
+    "exact_score_log_loss": 2.9202123982499195,
+    "top_score_hit_rate": 0.12568775790921596,
+    "top5_hit_rate": 0.5006877579092159,
+    "mean_over25_gap": 0.042306484228844185,
+    "mean_result_gap": 0.06880726299362817,
+    "over25_scores_in_top5": 1.4473865199449794
+   },
+   "test": {
+    "n": 5779,
+    "exact_score_log_loss": 2.923791627278058,
+    "top_score_hit_rate": 0.12389686797023707,
+    "top5_hit_rate": 0.5002595604775912,
+    "mean_over25_gap": 0.042511882480482543,
+    "mean_result_gap": 0.06758123345200664,
+    "over25_scores_in_top5": 1.4466170617753937
+   }
+  },
+  "rake_ou": {
+   "selection": {
+    "n": 5816,
+    "exact_score_log_loss": 2.907041739850273,
+    "top_score_hit_rate": 0.12723521320495185,
+    "top5_hit_rate": 0.5034387895460798,
+    "mean_over25_gap": 6.654943293671684e-17,
+    "mean_result_gap": 0.06596860976539975,
+    "over25_scores_in_top5": 1.499656121045392
+   },
+   "test": {
+    "n": 5779,
+    "exact_score_log_loss": 2.9078102492795073,
+    "top_score_hit_rate": 0.12493510988060218,
+    "top5_hit_rate": 0.5052777297110227,
+    "mean_over25_gap": 6.477731821169182e-17,
+    "mean_result_gap": 0.06423449740801122,
+    "over25_scores_in_top5": 1.4550960373767088
+   }
+  },
+  "rake_all": {
+   "selection": {
+    "n": 5816,
+    "exact_score_log_loss": 2.878174725026575,
+    "top_score_hit_rate": 0.1330811554332875,
+    "top5_hit_rate": 0.5099724896836314,
+    "mean_over25_gap": 4.7193068649063674e-17,
+    "mean_result_gap": 5.661116157847283e-17,
+    "over25_scores_in_top5": 1.4920907840440165
+   },
+   "test": {
+    "n": 5779,
+    "exact_score_log_loss": 2.8805242039029615,
+    "top_score_hit_rate": 0.12683855338293823,
+    "top5_hit_rate": 0.5142758262675203,
+    "mean_over25_gap": 4.6593189689850154e-17,
+    "mean_result_gap": 5.688236023597526e-17,
+    "over25_scores_in_top5": 1.4537117148295553
+   }
+  }
+ },
+ "chosen": "rake_all"
+}

@@ -17,11 +17,12 @@ import { Platform } from 'react-native';
 import * as espn from '@/data/espn';
 import * as game from '@/data/game';
 import * as pleagues from '@/data/pleagues';
+import * as survivor from '@/data/survivor';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { readJSON, writeJSON } from '@/lib/storage';
 import type { Prefs } from '@/state/prefs';
 
-import { diffMatches, IOS_SCHEDULE_BUDGET, reminders, Seen, shareReminderAt, soonestWithin } from './alerts';
+import { diffMatches, IOS_SCHEDULE_BUDGET, reminders, Seen, shareReminderAt, soonestWithin, survivorReminderAt } from './alerts';
 
 export const ALERT_TASK = 'mk-sports-alerts';
 export const NOTIFY_SUPPORTED = Platform.OS === 'android' || Platform.OS === 'ios';
@@ -192,6 +193,8 @@ async function check(fresh = false): Promise<number> {
   }
   // private leagues: tables change only when members share, so after the last match you picked this week, remind
   await syncScheduled('plshare:', n?.pickResults ? await leagueShareReminder(picks, now) : [], 'reminders');
+  // Survivor: a run that's still in needs this week's team
+  await syncScheduled('svpick:', n?.reminders || n?.pickResults ? survivorReminder(now) : [], 'reminders');
   await writeJSON(SENT_KEY, [...sent].slice(-300));
   return count;
 }
@@ -203,6 +206,13 @@ async function leagueShareReminder(picks: game.LocalPick[], now: number) {
   if (at === null) return [];
   const name = ls.length === 1 ? ls[0].name : `your ${ls.length} leagues`;
   return [{ id: `plshare:${game.weekKey(new Date(now))}`, matchId: '', at, url: '/private-leagues', title: 'Update your league table 🏆', body: `Your picks this week are in. Tables only change when members share: tap Share & update in ${name}.` }];
+}
+
+function survivorReminder(now: number) {
+  const s = survivor.summary(game.gameState()?.survivor ?? survivor.emptySurvivor(), now);
+  const at = survivorReminderAt(s.alive, !!s.this_week, now);
+  if (at === null || !s.run) return [];
+  return [{ id: `svpick:${s.week}`, matchId: '', at, url: '/survivor', title: `Survivor: you need a team 🛡️`, body: `You've survived ${s.run.weeks} week${s.run.weeks === 1 ? '' : 's'}. Pick this week's team before Sunday's last match, or your run ends.` }];
 }
 
 /** Background check about every 15 minutes while any alert type is on. */

@@ -5,6 +5,7 @@ import { BackupError, makeBackup, parseBackup, restoreBackup, summary } from './
 import { gameState, loadGame, makePick, resetGame, updateProfile } from './game';
 import { memoryKV, setKV } from './kv';
 import * as pleagues from './pleagues';
+import { survivorPick, survivorSummary } from './survivor';
 import type { SEvent } from './espn';
 
 const ev = (id: string, start: string): SEvent => {
@@ -19,6 +20,9 @@ test('a backup restores picks, profile, leagues and settings on a new phone', as
   await loadGame();
   await updateProfile({ consented_at: new Date().toISOString(), display_name: 'Tester', avatar: '🦁' });
   await makePick(ev('eng.1~1', '2030-06-05T12:00:00Z'), { pick: 'home', banker: true }, 'home');
+  // a Survivor run (week of 3 June 2030), picked the day before kick-off
+  const svMatch = ev('eng.1~2', '2030-06-05T15:00:00Z');
+  await survivorPick(svMatch, 'away', [svMatch], () => ({ home: 0.3, draw: 0.3, away: 0.4 }), Date.parse('2030-06-04T12:00:00Z'));
   const me = { id: 'm1', name: 'Tester', avatar: '🦁', points: 0, week: 0, wk: '2030-W23', correct: 0, settled: 0, streak: 0, at: 1 };
   await pleagues.create('Office league', me);
   const prefs = { theme: 'light', favoriteTeam: { id: 'football:359', name: 'Arsenal' } };
@@ -35,6 +39,7 @@ test('a backup restores picks, profile, leagues and settings on a new phone', as
   assert.deepEqual(restoredPrefs, prefs);
   assert.equal(gameState()!.profile.display_name, 'Tester');
   assert.equal(gameState()!.picks['eng.1~1'].banker, true);
+  assert.equal((await survivorSummary(Date.parse('2030-06-04T13:00:00Z'))).this_week?.matchId, 'eng.1~2'); // Survivor came back too
   assert.deepEqual((await pleagues.leagues()).map((l) => l.name), ['Office league']);
   // it was saved, not just held in memory
   pleagues.resetForTests();

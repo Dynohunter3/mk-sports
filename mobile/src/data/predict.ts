@@ -214,7 +214,8 @@ export type FullPrediction = {
     /** the published version's identity, for its entry in the public record (proof.json) */
     published?: { match_id: string; made_at: string };
   };
-  goals?: { over25: number; btts: number | null };
+  /** hit_rate: how often the published over/under 2.5 call was right in backtests (accuracy.json track_record) */
+  goals?: { over25: number; btts: number | null; hit_rate?: number | null };
 };
 export type MiniPrediction = { home: number; draw: number | null; away: number; score: [number, number]; confidence: Confidence; pick: Outcome; tier?: 'strong' | 'likely' | 'lean' | 'toss-up'; safer?: string; safer_p?: number; source?: 'model' | 'device'; draw_note?: boolean };
 
@@ -312,7 +313,7 @@ export function fromRemote(ev: SEvent, r: RemoteMatch): FullPrediction {
           })(),
         }
       : undefined,
-    goals: r.goals && r.goals.over25 !== null ? { over25: r.goals.over25, btts: r.goals.btts } : undefined,
+    goals: r.goals && r.goals.over25 !== null ? { over25: r.goals.over25, btts: r.goals.btts, ...(rec?.over25?.hit_rate != null ? { hit_rate: rec.over25.hit_rate } : {}) } : undefined,
   };
 }
 const TIER_LABEL = TIER_LABELS;

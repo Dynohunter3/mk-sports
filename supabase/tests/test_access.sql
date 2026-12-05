@@ -26,7 +26,7 @@ reset role;
 -- ---------------------------------------------------------------- Alice creates a league
 select set_config('request.jwt.claims', json_build_object('sub', :'alice')::text, false);
 set role authenticated;
-select public.put_card('{"id":"alicecard01","name":"Alice","avatar":"🦁","points":30,"week":5,"wk":"2026-W49","correct":6,"settled":10,"streak":2,"at":1764700000,"pw":7,"pwk":"2026-W48"}');
+select public.put_card('{"id":"alicecard01","name":"Alice","avatar":"🦁","points":30,"week":5,"wk":"2026-W49","correct":6,"settled":10,"streak":2,"at":1764700000,"pw":7,"pwk":"2026-W48","sv":3,"svb":5}');
 do $$ declare r jsonb; begin
   r := public.create_league('ABC123', '  Office League  ');
   assert r ->> 'name' = 'Office League' and (r ->> 'created')::boolean, r::text;
@@ -36,7 +36,15 @@ do $$ declare r jsonb; begin
   r := public.my_leagues();
   assert jsonb_array_length(r) = 1 and r -> 0 ->> 'code' = 'ABC123' and (r -> 0 ->> 'size')::int = 1, r::text;
   assert r -> 0 -> 'members' -> 0 ->> 'id' = 'alicecard01' and (r -> 0 -> 'members' -> 0 ->> 'points')::int = 30, r::text;
+  -- Survivor (2.12): the run travels with the card; a card from an older app has none (0)
+  assert (r -> 0 -> 'members' -> 0 ->> 'sv')::int = 3 and (r -> 0 -> 'members' -> 0 ->> 'svb')::int = 5, r::text;
 end $$;
+-- an absurd Survivor run is clamped, not stored
+select public.put_card('{"id":"alicecard01","name":"Alice","avatar":"🦁","points":30,"at":1764700001,"sv":99999,"svb":-4}');
+do $$ begin
+  assert (select sv from public.cards where user_id = auth.uid()) = 1000 and (select svb from public.cards where user_id = auth.uid()) = 0;
+end $$;
+select public.put_card('{"id":"alicecard01","name":"Alice","avatar":"🦁","points":30,"week":5,"wk":"2026-W49","correct":6,"settled":10,"streak":2,"at":1764700002,"pw":7,"pwk":"2026-W48","sv":3,"svb":5}');
 -- the card can also be changed through the table, but only one's own
 update public.cards set name = 'Alice B' where user_id = auth.uid();
 do $$ begin assert (select name from public.cards where user_id = auth.uid()) = 'Alice B'; end $$;

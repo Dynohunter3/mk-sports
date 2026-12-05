@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import type { SEvent } from '@/data/espn';
 
-import { diffMatches, reminders } from './alerts';
+import { diffMatches, reminders, survivorReminderAt } from './alerts';
 
 const team = (id: string, short: string) => ({ id: `football:${id}`, espnId: id, name: short, short, abbr: short.slice(0, 3).toUpperCase(), color: '#C8102E', logo: null });
 const ev = (over: Partial<SEvent>): SEvent => ({
@@ -83,4 +83,14 @@ test('iOS: at most 60 scheduled alerts in all, the soonest of each kind kept', a
   assert.equal(kept.length, 30);
   assert.ok(kept.every((k) => k.at <= Math.min(...want.filter((w) => !kept.includes(w)).map((w) => w.at))));
   assert.equal(soonestWithin(want.slice(0, 5), 30).length, 5);
+});
+
+test('Survivor reminder: Friday evening, then the weekend mornings; none once picked or out', () => {
+  const at = (iso: string) => Date.parse(iso);
+  assert.equal(survivorReminderAt(true, false, at('2026-12-01T10:00:00Z')), at('2026-12-04T16:00:00Z')); // Tuesday -> Friday 16:00 UTC
+  assert.equal(survivorReminderAt(true, false, at('2026-12-04T17:00:00Z')), at('2026-12-05T09:00:00Z')); // Friday evening -> Saturday
+  assert.equal(survivorReminderAt(true, false, at('2026-12-05T12:00:00Z')), at('2026-12-06T09:00:00Z')); // Saturday -> Sunday
+  assert.equal(survivorReminderAt(true, false, at('2026-12-06T12:00:00Z')), null); // too late this week
+  assert.equal(survivorReminderAt(true, true, at('2026-12-01T10:00:00Z')), null);
+  assert.equal(survivorReminderAt(false, false, at('2026-12-01T10:00:00Z')), null);
 });

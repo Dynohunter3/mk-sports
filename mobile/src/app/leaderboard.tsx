@@ -7,9 +7,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
 import { DATA_MODE } from '@/api/client';
-import type { GamePick, GameSummary, Leaderboard, LeaderboardRow, LocalPoints, Outcome } from '@/api/types';
+import type { GamePick, GameSummary, Leaderboard, LeaderboardRow, LocalPoints, Outcome, SurvivorSummary } from '@/api/types';
 import { useAuth } from '@/auth/auth';
 import { WeekCard } from '@/components/cards';
+import { SurvivorStrip } from '@/components/game';
 import { Backdrop, Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
 import { CountUp, FadeIn, Pop, PressableScale, useGrow } from '@/components/motion';
@@ -161,6 +162,7 @@ function MyGame() {
   const [shareWeek, setShareWeek] = useState(false);
   const g = useApi<GameSummary>('/me/game', { maxAge: 10 });
   const pts = useApi<LocalPoints>('/local/points', { maxAge: 30 });
+  const survivor = useApi<SurvivorSummary>('/survivor', { maxAge: 30 });
   const d = g.data;
   const weeks = (pts.data?.weeks ?? []).slice(-8);
   const maxWeek = Math.max(1, ...weeks.map((w) => w.points));
@@ -234,6 +236,9 @@ function MyGame() {
               <Button title="Private leagues" icon="account-group" kind="secondary" onPress={() => router.push('/private-leagues')} style={{ marginTop: space.sm }} />
             </Glass>
           </FadeIn>
+
+          {/* Survivor: one team a week against the AI */}
+          <SurvivorStrip s={survivor.data} style={{ marginTop: space.md }} />
 
           {/* streak, accuracy, exact scores */}
           <FadeIn delay={140}>
