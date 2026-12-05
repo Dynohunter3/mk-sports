@@ -449,7 +449,7 @@ export async function standings(slug: string): Promise<StandingRowRaw[]> {
     rows.forEach((r, i) => (r.position = i + 1));
     out.push(...rows);
   }
-  if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('standings', slug, checkStandings(data, out.length));
+  if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('standings', slug, checkStandings(data, out.length, lg.kind !== 'league'));
   return out;
 }
 

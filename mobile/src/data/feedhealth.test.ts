@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { beforeEach, test } from 'node:test';
 
 import { scoreboardCurrent, standings, summary, teams } from './espn';
-import { feedProblems, problemLine, reportEmail, resetFeedHealth } from './feedhealth';
+import { checkStandings, feedProblems, problemLine, reportEmail, resetFeedHealth } from './feedhealth';
 import { setFetch } from './http';
 
 // real ESPN responses saved once from a developer machine (29 Nov 2026), trimmed: the app's parsers must keep
@@ -67,6 +67,20 @@ test('tables, team lists and match summaries are checked too', async () => {
   await summary('uefa.champions~1', 0);
   const found = feedProblems().map((p) => `${p.feed}: ${p.detail}`).sort();
   assert.deepEqual(found, ['standings: no table entries', 'summary: the match header has no teams', 'teams: no teams list']);
+});
+
+test('a cup with no table is not a feed problem; a league with none still is (FA Cup, 5 Dec 2026)', async () => {
+  // what ESPN sends for a knockout cup: the competition, no table entries
+  const empty = { children: [{ name: 'FA Cup', standings: { entries: [] } }] };
+  serve({ 'soccer/eng.fa/standings': empty, 'soccer/eng.league_cup/standings': {}, 'soccer/eng.1/standings': empty });
+  assert.deepEqual(await standings('eng.fa'), []);
+  assert.deepEqual(await standings('eng.league_cup'), []);
+  assert.deepEqual(feedProblems(), []);
+  await standings('eng.1');
+  assert.deepEqual(feedProblems().map((p) => `${p.where}: ${p.detail}`), ['eng.1: no table entries']);
+  // a cup whose table has entries the app can't read is still flagged
+  assert.equal(checkStandings({ children: [{ standings: { entries: [{}, {}] } }] }, 0, true), 'none of 2 table rows could be read');
+  assert.equal(checkStandings('<html>', 0, true), 'the response is not a JSON object');
 });
 
 test('the problem report holds the app version and the checks, nothing else', () => {

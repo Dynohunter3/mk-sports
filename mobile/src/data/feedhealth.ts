@@ -64,12 +64,16 @@ export function checkSummary(data: unknown, parsedEvent: boolean): string | null
   return null;
 }
 
-/** A league table: groups of entries, and rows read from them. */
-export function checkStandings(data: unknown, rows: number): string | null {
+/**
+ * A league table: groups of entries, and rows read from them. `mayBeEmpty`: a cup or tournament, where no table is
+ * normal (the FA Cup and League Cup never have one; the Champions League only in its league phase). Entries that
+ * can't be read are still a problem there.
+ */
+export function checkStandings(data: unknown, rows: number, mayBeEmpty = false): string | null {
   if (!isObj(data)) return 'the response is not a JSON object';
   const groups: any[] = Array.isArray(data.children) && data.children.length ? data.children : [data];
   const entries = groups.reduce((n, g) => n + (Array.isArray(g?.standings?.entries) ? g.standings.entries.length : 0), 0);
-  if (!entries) return 'no table entries';
+  if (!entries) return mayBeEmpty ? null : 'no table entries';
   if (!rows) return `none of ${entries} table rows could be read`;
   return null;
 }
