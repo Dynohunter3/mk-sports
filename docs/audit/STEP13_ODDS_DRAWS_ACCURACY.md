@@ -160,7 +160,7 @@ Log loss on MLS (lower is better):
   - by month: Jul 37, Aug 295, Sep 291, Oct 295, Nov 340, Dec 315, Jan 340, Feb 377, Mar 332, **Apr 392** (the busiest), May 238, Jun 0;
   - every month is under the cap, so the pacing never had to drop a slot;
   - all 5,585 matches got fresh odds, a median 41 minutes old at kick-off (90% within 56, at most 86).
-- Both runs assume every scheduled run starts 8 minutes late. GitHub can delay scheduled runs further or skip them. A run that starts too late for a slot leaves those matches on their Tuesday/Friday odds; nothing is charged for it.
+- Both runs assume every scheduled run starts 8 minutes late. GitHub can delay scheduled runs further or skip them, and in this repository it does (see "What could not be done"). A run that starts too late for a slot leaves those matches on their Tuesday/Friday odds; nothing is charged for it.
 - **Calls by competition over the season:**
   - LaLiga 347, Serie A 330, Portugal 261, Belgium 259, Eredivisie 250, MLS 241, Süper Lig 226, Ligue 1 225, Premier League 219, Greece 188, Bundesliga 181;
   - Championship 166, League One 124, Scotland 122, League Two 113.
@@ -210,5 +210,10 @@ Log loss on MLS (lower is better):
   - The workflows are checked with actionlint and by tests that read them (only the one step that calls The Odds API gets the key; the 6-hourly run never calls it).
   - The key is set (see above), so the first pre-kick-off calls come with the first covered kick-off after the merge. They should be watched.
 - **The key stays out of logs:** every new path that could carry the request URL goes through `redact()`. That covers errors, the call ledger, run logs and the health check, and tests check that no key appears anywhere after successful and failed calls.
+- **GitHub's schedule runs much later here than the dry runs assume** (checked at 03:05 UTC on 5 Dec 2026):
+  - From 25 Nov to 5 Dec, 16 of data-pipeline's 41 six-hourly slots ran at all, and those started 83–213 minutes late (median 144). The other 25 never started.
+  - The pre-kick-off workflow (merged 22:17 UTC on 4 Dec, cron `11,41 * * * *`) had not started once in its first 9 slots.
+  - The planner works from the time a run actually starts, so a late run still catches whatever kick-off is 20–65 minutes away then. A skipped run, or one whose delay carries it past a slot, leaves those matches on their Tuesday/Friday odds and charges nothing. So fewer pre-kick-off matches than planned may get fresh odds, and fewer credits get used.
+  - Not changed in this step. The live split (A2) and the call ledger will show how many slots are caught.
 - **Fresh odds can't be backtested** (historical Odds API data is paid). A2 measures them live; until a few hundred matches are graded, there is no result to report.
 - **The pre-kick-off workflow's store cache:** GitHub's cache API is blocked from this development environment, so how the two workflows' caches interleave was checked by reading the workflows, not by watching real runs. The first real runs should be watched once the key is set.
