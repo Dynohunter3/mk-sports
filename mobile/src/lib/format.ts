@@ -88,3 +88,9 @@ export function clampScore(n: number, max: number): number {
   if (!Number.isFinite(n)) return 0;
   return Math.max(0, Math.min(max, Math.round(n)));
 }
+
+/** Empty cells that fill the last row, so its tiles keep the width of the others instead of stretching. */
+export function padToColumns<T>(items: T[], columns: number): (T | null)[] {
+  const gap = (columns - (items.length % columns)) % columns;
+  return gap ? [...items, ...Array<null>(gap).fill(null)] : items;
+}

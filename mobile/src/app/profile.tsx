@@ -135,10 +135,10 @@ export default function ProfileScreen() {
               style={{ width: '31%', minHeight: 92, padding: space.sm, borderRadius: radius.md, borderWidth: 1, borderColor: on ? t.pending : t.border, backgroundColor: on ? t.pending + '14' : t.surface, alignItems: 'center', opacity: on ? 1 : 0.45 }}
             >
               <Icon name={b.icon} size={26} color={on ? t.pending : t.textMuted} />
-              <Text v="tiny" style={{ fontWeight: '700', textAlign: 'center', marginTop: 4 }} numberOfLines={1}>
+              <Text v="tiny" style={{ fontWeight: '700', textAlign: 'center', marginTop: 4 }} numberOfLines={2}>
                 {b.name}
               </Text>
-              <Text v="tiny" muted style={{ textAlign: 'center', fontSize: 10 }} numberOfLines={2}>
+              <Text v="tiny" muted style={{ textAlign: 'center', fontSize: 10 }} numberOfLines={3}>
                 {b.description}
               </Text>
             </View>

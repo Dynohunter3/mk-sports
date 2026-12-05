@@ -28,3 +28,15 @@ test('a team name keeps its size when it fits and shrinks just enough when its l
   assert.equal(fitFontSize('Bournemouth', 0, 20, 13), 20);
   assert.equal(fitFontSize('', 85, 20, 13), 20);
 });
+
+test('a screen title shrinks until the whole title fits on one line', () => {
+  // "PREDICT THE PODIUM" is 7.581 em with its two spaces; "PREDICT", its longest word, is 3.066 em
+  const em = wordWidthEm('PREDICT THE PODIUM');
+  assert.ok(Math.abs(em - (wordWidthEm('PREDICT') + wordWidthEm('THE') + wordWidthEm('PODIUM') + 0.4)) < 1e-9);
+  assert.equal(fitFontSize('Predict the podium', 400, 30, 20, { upper: true, oneLine: true }), 30);
+  const fs = fitFontSize('Predict the podium', 200, 30, 20, { upper: true, oneLine: true });
+  assert.ok(fs < 30 && fs * em <= 199, `got ${fs}`);
+  // word by word it would have kept 30
+  assert.equal(fitFontSize('Predict the podium', 200, 30, 20, { upper: true }), 30);
+  assert.equal(fitFontSize('Predict the podium', 60, 30, 20, { upper: true, oneLine: true }), 20);
+});

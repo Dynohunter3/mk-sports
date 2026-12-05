@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 
 import { memoryKV, setKV } from './kv';
-import { type Card, create, decodeLeague, encodeLeague, fromB64url, join, leagues, linkFor, mergeCards, newCode, resetForTests, table, toB64url, validCode } from './pleagues';
+import { type Card, create, decodeLeague, encodeLeague, fromB64url, join, leagues, linkFor, mergeCards, newCode, pointsIn, resetForTests, table, toB64url, validCode, weeklyAwards } from './pleagues';
 
 const card = (id: string, p: Partial<Card> = {}): Card => ({ id, name: id, avatar: '⚽', points: 0, week: 0, wk: '2026-W48', correct: 0, settled: 0, streak: 0, at: 1000, ...p });
 
@@ -68,18 +68,17 @@ test('create, then join from a link: the joiner gets everyone, keeps their own c
 });
 
 // ------------------------------------------------------------------ 2.3: previous-week fields and matchweek awards
-import { decodeLeague as decode23, encodeLeague as encode23, pointsIn, weeklyAwards, type Card as Card23 } from './pleagues';
 
-const c23 = (id: string, p: Partial<Card23>): Card23 => ({ id, name: id, avatar: '⚽', points: 0, week: 0, wk: '2026-W48', correct: 0, settled: 0, streak: 0, at: 1, ...p });
+const c23 = (id: string, p: Partial<Card>): Card => ({ id, name: id, avatar: '⚽', points: 0, week: 0, wk: '2026-W48', correct: 0, settled: 0, streak: 0, at: 1, ...p });
 
 test('cards carry last week too, and old-format links still decode', () => {
   const l = { code: 'ABC234', name: 'L' };
-  const d = decode23(encode23(l, [c23('member01', { points: 20, week: 5, pw: 9, pwk: '2026-W47' })]));
+  const d = decodeLeague(encodeLeague(l, [c23('member01', { points: 20, week: 5, pw: 9, pwk: '2026-W47' })]));
   assert.equal(d.cards[0].pw, 9);
   assert.equal(d.cards[0].pwk, '2026-W47');
   // a 2.2 link: ten fields per member
   const old = { v: 1, c: 'ABC234', n: 'L', m: [['member02', 'Old', '⚽', 12, 3, '2026-W48', 4, 6, 1, 99]] };
-  const d2 = decode23(toB64url(JSON.stringify(old)));
+  const d2 = decodeLeague(toB64url(JSON.stringify(old)));
   assert.equal(d2.cards[0].points, 12);
   assert.equal(d2.cards[0].pw, undefined);
 });

@@ -6,6 +6,7 @@ import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, Tex
 import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import type { Team, TeamHub } from '@/api/types';
+import { padToColumns } from '@/lib/format';
 import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
 import { alpha, DarkSurface, forWhiteText, mix, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
@@ -258,13 +259,14 @@ export function TeamPicker({ onPick, title = 'Choose your team' }: { onPick: (f:
         ) : null}
       </View>
       <FlatList
-        data={teams.data ?? []}
-        keyExtractor={(x) => x.id}
+        data={padToColumns(teams.data ?? [], 3)}
+        keyExtractor={(x, i) => x?.id ?? `gap-${i}`}
         numColumns={3}
         columnWrapperStyle={{ gap: space.sm }}
         contentContainerStyle={{ padding: space.lg, gap: space.sm, paddingBottom: TAB_BAR_SPACE + space.lg }}
         ListEmptyComponent={teams.loading ? <ActivityIndicator color={t.brand} /> : <EmptyState icon="shield-search" title={teams.error ? "Can't load teams" : 'No teams found'} body={teams.error ?? undefined} />}
         renderItem={({ item }) => {
+          if (!item) return <View style={{ flex: 1 }} />;
           const lgs = item.leagues?.length ? item.leagues : q.length < 2 ? [league] : [];
           return (
             <Glass onPress={() => onPick(toFavourite(item, item.sport, lgs))} accessibilityLabel={item.name} style={{ flex: 1, alignItems: 'center', minHeight: 116, justifyContent: 'center' }} padded={false}>

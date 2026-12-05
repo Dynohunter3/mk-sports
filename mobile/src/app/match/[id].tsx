@@ -18,7 +18,8 @@ import { xgFor } from '@/engine/xg';
 import { chancesVerdict, Deserved, deservedLine, deservedResult } from '@/engine/xgresult';
 import { commitUrl, proofFor, RECORD_PAGE, useProof } from '@/data/published';
 import { WinProbabilityCard } from '@/components/winprob';
-import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { MatchSkeleton } from '@/components/skeletons';
 import { confirm, notify } from '@/lib/dialogs';
 import { dayLabel, kickoffTime, outcomeLabel, relative, rulesText } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
@@ -53,7 +54,7 @@ function Match({ id }: { id: string }) {
   // poll only while the match is in progress (and not in data-saver mode)
   useEffect(() => setPoll(m?.status === 'live' && !prefs.dataSaver ? 20 : 0), [m?.status, prefs.dataSaver]);
 
-  if (detail.loading) return <Loading />;
+  if (detail.loading) return <MatchSkeleton />;
   if (!m) return <EmptyState icon="alert-circle-outline" title="Match unavailable" body={detail.error} action="Retry" onAction={detail.refresh} />;
   const c = centre.data;
   const football = m.sport === 'football';

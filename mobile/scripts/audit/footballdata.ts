@@ -8,6 +8,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { Probs } from '../../src/engine';
+import { nameSim } from '../../src/data/names';
 
 const DAY = 86_400_000;
 export const FD_CODES: Record<string, string> = { 'eng.1': 'E0', 'eng.2': 'E1', 'esp.1': 'SP1', 'ita.1': 'I1', 'ger.1': 'D1', 'fra.1': 'F1', 'ned.1': 'N1', 'por.1': 'P1', 'tur.1': 'T1' };
@@ -61,7 +62,6 @@ export function readFootballData(dir: string): Record<string, FdRow[]> {
 }
 
 export { nameSim, normName } from '../../src/data/names';
-import { nameSim } from '../../src/data/names';
 
 type EspnRow = { id: string; t: number; hn: string; an: string; hs: number; as: number };
 export type FdMatch = { p: Probs; src: string };

@@ -218,6 +218,7 @@ Details: [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md).
 - **The AI plays too:** when you make a week's pick, the AI makes its own from that week's matches that haven't kicked off, taking the team the model rates most likely to win among those it hasn't used. Whoever lasts longer wins the run.
 - **The picker** lists this week's matches from every competition with predictions, with each team's chance of winning from the model; teams already used in the run are greyed out with the week they were used.
 - **Badges:** Survivor (3 weeks), Last One Standing (10 weeks) and Outlasted the AI.
+- **The run, week by week:** the card at the top of Survivor shows your team for each week of the run above the AI's, lined up by week, each marked won, lost, still to play or called off (the latest weeks that fit the screen).
 - **Friends:** private-league tables show each member's run (🛡️ and the weeks survived), and the matchweek awards add "Last one standing" for the longest run going on (from 2 weeks). Live leagues carry it too.
 - **Reminder:** with alerts on, a run that's still in without this week's team gets one reminder: Friday 16:00 UTC, or the next weekend morning (09:00 UTC) if that has passed.
 - Survivor gives no points towards levels; it has its own record (best run, runs, and runs won against the AI). Code: `mobile/src/data/survivor.ts` (with tests), `mobile/src/app/survivor.tsx`.
@@ -360,7 +361,7 @@ Code: `mobile/src/notify/`, `mobile/src/live/push.ts`, `supabase/functions/alert
 - **The call:** home, draw or away, with the probabilities of each.
 - **Call strength:** Strong, Likely, Lean or Toss-up, each with its measured hit rate ([section 8](#8-how-accurate-the-predictions-are)).
 - **A safer call:** two outcomes, such as "Arsenal or draw", with its own track record.
-- **Over/under 2.5 goals** and **both teams to score**.
+- **Over/under 2.5 goals.** Both teams to score isn't shown: the model chosen for it on the 2024-25 season did no better than simply using each league's rate over the previous year, on 2025-26 (log loss 0.6854 against 0.6853; `audit/results/step6_goals.json`), so the app would only be guessing.
 - **Draw calls:** made only when the model really sees a draw. Close matches are marked "a draw is a real possibility".
 - **Goals outlook:**
   - each team's expected goals;

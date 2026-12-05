@@ -84,12 +84,12 @@ export const BADGES = [
   { slug: 'streak-10', name: 'Unstoppable', description: '10 correct results in a row', icon: 'lightning-bolt' },
   { slug: 'half-century', name: 'Half Century', description: 'Scored 50 points', icon: 'star' },
   { slug: 'centurion', name: 'Centurion', description: 'Scored 100 points', icon: 'trophy' },
-  { slug: 'multi-sport', name: 'All-Rounder', description: 'Correct picks in two different sports', icon: 'medal' },
-  { slug: 'beat-the-ai', name: 'Beat the AI', description: "Correct pick that went against the AI's favourite", icon: 'robot-confused' },
+  { slug: 'multi-sport', name: 'All-Rounder', description: 'Correct picks in two sports', icon: 'medal' },
+  { slug: 'beat-the-ai', name: 'Beat the AI', description: "Right when you went against the AI's favourite", icon: 'robot-confused' },
   // Survivor (data/survivor.ts awards these)
-  { slug: 'survivor-3', name: 'Survivor', description: 'Survived 3 weeks in a Survivor run', icon: 'shield-check' },
-  { slug: 'survivor-10', name: 'Last One Standing', description: 'Survived 10 weeks in a Survivor run', icon: 'shield-crown' },
-  { slug: 'survivor-ai', name: 'Outlasted the AI', description: 'Lasted longer than the AI in a Survivor run', icon: 'robot-dead' },
+  { slug: 'survivor-3', name: 'Survivor', description: '3 weeks in one Survivor run', icon: 'shield-check' },
+  { slug: 'survivor-10', name: 'Last One Standing', description: '10 weeks in one Survivor run', icon: 'shield-crown' },
+  { slug: 'survivor-ai', name: 'Outlasted the AI', description: 'Lasted longer than the AI in Survivor', icon: 'robot-dead' },
 ];
 
 export async function loadGame(): Promise<State> {

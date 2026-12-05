@@ -14,7 +14,7 @@ import { TeamBadge } from '@/components/match';
 import { toFavourite } from '@/components/teamhub';
 import { Button, Card, Chip, Icon, Loading, Row, Text } from '@/components/ui';
 import { usePrefs } from '@/state/prefs';
-import { alpha, radius, soft, softBorder, space, SPORT_ICONS, TAP, useTheme } from '@/theme/theme';
+import { radius, soft, softBorder, space, SPORT_ICONS, TAP, useTheme } from '@/theme/theme';
 
 const STEPS = ['welcome', 'sports', 'leagues', 'teams'] as const;
 

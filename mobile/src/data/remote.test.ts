@@ -258,3 +258,10 @@ test('predictions list: a hanging connection shows the published predictions aft
   assert.equal(r.items.length, 1);
   setFixtureBudgetForTests(20000);
 });
+
+test('the reason a prediction moved is shown in plain words, without model version codes', async () => {
+  const { plainChangeReason } = await import('./predict');
+  assert.equal(plainChangeReason('new model version (fb-2026-12-6c2583e3 -> fb-2026-12-07126f0e)'), 'the model was updated');
+  assert.equal(plainChangeReason('new model version (a -> b); bookmaker odds published'), 'the model was updated; bookmaker odds published');
+  assert.equal(plainChangeReason('kick-off time changed'), 'kick-off time changed');
+});

@@ -13,6 +13,8 @@ const EM: Record<string, number> = Object.fromEntries(
 );
 /** Unknown characters (other scripts) count as a wide letter. */
 const FALLBACK = 0.56;
+/** The space's advance, for text that has to fit on one line. */
+EM[' '] = 0.2;
 
 /** A word's width in em, accents ignored (they don't change the advance). */
 export function wordWidthEm(word: string): number {
@@ -23,14 +25,15 @@ export function wordWidthEm(word: string): number {
 
 /**
  * The largest font size, at most `size` and at least `min`, at which the name's longest word fits `width` pixels
- * (letter spacing included). Names wrap between words, so only the longest word has to fit on a line.
+ * (letter spacing included). Names wrap between words, so only the longest word has to fit on a line. With
+ * `oneLine` (a screen title) the whole text has to fit.
  */
-export function fitFontSize(text: string, width: number, size: number, min: number, opts: { upper?: boolean; letterSpacing?: number } = {}): number {
+export function fitFontSize(text: string, width: number, size: number, min: number, opts: { upper?: boolean; letterSpacing?: number; oneLine?: boolean } = {}): number {
   if (!(width > 0)) return size;
   const ls = opts.letterSpacing ?? 0;
   let need = 0; // em, and px of letter spacing, for the longest word
   let spacing = 0;
-  for (const raw of text.split(/\s+/)) {
+  for (const raw of opts.oneLine ? [text.replace(/\s+/g, ' ').trim()] : text.split(/\s+/)) {
     const word = opts.upper ? raw.toUpperCase() : raw;
     const em = wordWidthEm(word);
     if (em * size + ls * word.length > need * size + spacing) {

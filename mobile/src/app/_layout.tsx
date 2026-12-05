@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/auth/auth';
 import { IntroSplash } from '@/components/intro';
 import { setFeedback } from '@/components/motion';
+import { StackTopBar } from '@/components/topbar';
 import { useLive } from '@/live/useLive';
 import { useAlerts } from '@/notify/useAlerts';
 import { PrefsProvider, usePrefs } from '@/state/prefs';
@@ -58,6 +59,7 @@ function Navigator() {
           headerTintColor: t.text,
           headerShadowVisible: false,
           headerBackTitle: 'Back',
+          header: ({ options, route }) => <StackTopBar title={typeof options.title === 'string' ? options.title : route.name} modal={options.presentation === 'modal'} />,
           contentStyle: { backgroundColor: t.bg },
           animation: 'slide_from_right',
         }}

@@ -13,8 +13,10 @@ import { WeekCard } from '@/components/cards';
 import { SurvivorStrip } from '@/components/game';
 import { Backdrop, Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
+import { TopBar } from '@/components/topbar';
 import { CountUp, FadeIn, Pop, PressableScale, useGrow } from '@/components/motion';
 import { Button, Card, Chip, ChipRow, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatTile, StatusBanner, Text } from '@/components/ui';
+import { ListSkeleton } from '@/components/skeletons';
 import { flag, initials } from '@/lib/format';
 import { alpha, radius, space, TAP, useTheme } from '@/theme/theme';
 
@@ -109,19 +111,6 @@ function GlobalLeaderboard() {
   );
 }
 
-/** A back button and a title for screens without the stack header. */
-function TopBar({ title }: { title: string }) {
-  const t = useTheme();
-  return (
-    <Row style={{ paddingHorizontal: space.lg, paddingVertical: space.sm }} gap={space.md}>
-      <PressableScale onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityLabel="Back" style={{ width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(t.text, 0.08) }}>
-        <Icon name="arrow-left" size={22} color={t.text} />
-      </PressableScale>
-      <Text v="title">{title}</Text>
-    </Row>
-  );
-}
-
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 /** Level ring: the XP towards the next level fills in around the level number. */
@@ -171,7 +160,16 @@ function MyGame() {
     return h > a ? 'home' : h < a ? 'away' : 'draw';
   };
   const name = (p: GamePick, o: Outcome | null) => (o === 'home' ? p.home_code : o === 'away' ? p.away_code : o === 'draw' ? 'Draw' : '–');
-  if (g.loading && !d) return <Loading label="Loading your game…" />;
+  if (g.loading && !d)
+    return (
+      <View style={{ flex: 1, backgroundColor: t.bg }}>
+        <Backdrop height={460} />
+        <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+          <TopBar title="MY GAME" />
+          <ListSkeleton hero chips={false} rows={3} />
+        </SafeAreaView>
+      </View>
+    );
   const vs = d?.vs_ai;
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -297,14 +295,14 @@ function MyGame() {
               const on = !!b.awarded_at;
               return (
                 <Pop key={b.slug} delay={i * 40} style={{ width: '31.5%' }}>
-                  <View style={{ alignItems: 'center', padding: space.sm, borderRadius: radius.md, borderWidth: 1, borderColor: on ? alpha(t.gold, 0.6) : t.glassBorder, backgroundColor: on ? alpha(t.gold, 0.12) : t.glass, minHeight: 104, opacity: on ? 1 : 0.55 }}>
+                  <View style={{ flexGrow: 1, alignItems: 'center', padding: space.sm, borderRadius: radius.md, borderWidth: 1, borderColor: on ? alpha(t.gold, 0.6) : t.glassBorder, backgroundColor: on ? alpha(t.gold, 0.12) : t.glass, minHeight: 118, opacity: on ? 1 : 0.55 }}>
                     <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? alpha(t.gold, 0.22) : alpha(t.text, 0.06) }}>
                       <Icon name={on ? b.icon : 'lock'} size={24} color={on ? t.gold : t.textMuted} />
                     </View>
-                    <Text v="small" style={{ fontWeight: '800', textAlign: 'center', marginTop: 4 }} numberOfLines={1}>
+                    <Text v="small" style={{ fontWeight: '800', textAlign: 'center', marginTop: 4 }} numberOfLines={2}>
                       {b.name}
                     </Text>
-                    <Text v="tiny" muted style={{ textAlign: 'center' }} numberOfLines={2}>
+                    <Text v="tiny" muted style={{ textAlign: 'center' }} numberOfLines={3}>
                       {b.description}
                     </Text>
                   </View>

@@ -58,13 +58,14 @@ export function FitText({
   min = 13,
   lineRatio = 1.15,
   upper,
+  oneLine,
   style,
   ...rest
-}: Omit<ComponentProps<typeof Text>, 'children'> & { children: string; size: number; min?: number; lineRatio?: number; upper?: boolean }) {
+}: Omit<ComponentProps<typeof Text>, 'children'> & { children: string; size: number; min?: number; lineRatio?: number; upper?: boolean; oneLine?: boolean }) {
   const [width, setWidth] = useState(0);
   const flat = StyleSheet.flatten(style) ?? {};
   const letterSpacing = typeof flat.letterSpacing === 'number' ? flat.letterSpacing : (VARIANTS[rest.v ?? 'body'].letterSpacing ?? 0);
-  const fs = fitFontSize(children, width, size, min, { upper, letterSpacing });
+  const fs = fitFontSize(children, width, size, min, { upper, letterSpacing, oneLine });
   return (
     <Text {...rest} onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))} style={[style, { fontSize: fs, lineHeight: Math.round(fs * lineRatio) }]}>
       {children}

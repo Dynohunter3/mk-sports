@@ -12,7 +12,8 @@ import type { GradedCall, MatchCard, PredictionsList, RecordWindow } from '@/api
 import { Glass } from '@/components/glass';
 import { PressableScale } from '@/components/motion';
 import { CallBadge, ProbabilityBar, TeamBadge, TierPill } from '@/components/match';
-import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { ListSkeleton } from '@/components/skeletons';
 import { dayLabel, kickoffTime, pct, relative } from '@/lib/format';
 import { space, useTheme } from '@/theme/theme';
 
@@ -234,7 +235,12 @@ export default function PredictionsScreen() {
     </View>
   );
 
-  if (res.loading && !d) return <Loading label="Loading predictions…" />;
+  if (res.loading && !d)
+    return (
+      <View style={{ flex: 1, backgroundColor: t.bg }}>
+        <ListSkeleton />
+      </View>
+    );
   return (
     <SectionList<Item, { key: string; title: string; data: Item[] }>
       style={{ backgroundColor: t.bg }}

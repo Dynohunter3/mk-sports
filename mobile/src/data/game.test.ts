@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { LEVELS, levelFor, type LocalPick, unseenResults, vsAI } from './game';
+import type { SEvent } from './espn';
+import { gameState, LEVELS, levelFor, loadGame, type LocalPick, makePick, PickError, resetGame, seasonArchive, settle, unseenResults, updateProfile, vsAI } from './game';
+import { memoryKV, setKV } from './kv';
 
 function pick(id: string, p: Partial<LocalPick>): LocalPick {
   return {
@@ -43,9 +45,6 @@ test('you vs the AI counts only settled picks where the AI had a call', () => {
 });
 
 // ------------------------------------------------------------------ banker and season archive
-import { gameState, loadGame, makePick, PickError, resetGame, seasonArchive, settle, updateProfile } from './game';
-import { memoryKV, setKV } from './kv';
-import type { SEvent } from './espn';
 
 function ev(id: string, start: string, over: Partial<SEvent> = {}): SEvent {
   const team = (n: string) => ({ id: `football:${n}`, espnId: n, name: n, short: n, abbr: n.slice(0, 3).toUpperCase(), color: '#000', logo: null });

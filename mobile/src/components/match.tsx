@@ -220,6 +220,10 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
   const as = m.away_score ?? 0;
   const homeLead = started && hs > as;
   const awayLead = started && as > hs;
+  // basketball and other high scores ("112–110") need a wider, smaller score than football's "1–0", or it wraps
+  const scoreLen = String(hs).length + String(as).length;
+  const midW = !started || scoreLen <= 3 ? 80 : scoreLen <= 4 ? 92 : 112;
+  const scoreSize = scoreLen <= 3 ? 34 : scoreLen <= 4 ? 30 : 27;
   const p = m.prediction;
   const goals = m.goals ?? [];
   const scorers = (side: 'home' | 'away') =>
@@ -236,7 +240,7 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
         </Row>
       ));
   const center = started ? (
-    <Text v="score" style={{ fontSize: 34, lineHeight: 38 }} color={live ? t.brand : t.text} accessibilityLabel={`${hs} to ${as}`}>
+    <Text v="score" style={{ fontSize: scoreSize, lineHeight: scoreSize + 4 }} color={live ? t.brand : t.text} numberOfLines={1} accessibilityLabel={`${hs} to ${as}`}>
       {hs}–{as}
     </Text>
   ) : (
@@ -283,7 +287,7 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
           </FitText>
           <TeamBadge team={m.home} size={36} />
         </Row>
-        <View style={{ width: 80, alignItems: 'center' }}>{center}</View>
+        <View style={{ width: midW, alignItems: 'center' }}>{center}</View>
         <Row style={{ flex: 1, minWidth: 0 }} gap={6}>
           <TeamBadge team={m.away} size={36} />
           <FitText v="h2" size={m.away.short_name.length > 12 ? 17 : 20} style={{ flex: 1, opacity: homeLead ? 0.65 : 1 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
@@ -293,7 +297,7 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
       </View>
       <View style={{ flexDirection: 'row', marginTop: 6 }}>
         <View style={{ flex: 1, gap: 2, paddingRight: 6 }}>{scorers('home')}</View>
-        <View style={{ width: 80, alignItems: 'center' }}>
+        <View style={{ width: midW, alignItems: 'center' }}>
           {m.status === 'scheduled' ? (
             <Text v="tiny" dim style={{ fontWeight: '700' }}>
               {dayLabel(new Date(m.start_time))}

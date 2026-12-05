@@ -5,7 +5,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { AccessibilityInfo, RefreshControl, ScrollView, View } from 'react-native';
+import { AccessibilityInfo, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { invalidate, useApi } from '@/api/cache';
@@ -15,8 +15,11 @@ import { useAuth } from '@/auth/auth';
 import { Backdrop, Glass } from '@/components/glass';
 import { TeamBadge } from '@/components/match';
 import { Confetti, FadeIn, haptic, Pop, PressableScale } from '@/components/motion';
+import { TopBar } from '@/components/topbar';
 import { Button, Chip, ChipRow, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
+import { ListSkeleton } from '@/components/skeletons';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
+import { type ChainCell, runChain } from '@/lib/runchain';
 import { alpha, radius, space, TAP, useTheme } from '@/theme/theme';
 
 const mini = (x: SvTeam): TeamMini => ({ id: x.id, name: x.name, short_name: x.name, code: x.code, color: x.color, logo: x.logo });
@@ -87,6 +90,70 @@ function WeekRow({ wk, mine, ai }: { wk: string; mine: SvPick | null; ai: SvPick
         </Row>
       ) : null}
     </Glass>
+  );
+}
+
+/** A week of the timeline: the team's crest with a mark for how it went, or a gap. */
+function Bead({ x, wk }: { x: ChainCell<SvPick>; wk: string }) {
+  const t = useTheme();
+  if (!x) return <View style={{ width: 30, height: 30 }} />;
+  if (x === 'missed')
+    return (
+      <View accessibilityLabel={`${weekLabel(wk)}: no pick`} style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 1.5, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,0.75)', alignItems: 'center', justifyContent: 'center' }}>
+        <Text v="tiny" color="#fff" style={{ fontWeight: '800' }}>
+          –
+        </Text>
+      </View>
+    );
+  const [icon, color, word] =
+    x.status === 'won' ? ['check', t.win, 'won'] : x.status === 'lost' ? ['close', t.loss, x.score && x.score[0] === x.score[1] ? 'drew' : 'lost'] : x.status === 'void' ? ['minus', t.textMuted, 'called off'] : ['clock-outline', t.pending, 'to play'];
+  return (
+    <View accessibilityLabel={`${weekLabel(wk)}: ${x.team.name}, ${word}`} style={{ width: 30, height: 30 }}>
+      <View style={{ opacity: x.status === 'lost' || x.status === 'void' ? 0.6 : 1 }}>
+        <TeamBadge team={mini(x.team)} size={30} />
+      </View>
+      <View style={{ position: 'absolute', right: -4, bottom: -4, width: 16, height: 16, borderRadius: 8, backgroundColor: color, borderWidth: 1.5, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={icon} size={10} color="#fff" />
+      </View>
+    </View>
+  );
+}
+
+/** The run so far: your teams above the AI's, one column per week, oldest first. */
+function RunChain({ run }: { run: NonNullable<SurvivorSummary['run']> }) {
+  // as many weeks as fit beside the label column (38): 38 per week; before the first layout, guess from the window
+  // less the screen's and the hero's padding (64)
+  const { width } = useWindowDimensions();
+  const [inner, setInner] = useState(0);
+  const fit = Math.max(4, Math.min(12, Math.floor(((inner || width - 64) - 38 + 8) / 38)));
+  const c = runChain(run.picks, run.ai, run.ended, run.ai_ended, fit);
+  if (!c.weeks.length) return null;
+  const line = (label: string, cells: ChainCell<SvPick>[]) => {
+    // the thread runs from the first week with a pick to the last (30 px beads, 8 px apart)
+    const first = cells.findIndex(Boolean);
+    const last = cells.length - 1 - [...cells].reverse().findIndex(Boolean);
+    return (
+      <Row gap={space.sm} style={{ marginTop: 8 }}>
+        <Text v="tiny" color="rgba(255,255,255,0.85)" numberOfLines={1} style={{ width: 30, fontWeight: '800' }}>
+          {label}
+        </Text>
+        <View style={{ flex: 1, flexDirection: 'row', gap: 8 }}>
+          {last > first ? <View style={{ position: 'absolute', left: first * 38 + 15, width: (last - first) * 38, top: 14.5, height: 1.5, backgroundColor: 'rgba(255,255,255,0.45)' }} /> : null}
+          {cells.map((x, i) => (
+            <Bead key={c.weeks[i]} x={x} wk={c.weeks[i]} />
+          ))}
+        </View>
+      </Row>
+    );
+  };
+  return (
+    <View onLayout={(e) => setInner(Math.round(e.nativeEvent.layout.width))} style={{ marginTop: space.md, paddingTop: space.sm, borderTopWidth: 1, borderColor: 'rgba(255,255,255,0.22)' }}>
+      <Text v="tiny" color="rgba(255,255,255,0.8)" style={{ fontWeight: '800' }}>
+        {c.hidden ? `THE RUN · LATEST ${c.weeks.length} OF ${c.weeks.length + c.hidden} WEEKS` : 'THE RUN, WEEK BY WEEK'}
+      </Text>
+      {line('YOU', c.mine)}
+      {line('AI', c.ai)}
+    </View>
   );
 }
 
@@ -228,7 +295,16 @@ export default function SurvivorScreen() {
     return [...out.entries()];
   }, [items]);
 
-  if (s.loading && !d) return <Loading label="Loading Survivor…" />;
+  if (s.loading && !d)
+    return (
+      <View style={{ flex: 1, backgroundColor: t.bg }}>
+        <Backdrop height={420} />
+        <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+          <TopBar title="SURVIVOR" />
+          <ListSkeleton hero chips={false} rows={3} height={96} />
+        </SafeAreaView>
+      </View>
+    );
   const run = d?.run;
   const alive = !!d?.alive;
   const tw = d?.this_week ?? null;
@@ -290,6 +366,7 @@ export default function SurvivorScreen() {
             {run.verdict === 'you' ? 'You outlasted the AI!' : run.verdict === 'ai' ? 'The AI outlasted you this time.' : run.verdict === 'level' ? 'You and the AI lasted as long as each other.' : endText(run.ai_ended, 'The AI')}
           </Text>
         ) : null}
+        {run ? <RunChain run={run} /> : null}
       </LinearGradient>
     </FadeIn>
   );
@@ -477,12 +554,7 @@ export default function SurvivorScreen() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Backdrop height={420} />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <Row style={{ paddingHorizontal: space.lg, paddingVertical: space.sm }} gap={space.md}>
-          <PressableScale onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityLabel="Back" style={{ width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(t.text, 0.08) }}>
-            <Icon name="arrow-left" size={22} color={t.text} />
-          </PressableScale>
-          <Text v="title">SURVIVOR</Text>
-        </Row>
+        <TopBar title="SURVIVOR" />
         <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xxl }} refreshControl={<RefreshControl refreshing={s.refreshing} onRefresh={() => (s.refresh(), opts.refresh())} tintColor={t.brand} />}>
           {hero}
           <StatusBanner error={s.error} offline={s.offline} updatedAt={s.updatedAt} onRetry={s.refresh} />

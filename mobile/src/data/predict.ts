@@ -306,7 +306,7 @@ export function fromRemote(ev: SEvent, r: RemoteMatch): FullPrediction {
           source: 'model',
           made_on: r.made_at,
           published: { match_id: r.match_id, made_at: r.made_at },
-          movement: r.previous ? { from: r.previous.p, from_pick: r.previous.pick, at: r.previous.made_at, reason: r.last_change } : undefined,
+          movement: r.previous ? { from: r.previous.p, from_pick: r.previous.pick, at: r.previous.made_at, reason: plainChangeReason(r.last_change) } : undefined,
           draw_note: (() => {
             const dn = rec?.draw_note ? { min: rec.draw_note.min_draw, drawn: rec.draw_note.ended_level } : MODEL_DRAW_NOTE;
             return !call.draw_call && r.p.draw >= dn.min ? drawNoteText(r.p.draw, dn.drawn) : undefined;
@@ -317,6 +317,14 @@ export function fromRemote(ev: SEvent, r: RemoteMatch): FullPrediction {
   };
 }
 const TIER_LABEL = TIER_LABELS;
+
+/**
+ * The published reason a prediction changed, for people: the public record keeps the model versions
+ * ("new model version (fb-2026-12-6c2583e3 -> fb-2026-12-07126f0e)"), the app says the model was updated.
+ */
+export function plainChangeReason(reason: string): string {
+  return reason.replace(/new model version \([^)]*\)/g, 'the model was updated').replace(/ -> /g, ' → ');
+}
 
 export function predictEvent(ev: SEvent, opts: PredictOptions = {}): FullPrediction | null {
   // covered football competitions: the published pipeline prediction (falls back below only if missing)

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import type { SEvent } from '@/data/espn';
 
-import { diffMatches, reminders, survivorReminderAt } from './alerts';
+import { diffMatches, reminders, SHARE_DELAY_MS, shareReminderAt, survivorReminderAt } from './alerts';
 
 const team = (id: string, short: string) => ({ id: `football:${id}`, espnId: id, name: short, short, abbr: short.slice(0, 3).toUpperCase(), color: '#C8102E', logo: null });
 const ev = (over: Partial<SEvent>): SEvent => ({
@@ -60,7 +60,6 @@ test('kick-off reminders: 30 minutes before, only for upcoming watched matches',
   assert.ok(list[0].body.includes('Your pick: Liverpool 1-2'));
 });
 
-import { SHARE_DELAY_MS, shareReminderAt } from './alerts';
 
 test('league share reminder: after the last pick of this week, never for past times or other weeks', () => {
   const now = Date.parse('2030-06-05T10:00:00Z'); // a Wednesday
