@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-05T18:15:38+00:00",
+ "generated_at": "2026-12-05T19:43:07+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,307 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "ita.2/2026-27/fb-ita-juve-stabia~fb-ita-benevento",
-   "competition": "ita.2",
-   "kickoff": "2026-12-05T18:30:00+00:00",
-   "home_id": "fb-ita-juve-stabia",
-   "away_id": "fb-ita-benevento",
-   "p": {
-    "home": 0.2896,
-    "draw": 0.2834,
-    "away": 0.427
-   },
-   "expected_goals": [
-    1.2032,
-    1.1324
-   ],
-   "elo": [
-    1223.433,
-    1225.904
-   ],
-   "components": {
-    "elo": [
-     0.4275,
-     0.2825,
-     0.2899
-    ],
-    "dc": [
-     0.3638,
-     0.3073,
-     0.329
-    ],
-    "dcx": [
-     0.3327,
-     0.2988,
-     0.3685
-    ],
-    "gbm_nomkt": [
-     0.3455,
-     0.2908,
-     0.3636
-    ],
-    "market": [
-     0.2896,
-     0.2834,
-     0.427
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.427,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7166
-    }
-   },
-   "goals": {
-    "over25": 0.44,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-05T18:15:38+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f)",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-04T17:00:00+00:00",
-    "fetched_at": "2026-12-05T18:10:55+00:00"
-   },
-   "versions": 4,
-   "previous": {
-    "p": {
-     "home": 0.289,
-     "draw": 0.2776,
-     "away": 0.4334
-    },
-    "pick": "away",
-    "made_at": "2026-12-04T22:50:32+00:00"
-   },
-   "home": {
-    "id": "fb-ita-juve-stabia",
-    "name": "Juve Stabia",
-    "aliases": [
-     "Juve Stabia"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-benevento",
-    "name": "Benevento",
-    "aliases": [
-     "Benevento",
-     "Benevento Calcio"
-    ]
-   }
-  },
-  {
-   "match_id": "ned.1/2026-27/fb-ned-az-alkmaar~fb-ned-psv-eindhoven",
-   "competition": "ned.1",
-   "kickoff": "2026-12-05T19:00:00+00:00",
-   "home_id": "fb-ned-az-alkmaar",
-   "away_id": "fb-ned-psv-eindhoven",
-   "p": {
-    "home": 0.3593,
-    "draw": 0.2447,
-    "away": 0.3961
-   },
-   "expected_goals": [
-    1.4657,
-    2.37
-   ],
-   "elo": [
-    1507.8236,
-    1688.032
-   ],
-   "components": {
-    "elo": [
-     0.2197,
-     0.2604,
-     0.5199
-    ],
-    "dc": [
-     0.2266,
-     0.2006,
-     0.5728
-    ],
-    "dcx": [
-     0.376,
-     0.2432,
-     0.3808
-    ],
-    "gbm_nomkt": [
-     0.2693,
-     0.1936,
-     0.5371
-    ],
-    "market": [
-     0.3593,
-     0.2447,
-     0.3961
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.3961,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7553
-    }
-   },
-   "goals": {
-    "over25": 0.7365,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-05T18:15:38+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f)",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-04T20:52:05+00:00",
-    "fetched_at": "2026-12-04T20:52:05+00:00"
-   },
-   "versions": 11,
-   "previous": {
-    "p": {
-     "home": 0.3713,
-     "draw": 0.2383,
-     "away": 0.3905
-    },
-    "pick": "away",
-    "made_at": "2026-12-04T22:50:32+00:00"
-   },
-   "home": {
-    "id": "fb-ned-az-alkmaar",
-    "name": "AZ Alkmaar",
-    "aliases": [
-     "AZ",
-     "AZ Alkmaar"
-    ]
-   },
-   "away": {
-    "id": "fb-ned-psv-eindhoven",
-    "name": "PSV Eindhoven",
-    "aliases": [
-     "PSV",
-     "PSV (NED)",
-     "PSV Eindhoven",
-     "PSV Eindhoven (NED)"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.2/2026-27/fb-ger-hannover~fb-ger-hertha",
-   "competition": "ger.2",
-   "kickoff": "2026-12-05T19:30:00+00:00",
-   "home_id": "fb-ger-hannover",
-   "away_id": "fb-ger-hertha",
-   "p": {
-    "home": 0.3243,
-    "draw": 0.2622,
-    "away": 0.4134
-   },
-   "expected_goals": [
-    1.3727,
-    1.3167
-   ],
-   "elo": [
-    1327.0735,
-    1422.1951
-   ],
-   "components": {
-    "elo": [
-     0.31,
-     0.2857,
-     0.4044
-    ],
-    "dc": [
-     0.3744,
-     0.2771,
-     0.3485
-    ],
-    "dcx": [
-     0.3859,
-     0.2571,
-     0.357
-    ],
-    "gbm_nomkt": [
-     0.361,
-     0.2868,
-     0.3522
-    ],
-    "market": [
-     0.3243,
-     0.2622,
-     0.4134
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4134,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7378
-    }
-   },
-   "goals": {
-    "over25": 0.5535,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-05T18:15:38+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f)",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-04T17:00:00+00:00",
-    "fetched_at": "2026-12-05T18:10:55+00:00"
-   },
-   "versions": 4,
-   "previous": {
-    "p": {
-     "home": 0.324,
-     "draw": 0.2657,
-     "away": 0.4103
-    },
-    "pick": "away",
-    "made_at": "2026-12-04T22:50:32+00:00"
-   },
-   "home": {
-    "id": "fb-ger-hannover",
-    "name": "Hannover",
-    "aliases": [
-     "Hannover",
-     "Hannover 96"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-hertha",
-    "name": "Hertha",
-    "aliases": [
-     "Hertha",
-     "Hertha BSC"
-    ]
-   }
-  },
   {
    "match_id": "fra.1/2026-27/fb-fra-lens~fb-fra-le-havre",
    "competition": "fra.1",
@@ -24749,117 +24448,6 @@
  ],
  "recent": [
   {
-   "match_id": "ita.2/2026-27/fb-ita-palermo~fb-ita-benevento",
-   "competition": "ita.2",
-   "kickoff": "2026-11-28T18:30:00+00:00",
-   "home_id": "fb-ita-palermo",
-   "away_id": "fb-ita-benevento",
-   "p": {
-    "home": 0.5019,
-    "draw": 0.2553,
-    "away": 0.2428
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-27T21:28:48+00:00",
-   "last_change": "first prediction",
-   "result": [
-    3,
-    0
-   ],
-   "log_loss": 0.6893716009328483,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5019,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7572
-    }
-   },
-   "goals": {
-    "over25": 0.546,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-ita-palermo",
-    "name": "Palermo",
-    "aliases": [
-     "Palermo",
-     "Palermo FC",
-     "US Palermo"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-benevento",
-    "name": "Benevento",
-    "aliases": [
-     "Benevento",
-     "Benevento Calcio"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.2/2026-27/fb-ger-osnabruck~fb-ger-hannover",
-   "competition": "ger.2",
-   "kickoff": "2026-11-28T19:30:00+00:00",
-   "home_id": "fb-ger-osnabruck",
-   "away_id": "fb-ger-hannover",
-   "p": {
-    "home": 0.3176,
-    "draw": 0.2684,
-    "away": 0.414
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-27T21:28:48+00:00",
-   "last_change": "first prediction",
-   "result": [
-    0,
-    1
-   ],
-   "log_loss": 0.8818412767746115,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.414,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7316
-    }
-   },
-   "goals": {
-    "over25": 0.5238,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-ger-osnabruck",
-    "name": "Osnabruck",
-    "aliases": [
-     "Osnabruck",
-     "VfL Osnabrück"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-hannover",
-    "name": "Hannover",
-    "aliases": [
-     "Hannover",
-     "Hannover 96"
-    ]
-   }
-  },
-  {
    "match_id": "bel.1/2026-27/fb-bel-charleroi~fb-bel-beveren",
    "competition": "bel.1",
    "kickoff": "2026-11-28T19:45:00+00:00",
@@ -33506,6 +33094,181 @@
      "Como",
      "Como 1907",
      "Como Calcio"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.2/2026-27/fb-ita-juve-stabia~fb-ita-benevento",
+   "competition": "ita.2",
+   "kickoff": "2026-12-05T18:30:00+00:00",
+   "home_id": "fb-ita-juve-stabia",
+   "away_id": "fb-ita-benevento",
+   "p": {
+    "home": 0.2896,
+    "draw": 0.2834,
+    "away": 0.427
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-05T18:15:38+00:00",
+   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.427,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7166
+    }
+   },
+   "goals": {
+    "over25": 0.44,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-04T17:00:00+00:00",
+    "fetched_at": "2026-12-05T18:10:55+00:00"
+   },
+   "home": {
+    "id": "fb-ita-juve-stabia",
+    "name": "Juve Stabia",
+    "aliases": [
+     "Juve Stabia"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-benevento",
+    "name": "Benevento",
+    "aliases": [
+     "Benevento",
+     "Benevento Calcio"
+    ]
+   }
+  },
+  {
+   "match_id": "ned.1/2026-27/fb-ned-az-alkmaar~fb-ned-psv-eindhoven",
+   "competition": "ned.1",
+   "kickoff": "2026-12-05T19:00:00+00:00",
+   "home_id": "fb-ned-az-alkmaar",
+   "away_id": "fb-ned-psv-eindhoven",
+   "p": {
+    "home": 0.3593,
+    "draw": 0.2447,
+    "away": 0.3961
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-05T18:15:38+00:00",
+   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.3961,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7553
+    }
+   },
+   "goals": {
+    "over25": 0.7365,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-04T20:52:05+00:00",
+    "fetched_at": "2026-12-04T20:52:05+00:00"
+   },
+   "home": {
+    "id": "fb-ned-az-alkmaar",
+    "name": "AZ Alkmaar",
+    "aliases": [
+     "AZ",
+     "AZ Alkmaar"
+    ]
+   },
+   "away": {
+    "id": "fb-ned-psv-eindhoven",
+    "name": "PSV Eindhoven",
+    "aliases": [
+     "PSV",
+     "PSV (NED)",
+     "PSV Eindhoven",
+     "PSV Eindhoven (NED)"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.2/2026-27/fb-ger-hannover~fb-ger-hertha",
+   "competition": "ger.2",
+   "kickoff": "2026-12-05T19:30:00+00:00",
+   "home_id": "fb-ger-hannover",
+   "away_id": "fb-ger-hertha",
+   "p": {
+    "home": 0.3243,
+    "draw": 0.2622,
+    "away": 0.4134
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-05T18:15:38+00:00",
+   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4134,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7378
+    }
+   },
+   "goals": {
+    "over25": 0.5535,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-04T17:00:00+00:00",
+    "fetched_at": "2026-12-05T18:10:55+00:00"
+   },
+   "home": {
+    "id": "fb-ger-hannover",
+    "name": "Hannover",
+    "aliases": [
+     "Hannover",
+     "Hannover 96"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-hertha",
+    "name": "Hertha",
+    "aliases": [
+     "Hertha",
+     "Hertha BSC"
     ]
    }
   }
