@@ -4,6 +4,7 @@ import pytest
 
 from conftest import FakeClock, FakeTransport
 from mkdata.adapters import FootballDataUK, OpenFootball, TheOddsAPI, Unsupported
+from mkdata.adapters.football_data_org import FootballDataOrg
 from mkdata.http import Blocked, HttpClient
 from mkdata.timeutil import fd_preclosing_collected_at
 
@@ -118,3 +119,28 @@ def test_stale_fixture_list_cannot_erase_a_final_result(comps):
     s.upsert_source_matches([stale])
     r = s.q("SELECT status, home_score, away_score FROM source_matches")[0]
     assert (r["status"], r["home_score"], r["away_score"]) == ("final", 3, 1)
+
+
+def test_football_data_org_past_seasons_outside_the_free_plan_are_coverage_not_failures(comps, store, monkeypatch):
+    """The free plan answers 403 for old seasons. Those must not trip the circuit breaker, or the current season's
+    fixtures stop being fetched too (the Champions League from late November 2026)."""
+    from mkdata.fallback import breaker_open, run_chain
+
+    monkeypatch.setenv("FOOTBALL_DATA_ORG_KEY", "fd-key-456")
+    cl = '{"matches":[{"id":1,"utcDate":"2026-12-09T20:00:00Z","status":"TIMED","homeTeam":{"name":"Borussia Dortmund"},"awayTeam":{"name":"FC Internazionale Milano"},"score":{"fullTime":{"home":null,"away":null}}}]}'
+    t = FakeTransport({"https://api.football-data.org/v4/competitions/CL/matches?season=2025": [(403, '{"message":"restricted"}', {})],
+                       "https://api.football-data.org/v4/competitions/CL/matches?season=2026": [(200, cl, {})]})
+    clock = FakeClock(utc(2026, 12, 5, 8))
+    a = FootballDataOrg(HttpClient(transport=t, clock=clock, sleep=clock.sleep), comps)
+    for season in ("2020-21", "2021-22", "2022-23", "2023-24", "2025-26"):  # what each run's backfill of missing seasons asks
+        res = run_chain(store, "results", f"uefa.champions/{season}", [a], lambda x, s=season: x.fetch_season("uefa.champions", s, max_age=None), clock=clock)
+        assert not res.failed and "free plan" in res.skipped["football_data_org"]
+    assert not breaker_open(store, "football_data_org", clock())
+    res = run_chain(store, "results", "uefa.champions/2026-27", [a], lambda x: x.fetch_season("uefa.champions", "2026-27", max_age=None), clock=clock)
+    assert res.used == ["football_data_org"] and res.data.matches[0]["away_raw"] == "FC Internazionale Milano"
+    assert [u for u, _ in t.calls] == ["https://api.football-data.org/v4/competitions/CL/matches?season=2025",
+                                      "https://api.football-data.org/v4/competitions/CL/matches?season=2026"]  # nothing older asked
+    # a refusal of the current season is still a failure (key or terms)
+    t.routes["https://api.football-data.org/v4/competitions/CL/matches?season=2026"] = [(403, "{}", {})]
+    with pytest.raises(Blocked):
+        a.fetch_season("uefa.champions", "2026-27", max_age=None)
