@@ -8,7 +8,8 @@
 #   ANDROID_KEYSTORE_PASSWORD
 #   ANDROID_KEY_ALIAS
 #   ANDROID_KEY_PASSWORD
-# The workflow checks the finished APK's certificate against the release key's fingerprint below before publishing.
+# The workflow checks the finished APK's certificate against the release key's fingerprint below before publishing,
+# and its permissions, components and widgets against mobile/apk-manifest.json (.github/scripts/check_apk.py).
 # "Dry run" builds and checks everything and publishes nothing: with the secrets it signs with the release key (a
 # test that they work; that APK is not kept), without them it uses a throwaway debug key (that APK is kept 14 days).
 name: release
@@ -149,6 +150,25 @@ jobs:
           cp "$APK" MKSports.apk
           echo "sha256=$(sha256sum MKSports.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "size=$(du -h MKSports.apk | cut -f1)" >> "$GITHUB_OUTPUT"
+
+      # Stops the release when the APK's permissions, components, SDK levels or home-screen widgets differ from
+      # mobile/apk-manifest.json (an intended change updates that file in the same commit), when a widget can't be
+      # resized (the 2.14.0 bug), or when its versionCode isn't higher than the last release's. The job summary lists
+      # what changed since the last release.
+      - name: Compare with the expected contents and the last release
+        if: steps.apk.outcome == 'success'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --disable-pip-version-check cryptography==50.0.1
+          args=(check MKSports.apk --expected mobile/apk-manifest.json)
+          if curl -sSfL --retry 3 -o "$RUNNER_TEMP/previous.apk" "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/MKSports.apk"; then
+            args+=(--previous "$RUNNER_TEMP/previous.apk")
+          else
+            echo "::notice::No earlier release to compare with."
+          fi
+          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then args+=(--cert "$EXPECTED_CERT_SHA256"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          "$RUNNER_TEMP/venv/bin/python" .github/scripts/check_apk.py "${args[@]}"
 
       # only a debug-signed dry run is kept; a release-signed APK leaves the workflow only as a published release
       - uses: actions/upload-artifact@v7
