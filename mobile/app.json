@@ -120,7 +120,8 @@
               "previewImage": "./assets/widget-preview.png",
               "updatePeriodMillis": 1800000,
               "resizeMode": "horizontal|vertical",
-              "widgetCategory": "home_screen"
+              "widgetCategory": "home_screen",
+              "widgetFeatures": "reconfigurable|configuration_optional"
             },
             {
               "name": "MyTeamStrip",
@@ -133,7 +134,8 @@
               "previewImage": "./assets/widget-preview-strip.png",
               "updatePeriodMillis": 1800000,
               "resizeMode": "horizontal|vertical",
-              "widgetCategory": "home_screen"
+              "widgetCategory": "home_screen",
+              "widgetFeatures": "reconfigurable|configuration_optional"
             },
             {
               "name": "MyTeamSmall",
@@ -146,7 +148,8 @@
               "previewImage": "./assets/widget-preview-small.png",
               "updatePeriodMillis": 1800000,
               "resizeMode": "horizontal|vertical",
-              "widgetCategory": "home_screen"
+              "widgetCategory": "home_screen",
+              "widgetFeatures": "reconfigurable|configuration_optional"
             }
           ]
         }

@@ -1,7 +1,8 @@
 /** The widget's drawings (SVG strings), kept apart from the widget primitives so they can be tested in Node. */
 import { forWhiteText, mix } from '@/theme/color';
 
-export type WidgetSize = { width: number; height: number };
+/** in dp, as Android reports it; `scale`: the phone's font size setting (1 is the default, 1.3 is "large") */
+export type WidgetSize = { width: number; height: number; scale?: number };
 export const INK = '#0B1222';
 export const BRAND = '#2CF59A';
 export const LIVE = '#E5243B';

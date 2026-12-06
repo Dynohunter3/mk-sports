@@ -21,7 +21,7 @@ test('widget: a live match comes first, then the next match with the last result
     assert.equal(next.matchId, 'eng.1~2');
     assert.equal(next.home.code, 'ARS');
     assert.ok(next.home.fav && !next.away.fav);
-    assert.deepEqual(next.last, { text: 'NEW 2–2 ARS', result: 'D' });
+    assert.deepEqual(next.last, { text: 'NEW 2–2 ARS', result: 'D', spoken: 'NEW 2, ARS 2' });
     assert.ok(next.time);
     // the crest at 96 px through ESPN's resizer, not the 500 px original
     assert.equal(next.home.logo, 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/359.png&w=96&h=96');

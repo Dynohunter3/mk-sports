@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { ReactElement, useEffect, useMemo, useState } from 'react';
+import { ReactElement, ReactNode, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, TextInput, View } from 'react-native';
 
 import { useApi } from '@/api/cache';
@@ -244,7 +244,7 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
 }
 
 /** Search any team (all sports) or browse a competition's clubs. */
-export function TeamPicker({ onPick, title = 'Choose your team' }: { onPick: (f: FavouriteTeam) => void; title?: string }) {
+export function TeamPicker({ onPick, title = 'Choose your team', sub = 'Their fixtures, results, news and stats come first everywhere in the app.', header }: { onPick: (f: FavouriteTeam) => void; title?: string; sub?: string; header?: ReactNode }) {
   const t = useTheme();
   const [search, setSearch] = useState('');
   const [league, setLeague] = useState('eng.1');
@@ -255,9 +255,10 @@ export function TeamPicker({ onPick, title = 'Choose your team' }: { onPick: (f:
   return (
     <View style={{ flex: 1 }}>
       <View style={{ paddingHorizontal: space.lg, paddingTop: space.md }}>
+        {header}
         <Text v="title">{title}</Text>
         <Text dim style={{ marginTop: 2 }}>
-          Their fixtures, results, news and stats come first everywhere in the app.
+          {sub}
         </Text>
         <View style={{ marginTop: space.md, flexDirection: 'row', alignItems: 'center', backgroundColor: t.glass, borderColor: t.glassBorder, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md }}>
           <Icon name="magnify" />

@@ -5,9 +5,11 @@ import './src/notify/task';
 
 if (Platform.OS === 'android') {
   // the "My team" home-screen widget (rendered by Android without the app open)
-  const { registerWidgetTaskHandler } = require('react-native-android-widget');
+  const { registerWidgetConfigurationScreen, registerWidgetTaskHandler } = require('react-native-android-widget');
   const { widgetTaskHandler } = require('./src/widget/handler');
   registerWidgetTaskHandler(widgetTaskHandler);
+  // "Configure" on a widget: choose the team it shows (its own Android activity)
+  registerWidgetConfigurationScreen(require('./src/widget/ConfigureScreen').ConfigureScreen);
 }
 
 require('expo-router/entry');

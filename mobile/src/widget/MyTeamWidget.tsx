@@ -15,6 +15,7 @@ import { forWhiteText, mix, onColor } from '@/theme/color';
 
 import { backdropSvg, BRAND, INK, LIVE, progressSvg, type WidgetSize } from './art';
 import type { Result, WidgetMatch, WidgetState, WidgetTeam } from './data';
+import { describeWidget } from './describe';
 import { layoutFor, nameFits, type WidgetLayout } from './layout';
 
 export type { WidgetSize };
@@ -77,7 +78,7 @@ function ResultChip({ r }: { r: Result }) {
 
 function Refresh({ updated }: { updated: string }) {
   return (
-    <FlexWidget clickAction="REFRESH" style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: 8, paddingVertical: 2 }}>
+    <FlexWidget clickAction="REFRESH" accessibilityLabel={`Refresh. Updated at ${updated}`} style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: 8, paddingVertical: 2 }}>
       <SvgWidget svg={REFRESH_ICON} style={{ width: 12, height: 12 }} />
       <TextWidget text={updated} style={{ fontSize: 11, color: FAINT, marginLeft: 4 }} />
     </FlexWidget>
@@ -182,9 +183,10 @@ type Click = { clickAction: string; clickActionData?: Record<string, unknown> };
 // strip: tighter, so one home-screen row has room for the time or score
 const PAD = { full: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 10 }, square: { paddingHorizontal: 12, paddingTop: 12, paddingBottom: 10 }, strip: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 8 } };
 
-function Card({ color, size, accent, mark, click, mode = 'full', children }: { color: string; size: WidgetSize | null; accent?: string; mark?: boolean; click: Click; mode?: WidgetLayout['mode']; children: any }) {
+function Card({ color, size, accent, mark, click, label, mode = 'full', children }: { color: string; size: WidgetSize | null; accent?: string; mark?: boolean; click: Click; label: string; mode?: WidgetLayout['mode']; children: any }) {
   const content = (
-    <FlexWidget {...click} style={{ width: 'match_parent', height: 'match_parent', flexDirection: 'column', ...PAD[mode], ...(size ? {} : { backgroundGradient: { from: forWhiteText(mix(color, '#000000', 0.2), 4.5) as Hex, to: INK, orientation: 'TL_BR' as const }, borderRadius: 24 }) }}>
+    // the label: what TalkBack reads for the whole card (the refresh button has its own)
+    <FlexWidget {...click} accessibilityLabel={label} style={{ width: 'match_parent', height: 'match_parent', flexDirection: 'column', ...PAD[mode], ...(size ? {} : { backgroundGradient: { from: forWhiteText(mix(color, '#000000', 0.2), 4.5) as Hex, to: INK, orientation: 'TL_BR' as const }, borderRadius: 24 }) }}>
       {children}
     </FlexWidget>
   );
@@ -200,6 +202,7 @@ function Card({ color, size, accent, mark, click, mode = 'full', children }: { c
 export function MyTeamWidget({ s, size = null }: { s: WidgetState; size?: WidgetSize | null }) {
   const L = layoutFor(size);
   const wide = !size || size.width >= 300;
+  const label = describeWidget(s);
   if (s.kind === 'none') {
     const msg =
       s.reason === 'no_team' ? 'Choose your team to see its live score and next match here.' : s.reason === 'unsupported' ? "Your team's matches can't be shown here yet." : "Couldn't load your team's matches.";
@@ -208,7 +211,7 @@ export function MyTeamWidget({ s, size = null }: { s: WidgetState; size?: Widget
     const click = s.reason === 'offline' ? { clickAction: 'REFRESH' } : { clickAction: 'OPEN_APP' };
     if (L.mode === 'strip') {
       return (
-        <Card color="#2A1B78" size={size} mark click={click} mode="strip">
+        <Card color="#2A1B78" size={size} mark click={click} label={label} mode="strip">
           <FlexWidget style={{ width: 'match_parent', height: 'match_parent', flexDirection: 'column', justifyContent: 'center' }}>
             <TextWidget text="MK SPORTS" style={{ fontSize: 16, fontFamily: DISPLAY, letterSpacing: 1, color: BRAND }} />
             <TextWidget text={short} maxLines={1} truncate="END" style={{ fontSize: 12, color: WHITE, marginTop: 2 }} />
@@ -218,7 +221,7 @@ export function MyTeamWidget({ s, size = null }: { s: WidgetState; size?: Widget
     }
     const square = L.mode === 'square';
     return (
-      <Card color="#2A1B78" size={size} mark click={click} mode={L.mode}>
+      <Card color="#2A1B78" size={size} mark click={click} label={label} mode={L.mode}>
         <TextWidget text="MK SPORTS" style={{ fontSize: L.footer && !square ? 22 : 18, fontFamily: DISPLAY, letterSpacing: 1, color: BRAND }} />
         <TextWidget text={square ? short : msg} maxLines={L.footer ? 3 : 2} style={{ fontSize: 13, color: WHITE, marginTop: 4, marginRight: square ? 0 : 40 }} />
         <FlexWidget style={{ flex: 1 }} />
@@ -233,7 +236,7 @@ export function MyTeamWidget({ s, size = null }: { s: WidgetState; size?: Widget
   }
   const live = s.kind === 'live';
   const fav = s.home.fav ? s.home : s.away.fav ? s.away : s.home;
-  const card = { color: fav.color, size, accent: live ? LIVE : BRAND, click: { clickAction: 'OPEN_URI', clickActionData: { uri: `mksports://match/${s.matchId}` } }, mode: L.mode };
+  const card = { color: fav.color, size, accent: live ? LIVE : BRAND, click: { clickAction: 'OPEN_URI', clickActionData: { uri: `mksports://match/${s.matchId}` } }, label, mode: L.mode };
   if (L.mode === 'strip') {
     return (
       <Card {...card}>

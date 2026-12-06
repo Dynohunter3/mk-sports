@@ -24,10 +24,12 @@ export type WidgetMatch = {
   away: WidgetTeam;
   /** last: your team's result */
   result: Result | null;
-  /** next: the previous result, e.g. "NEW 2–2 ARS", with your team's result */
-  last: { text: string; result: Result | null } | null;
-  /** next: the published model's call, e.g. { text: "ARS win", pct: 58 } */
-  ai: { text: string; pct: number } | null;
+  /** next: the previous result, e.g. "NEW 2–2 ARS", with your team's result (and the full names, for TalkBack) */
+  last: { text: string; result: Result | null; spoken?: string } | null;
+  /** next: the day in full, for TalkBack ("Saturday 12 December") */
+  day?: string;
+  /** next: the published model's call, e.g. { text: "ARS win", pct: 58, team: "Arsenal" } (team: null for a draw) */
+  ai: { text: string; pct: number; team?: string | null } | null;
   /** when the widget was drawn ("14:05") */
   updated: string;
 };
@@ -68,6 +70,11 @@ function dayLabel(iso: string, now: Date) {
   if (d.toDateString() === now.toDateString()) return 'Today';
   if (d.toDateString() === new Date(now.getTime() + 86400000).toDateString()) return 'Tomorrow';
   return d.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+function spokenDay(iso: string, now: Date) {
+  const short = dayLabel(iso, now);
+  return short === 'Today' || short === 'Tomorrow' ? short.toLowerCase() : new Date(iso).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
 /** Your team's result in a finished match (null if it isn't one of the two sides or a score is missing). */
@@ -121,8 +128,15 @@ export function stateFrom(results: any, fixtures: any, league: string, teamColor
     return {
       ...base(next, 'next', sides(next, favId, favColor)),
       when: dayLabel(next.date, now),
+      day: spokenDay(next.date, now),
       time: clock(new Date(next.date)),
-      last: lastS ? { text: `${lastS.home.code} ${lastS.home.score ?? ''}–${lastS.away.score ?? ''} ${lastS.away.code}`, result: resultFor(lastS.home, lastS.away) } : null,
+      last: lastS
+        ? {
+            text: `${lastS.home.code} ${lastS.home.score ?? ''}–${lastS.away.score ?? ''} ${lastS.away.code}`,
+            result: resultFor(lastS.home, lastS.away),
+            spoken: `${lastS.home.name || lastS.home.code} ${lastS.home.score ?? ''}, ${lastS.away.name || lastS.away.code} ${lastS.away.score ?? ''}`,
+          }
+        : null,
     };
   }
   if (lastE && lastS) return { ...base(lastE, 'last', lastS), when: 'Full time', result: resultFor(lastS.home, lastS.away) };
@@ -137,12 +151,14 @@ async function aiFor(s: WidgetMatch, league: string, start: string): Promise<Wid
   if (!m) return null;
   const pick = m.call?.pick ?? (['home', 'draw', 'away'] as const).reduce((a, b) => (m.p[b] > m.p[a] ? b : a), 'home' as 'home' | 'draw' | 'away');
   const pct = Math.round((m.call?.pick_probability ?? m.p[pick]) * 100);
-  return { text: pick === 'draw' ? 'Draw' : `${(pick === 'home' ? s.home : s.away).code} win`, pct };
+  const side = pick === 'draw' ? null : pick === 'home' ? s.home : s.away;
+  return { text: side ? `${side.code} win` : 'Draw', pct, team: side ? side.name || side.code : null };
 }
 
-export async function loadWidgetState(prefs: any, now = new Date()): Promise<WidgetState> {
+/** `team`: the widget's own team (see teams.ts); without one, your team from the app's settings. */
+export async function loadWidgetState(prefs: any, now = new Date(), team?: { id: string; color?: string; leagues?: string[] } | null): Promise<WidgetState> {
   const updated = clock(now);
-  const fav = prefs?.favoriteTeam;
+  const fav = team ?? prefs?.favoriteTeam;
   if (!fav?.id) return { kind: 'none', reason: 'no_team', updated };
   const espnId = String(fav.id).split(':').pop() ?? null;
   const league = (fav.leagues ?? []).find((l: string) => LEAGUE_BY_SLUG[l]?.format === 'match') as string | undefined;

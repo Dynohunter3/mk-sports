@@ -34,6 +34,18 @@ test('widget layout: a strip on one row, a square when narrow, the card otherwis
   }
 });
 
+test('widget layout: a larger phone font fits fewer letters and needs more height', () => {
+  const normal = layoutFor({ width: 397, height: 210 });
+  const large = layoutFor({ width: 397, height: 210, scale: 1.3 });
+  assert.ok(large.chars < normal.chars);
+  // the card at 352x170 keeps its footer at the default size, not when everything is 30% bigger
+  assert.equal(layoutFor({ width: 352, height: 170 }).footer, true);
+  assert.equal(layoutFor({ width: 352, height: 170, scale: 1.3 }).footer, false);
+  assert.equal(layoutFor({ width: 397, height: 80, scale: 1.3 }).status, false);
+  // a smaller font changes nothing
+  assert.deepEqual(layoutFor({ width: 397, height: 210, scale: 0.85 }), normal);
+});
+
 test('widget layout: names in full when they fit, else the code', () => {
   const t = { name: 'Wolverhampton', code: 'WOL' };
   assert.equal(nameFits(t, 14), 'WOLVERHAMPTON');

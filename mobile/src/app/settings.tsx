@@ -332,6 +332,9 @@ export default function Settings() {
                 }}
               />
             ) : null}
+            {Platform.OS === 'android' ? (
+              <Item icon="eye-outline" title="Preview the widget" sub="Every size and layout, with your team's matches, and the widgets on your home screen" onPress={() => router.push('/widget-preview')} />
+            ) : null}
             <Item
               icon="bell-ring-outline"
               title="Test my alerts"
