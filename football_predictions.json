@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T08:30:45+00:00",
+ "generated_at": "2026-12-06T08:47:40+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -7110,9 +7110,9 @@
    "home_id": "fb-eng-manchester-united",
    "away_id": "fb-ger-rb-leipzig",
    "p": {
-    "home": 0.5672,
-    "draw": 0.2236,
-    "away": 0.2092
+    "home": 0.5653,
+    "draw": 0.2292,
+    "away": 0.2056
    },
    "expected_goals": [
     2.6689,
@@ -7139,9 +7139,9 @@
      null
     ],
     "gbm_nomkt": [
-     0.4662,
-     0.245,
-     0.2888
+     0.4617,
+     0.2649,
+     0.2735
     ],
     "market": [
      null,
@@ -7151,16 +7151,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5672,
+    "pick_probability": 0.5653,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7908
+     "probability": 0.7944
     }
    },
    "goals": {
-    "over25": 0.6712,
+    "over25": 0.6731,
     "btts": null
    },
    "variant": "no odds yet",
@@ -7171,18 +7171,18 @@
     "no shot data for this league",
     "component models disagree strongly"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
-   "last_change": "new results updated the ratings; schedule changed (rest days / congestion)",
+   "made_at": "2026-12-06T08:47:40+00:00",
+   "last_change": "schedule changed (rest days / congestion)",
    "odds": null,
-   "versions": 5,
+   "versions": 6,
    "previous": {
     "p": {
-     "home": 0.5432,
-     "draw": 0.2358,
-     "away": 0.221
+     "home": 0.5672,
+     "draw": 0.2236,
+     "away": 0.2092
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-manchester-united",
@@ -10748,10 +10748,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 14,
+   "versions": 15,
    "previous": {
     "p": {
      "home": 0.1761,
@@ -10759,7 +10759,7 @@
      "away": 0.5847
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-hull",
@@ -10845,7 +10845,7 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -10854,7 +10854,7 @@
     "quoted_at": "2026-12-04T20:51:54+00:00",
     "fetched_at": "2026-12-04T20:51:54+00:00"
    },
-   "versions": 15,
+   "versions": 16,
    "previous": {
     "p": {
      "home": 0.3129,
@@ -10862,7 +10862,7 @@
      "away": 0.4205
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-ipswich",
@@ -10947,7 +10947,7 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -10956,7 +10956,7 @@
     "quoted_at": "2026-12-04T20:51:54+00:00",
     "fetched_at": "2026-12-04T20:51:54+00:00"
    },
-   "versions": 15,
+   "versions": 16,
    "previous": {
     "p": {
      "home": 0.5701,
@@ -10964,7 +10964,7 @@
      "away": 0.1988
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-liverpool",
@@ -14358,7 +14358,7 @@
    "confidence_reasons": [
     "sources disagree on this fixture"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -14367,7 +14367,7 @@
     "quoted_at": "2026-12-04T20:51:54+00:00",
     "fetched_at": "2026-12-04T20:51:54+00:00"
    },
-   "versions": 15,
+   "versions": 16,
    "previous": {
     "p": {
      "home": 0.5978,
@@ -14375,7 +14375,7 @@
      "away": 0.1764
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-arsenal",
@@ -14461,7 +14461,7 @@
    "confidence_reasons": [
     "sources disagree on this fixture"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -14470,7 +14470,7 @@
     "quoted_at": "2026-12-04T20:51:54+00:00",
     "fetched_at": "2026-12-04T20:51:54+00:00"
    },
-   "versions": 15,
+   "versions": 16,
    "previous": {
     "p": {
      "home": 0.5798,
@@ -14478,7 +14478,7 @@
      "away": 0.1883
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-brighton",
@@ -15574,7 +15574,7 @@
    "confidence_reasons": [
     "sources disagree on this fixture"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings; schedule changed (rest days / congestion)",
    "odds": {
     "source": "the_odds_api",
@@ -15583,7 +15583,7 @@
     "quoted_at": "2026-12-04T20:51:54+00:00",
     "fetched_at": "2026-12-04T20:51:54+00:00"
    },
-   "versions": 14,
+   "versions": 15,
    "previous": {
     "p": {
      "home": 0.2503,
@@ -15591,7 +15591,7 @@
      "away": 0.5033
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-coventry",
@@ -16187,7 +16187,7 @@
    "confidence_reasons": [
     "sources disagree on this fixture"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -16196,7 +16196,7 @@
     "quoted_at": "2026-12-04T20:51:54+00:00",
     "fetched_at": "2026-12-04T20:51:54+00:00"
    },
-   "versions": 14,
+   "versions": 15,
    "previous": {
     "p": {
      "home": 0.2954,
@@ -16204,7 +16204,7 @@
      "away": 0.448
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-crystal-palace",
@@ -17000,7 +17000,7 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -17009,7 +17009,7 @@
     "quoted_at": "2026-12-04T20:51:54+00:00",
     "fetched_at": "2026-12-04T20:51:54+00:00"
    },
-   "versions": 5,
+   "versions": 6,
    "previous": {
     "p": {
      "home": 0.1994,
@@ -17017,7 +17017,7 @@
      "away": 0.5584
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-hull",
@@ -18971,10 +18971,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
      "home": 0.6748,
@@ -18982,7 +18982,7 @@
      "away": 0.1266
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-bournemouth",
@@ -19068,10 +19068,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 11,
+   "versions": 12,
    "previous": {
     "p": {
      "home": 0.4216,
@@ -19079,7 +19079,7 @@
      "away": 0.2959
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-chelsea",
@@ -19263,10 +19263,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
      "home": 0.8375,
@@ -19274,7 +19274,7 @@
      "away": 0.0542
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-manchester-city",
@@ -20240,10 +20240,10 @@
     "no bookmaker odds yet",
     "sources disagree on this fixture"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 11,
+   "versions": 12,
    "previous": {
     "p": {
      "home": 0.5712,
@@ -20251,7 +20251,7 @@
      "away": 0.1838
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-liverpool",
@@ -22004,10 +22004,10 @@
     "no bookmaker odds yet",
     "sources disagree on this fixture"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
      "home": 0.7184,
@@ -22015,7 +22015,7 @@
      "away": 0.1048
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-brighton",
@@ -22882,10 +22882,10 @@
     "no bookmaker odds yet",
     "sources disagree on this fixture"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
      "home": 0.7013,
@@ -22893,7 +22893,7 @@
      "away": 0.1124
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-arsenal",
@@ -24064,10 +24064,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 2,
+   "versions": 3,
    "previous": {
     "p": {
      "home": 0.4204,
@@ -24075,7 +24075,7 @@
      "away": 0.295
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-chelsea",
@@ -24544,10 +24544,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 4,
+   "versions": 5,
    "previous": {
     "p": {
      "home": 0.3979,
@@ -24555,7 +24555,7 @@
      "away": 0.3143
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-aston-villa",
@@ -24836,10 +24836,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 3,
+   "versions": 4,
    "previous": {
     "p": {
      "home": 0.4909,
@@ -24847,7 +24847,7 @@
      "away": 0.2358
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-everton",
@@ -24932,10 +24932,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 3,
+   "versions": 4,
    "previous": {
     "p": {
      "home": 0.2899,
@@ -24943,7 +24943,7 @@
      "away": 0.4235
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-fulham",
@@ -25030,10 +25030,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 3,
+   "versions": 4,
    "previous": {
     "p": {
      "home": 0.1985,
@@ -25041,7 +25041,7 @@
      "away": 0.5481
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-ipswich",
@@ -25127,10 +25127,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 3,
+   "versions": 4,
    "previous": {
     "p": {
      "home": 0.4271,
@@ -25138,7 +25138,7 @@
      "away": 0.2885
     },
     "pick": "home",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-tottenham",
@@ -26199,10 +26199,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 3,
+   "versions": 4,
    "previous": {
     "p": {
      "home": 0.1057,
@@ -26210,7 +26210,7 @@
      "away": 0.7142
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-hull",
@@ -26297,10 +26297,10 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-06T07:41:25+00:00",
+   "made_at": "2026-12-06T08:47:40+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 3,
+   "versions": 4,
    "previous": {
     "p": {
      "home": 0.1918,
@@ -26308,7 +26308,7 @@
      "away": 0.56
     },
     "pick": "away",
-    "made_at": "2026-12-06T00:48:55+00:00"
+    "made_at": "2026-12-06T07:41:25+00:00"
    },
    "home": {
     "id": "fb-eng-newcastle",
@@ -32659,7 +32659,7 @@
   {
    "match_id": "eng.1/2026-27/fb-eng-manchester-united~fb-eng-coventry",
    "competition": "eng.1",
-   "kickoff": "2026-12-05T15:00:00+00:00",
+   "kickoff": "2026-12-05T16:35:00+00:00",
    "home_id": "fb-eng-manchester-united",
    "away_id": "fb-eng-coventry",
    "p": {
