@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T12:19:21+00:00",
+ "generated_at": "2026-12-06T12:32:26+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,308 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "ger.2/2026-27/fb-ger-darmstadt~fb-ger-braunschweig",
-   "competition": "ger.2",
-   "kickoff": "2026-12-06T12:30:00+00:00",
-   "home_id": "fb-ger-darmstadt",
-   "away_id": "fb-ger-braunschweig",
-   "p": {
-    "home": 0.3893,
-    "draw": 0.264,
-    "away": 0.3467
-   },
-   "expected_goals": [
-    1.7277,
-    1.0956
-   ],
-   "elo": [
-    1248.4199,
-    1228.0389
-   ],
-   "components": {
-    "elo": [
-     0.4585,
-     0.2767,
-     0.2648
-    ],
-    "dc": [
-     0.5133,
-     0.2546,
-     0.2322
-    ],
-    "dcx": [
-     0.4089,
-     0.2626,
-     0.3284
-    ],
-    "gbm_nomkt": [
-     0.4562,
-     0.2383,
-     0.3055
-    ],
-    "market": [
-     0.3893,
-     0.264,
-     0.3467
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.3893,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.736
-    }
-   },
-   "goals": {
-    "over25": 0.5524,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-06T00:48:55+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-04T17:00:00+00:00",
-    "fetched_at": "2026-12-05T22:29:44+00:00"
-   },
-   "versions": 5,
-   "previous": {
-    "p": {
-     "home": 0.3893,
-     "draw": 0.264,
-     "away": 0.3467
-    },
-    "pick": "home",
-    "made_at": "2026-12-05T18:15:38+00:00"
-   },
-   "home": {
-    "id": "fb-ger-darmstadt",
-    "name": "Darmstadt",
-    "aliases": [
-     "Darmstadt",
-     "SV Darmstadt 98"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-braunschweig",
-    "name": "Braunschweig",
-    "aliases": [
-     "Braunschweig",
-     "Eintracht Braunschweig"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.2/2026-27/fb-ger-saint-pauli~fb-ger-heidenheim",
-   "competition": "ger.2",
-   "kickoff": "2026-12-06T12:30:00+00:00",
-   "home_id": "fb-ger-saint-pauli",
-   "away_id": "fb-ger-heidenheim",
-   "p": {
-    "home": 0.4397,
-    "draw": 0.256,
-    "away": 0.3043
-   },
-   "expected_goals": [
-    1.8063,
-    1.3136
-   ],
-   "elo": [
-    1302.9625,
-    1326.1597
-   ],
-   "components": {
-    "elo": [
-     0.4,
-     0.2861,
-     0.3139
-    ],
-    "dc": [
-     0.4826,
-     0.2459,
-     0.2716
-    ],
-    "dcx": [
-     0.4675,
-     0.2251,
-     0.3074
-    ],
-    "gbm_nomkt": [
-     0.4543,
-     0.2519,
-     0.2938
-    ],
-    "market": [
-     0.4397,
-     0.256,
-     0.3043
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4397,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.744
-    }
-   },
-   "goals": {
-    "over25": 0.6536,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-06T00:48:55+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-04T17:00:00+00:00",
-    "fetched_at": "2026-12-05T22:29:44+00:00"
-   },
-   "versions": 5,
-   "previous": {
-    "p": {
-     "home": 0.4397,
-     "draw": 0.256,
-     "away": 0.3043
-    },
-    "pick": "home",
-    "made_at": "2026-12-05T18:15:38+00:00"
-   },
-   "home": {
-    "id": "fb-ger-saint-pauli",
-    "name": "St Pauli",
-    "aliases": [
-     "FC St. Pauli",
-     "FC St. Pauli 1910",
-     "St Pauli"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-heidenheim",
-    "name": "Heidenheim",
-    "aliases": [
-     "1. FC Heidenheim 1846",
-     "Heidenheim"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.2/2026-27/fb-ger-wolfsburg~fb-ger-magdeburg",
-   "competition": "ger.2",
-   "kickoff": "2026-12-06T12:30:00+00:00",
-   "home_id": "fb-ger-wolfsburg",
-   "away_id": "fb-ger-magdeburg",
-   "p": {
-    "home": 0.5329,
-    "draw": 0.2303,
-    "away": 0.2368
-   },
-   "expected_goals": [
-    2.7604,
-    1.4046
-   ],
-   "elo": [
-    1409.348,
-    1339.0762
-   ],
-   "components": {
-    "elo": [
-     0.5268,
-     0.2582,
-     0.215
-    ],
-    "dc": [
-     0.6548,
-     0.1755,
-     0.1697
-    ],
-    "dcx": [
-     0.5228,
-     0.2103,
-     0.2669
-    ],
-    "gbm_nomkt": [
-     0.5843,
-     0.2221,
-     0.1936
-    ],
-    "market": [
-     0.5329,
-     0.2303,
-     0.2368
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5329,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7697
-    }
-   },
-   "goals": {
-    "over25": 0.7122,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-06T00:48:55+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-04T17:00:00+00:00",
-    "fetched_at": "2026-12-05T22:29:44+00:00"
-   },
-   "versions": 5,
-   "previous": {
-    "p": {
-     "home": 0.5329,
-     "draw": 0.2303,
-     "away": 0.2368
-    },
-    "pick": "home",
-    "made_at": "2026-12-05T18:15:38+00:00"
-   },
-   "home": {
-    "id": "fb-ger-wolfsburg",
-    "name": "Wolfsburg",
-    "aliases": [
-     "VfL Wolfsburg",
-     "VfL Wolfsburg (GER)",
-     "Wolfsburg"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-magdeburg",
-    "name": "Magdeburg",
-    "aliases": [
-     "1. FC Magdeburg",
-     "Magdeburg"
-    ]
-   }
-  },
   {
    "match_id": "esp.1/2026-27/fb-esp-osasuna~fb-esp-elche",
    "competition": "esp.1",
@@ -26082,227 +25780,6 @@
  ],
  "recent": [
   {
-   "match_id": "bel.1/2026-27/fb-bel-saint-truiden~fb-bel-genk",
-   "competition": "bel.1",
-   "kickoff": "2026-11-29T12:30:00+00:00",
-   "home_id": "fb-bel-saint-truiden",
-   "away_id": "fb-bel-genk",
-   "p": {
-    "home": 0.4036,
-    "draw": 0.2557,
-    "away": 0.3407
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-27T21:28:48+00:00",
-   "last_change": "first prediction",
-   "result": [
-    3,
-    3
-   ],
-   "log_loss": 1.3637637198364385,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4036,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7443
-    }
-   },
-   "goals": {
-    "over25": 0.5819,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-bel-saint-truiden",
-    "name": "St Truiden",
-    "aliases": [
-     "St Truiden"
-    ]
-   },
-   "away": {
-    "id": "fb-bel-genk",
-    "name": "KRC Genk",
-    "aliases": [
-     "Genk",
-     "KRC Genk",
-     "KRC Genk (BEL)"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.2/2026-27/fb-ger-braunschweig~fb-ger-wolfsburg",
-   "competition": "ger.2",
-   "kickoff": "2026-11-29T12:30:00+00:00",
-   "home_id": "fb-ger-braunschweig",
-   "away_id": "fb-ger-wolfsburg",
-   "p": {
-    "home": 0.2549,
-    "draw": 0.24,
-    "away": 0.5051
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-27T21:28:48+00:00",
-   "last_change": "first prediction",
-   "result": [
-    1,
-    1
-   ],
-   "log_loss": 1.4272084271530487,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.5051,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.76
-    }
-   },
-   "goals": {
-    "over25": 0.6437,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-ger-braunschweig",
-    "name": "Braunschweig",
-    "aliases": [
-     "Braunschweig",
-     "Eintracht Braunschweig"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-wolfsburg",
-    "name": "Wolfsburg",
-    "aliases": [
-     "VfL Wolfsburg",
-     "VfL Wolfsburg (GER)",
-     "Wolfsburg"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.2/2026-27/fb-ger-greuther-furth~fb-ger-bielefeld",
-   "competition": "ger.2",
-   "kickoff": "2026-11-29T12:30:00+00:00",
-   "home_id": "fb-ger-greuther-furth",
-   "away_id": "fb-ger-bielefeld",
-   "p": {
-    "home": 0.2964,
-    "draw": 0.2666,
-    "away": 0.437
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-27T21:28:48+00:00",
-   "last_change": "first prediction",
-   "result": [
-    0,
-    0
-   ],
-   "log_loss": 1.3219787850735403,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.437,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7334
-    }
-   },
-   "goals": {
-    "over25": 0.5465,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-ger-greuther-furth",
-    "name": "Greuther Furth",
-    "aliases": [
-     "Greuther Furth",
-     "SpVgg Greuther Fürth",
-     "SpVgg Greuther Fürth 1903"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-bielefeld",
-    "name": "Bielefeld",
-    "aliases": [
-     "Arminia Bielefeld",
-     "Bielefeld"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.2/2026-27/fb-ger-magdeburg~fb-ger-cottbus",
-   "competition": "ger.2",
-   "kickoff": "2026-11-29T12:30:00+00:00",
-   "home_id": "fb-ger-magdeburg",
-   "away_id": "fb-ger-cottbus",
-   "p": {
-    "home": 0.585,
-    "draw": 0.2103,
-    "away": 0.2047
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-11-8beba951",
-   "made_at": "2026-11-27T21:28:48+00:00",
-   "last_change": "first prediction",
-   "result": [
-    2,
-    1
-   ],
-   "log_loss": 0.5361682068684731,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.585,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7953
-    }
-   },
-   "goals": {
-    "over25": 0.6801,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-ger-magdeburg",
-    "name": "Magdeburg",
-    "aliases": [
-     "1. FC Magdeburg",
-     "Magdeburg"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-cottbus",
-    "name": "Cottbus",
-    "aliases": [
-     "Cottbus"
-    ]
-   }
-  },
-  {
    "match_id": "esp.1/2026-27/fb-esp-valencia~fb-esp-osasuna",
    "competition": "esp.1",
    "kickoff": "2026-11-29T13:00:00+00:00",
@@ -34984,6 +34461,182 @@
      "Preston",
      "Preston North End",
      "Preston North End FC"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.2/2026-27/fb-ger-darmstadt~fb-ger-braunschweig",
+   "competition": "ger.2",
+   "kickoff": "2026-12-06T12:30:00+00:00",
+   "home_id": "fb-ger-darmstadt",
+   "away_id": "fb-ger-braunschweig",
+   "p": {
+    "home": 0.3893,
+    "draw": 0.264,
+    "away": 0.3467
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-06T00:48:55+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.3893,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.736
+    }
+   },
+   "goals": {
+    "over25": 0.5524,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-04T17:00:00+00:00",
+    "fetched_at": "2026-12-05T22:29:44+00:00"
+   },
+   "home": {
+    "id": "fb-ger-darmstadt",
+    "name": "Darmstadt",
+    "aliases": [
+     "Darmstadt",
+     "SV Darmstadt 98"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-braunschweig",
+    "name": "Braunschweig",
+    "aliases": [
+     "Braunschweig",
+     "Eintracht Braunschweig"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.2/2026-27/fb-ger-saint-pauli~fb-ger-heidenheim",
+   "competition": "ger.2",
+   "kickoff": "2026-12-06T12:30:00+00:00",
+   "home_id": "fb-ger-saint-pauli",
+   "away_id": "fb-ger-heidenheim",
+   "p": {
+    "home": 0.4397,
+    "draw": 0.256,
+    "away": 0.3043
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-06T00:48:55+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4397,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.744
+    }
+   },
+   "goals": {
+    "over25": 0.6536,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-04T17:00:00+00:00",
+    "fetched_at": "2026-12-05T22:29:44+00:00"
+   },
+   "home": {
+    "id": "fb-ger-saint-pauli",
+    "name": "St Pauli",
+    "aliases": [
+     "FC St. Pauli",
+     "FC St. Pauli 1910",
+     "St Pauli"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-heidenheim",
+    "name": "Heidenheim",
+    "aliases": [
+     "1. FC Heidenheim 1846",
+     "Heidenheim"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.2/2026-27/fb-ger-wolfsburg~fb-ger-magdeburg",
+   "competition": "ger.2",
+   "kickoff": "2026-12-06T12:30:00+00:00",
+   "home_id": "fb-ger-wolfsburg",
+   "away_id": "fb-ger-magdeburg",
+   "p": {
+    "home": 0.5329,
+    "draw": 0.2303,
+    "away": 0.2368
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-06T00:48:55+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5329,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7697
+    }
+   },
+   "goals": {
+    "over25": 0.7122,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-04T17:00:00+00:00",
+    "fetched_at": "2026-12-05T22:29:44+00:00"
+   },
+   "home": {
+    "id": "fb-ger-wolfsburg",
+    "name": "Wolfsburg",
+    "aliases": [
+     "VfL Wolfsburg",
+     "VfL Wolfsburg (GER)",
+     "Wolfsburg"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-magdeburg",
+    "name": "Magdeburg",
+    "aliases": [
+     "1. FC Magdeburg",
+     "Magdeburg"
     ]
    }
   },
