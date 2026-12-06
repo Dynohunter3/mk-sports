@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { fitFontSize, wordWidthEm } from './textfit';
+import { fitFontSize, joinTextPieces, wordWidthEm } from './textfit';
 
 test('word widths match the display font (measured in a browser from the bundled font file)', () => {
   // these words have no kerning pairs, so the sum of advances is the real width
@@ -39,4 +39,19 @@ test('a screen title shrinks until the whole title fits on one line', () => {
   // word by word it would have kept 30
   assert.equal(fitFontSize('Predict the podium', 200, 30, 20, { upper: true }), 30);
   assert.equal(fitFontSize('Predict the podium', 60, 30, 20, { upper: true, oneLine: true }), 20);
+});
+
+test('text written in pieces is drawn as one string (the level badge read "LV 2 ·" on some Android phones)', () => {
+  // what <Text>LV {2} · {'AMATEUR'}</Text> passes as children
+  assert.equal(joinTextPieces(['LV ', 2, ' · ', 'AMATEUR']), 'LV 2 · AMATEUR');
+  // conditional pieces that render nothing are dropped, as React drops them
+  assert.equal(joinTextPieces(['Good afternoon', null, false, undefined, ', Sam']), 'Good afternoon, Sam');
+  assert.equal(joinTextPieces(['0', 0]), '00');
+  // one piece, or anything that isn't plain text (a nested Text, an icon), is left alone
+  assert.equal(joinTextPieces('one'), 'one');
+  assert.equal(joinTextPieces(7), 7);
+  const nested = ['Tap ', { type: 'Text', props: {} }, ' to open'];
+  assert.equal(joinTextPieces(nested), nested);
+  const single = ['only'];
+  assert.equal(joinTextPieces(single), single);
 });

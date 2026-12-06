@@ -827,7 +827,7 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the server function count on 4 Dec, the app and deploy script counts on 6 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 208 tests
+cd mobile   && npm test && npx tsc --noEmit   # 212 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd pipeline && python -m pytest -q            # 88 tests
 cd engine   && python -m pytest -q            # 37 tests

@@ -254,7 +254,7 @@ function MyGame() {
           {/* streak, accuracy, exact scores */}
           <FadeIn delay={140}>
             <Row style={{ marginTop: space.md }}>
-              <StatTile label="Streak" value={`${d?.stats.current_streak ?? 0}🔥`} sub={`best ${d?.stats.best_streak ?? 0}`} color={t.gold} />
+              <StatTile label="Streak" value={(d?.stats.current_streak ?? 0) > 0 ? `${d?.stats.current_streak}\u00a0🔥` : '0'} sub={`best ${d?.stats.best_streak ?? 0}`} color={t.gold} />
               <StatTile label="Correct" value={d?.stats.accuracy !== null && d?.stats.accuracy !== undefined ? `${Math.round(d.stats.accuracy * 100)}%` : '–'} sub={`${d?.stats.picks_correct ?? 0}/${d?.stats.picks_settled ?? 0}`} color={t.brand} />
               <StatTile label="Exact" value={String(d?.stats.exact_scores ?? 0)} sub="scores" color={t.accent2} />
             </Row>

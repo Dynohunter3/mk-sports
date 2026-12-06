@@ -90,7 +90,7 @@ function Match({ id }: { id: string }) {
         </View>
         {/* once the tabs stick to the top they move down out of the status bar (Android draws the app under it) */}
         <Animated.View style={{ backgroundColor: t.bg, paddingHorizontal: space.lg, paddingBottom: 4, paddingTop: tabsTop }}>
-          <Segmented scroll options={tabs} value={tab} onChange={setTab} />
+          <Segmented scroll fade={t.bg} options={tabs} value={tab} onChange={setTab} />
         </Animated.View>
         <View style={{ paddingHorizontal: space.lg }}>
           <StatusBanner error={detail.error ?? centre.error} offline={detail.offline} updatedAt={detail.updatedAt} onRetry={refresh} />

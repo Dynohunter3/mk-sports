@@ -8,6 +8,10 @@ test('relative times', () => {
   assert.equal(relative(now + (2 * 60 + 14) * 60_000, now), 'in 2h 14m');
   assert.equal(relative(now + 45_000, now), 'in 45s');
   assert.equal(relative(now - 3 * 86_400_000, now), '3d ago');
+  // a forecast made a moment ago (it read "updated 0s ago")
+  assert.equal(relative(now - 400, now), 'just now');
+  assert.equal(relative(now - 59_000, now), 'just now');
+  assert.equal(relative(now - 61_000, now), '1m ago');
   assert.equal(relative(now + 60 * 60_000, now), 'in 1h');
 });
 

@@ -39,7 +39,7 @@ export function dayLabel(target: Date, now: Date = new Date()): string {
   return `${DAYS[target.getDay()]} ${target.getDate()} ${MONTHS[target.getMonth()]}`;
 }
 
-/** "in 2h 14m", "in 45s", "3d ago" */
+/** "in 2h 14m", "in 45s", "3d ago", "just now" (under a minute ago, not "0s ago") */
 export function relative(targetMs: number, nowMs: number = Date.now()): string {
   const diff = targetMs - nowMs;
   const abs = Math.abs(diff);
@@ -52,6 +52,7 @@ export function relative(targetMs: number, nowMs: number = Date.now()): string {
   else if (h >= 1) text = `${h}h${m % 60 ? ` ${m % 60}m` : ''}`;
   else if (m >= 1) text = `${m}m`;
   else text = `${s}s`;
+  if (diff < 0 && s < 60) return 'just now';
   return diff >= 0 ? `in ${text}` : `${text} ago`;
 }
 

@@ -456,7 +456,7 @@ export default function Settings() {
 
           <SectionHeader title="Privacy" />
           <Card style={{ paddingVertical: 4 }}>
-            <Item icon="shield-lock-outline" title="Privacy policy" sub={live.liveAvailable() ? 'No accounts, no ads, no tracking. Live leagues and server alerts are optional' : 'No accounts, no ads, no tracking: your data stays on this phone'} onPress={() => Linking.openURL(`${SITE}/privacy.html`).catch(() => undefined)} />
+            <Item icon="shield-lock-outline" title="Privacy policy" sub={live.liveAvailable() ? `No accounts, no ads, no tracking. Live leagues, server alerts${crashReportsAvailable() ? ' and crash reports' : ''} are optional` : 'No accounts, no ads, no tracking: your data stays on this phone'} onPress={() => Linking.openURL(`${SITE}/privacy.html`).catch(() => undefined)} />
             {crashReportsAvailable() ? (
               <Item
                 icon="bug-outline"

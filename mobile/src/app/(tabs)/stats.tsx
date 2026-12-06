@@ -136,7 +136,7 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
           </ChipRow>
           <CompetitionBanner league={league} />
           <View style={{ marginTop: space.md }}>
-            <Segmented scroll options={tabs} value={tab} onChange={setTab} />
+            <Segmented scroll fade={t.bg} options={tabs} value={tab} onChange={setTab} />
           </View>
           <StatusBanner error={err} onRetry={() => active.refresh()} />
           <View style={{ marginTop: space.md }}>{body()}</View>

@@ -46,3 +46,15 @@ export function fitFontSize(text: string, width: number, size: number, min: numb
   const fit = Math.floor(((width - 1 - spacing) / need) * 2) / 2;
   return Math.max(min, Math.min(size, fit));
 }
+
+/**
+ * Text written as several pieces (`LV {level} · {name}`) as one string. React Native on Android lays out each piece
+ * as its own span; on some phones such text was measured on one line but drawn on two, and the second line was cut
+ * off (the Home level badge read "LV 2 ·" with a gap). Joined, it is measured and drawn as one piece. Anything
+ * other than plain text and numbers (nested Text, icons) is left as it is.
+ */
+export function joinTextPieces<T>(children: T): T | string {
+  if (!Array.isArray(children) || children.length < 2) return children;
+  if (!children.every((c) => c === null || c === undefined || typeof c === 'string' || typeof c === 'number' || typeof c === 'boolean')) return children;
+  return children.filter((c) => c !== null && c !== undefined && typeof c !== 'boolean').join('');
+}

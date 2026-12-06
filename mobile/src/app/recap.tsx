@@ -1,7 +1,6 @@
 /** Season recap: best pick, longest streak, the team you called best, and your season against the AI. */
-import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
@@ -11,7 +10,8 @@ import { RecapCard } from '@/components/cards';
 import { Backdrop, Glass } from '@/components/glass';
 import { TeamBadge } from '@/components/match';
 import { ShareSheet } from '@/components/sharecard';
-import { Button, EmptyState, Icon, Loading, Row, StatTile, Text } from '@/components/ui';
+import { TopBar } from '@/components/topbar';
+import { Button, EmptyState, Loading, Row, StatTile, Text } from '@/components/ui';
 import { outcomeLabel } from '@/lib/format';
 import { space, useTheme } from '@/theme/theme';
 
@@ -29,12 +29,7 @@ export default function RecapScreen() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Backdrop />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <Row style={{ paddingHorizontal: space.lg, paddingTop: space.sm, minHeight: 48 }}>
-          <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/leaderboard'))} accessibilityRole="button" accessibilityLabel="Back" hitSlop={10}>
-            <Icon name="chevron-left" size={28} color={t.text} />
-          </Pressable>
-          <Text v="title">Season recap</Text>
-        </Row>
+        <TopBar title="Season recap" />
         {!r || !r.picks ? (
           <EmptyState icon="movie-open-star-outline" title="Nothing to recap yet" body="Your recap fills in as your picks settle this season." />
         ) : (

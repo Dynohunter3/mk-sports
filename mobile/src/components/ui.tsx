@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, Pressable, ScrollView, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fitFontSize } from '@/lib/textfit';
+import { fitFontSize, joinTextPieces } from '@/lib/textfit';
 import { FONTS } from '@/theme/fonts';
 import { alpha, cardShadow, mix, onColor, radius, soft, softBorder, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
@@ -36,7 +36,7 @@ const VARIANTS: Record<Variant, TextStyle> = {
   mono: { fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'] },
 };
 
-export function Text({ v = 'body', dim, muted, color, style, ...rest }: TextProps & { v?: Variant; dim?: boolean; muted?: boolean; color?: string }) {
+export function Text({ v = 'body', dim, muted, color, style, children, ...rest }: TextProps & { v?: Variant; dim?: boolean; muted?: boolean; color?: string }) {
   const t = useTheme();
   let extra = style;
   if (DISPLAY.has(v) && style) {
@@ -44,7 +44,12 @@ export function Text({ v = 'body', dim, muted, color, style, ...rest }: TextProp
     delete flat.fontWeight;
     extra = flat;
   }
-  return <RNText {...rest} style={[VARIANTS[v], { color: color ?? (muted ? t.textMuted : dim ? t.textDim : t.text) }, extra]} />;
+  // "LV {level} · {name}" becomes one string: Android could hide the end of text written in pieces (lib/textfit)
+  return (
+    <RNText {...rest} style={[VARIANTS[v], { color: color ?? (muted ? t.textMuted : dim ? t.textDim : t.text) }, extra]}>
+      {joinTextPieces(children)}
+    </RNText>
+  );
 }
 
 /**
@@ -200,11 +205,33 @@ export function ChipRow({ children }: { children: ReactNode }) {
   );
 }
 
-export function Segmented<T extends string>({ options, value, onChange, scroll }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; scroll?: boolean }) {
+/**
+ * Tabs in a row that scrolls sideways (match page, News, Stats). With `fade` (the colour behind the row, which must
+ * be plain: over a gradient the fade shows as a box), the right edge fades out while some tabs don't fit, so it's
+ * clear there are more (the match page's Table tab was easy to miss on a narrow phone).
+ */
+function ScrollTabs<T extends string>({ options, value, onChange, fade }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; fade?: string }) {
   const t = useTheme();
-  if (scroll) {
-    return (
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.lg, paddingVertical: space.xs }}>
+  const [box, setBox] = useState({ w: 0, cw: 0, x: 0 });
+  const hidden = (b: { w: number; cw: number }, x: number) => b.w > 0 && x + b.w < b.cw - 4;
+  return (
+    <View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: space.lg, paddingVertical: space.xs }}
+        onLayout={(e) => {
+          const w = e.nativeEvent.layout.width;
+          setBox((b) => (b.w === w ? b : { ...b, w }));
+        }}
+        onContentSizeChange={(cw) => setBox((b) => (b.cw === cw ? b : { ...b, cw }))}
+        // redraws only when the fade comes or goes, not on every scroll step
+        onScroll={(e) => {
+          const x = e.nativeEvent.contentOffset.x;
+          setBox((b) => (hidden(b, x) === hidden(b, b.x) ? b : { ...b, x }));
+        }}
+        scrollEventThrottle={32}
+      >
         {options.map((o) => {
           const on = o.value === value;
           return (
@@ -226,8 +253,16 @@ export function Segmented<T extends string>({ options, value, onChange, scroll }
           );
         })}
       </ScrollView>
-    );
-  }
+      {fade && hidden(box, box.x) ? (
+        <LinearGradient pointerEvents="none" colors={[alpha(fade, 0), fade]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 44 }} />
+      ) : null}
+    </View>
+  );
+}
+
+export function Segmented<T extends string>({ options, value, onChange, scroll, fade }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; scroll?: boolean; fade?: string }) {
+  const t = useTheme();
+  if (scroll) return <ScrollTabs options={options} value={value} onChange={onChange} fade={fade} />;
   return (
     <View style={[styles.segmented, { backgroundColor: t.glass, borderColor: t.glassBorder }]}>
       {options.map((o) => {
