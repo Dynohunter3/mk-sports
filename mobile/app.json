@@ -85,6 +85,23 @@
       "./plugins/withLiveTracking",
       "./plugins/withBackupRules",
       [
+        "./plugins/withWidgetResize",
+        {
+          "MyTeam": {
+            "minResizeWidth": "110dp",
+            "minResizeHeight": "40dp"
+          },
+          "MyTeamStrip": {
+            "minResizeWidth": "110dp",
+            "minResizeHeight": "40dp"
+          },
+          "MyTeamSmall": {
+            "minResizeWidth": "110dp",
+            "minResizeHeight": "40dp"
+          }
+        }
+      ],
+      [
         "react-native-android-widget",
         {
           "fonts": [
@@ -101,6 +118,32 @@
               "targetCellWidth": 4,
               "targetCellHeight": 2,
               "previewImage": "./assets/widget-preview.png",
+              "updatePeriodMillis": 1800000,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen"
+            },
+            {
+              "name": "MyTeamStrip",
+              "label": "MK Sports: my team (strip)",
+              "description": "Your team's score or next match on one row",
+              "minWidth": "250dp",
+              "minHeight": "40dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 1,
+              "previewImage": "./assets/widget-preview-strip.png",
+              "updatePeriodMillis": 1800000,
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen"
+            },
+            {
+              "name": "MyTeamSmall",
+              "label": "MK Sports: my team (small)",
+              "description": "Your team's score or next match in a small square",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "previewImage": "./assets/widget-preview-small.png",
               "updatePeriodMillis": 1800000,
               "resizeMode": "horizontal|vertical",
               "widgetCategory": "home_screen"
