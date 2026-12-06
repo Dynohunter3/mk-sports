@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import type { SEvent } from './espn';
-import { gameState, LEVELS, levelFor, loadGame, type LocalPick, makePick, PickError, resetGame, seasonArchive, settle, unseenResults, updateProfile, vsAI } from './game';
+import { gameState, LEVELS, levelChip, levelFor, loadGame, type LocalPick, makePick, PickError, resetGame, seasonArchive, settle, unseenResults, updateProfile, vsAI } from './game';
 import { memoryKV, setKV } from './kv';
 
 function pick(id: string, p: Partial<LocalPick>): LocalPick {
@@ -95,4 +95,17 @@ test('season archive groups settled picks by July-June season, newest first', ()
   assert.deepEqual(arch.map((s) => s.season), ['2025-26', '2024-25']);
   assert.deepEqual([arch[0].points, arch[0].picks, arch[0].correct, arch[0].exact, arch[0].best_streak, arch[0].bankers, arch[0].bankers_won], [13, 2, 2, 1, 2, 1, 1]);
   assert.deepEqual([arch[1].points, arch[1].picks, arch[1].correct, arch[1].bankers, arch[1].bankers_won], [3, 2, 1, 1, 0]);
+});
+
+test('the Home level badge reads as one unbreakable line for every level', () => {
+  // level 2 is Amateur (10 to 24 points), as on the badge in the report
+  assert.equal(levelFor(10).name, 'Amateur');
+  assert.equal(levelFor(24).level, 2);
+  assert.equal(levelChip(2, 'Amateur'), 'LV\u00a02\u00a0·\u00a0AMATEUR');
+  for (const [i, l] of LEVELS.entries()) {
+    const chip = levelChip(i + 1, l.name);
+    // no ordinary spaces: Android can't put the name on a second line (where it was hidden)
+    assert.ok(!/[ \t\n]/.test(chip), chip);
+    assert.ok(chip.endsWith(l.name.toUpperCase()), chip);
+  }
 });

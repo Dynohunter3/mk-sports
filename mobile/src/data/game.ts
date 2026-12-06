@@ -352,6 +352,9 @@ export function levelFor(points: number) {
   };
 }
 
+/** The Home badge, "LV 2 · AMATEUR", joined by non-breaking spaces so it can't be split across lines. */
+export const levelChip = (level: number, name: string) => `LV\u00a0${level}\u00a0·\u00a0${name.toUpperCase()}`;
+
 /** You against the AI on the same matches: every settled pick made when the AI had a call. */
 export function vsAI(st: State) {
   const rows = Object.values(st.picks).filter((p) => p.ai_pick && p.final_score && (p.status === 'won' || p.status === 'lost'));

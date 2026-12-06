@@ -7,6 +7,7 @@ import { StyleProp, View, ViewStyle } from 'react-native';
 import { invalidate } from '@/api/cache';
 import { api } from '@/api/client';
 import type { GamePick, GameSummary, MatchCard, SurvivorSummary } from '@/api/types';
+import { levelChip } from '@/data/game';
 import { alpha, dark, matchColors, onColor, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
 
 import { TeamBadge } from './match';
@@ -187,8 +188,10 @@ export function GameChips({ game }: { game: GameSummary | undefined }) {
     <Row gap={8}>
       <PressableScale onPress={() => router.push('/leaderboard')} accessibilityLabel={`Level ${game.level.level}, ${game.level.name}`} feedback="select" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: solid ? gold : alpha(gold, 0.16), borderColor: solid ? gold : alpha(gold, 0.5), borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5 }}>
         <Icon name="star-four-points" size={14} color={solid ? onColor(gold) : gold} />
-        <Text v="h2" color={solid ? onColor(gold) : gold} style={{ fontSize: 15, lineHeight: 18 }}>
-          LV {game.level.level} · {game.level.name.toUpperCase()}
+        {/* one string on one line, joined by non-breaking spaces and with no extra letter spacing: on some Android
+            phones the name was measured on the same line but drawn on a hidden second one ("LV 2 ·" and a gap) */}
+        <Text v="h2" color={solid ? onColor(gold) : gold} numberOfLines={1} style={{ fontSize: 15, lineHeight: 18, letterSpacing: 0 }}>
+          {levelChip(game.level.level, game.level.name)}
         </Text>
       </PressableScale>
       {game.stats.current_streak > 0 ? (
