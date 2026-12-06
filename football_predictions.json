@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T00:48:55+00:00",
+ "generated_at": "2026-12-06T01:01:41+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29729,7 +29729,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.2566770007150878,
    "call": {
     "pick": "away",
     "pick_probability": 0.4157,
@@ -30744,7 +30744,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.19658735152984322,
    "call": {
     "pick": "home",
     "pick_probability": 0.8215,
@@ -30857,7 +30857,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.4117066044071324,
    "call": {
     "pick": "away",
     "pick_probability": 0.6625,
@@ -30916,7 +30916,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.568837144065136,
    "call": {
     "pick": "away",
     "pick_probability": 0.5426,
@@ -30974,7 +30974,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.2474333091761567,
    "call": {
     "pick": "away",
     "pick_probability": 0.4002,
@@ -31031,7 +31031,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.2789851214235928,
    "call": {
     "pick": "home",
     "pick_probability": 0.4827,
@@ -31092,7 +31092,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.19999550331996235,
    "call": {
     "pick": "home",
     "pick_probability": 0.8187,
@@ -31390,7 +31390,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.2541518705141192,
    "call": {
     "pick": "away",
     "pick_probability": 0.4566,
@@ -31453,7 +31453,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.8851011354549995,
    "call": {
     "pick": "home",
     "pick_probability": 0.4127,
@@ -31516,7 +31516,7 @@
     2,
     4
    ],
-   "log_loss": null,
+   "log_loss": 0.9945395580958637,
    "call": {
     "pick": "away",
     "pick_probability": 0.3699,
@@ -31578,7 +31578,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.9965191728331215,
    "call": {
     "pick": "home",
     "pick_probability": 0.7845,
@@ -31642,7 +31642,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.8599178437305334,
    "call": {
     "pick": "away",
     "pick_probability": 0.4232,
@@ -32411,7 +32411,7 @@
     3,
     3
    ],
-   "log_loss": null,
+   "log_loss": 1.4222401032212968,
    "call": {
     "pick": "home",
     "pick_probability": 0.5796,
@@ -32473,7 +32473,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 2.197505273530027,
    "call": {
     "pick": "home",
     "pick_probability": 0.6986,
@@ -32535,7 +32535,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.3883144621889048,
    "call": {
     "pick": "home",
     "pick_probability": 0.6782,
@@ -32598,7 +32598,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.48659835242721317,
    "call": {
     "pick": "home",
     "pick_probability": 0.6147,
@@ -32662,7 +32662,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.6047240744213709,
    "call": {
     "pick": "home",
     "pick_probability": 0.5462,
@@ -32725,7 +32725,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.4472002751804738,
    "call": {
     "pick": "away",
     "pick_probability": 0.5067,
@@ -32788,7 +32788,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.3946138870326747,
    "call": {
     "pick": "home",
     "pick_probability": 0.551,
@@ -32850,7 +32850,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.8091234172842823,
    "call": {
     "pick": "away",
     "pick_probability": 0.4452,
@@ -32912,7 +32912,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.0375342472675209,
    "call": {
     "pick": "draw",
     "pick_probability": 0.3209,
@@ -32975,7 +32975,7 @@
     4,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.599306328823878,
    "call": {
     "pick": "home",
     "pick_probability": 0.5492,
@@ -33556,7 +33556,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 2.3743697509667436,
    "call": {
     "pick": "away",
     "pick_probability": 0.7628,
@@ -33621,7 +33621,7 @@
     0,
     4
    ],
-   "log_loss": null,
+   "log_loss": 0.1773941227894359,
    "call": {
     "pick": "away",
     "pick_probability": 0.8374,
@@ -33745,7 +33745,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.620072563577751,
    "call": {
     "pick": "home",
     "pick_probability": 0.6717,
@@ -33929,7 +33929,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.2374420558667527,
    "call": {
     "pick": "away",
     "pick_probability": 0.392,
@@ -34224,7 +34224,7 @@
     0,
     3
    ],
-   "log_loss": null,
+   "log_loss": 0.706246755754844,
    "call": {
     "pick": "away",
     "pick_probability": 0.4935,
@@ -34287,7 +34287,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.5504666917725132,
    "call": {
     "pick": "away",
     "pick_probability": 0.6792,
@@ -34465,7 +34465,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.9261557981075924,
    "call": {
     "pick": "away",
     "pick_probability": 0.3961,
@@ -34586,7 +34586,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 2.2200429372766064,
    "call": {
     "pick": "home",
     "pick_probability": 0.7251,
@@ -34649,7 +34649,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.27604767133174823,
    "call": {
     "pick": "home",
     "pick_probability": 0.7588,
@@ -34712,7 +34712,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.6084304825541598,
    "call": {
     "pick": "home",
     "pick_probability": 0.6578,
@@ -34772,7 +34772,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3630449944869194,
    "call": {
     "pick": "home",
     "pick_probability": 0.4662,
@@ -34953,7 +34953,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.4196604551294396,
    "call": {
     "pick": "away",
     "pick_probability": 0.4662,
@@ -35136,7 +35136,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.3246523641020778,
    "call": {
     "pick": "home",
     "pick_probability": 0.4407,
@@ -35200,7 +35200,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.52773844576212,
    "call": {
     "pick": "home",
     "pick_probability": 0.5899,
