@@ -7,11 +7,12 @@ import { DATA_MODE } from '@/api/client';
 import { usePaged } from '@/api/paged';
 import type { MatchCard, MyPick } from '@/api/types';
 import { useAuth } from '@/auth/auth';
+import { BadgeMedal } from '@/components/game';
 import { MatchRow } from '@/components/match';
 import { Avatar, choosePhoto } from '@/components/profile';
 import { Button, Card, Disclaimer, EmptyState, Icon, Row, SectionHeader, Segmented, StatTile, Text } from '@/components/ui';
 import { flag, initials, pct } from '@/lib/format';
-import { radius, space, TAP, useTheme } from '@/theme/theme';
+import { space, TAP, useTheme } from '@/theme/theme';
 
 type Filter = 'all' | 'pending' | 'settled';
 type HistoryItem = { match: MatchCard; pick: MyPick; created_at: string; id?: number };
@@ -125,25 +126,11 @@ export default function ProfileScreen() {
 
       <SectionHeader title={`Badges · ${earned.length}/${me.badges.length}`} icon="medal-outline" />
       <Row style={{ flexWrap: 'wrap' }} gap={space.sm}>
-        {me.badges.map((b) => {
-          const on = !!b.awarded_at;
-          return (
-            <View
-              key={b.slug}
-              accessible
-              accessibilityLabel={`${b.name}: ${b.description}${on ? ', earned' : ', not earned yet'}`}
-              style={{ width: '31%', minHeight: 92, padding: space.sm, borderRadius: radius.md, borderWidth: 1, borderColor: on ? t.pending : t.border, backgroundColor: on ? t.pending + '14' : t.surface, alignItems: 'center', opacity: on ? 1 : 0.45 }}
-            >
-              <Icon name={b.icon} size={26} color={on ? t.pending : t.textMuted} />
-              <Text v="tiny" style={{ fontWeight: '700', textAlign: 'center', marginTop: 4 }} numberOfLines={2}>
-                {b.name}
-              </Text>
-              <Text v="tiny" muted style={{ textAlign: 'center', fontSize: 10 }} numberOfLines={3}>
-                {b.description}
-              </Text>
-            </View>
-          );
-        })}
+        {me.badges.map((b) => (
+          <View key={b.slug} style={{ width: '31%' }}>
+            <BadgeMedal b={b} />
+          </View>
+        ))}
       </Row>
 
       <SectionHeader title="Pick history" icon="history" />

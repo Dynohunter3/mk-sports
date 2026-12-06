@@ -22,6 +22,22 @@ import { FormPills, MatchRow, StandingsTable, TeamBadge } from './match';
 import { LeadersView } from './sportviews';
 import { Button, Chip, ChipRow, EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from './ui';
 
+const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['st', 'nd', 'rd'][(n % 10) - 1] ?? 'th'}`;
+
+/** One figure in the team header: big number, small label, on a dark glass chip that reads on any kit colour. */
+function HeroStat({ value, label }: { value: string; label: string }) {
+  return (
+    <View style={{ flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: radius.lg, backgroundColor: 'rgba(0,0,0,0.24)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' }}>
+      <Text v="h2" color="#FFFFFF" style={{ fontSize: 26, lineHeight: 30 }} numberOfLines={1}>
+        {value}
+      </Text>
+      <Text v="tiny" color="rgba(255,255,255,0.75)" style={{ letterSpacing: 1, textTransform: 'uppercase' }}>
+        {label}
+      </Text>
+    </View>
+  );
+}
+
 export function toFavourite(t: { id: string; name: string; short_name: string; code: string; color: string; logo?: string | null }, sport: string, leagues: string[]): FavouriteTeam {
   return { id: t.id, name: t.name, short_name: t.short_name, code: t.code, color: t.color, logo: t.logo ?? null, sport, leagues };
 }
@@ -88,13 +104,23 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
           </Text>
           <Text v="small" color="rgba(255,255,255,0.85)" style={{ marginTop: 2 }}>
             {h.league.name}
-            {h.standing ? ` · ${h.standing.position}${['st', 'nd', 'rd'][h.standing.position - 1] ?? 'th'}` : ''}
-            {modelRating ? ` · Rating ${modelRating}` : h.elo ? ` · Elo ${h.elo}` : ''}
           </Text>
+          {h.standing || modelRating || h.elo ? (
+            <Row style={{ marginTop: space.md, gap: space.sm, alignSelf: 'stretch', maxWidth: 420, width: '100%' }}>
+              {h.standing ? <HeroStat value={ordinal(h.standing.position)} label="Position" /> : null}
+              {h.standing ? (
+                h.sport === 'basketball' ? <HeroStat value={`${h.standing.won}-${h.standing.lost}`} label="Record" /> : <HeroStat value={String(h.standing.points)} label="Points" />
+              ) : null}
+              {modelRating ? <HeroStat value={String(modelRating)} label="Rating" /> : h.elo ? <HeroStat value={String(h.elo)} label="Elo" /> : null}
+            </Row>
+          ) : null}
           {h.form ? (
-            <View style={{ marginTop: space.sm }}>
+            <Row style={{ marginTop: space.md, gap: space.sm }}>
+              <Text v="tiny" color="rgba(255,255,255,0.75)" style={{ letterSpacing: 1 }}>
+                FORM
+              </Text>
               <FormPills results={h.form} />
-            </View>
+            </Row>
           ) : null}
         </View>
         </DarkSurface>

@@ -10,7 +10,7 @@ import { DATA_MODE } from '@/api/client';
 import type { GamePick, GameSummary, Leaderboard, LeaderboardRow, LocalPoints, Outcome, SurvivorSummary } from '@/api/types';
 import { useAuth } from '@/auth/auth';
 import { WeekCard } from '@/components/cards';
-import { SurvivorStrip } from '@/components/game';
+import { BadgeMedal, SurvivorStrip } from '@/components/game';
 import { Backdrop, Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
 import { TopBar } from '@/components/topbar';
@@ -201,23 +201,36 @@ function MyGame() {
                 <Text v="label">You vs the AI</Text>
                 <Icon name="sword-cross" size={20} color={t.hot} />
               </Row>
-              <Row style={{ justifyContent: 'center', marginTop: space.sm }} gap={space.lg}>
-                <View style={{ alignItems: 'center' }}>
-                  <Text v="tiny" dim style={{ fontWeight: '800' }}>
-                    YOU
+              {/* a face-off: you on green, the AI on pink, a crown on whoever leads */}
+              <View style={{ flexDirection: 'row', gap: 8, marginTop: space.sm, marginBottom: space.md }}>
+                {(
+                  [
+                    { who: 'you', label: 'YOU', icon: 'account', n: vs?.you ?? 0, colors: ['#2CF59A', '#11A66A'], ink: '#04120B' },
+                    { who: 'ai', label: 'AI', icon: 'robot-outline', n: vs?.ai ?? 0, colors: ['#D92B6B', '#8E1248'], ink: '#FFFFFF' },
+                  ] as const
+                ).map((x) => (
+                  <LinearGradient key={x.who} colors={[...x.colors]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1, borderRadius: 18, paddingVertical: space.md, alignItems: 'center', overflow: 'hidden' }}>
+                    <View pointerEvents="none" style={{ position: 'absolute', bottom: -18, [x.who === 'you' ? 'left' : 'right']: -14 }}>
+                      <Icon name={x.icon} size={86} color={x.who === 'you' ? 'rgba(4,18,11,0.10)' : 'rgba(255,255,255,0.12)'} />
+                    </View>
+                    <Row gap={4}>
+                      {vs?.matches && vs.leader === x.who ? <Icon name="crown" size={16} color={x.ink} /> : null}
+                      <Text v="label" color={x.ink} style={{ fontSize: 14 }}>
+                        {x.label}
+                      </Text>
+                    </Row>
+                    <CountUp value={x.n} render={(v) => <Text v="hero" color={x.ink} style={{ fontSize: 56, lineHeight: 60 }}>{Math.round(v)}</Text>} />
+                    <Text v="tiny" color={x.ink} style={{ fontWeight: '800' }}>
+                      {vs?.matches ? `right of ${vs.matches}` : 'right'}
+                    </Text>
+                  </LinearGradient>
+                ))}
+                <View pointerEvents="none" style={{ position: 'absolute', left: '50%', top: '50%', marginLeft: -21, marginTop: -21, width: 42, height: 42, borderRadius: 21, backgroundColor: t.mode === 'dark' ? t.surface : '#FFFFFF', borderWidth: 2, borderColor: t.glassBorder, alignItems: 'center', justifyContent: 'center' }}>
+                  <Text v="h2" style={{ fontSize: 16, lineHeight: 19 }}>
+                    VS
                   </Text>
-                  <CountUp value={vs?.you ?? 0} render={(v) => <Text v="hero" color={t.brand} style={{ fontSize: 56, lineHeight: 60 }}>{Math.round(v)}</Text>} />
                 </View>
-                <Text v="display" muted>
-                  –
-                </Text>
-                <View style={{ alignItems: 'center' }}>
-                  <Text v="tiny" dim style={{ fontWeight: '800' }}>
-                    AI
-                  </Text>
-                  <CountUp value={vs?.ai ?? 0} render={(v) => <Text v="hero" color={t.hot} style={{ fontSize: 56, lineHeight: 60 }}>{Math.round(v)}</Text>} />
-                </View>
-              </Row>
+              </View>
               <Text v="small" dim style={{ textAlign: 'center' }}>
                 {!vs?.matches
                   ? 'Make picks to take on the AI. Every settled match counts.'
@@ -292,20 +305,9 @@ function MyGame() {
           <SectionHeader title={`Badges · ${(d?.badges ?? []).filter((b) => b.awarded_at).length}/${d?.badges.length ?? 0}`} icon="medal-outline" color={t.gold} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
             {(d?.badges ?? []).map((b, i) => {
-              const on = !!b.awarded_at;
               return (
                 <Pop key={b.slug} delay={i * 40} style={{ width: '31.5%' }}>
-                  <View style={{ flexGrow: 1, alignItems: 'center', padding: space.sm, borderRadius: radius.md, borderWidth: 1, borderColor: on ? alpha(t.gold, 0.6) : t.glassBorder, backgroundColor: on ? alpha(t.gold, 0.12) : t.glass, minHeight: 118, opacity: on ? 1 : 0.55 }}>
-                    <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? alpha(t.gold, 0.22) : alpha(t.text, 0.06) }}>
-                      <Icon name={on ? b.icon : 'lock'} size={24} color={on ? t.gold : t.textMuted} />
-                    </View>
-                    <Text v="small" style={{ fontWeight: '800', textAlign: 'center', marginTop: 4 }} numberOfLines={2}>
-                      {b.name}
-                    </Text>
-                    <Text v="tiny" muted style={{ textAlign: 'center' }} numberOfLines={3}>
-                      {b.description}
-                    </Text>
-                  </View>
+                  <BadgeMedal b={b} />
                 </Pop>
               );
             })}

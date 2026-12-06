@@ -265,6 +265,40 @@ export function GameHub({ game, survivor }: { game: GameSummary | undefined; sur
   );
 }
 
+/**
+ * A badge as a medal: earned ones are gold discs with a ring, locked ones a dashed outline with a padlock, so the
+ * cabinet reads at a glance. The text stays at full strength either way (dimming the whole tile made it hard to read).
+ */
+export function BadgeMedal({ b }: { b: { name: string; description: string; icon: string; awarded_at: string | null } }) {
+  const t = useTheme();
+  const on = !!b.awarded_at;
+  return (
+    <View
+      accessible
+      accessibilityLabel={`${b.name}: ${b.description}${on ? ', earned' : ', not earned yet'}`}
+      style={{ flexGrow: 1, alignItems: 'center', paddingVertical: space.md, paddingHorizontal: 6, borderRadius: radius.lg, borderWidth: 1, borderColor: on ? alpha(t.gold, 0.55) : t.glassBorder, backgroundColor: on ? alpha(t.gold, t.mode === 'dark' ? 0.1 : 0.08) : t.glass, minHeight: 132 }}
+    >
+      {on ? (
+        <View style={{ shadowColor: '#FFB300', shadowOpacity: 0.55, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 5, borderRadius: 30 }}>
+          <LinearGradient colors={['#FFE38A', '#FFB300', '#E08A00']} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={{ width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(255,255,255,0.65)' }}>
+            <Icon name={b.icon} size={27} color={INK} />
+          </LinearGradient>
+        </View>
+      ) : (
+        <View style={{ width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderStyle: 'dashed', borderColor: alpha(t.text, 0.25) }}>
+          <Icon name="lock-outline" size={22} color={t.textMuted} />
+        </View>
+      )}
+      <Text v="small" style={{ fontWeight: '800', textAlign: 'center', marginTop: 8 }} color={on ? t.text : t.textDim} numberOfLines={2}>
+        {b.name}
+      </Text>
+      <Text v="tiny" muted style={{ textAlign: 'center', marginTop: 2 }} numberOfLines={3}>
+        {b.description}
+      </Text>
+    </View>
+  );
+}
+
 export function SurvivorStrip({ s, style }: { s: SurvivorSummary | undefined; style?: object }) {
   const t = useTheme();
   if (!s) return null;

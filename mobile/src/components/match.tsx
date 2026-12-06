@@ -482,7 +482,7 @@ export function StandingsTable({
   return (
     <View>
       <Row style={s.tableHead} gap={0}>
-        <Text v="tiny" muted style={{ width: moves ? 42 : 30, paddingLeft: 9 }}>
+        <Text v="tiny" muted style={{ width: moves ? 38 : 26, textAlign: 'center' }}>
           Pos
         </Text>
         <Text v="tiny" muted style={{ flex: 1, paddingLeft: 32 }}>
@@ -507,11 +507,17 @@ export function StandingsTable({
         const rowBody = (
           <Row style={[s.tableRow, { borderColor: t.glassBorder }, (idx === 0 || (r.group && shown[idx - 1]?.group !== r.group)) && { borderTopWidth: 0 }, on && { borderRadius: 10, overflow: 'hidden' }]} gap={0}>
             {glow ? <PulseGlow color={glow} /> : null}
-            {/* the competition's place for this position: Champions League, promotion, relegation... */}
-            <View style={{ width: 4, height: 26, borderRadius: 2, marginRight: 5, backgroundColor: zone?.color ?? 'transparent' }} accessibilityElementsHidden />
-            <Text v="small" style={{ width: 21, textAlign: 'center', fontWeight: '800' }}>
-              {r.position}
-            </Text>
+            {/* the position on a badge in the colour of its place (Champions League, promotion, relegation...) */}
+            <View
+              style={[
+                { width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+                zone ? { backgroundColor: zone.color } : { backgroundColor: alpha(t.text, t.mode === 'dark' ? 0.06 : 0.05) },
+              ]}
+            >
+              <Text v="small" color={zone ? onColor(zone.color) : t.text} style={{ fontWeight: '900', fontSize: 13 }}>
+                {r.position}
+              </Text>
+            </View>
             {moves ? (
               <View style={{ width: 12, alignItems: 'center' }} accessibilityLabel={mv ? `${mv > 0 ? 'up' : 'down'} ${Math.abs(mv)} this week` : undefined}>
                 {mv ? <Icon name={mv > 0 ? 'chevron-up' : 'chevron-down'} size={15} color={mv > 0 ? t.win : t.loss} /> : <View style={{ width: 7, height: 2, borderRadius: 1, backgroundColor: alpha(t.text, 0.3) }} />}
@@ -580,7 +586,7 @@ export function TableLegend({ rows, movement }: { rows: StandingRow[]; movement?
         <Row style={{ flexWrap: 'wrap', columnGap: space.md, rowGap: 6 }} gap={0}>
           {zones.map((z) => (
             <Row key={z.label} gap={6}>
-              <View style={{ width: 4, height: 14, borderRadius: 2, backgroundColor: z.color }} />
+              <View style={{ width: 12, height: 12, borderRadius: 4, backgroundColor: z.color }} />
               <Text v="tiny" dim>
                 {z.label}
               </Text>

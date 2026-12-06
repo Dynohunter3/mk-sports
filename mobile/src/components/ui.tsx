@@ -364,14 +364,18 @@ export function Row({ children, style, gap = space.sm }: { children: ReactNode; 
   return <View style={[{ flexDirection: 'row', alignItems: 'center', gap }, style]}>{children}</View>;
 }
 
+/** A number with its label: a glow of its colour from the top edge, so a row of them reads as a set of gauges. */
 export function StatTile({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
   const t = useTheme();
+  const c = color ?? t.brand;
   return (
-    <View style={[styles.stat, { backgroundColor: t.glass, borderColor: t.glassBorder }]}>
-      <Text v="tiny" muted style={{ fontWeight: '700', textTransform: 'uppercase' }}>
+    <View style={[styles.stat, { backgroundColor: t.glass, borderColor: t.glassBorder, overflow: 'hidden' }, cardShadow(t)]}>
+      <LinearGradient pointerEvents="none" colors={[alpha(c, t.mode === 'dark' ? 0.22 : 0.12), alpha(c, 0)]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />
+      <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 3, backgroundColor: c }} />
+      <Text v="tiny" muted style={{ fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6 }}>
         {label}
       </Text>
-      <Text v="display" color={color} style={{ marginTop: 2, fontSize: 30, lineHeight: 34 }}>
+      <Text v="display" color={color} style={{ marginTop: 2, fontSize: 32, lineHeight: 36 }}>
         {value}
       </Text>
       {sub ? (

@@ -8,7 +8,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { Article, MatchCard } from '@/api/types';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { kickoffTime, matchProgress, pct } from '@/lib/format';
-import { alpha, cardShadow, matchColors, mix, pastel, radius, space, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, forWhiteText, matchColors, mix, pastel, radius, space, useTheme } from '@/theme/theme';
 import { FONTS } from '@/theme/fonts';
 
 import { ProbabilityBar, StatusPill, TeamBadge } from './match';
@@ -147,17 +147,36 @@ export const ArticleRow = memo(function ArticleRow({ a, big }: { a: Article; big
       ) : null}
     </LinearGradient>
   );
+  // the competition as a small tag in its colour (its bright accent on dark, its deep colour on white)
+  const tagColor = (t.mode === 'dark' ? lg?.theme.accent : lg?.theme.primary) ?? t.brand;
   if (big && a.image && !broken) {
     return (
-      <Pressable onPress={() => openArticle(a)} accessibilityRole="link" accessibilityLabel={a.headline} style={({ pressed }) => [{ marginBottom: space.md }, pressed && { opacity: 0.8 }]}>
-        <View style={[s.bigWrap, { borderColor: t.glassBorder }]}>
+      <Pressable onPress={() => openArticle(a)} accessibilityRole="link" accessibilityLabel={a.headline} style={({ pressed }) => [{ marginBottom: space.md }, pressed && { opacity: 0.85 }]}>
+        <View style={[s.bigWrap, { borderColor: t.glassBorder }, cardShadow(t)]}>
           <Image source={{ uri: a.image }} style={s.bigImg} contentFit="cover" cachePolicy="disk" transition={150} onError={() => setBroken(true)} />
-          <View style={[s.bigText, { backgroundColor: alpha('#000000', 0.55) }]}>
-            <Text v="tiny" color="#E2E8F0" style={{ fontWeight: '700' }}>
-              {[lg?.shortName, timeAgo(a.published)].filter(Boolean).join(' · ')}
-            </Text>
-            <Text v="h3" color="#FFFFFF" numberOfLines={3} style={{ marginTop: 4, fontSize: 18 }}>
+          {/* a fade to near-black under the headline, so white text reads on any picture */}
+          <LinearGradient pointerEvents="none" colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.55)', 'rgba(0,0,0,0.9)']} locations={[0.25, 0.6, 1]} style={StyleSheet.absoluteFill} />
+          <Row style={{ position: 'absolute', top: space.md, left: space.md }} gap={6}>
+            <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: '#FFFFFF' }}>
+              <Text v="tiny" color="#0B1222" style={{ fontWeight: '900', letterSpacing: 0.6 }}>
+                TOP STORY
+              </Text>
+            </View>
+            {lg ? (
+              <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: forWhiteText(lg.theme.primary, 4.5) }}>
+                <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '900', letterSpacing: 0.6 }}>
+                  {lg.shortName.toUpperCase()}
+                </Text>
+              </View>
+            ) : null}
+          </Row>
+          <View style={s.bigText}>
+            <Text v="h2" color="#FFFFFF" numberOfLines={3} style={{ fontSize: 25, lineHeight: 29 }}>
               {a.headline}
+            </Text>
+            <Text v="tiny" color="rgba(255,255,255,0.8)" style={{ fontWeight: '700', marginTop: 6 }}>
+              {timeAgo(a.published)}
+              {a.byline ? ` · ${a.byline}` : ''}
             </Text>
           </View>
         </View>
@@ -177,8 +196,16 @@ export const ArticleRow = memo(function ArticleRow({ a, big }: { a: Article; big
         </Text>
         <Row gap={6} style={{ marginTop: 6 }}>
           {a.my_team ? <Icon name="star" size={13} color={t.pending} /> : null}
-          <Text v="tiny" muted numberOfLines={1}>
-            {[lg?.shortName, timeAgo(a.published), a.type === 'Media' ? 'Video' : null].filter(Boolean).join(' · ')}
+          {lg ? (
+            <Row gap={4}>
+              <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: tagColor }} />
+              <Text v="tiny" color={tagColor} style={{ fontWeight: '800' }} numberOfLines={1}>
+                {lg.shortName}
+              </Text>
+            </Row>
+          ) : null}
+          <Text v="tiny" muted numberOfLines={1} style={{ flexShrink: 1 }}>
+            {[timeAgo(a.published), a.type === 'Media' ? 'Video' : null].filter(Boolean).join(' · ')}
           </Text>
         </Row>
       </View>
@@ -188,8 +215,8 @@ export const ArticleRow = memo(function ArticleRow({ a, big }: { a: Article; big
 
 const s = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.md, paddingVertical: space.md, borderBottomWidth: StyleSheet.hairlineWidth },
-  thumb: { width: 128, height: 84, borderRadius: radius.md },
+  thumb: { width: 120, height: 88, borderRadius: radius.lg },
   bigWrap: { borderRadius: radius.lg, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth * 2 },
-  bigImg: { width: '100%', aspectRatio: 16 / 9 },
+  bigImg: { width: '100%', aspectRatio: 4 / 3 },
   bigText: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: space.md },
 });

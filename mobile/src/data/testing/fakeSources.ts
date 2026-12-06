@@ -87,6 +87,19 @@ export const fakeFetch = (async (input: RequestInfo | URL) => {
     const d = new Date(NOW + 3 * 3600_000).toISOString().slice(0, 10);
     return ok(`Date,Country,Home,Away,GD<-5,GD=-1,GD=0,GD=1,GD>5\n${d},ENG,Liverpool,West Ham,0.02,0.10,0.18,0.40,0.30\n`, true);
   }
+  // news: a few headlines, the first with a picture (an inline image, so a browser test fetches nothing from outside)
+  const nw = /sports\/(soccer|basketball)\/([^/]+)\/news/.exec(url.pathname);
+  if (nw) {
+    const pic = (a: string, b: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="470" cy="120" r="90" fill="rgba(255,255,255,0.18)"/></svg>`)}`;
+    const items = [
+      ['Arsenal stay top after a late winner at the Emirates', pic('#EF0107', '#1B2A6B'), 35],
+      ['Chelsea manager: "We have to be braver in the big games"', pic('#034694', '#0B1222'), 95],
+      ['Liverpool injury update before the weekend', null, 180],
+      ['Five things we learned from the matchweek', pic('#2CF59A', '#006FA8'), 300],
+      ['Transfer talk: the January window opens in four weeks', null, 600],
+    ] as const;
+    return ok({ articles: items.map(([headline, image, minsAgo], i) => ({ id: 9000 + i, headline, published: new Date(NOW - minsAgo * 60_000).toISOString(), type: 'Story', images: image ? [{ url: image }] : [], links: { web: { href: `https://www.espn.com/soccer/story/_/id/${9000 + i}` } } })) });
+  }
   const m = /sports\/(soccer|basketball)\/([^/]+)\/(scoreboard|summary|standings|teams)/.exec(url.pathname);
   if (!m) return { ok: false, status: 404, json: async () => ({}), text: async () => '' } as Response;
   const slug = m[2];
@@ -115,7 +128,9 @@ export const fakeFetch = (async (input: RequestInfo | URL) => {
   }
   if (m[3] === 'standings') {
     const names = slug === 'nba' ? NBA : EPL;
-    return ok({ children: [{ name: 'Table', standings: { entries: names.map((n, i) => ({ team: teamJson(names, i), stats: [{ name: 'rank', value: i + 1 }, { name: 'gamesPlayed', value: 10 }, { name: 'wins', value: 10 - i }, { name: 'ties', value: 0 }, { name: 'losses', value: i }, { name: 'points', value: 30 - 3 * i }] })) } }] });
+    // like ESPN's notes on football tables: the places for Europe and the drop
+    const note = (i: number) => (slug === 'nba' ? undefined : i < 4 ? { description: 'Champions League', color: '#81D6AC' } : i === 4 ? { description: 'Europa League', color: '#B5E7CE' } : i >= names.length - 2 ? { description: 'Relegation', color: '#FF7F84' } : undefined);
+    return ok({ children: [{ name: 'Table', standings: { entries: names.map((n, i) => ({ team: teamJson(names, i), note: note(i), stats: [{ name: 'rank', value: i + 1 }, { name: 'gamesPlayed', value: 10 }, { name: 'wins', value: 10 - i }, { name: 'ties', value: 0 }, { name: 'losses', value: i }, { name: 'points', value: 30 - 3 * i }] })) } }] });
   }
   const names = slug === 'nba' ? NBA : EPL;
   return ok({ sports: [{ leagues: [{ teams: names.map((_, i) => ({ team: teamJson(names, i) })) }] }] });

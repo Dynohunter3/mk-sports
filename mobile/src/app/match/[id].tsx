@@ -21,11 +21,11 @@ import { WinProbabilityCard } from '@/components/winprob';
 import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { MatchSkeleton } from '@/components/skeletons';
 import { confirm, notify } from '@/lib/dialogs';
-import { dayLabel, kickoffTime, outcomeLabel, relative, rulesText } from '@/lib/format';
+import { dayLabel, kickoffTime, matchProgress, outcomeLabel, relative, rulesText } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { NOTIFY_SUPPORTED, requestPermission } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
-import { alpha, BRAND, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, soft, softBorder, space, TAP, useDarkPalette, useTheme } from '@/theme/theme';
+import { alpha, BRAND, DarkSurface, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, soft, softBorder, space, TAP, useDarkPalette, useTheme } from '@/theme/theme';
 
 type Tab = 'overview' | 'lineups' | 'stats' | 'timeline' | 'table';
 
@@ -131,6 +131,7 @@ function MatchHero({ m, xg, deserved }: { m: MatchDetail; xg: MatchCentre['xg'];
   const started = m.status === 'live' || m.status === 'finished';
   const quarters = m.score_detail.quarters;
   const [hc, ac] = matchColors(m.home.color, m.away.color, t);
+  const liveShare = m.status === 'live' ? matchProgress(m.sport, m.clock) : null;
   const team = (tm: MatchDetail['home'], side: 'home' | 'away') => (
     <PressableScale onPress={() => router.push({ pathname: '/team/[id]', params: { id: tm.id, league: m.league.id } })} accessibilityRole="button" accessibilityLabel={`${tm.name} team page`} style={{ flex: 1, alignItems: 'center', gap: 8 }}>
       <Float distance={5} duration={side === 'home' ? 1900 : 2300}>
@@ -242,6 +243,22 @@ function MatchHero({ m, xg, deserved }: { m: MatchDetail; xg: MatchCentre['xg'];
               </Text>
             ) : null}
           </Row>
+          {liveShare !== null ? (
+            // how far a live football match has gone: a red line with a glowing marker at the minute
+            <View style={{ marginTop: space.md }} accessibilityLabel={`${Math.round(liveShare * 100)}% of the match played`}>
+              <View style={{ height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.18)' }}>
+                <View style={{ height: 4, borderRadius: 2, width: `${Math.round(liveShare * 100)}%`, backgroundColor: t.live }} />
+              </View>
+              <View style={{ position: 'absolute', top: -4, left: `${Math.round(liveShare * 100)}%`, marginLeft: -6, width: 12, height: 12, borderRadius: 6, backgroundColor: '#FFFFFF', borderWidth: 3, borderColor: t.live, shadowColor: t.live, shadowOpacity: 0.8, shadowRadius: 6, shadowOffset: { width: 0, height: 0 } }} />
+              <Row style={{ justifyContent: 'space-between', marginTop: 6 }}>
+                {["0'", 'HT', "90'"].map((x) => (
+                  <Text key={x} v="tiny" color="rgba(255,255,255,0.7)" style={{ fontWeight: '700' }}>
+                    {x}
+                  </Text>
+                ))}
+              </Row>
+            </View>
+          ) : null}
         </View>
       </SafeAreaView>
     </View>
@@ -502,32 +519,40 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
               <MatchShareCard m={m} />
             </ShareSheet>
           ) : null}
-          {/* the prediction itself */}
-          <Glass>
-            <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: space.md }}>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text v="tiny" muted>
-                  {m.status === 'scheduled' ? 'Most likely' : 'Predicted before kick-off'}
-                </Text>
-                <Text v="h2">
-                  {outcomeLabel(m.prediction!.pick, m.home.short_name, m.away.short_name)} {p.predicted_score[0]}-{p.predicted_score[1]}
-                </Text>
+          {/* the prediction itself: the call on a violet header (as on Home), the chances and the reasoning below */}
+          <Glass padded={false}>
+            <LinearGradient colors={['#5B2FD6', '#2A1B78']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: space.lg }}>
+              <View pointerEvents="none" style={{ position: 'absolute', right: -16, top: -22 }}>
+                <Icon name="robot-outline" size={110} color="rgba(255,255,255,0.09)" />
               </View>
-              <View style={{ alignItems: 'flex-end', gap: 6 }}>
-                {p.call ? <TierPill tier={p.call.tier} /> : <ConfidencePill level={p.confidence} />}
-                {p.correct !== null ? (
-                  <Text v="tiny" color={p.correct ? t.win : t.loss} style={{ fontWeight: '700' }}>
-                    {p.correct ? '✓ Called it' : '✗ Missed'}
+              <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: space.md }}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text v="label" color="rgba(255,255,255,0.8)" style={{ fontSize: 13 }}>
+                    {m.status === 'scheduled' ? 'Most likely' : 'Predicted before kick-off'}
                   </Text>
-                ) : null}
-              </View>
-            </Row>
-            <View style={{ marginTop: space.lg }}>
+                  <Text v="display" color="#FFFFFF" numberOfLines={2}>
+                    {outcomeLabel(m.prediction!.pick, m.home.short_name, m.away.short_name)} {p.predicted_score[0]}-{p.predicted_score[1]}
+                  </Text>
+                </View>
+                <View style={{ alignItems: 'flex-end', gap: 6 }}>
+                  <DarkSurface>{p.call ? <TierPill tier={p.call.tier} /> : <ConfidencePill level={p.confidence} />}</DarkSurface>
+                  {p.correct !== null ? (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, backgroundColor: p.correct ? '#16A34A' : '#DC2626' }}>
+                      <Icon name={p.correct ? 'check' : 'close'} size={13} color="#FFFFFF" />
+                      <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '800' }}>
+                        {p.correct ? 'Called it' : 'Missed'}
+                      </Text>
+                    </View>
+                  ) : null}
+                </View>
+              </Row>
+            </LinearGradient>
+            <View style={{ padding: space.lg }}>
               <ProbabilityBar p={{ home: p.probabilities.home ?? 0, draw: p.probabilities.draw ?? null, away: p.probabilities.away ?? 0 }} home={m.home.short_name} away={m.away.short_name} height={10} colors={[m.home.color, m.away.color]} />
+              <Text dim style={{ marginTop: space.lg, lineHeight: 22 }}>
+                {p.explanation.summary}
+              </Text>
             </View>
-            <Text dim style={{ marginTop: space.lg, lineHeight: 22 }}>
-              {p.explanation.summary}
-            </Text>
           </Glass>
 
           {/* the calls: how sure, the safer call, goals */}
