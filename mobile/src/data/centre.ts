@@ -96,7 +96,21 @@ export function formationRows(starters: LineupPlayer[], formation: string | null
   return gk.length ? [gk, ...rows] : rows;
 }
 
-function parsePlayer(p: any): LineupPlayer {
+/**
+ * Whether ESPN marks a player as substituted. Older summaries say true or false; ESPN can also send an object such
+ * as {"didSub": false}, which counts as "yes" if only checked for being set, so every starter showed "off" and
+ * every substitute "on" before kick-off. Any other form counts only with a substitution in the player's plays.
+ */
+export function wasSubbed(flag: unknown, subPlay: unknown): boolean {
+  if (flag === true || flag === 'true') return true;
+  if (flag && typeof flag === 'object' && 'didSub' in flag) {
+    const d = (flag as { didSub?: unknown }).didSub;
+    return d === true || d === 'true';
+  }
+  return !!flag && flag !== 'false' && !!subPlay;
+}
+
+function parsePlayer(p: any, started = true): LineupPlayer {
   const a = p?.athlete ?? {};
   const stats: Record<string, number> = {};
   for (const s of p?.stats ?? []) {
@@ -116,8 +130,9 @@ function parsePlayer(p: any): LineupPlayer {
     place: num(p?.formationPlace) ?? 0,
     starter: !!p?.starter,
     headshot: typeof a?.headshot?.href === 'string' ? a.headshot.href : null,
-    subbedIn: p?.subbedIn ? subPlay?.clock?.displayValue ?? '' : null,
-    subbedOut: p?.subbedOut ? subPlay?.clock?.displayValue ?? '' : null,
+    // before kick-off nobody has come on or gone off, whatever the flags say
+    subbedIn: started && wasSubbed(p?.subbedIn, subPlay) ? subPlay?.clock?.displayValue ?? '' : null,
+    subbedOut: started && wasSubbed(p?.subbedOut, subPlay) ? subPlay?.clock?.displayValue ?? '' : null,
     goals: stats.G ?? plays.filter((x) => x?.didScore && !x?.ownGoal).length,
     assists: stats.A ?? plays.filter((x) => x?.didAssist).length,
     ownGoals: stats.OG ?? plays.filter((x) => x?.ownGoal && x?.didScore).length,
@@ -130,10 +145,11 @@ function parsePlayer(p: any): LineupPlayer {
 export function parseLineups(data: any, homeEspnId: string): { home: Lineup; away: Lineup } | null {
   const rosters: any[] = data?.rosters ?? [];
   if (rosters.length < 2) return null;
+  const started = data?.header?.competitions?.[0]?.status?.type?.state !== 'pre';
   const out: Partial<Record<'home' | 'away', Lineup>> = {};
   for (const r of rosters) {
     const side: 'home' | 'away' = r?.homeAway === 'home' || String(r?.team?.id) === homeEspnId ? 'home' : 'away';
-    const players: LineupPlayer[] = (r?.roster ?? []).map(parsePlayer);
+    const players: LineupPlayer[] = (r?.roster ?? []).map((p: any) => parsePlayer(p, started));
     const starters = players.filter((p) => p.starter);
     if (!starters.length) return null; // line-ups not announced yet
     const color = typeof r?.team?.color === 'string' && /^[0-9a-f]{6}$/i.test(r.team.color) ? `#${r.team.color}` : null;

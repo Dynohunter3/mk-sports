@@ -9,7 +9,7 @@ import { test } from 'node:test';
 
 import { getModel, MARGIN_SPORTS, shotGeometry, teamXg, xgFor } from '@/engine';
 
-import { formationRows, LineupPlayer, parseCentre, parseLineups, parsePlayerPage, parseShots, parseTeamStats, parseTimeline } from './centre';
+import { formationRows, LineupPlayer, parseCentre, parseLineups, parsePlayerPage, parseShots, parseTeamStats, parseTimeline, wasSubbed } from './centre';
 import { parseArticles, parseCricket, parseF1, parseTennis } from './more';
 
 const summary = JSON.parse(readFileSync(join(__dirname, '__fixtures__', 'summary-gal-stu.json'), 'utf8'));
@@ -53,6 +53,48 @@ test('line-ups follow the formation, left to right', () => {
   const sane = l.home.bench.find((p) => p.name.includes('Sané'))!;
   assert.equal(sane.subbedIn, "77'");
   assert.equal(l.home.bench[0].subbedIn !== null, true); // used substitutes listed first
+});
+
+test('before kick-off nobody shows as substituted (starters showed "off" and the bench "on")', () => {
+  // the real summary turned into a pre-match one: no plays yet, and the flags as objects, as ESPN can send them
+  const pre = structuredClone(summary);
+  pre.header.competitions[0].status.type.state = 'pre';
+  for (const r of pre.rosters) for (const p of r.roster) Object.assign(p, { plays: [], subbedIn: { didSub: false }, subbedOut: { didSub: false } });
+  const l = parseLineups(pre, GAL)!;
+  for (const side of [l.home, l.away]) {
+    for (const p of [...side.rows.flat(), ...side.bench]) {
+      assert.equal(p.subbedIn, null, p.name);
+      assert.equal(p.subbedOut, null, p.name);
+    }
+  }
+  // also when the flags say true before kick-off
+  const pre2 = structuredClone(summary);
+  pre2.header.competitions[0].status.type.state = 'pre';
+  for (const r of pre2.rosters) for (const p of r.roster) Object.assign(p, { subbedIn: true, subbedOut: true });
+  const l2 = parseLineups(pre2, GAL)!;
+  assert.ok([...l2.home.rows.flat(), ...l2.home.bench].every((p) => p.subbedIn === null && p.subbedOut === null));
+});
+
+test('substitution flags as objects during a match: only didSub true counts', () => {
+  const live = structuredClone(summary);
+  live.header.competitions[0].status.type.state = 'in';
+  for (const r of live.rosters) for (const p of r.roster) Object.assign(p, { subbedIn: { didSub: p.subbedIn === true }, subbedOut: { didSub: p.subbedOut === true } });
+  const l = parseLineups(live, GAL)!;
+  const all = [...l.home.rows.flat(), ...l.home.bench];
+  assert.equal(all.find((p) => p.name.includes('Batrakov'))!.subbedOut, "77'");
+  assert.equal(all.find((p) => p.name.includes('Sané'))!.subbedIn, "77'");
+  // the same people as with true/false
+  const plain = parseLineups(summary, GAL)!;
+  const subs = (x: typeof l) => [...x.home.rows.flat(), ...x.home.bench, ...x.away.rows.flat(), ...x.away.bench].map((p) => `${p.name} ${p.subbedIn} ${p.subbedOut}`).sort();
+  assert.deepEqual(subs(l), subs(plain));
+  // flags in any other form count only with a substitution in the player's plays
+  assert.equal(wasSubbed({ didSub: 'true' }, null), true);
+  assert.equal(wasSubbed({ didSub: false }, { substitution: true }), false);
+  assert.equal(wasSubbed('false', { substitution: true }), false);
+  assert.equal(wasSubbed({ other: 1 }, null), false);
+  assert.equal(wasSubbed({ other: 1 }, { substitution: true }), true);
+  assert.equal(wasSubbed(undefined, { substitution: true }), false);
+  assert.equal(wasSubbed(false, null), false);
 });
 
 test('formation rows fall back to positions when the formation string does not fit', () => {
