@@ -1,7 +1,8 @@
 /**
  * Quick Picks: a deck of upcoming matches. Swipe a card towards the team you think wins (left = home,
- * right = away), up for a draw, down to skip; or use the buttons. After each call the AI's own call is
- * revealed. Picks go through the same free-to-play pick API as the match page (no money, no prizes).
+ * right = away), up for a draw, down to skip; or use the buttons. With Settings › Show AI prediction when picking on
+ * (the default), each card shows the AI's call; after each pick a note says whether you went with it or against it.
+ * Picks go through the same free-to-play pick API as the match page (no money, no prizes).
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
@@ -17,8 +18,9 @@ import { Backdrop } from '@/components/glass';
 import { TeamBadge } from '@/components/match';
 import { Confetti, Float, haptic, Pop, PressableScale } from '@/components/motion';
 import { Button, EmptyState, FitText, Icon, Loading, Row, Text } from '@/components/ui';
-import { DECK_LIMIT, dealDeck, viewDeck } from '@/lib/deck';
+import { aiCall, DECK_LIMIT, dealDeck, viewDeck } from '@/lib/deck';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
+import { usePrefs } from '@/state/prefs';
 import { alpha, dark, forWhiteText, matchColors, mix, onColor, radius, space, useTheme } from '@/theme/theme';
 
 const { width: W, height: H } = Dimensions.get('window');
@@ -35,9 +37,12 @@ function nameOf(m: MatchCard, o: Outcome) {
   return o === 'home' ? m.home.short_name : o === 'away' ? m.away.short_name : 'Draw';
 }
 
-/** One match card: crests, names, kick-off, and the swipe hints. */
+/** One match card: crests, names, kick-off, the AI's call (if the player shows it while picking) and the swipe hints. */
 function DeckCard({ m, drag }: { m: MatchCard; drag?: Animated.ValueXY }) {
   const t = useTheme();
+  const { prefs } = usePrefs();
+  const p = m.prediction;
+  const call = prefs.showAiOnPickScreen ? aiCall(m) : null;
   const [hc, ac] = matchColors(m.home.color, m.away.color, t);
   const hint = (o: 'home' | 'away' | 'draw') =>
     drag
@@ -58,7 +63,7 @@ function DeckCard({ m, drag }: { m: MatchCard; drag?: Animated.ValueXY }) {
     <View
       style={[styles.card, { backgroundColor: CARD_BASE, borderColor: alpha('#FFFFFF', 0.16) }]}
       accessible
-      accessibilityLabel={`${m.home.name} versus ${m.away.name}, ${m.league.short_name}, ${dayLabel(new Date(m.start_time))} at ${kickoffTime(m.start_time)}. Who wins? Use the buttons below to pick.`}
+      accessibilityLabel={`${m.home.name} versus ${m.away.name}, ${m.league.short_name}, ${dayLabel(new Date(m.start_time))} at ${kickoffTime(m.start_time)}.${call ? ` The AI picks ${call.side === 'draw' ? 'a draw' : call.name}, ${pct(call.chance)}.` : ''} Who wins? Use the buttons below to pick.`}
     >
       {/* a dark base in both themes, team colours darkened as needed, so the white text stays readable */}
       <LinearGradient colors={[forWhiteText(mix(hc, CARD_BASE, 0.3)), alpha(hc, 0.12), alpha(ac, 0.12), forWhiteText(mix(ac, CARD_BASE, 0.3))]} locations={[0, 0.45, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
@@ -80,6 +85,22 @@ function DeckCard({ m, drag }: { m: MatchCard; drag?: Animated.ValueXY }) {
           </View>
         ))}
       </View>
+      {/* the AI's call and its chances (Settings › Show AI prediction when picking, or Hide on the pick screen) */}
+      {call && p ? (
+        <View style={{ alignItems: 'center', marginBottom: space.md }}>
+          <Row gap={6} style={{ paddingHorizontal: space.md, paddingVertical: 5, borderRadius: 999, backgroundColor: alpha('#000000', 0.28) }}>
+            <Icon name="robot-outline" size={16} color={alpha('#FFFFFF', 0.85)} />
+            <Text v="small" color="#fff" style={{ fontWeight: '800' }} numberOfLines={1}>
+              {`AI: ${call.name} ${pct(call.chance)}`}
+            </Text>
+          </Row>
+          <View style={{ flexDirection: 'row', gap: 2, width: '72%', height: 6, borderRadius: 3, overflow: 'hidden', marginTop: space.sm }}>
+            <View style={{ flex: p.home, backgroundColor: hc, opacity: call.side === 'home' ? 1 : 0.55 }} />
+            {p.draw ? <View style={{ flex: p.draw, backgroundColor: '#FFFFFF', opacity: call.side === 'draw' ? 0.9 : 0.4 }} /> : null}
+            <View style={{ flex: p.away, backgroundColor: ac, opacity: call.side === 'away' ? 1 : 0.55 }} />
+          </View>
+        </View>
+      ) : null}
       <Text v="hero" color="#fff" style={{ textAlign: 'center' }}>
         WHO WINS?
       </Text>

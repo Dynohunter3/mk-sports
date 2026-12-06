@@ -173,6 +173,48 @@ function LiveSection() {
   );
 }
 
+/**
+ * Where the data comes from: three short lines (every credit stays visible, including the wording Football-Data.org
+ * asks for), and the full text under "Show details".
+ */
+const SOURCES: { icon: string; title: string; sub: string }[] = [
+  { icon: 'robot-outline', title: 'Football forecasts: the MK Sports model', sub: '11 leagues, published daily and graded after every match' },
+  { icon: 'access-point', title: 'Scores, line-ups, stats, tables and news', sub: "ESPN's public sports feed, which also gives forecasts for other sports and the team crests" },
+  { icon: 'database-outline', title: 'Football data', sub: 'football-data.co.uk and openfootball (public domain). Football data provided by the Football-Data.org API.' },
+];
+
+function DataSources() {
+  const t = useTheme();
+  const [open, setOpen] = useState(false);
+  return (
+    <View style={{ gap: space.sm }}>
+      {SOURCES.map((x) => (
+        <Row key={x.icon} gap={space.md} style={{ alignItems: 'flex-start' }}>
+          <Icon name={x.icon} size={20} color={t.textDim} style={{ marginTop: 1 }} />
+          <View style={{ flex: 1 }}>
+            <Text v="small" style={{ fontWeight: '700' }}>
+              {x.title}
+            </Text>
+            <Text v="tiny" dim>
+              {x.sub}
+            </Text>
+          </View>
+        </Row>
+      ))}
+      {open ? (
+        <Text v="small" dim>
+          Football forecasts for the Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, MLS and the Champions League come from the MK Sports model, published daily and graded after every match. Football data: football-data.co.uk and openfootball (public domain); full-time results in server alerts: Football data provided by the Football-Data.org API. Fixtures, live scores, line-ups, match and player stats, tables, team news and headlines still come from ESPN's public sports feed, as do forecasts for other competitions and sports, and team crests. xG in the match centre is MK Sports' own estimate from shot positions.
+        </Text>
+      ) : null}
+      <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }} hitSlop={8} style={{ minHeight: TAP, justifyContent: 'center', alignSelf: 'flex-start' }}>
+        <Text v="small" color={t.brand} style={{ fontWeight: '800' }}>
+          {open ? 'Hide details' : 'Show details'}
+        </Text>
+      </Pressable>
+    </View>
+  );
+}
+
 export default function Settings() {
   const { prefs: p0, update: up0 } = usePrefs();
   const setNotify = async (patch: Partial<typeof p0.notify>) => {
@@ -397,9 +439,7 @@ export default function Settings() {
 
       <SectionHeader title="Data sources" />
       <Card style={{ gap: space.sm }}>
-        <Text v="small" dim>
-          Football forecasts for the Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, MLS and the Champions League come from the MK Sports model, published daily and graded after every match. Football data: football-data.co.uk and openfootball (public domain); full-time results in server alerts: Football data provided by the Football-Data.org API. Fixtures, live scores, line-ups, match and player stats, tables, team news and headlines still come from ESPN's public sports feed, as do forecasts for other competitions and sports, and team crests. xG in the match centre is MK Sports' own estimate from shot positions.
-        </Text>
+        <DataSources />
         <Item
           icon="scale-balance"
           title="Include betting-market consensus"

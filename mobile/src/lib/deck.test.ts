@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import type { MatchCard } from '@/api/types';
 
-import { dealDeck, viewDeck } from './deck';
+import { aiCall, dealDeck, viewDeck } from './deck';
 
 type Opts = { picked?: boolean; locked?: boolean; offline?: boolean; noPrediction?: boolean };
 const card = (id: string, o: Opts = {}) =>
@@ -70,4 +70,15 @@ test('nothing to show once every card is done or gone', () => {
   assert.deepEqual(v.next, []);
   // a card that leaves the list entirely is dropped too
   assert.equal(viewDeck(['gone'], [], items).current, undefined);
+});
+
+test("the AI's call shown on a Quick Picks card", () => {
+  const teams = { home: { short_name: 'Liverpool' }, away: { short_name: 'West Ham' } } as unknown as Pick<MatchCard, 'home' | 'away'>;
+  const m = (prediction: unknown) => ({ ...teams, prediction }) as unknown as MatchCard;
+  assert.deepEqual(aiCall(m({ pick: 'home', home: 0.65, draw: 0.23, away: 0.12 })), { side: 'home', name: 'Liverpool', chance: 0.65 });
+  assert.deepEqual(aiCall(m({ pick: 'away', home: 0.3, draw: 0.25, away: 0.45 })), { side: 'away', name: 'West Ham', chance: 0.45 });
+  assert.deepEqual(aiCall(m({ pick: 'draw', home: 0.3, draw: 0.39, away: 0.31 })), { side: 'draw', name: 'Draw', chance: 0.39 });
+  // no prediction, or a draw call in a sport without draws: nothing is shown
+  assert.equal(aiCall(m(null)), null);
+  assert.equal(aiCall(m({ pick: 'draw', home: 0.5, draw: null, away: 0.5 })), null);
 });

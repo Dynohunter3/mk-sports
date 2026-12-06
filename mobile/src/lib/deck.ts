@@ -9,7 +9,7 @@
  * - A dealt card that turns out to be picked already (in the fresh list, or on the match page) drops out, unless
  *   you just undid that pick here (the list can lag behind the undo).
  */
-import type { MatchCard } from '@/api/types';
+import type { MatchCard, Outcome } from '@/api/types';
 
 export const DECK_LIMIT = 25;
 
@@ -53,4 +53,16 @@ export function viewDeck(dealt: string[], done: string[], items: MatchCard[], re
   const again = new Set(reopened);
   const left = dealt.map((id) => byId.get(id)).filter((m): m is MatchCard => stillPlayable(m, again) && !finished.has(m.id));
   return { current: left[0], next: left.slice(1, 3), position: done.length + 1, total: done.length + left.length };
+}
+
+/**
+ * The AI's call on a card, such as Liverpool at 65%, shown on the card when Settings › Show AI prediction when
+ * picking is on (the same setting as the pick screen). Null when the match has no prediction.
+ */
+export function aiCall(m: Pick<MatchCard, 'home' | 'away' | 'prediction'>): { side: Outcome; name: string; chance: number } | null {
+  const p = m.prediction;
+  if (!p) return null;
+  const chance = p.pick === 'home' ? p.home : p.pick === 'away' ? p.away : p.draw;
+  if (chance === null || chance === undefined || !Number.isFinite(chance)) return null;
+  return { side: p.pick, name: p.pick === 'home' ? m.home.short_name : p.pick === 'away' ? m.away.short_name : 'Draw', chance };
 }
