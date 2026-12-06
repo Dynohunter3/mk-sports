@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T12:34:16+00:00",
+ "generated_at": "2026-12-06T13:20:15+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "live": {
   "overall": {
@@ -660,28 +660,6 @@
     "over25_correct": 1
    },
    {
-    "match_id": "eng.1/2026-27/fb-eng-manchester-united~fb-eng-coventry",
-    "competition": "eng.1",
-    "kickoff": "2026-12-05T16:35:00+00:00",
-    "made_at": "2026-12-04T22:50:32+00:00",
-    "p": {
-     "home": 0.6147,
-     "draw": 0.2086,
-     "away": 0.1767
-    },
-    "home": "Man United",
-    "away": "Coventry",
-    "score": "3-1",
-    "pick": "home",
-    "probability": 0.6147,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
     "match_id": "fra.1/2026-27/fb-fra-lille~fb-fra-auxerre",
     "competition": "fra.1",
     "kickoff": "2026-12-05T16:15:00+00:00",
@@ -831,6 +809,28 @@
     "correct": 1,
     "confidence_label": "high",
     "tier": "strong",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "eng.1/2026-27/fb-eng-manchester-united~fb-eng-coventry",
+    "competition": "eng.1",
+    "kickoff": "2026-12-05T15:00:00+00:00",
+    "made_at": "2026-12-04T22:50:32+00:00",
+    "p": {
+     "home": 0.6147,
+     "draw": 0.2086,
+     "away": 0.1767
+    },
+    "home": "Man United",
+    "away": "Coventry",
+    "score": "3-1",
+    "pick": "home",
+    "probability": 0.6147,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "likely",
     "safer_call": "home or draw",
     "safer_correct": 1,
     "over25_correct": 1
@@ -2950,12 +2950,12 @@
   ],
   "last_7_days": {
    "matches": {
-    "n": 118,
-    "hit_rate": 0.5338983050847458
+    "n": 115,
+    "hit_rate": 0.5304347826086957
    },
    "safer_call": {
-    "n": 118,
-    "hit_rate": 0.7796610169491526
+    "n": 115,
+    "hit_rate": 0.7739130434782608
    },
    "strong": {
     "n": 29,
