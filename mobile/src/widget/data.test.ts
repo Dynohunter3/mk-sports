@@ -57,3 +57,24 @@ test('widget: crests only from https, and the drawings fit the widget', () => {
   assert.match(progressSvg(0), /cx="4"/);
   assert.match(progressSvg(1.4), /cx="92"/);
 });
+
+test('widget: your team keeps its colour when ESPN leaves colours out, whether home or away', () => {
+  const bare = (id: string, state: string, h: [string, string], a: [string, string]) => ({
+    id, date: '2026-12-12T15:00Z',
+    competitions: [{ status: { type: { state, shortDetail: "20'" }, displayClock: "20'" }, competitors: [
+      { homeAway: 'home', team: { id: h[1], abbreviation: h[0], shortDisplayName: h[0] } },
+      { homeAway: 'away', team: { id: a[1], abbreviation: a[0], shortDisplayName: a[0] } },
+    ] }],
+  });
+  // the saved colour, with or without '#', for your side only; slate for the other
+  const next = stateFrom({ events: [] }, { events: [bare('9', 'pre', ['LIV', '364'], ['LEE', '357'])] }, 'eng.1', '#C8102E', new Date('2026-12-06T10:00Z'), '364');
+  assert.ok(next.kind === 'next');
+  if (next.kind === 'next') assert.deepEqual([next.home.color, next.away.color], ['#C8102E', '#334155']);
+  // live, your team away: the home side must not take your colour
+  const live = stateFrom({ events: [] }, { events: [bare('9', 'in', ['CHE', '363'], ['LIV', '364'])] }, 'eng.1', 'c8102e', new Date(), '364');
+  assert.ok(live.kind === 'live');
+  if (live.kind === 'live') assert.deepEqual([live.home.color, live.away.color], ['#334155', '#c8102e']);
+  // no saved colour: ESPN's if it gives one, else slate
+  const none = stateFrom({ events: [] }, { events: [bare('9', 'pre', ['LIV', '364'], ['LEE', '357'])] }, 'eng.1', null, new Date(), '364');
+  assert.ok(none.kind === 'next' && none.home.color === '#334155');
+});

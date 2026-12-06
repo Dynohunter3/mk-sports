@@ -34,7 +34,9 @@ export type WidgetMatch = {
 export type WidgetState = { kind: 'none'; reason: 'no_team' | 'unsupported' | 'offline'; updated: string } | WidgetMatch;
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports';
-const ok = (c: unknown) => (typeof c === 'string' && /^[0-9a-f]{6}$/i.test(c) ? `#${c}` : null);
+/** "c8102e" or "#C8102E" as "#c8102e"; anything else null */
+const hex = (c: unknown) => (typeof c === 'string' && /^#?[0-9a-f]{6}$/i.test(c) ? `#${c.replace('#', '')}` : null);
+const OTHER = '#334155';
 const clock = (d: Date) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
 /** ESPN's resizer, so the widget downloads a 96 px crest instead of the 500 px original. */
@@ -44,17 +46,20 @@ export function smallLogo(url: unknown): string | null {
   return m ? `https://a.espncdn.com/combiner/i?img=${m[1]}&w=96&h=96` : url;
 }
 
-function teamOf(c: any, fallbackColor: string, favId: string | null): WidgetTeam {
+function teamOf(c: any, favId: string | null, favColor: string | null): WidgetTeam {
   const score = c?.score && typeof c.score === 'object' ? c.score.displayValue : c?.score;
   const id = c?.team?.id != null ? String(c.team.id) : null;
+  const fav = !!favId && id === favId;
   return {
     id,
     code: String(c?.team?.abbreviation ?? c?.team?.shortDisplayName ?? '???').toUpperCase().slice(0, 4),
     name: String(c?.team?.shortDisplayName ?? c?.team?.displayName ?? ''),
-    color: ok(c?.team?.color) ?? fallbackColor,
+    // your team: the colour the app saved for it (the one the app uses everywhere; ESPN's team schedule usually
+    // leaves colours out, which left the card slate grey in 2.14.0); the other side: ESPN's colour, or slate
+    color: (fav ? favColor : null) ?? hex(c?.team?.color) ?? OTHER,
     score: score === undefined || score === null || score === '' ? null : String(score),
     logo: smallLogo(c?.team?.logo ?? c?.team?.logos?.[0]?.href),
-    fav: !!favId && id === favId,
+    fav,
   };
 }
 
@@ -76,16 +81,17 @@ export function resultFor(home: WidgetTeam, away: WidgetTeam): Result | null {
 }
 
 type Sides = { home: WidgetTeam; away: WidgetTeam };
-const sides = (e: any, favId: string | null, teamColor: string, live: boolean): Sides => {
+const sides = (e: any, favId: string | null, favColor: string | null): Sides => {
   const c = e.competitions[0];
   return {
-    home: teamOf(c.competitors.find((x: any) => x.homeAway === 'home'), live ? teamColor : '#334155', favId),
-    away: teamOf(c.competitors.find((x: any) => x.homeAway === 'away'), '#334155', favId),
+    home: teamOf(c.competitors.find((x: any) => x.homeAway === 'home'), favId, favColor),
+    away: teamOf(c.competitors.find((x: any) => x.homeAway === 'away'), favId, favColor),
   };
 };
 
 /** Build the state from the two schedule responses (results newest first, fixtures soonest first). Exported for tests. */
-export function stateFrom(results: any, fixtures: any, league: string, teamColor: string, now = new Date(), favId: string | null = null): WidgetState {
+export function stateFrom(results: any, fixtures: any, league: string, teamColor: string | null, now = new Date(), favId: string | null = null): WidgetState {
+  const favColor = hex(teamColor);
   const all = [...(fixtures?.events ?? []), ...(results?.events ?? [])];
   const st = (e: any) => e?.competitions?.[0]?.status?.type?.state;
   const lg = LEAGUE_BY_SLUG[league];
@@ -106,14 +112,14 @@ export function stateFrom(results: any, fixtures: any, league: string, teamColor
   if (live) {
     const c = live.competitions[0];
     const shown = c?.status?.type?.shortDetail ?? c?.status?.displayClock ?? 'Live';
-    return { ...base(live, 'live', sides(live, favId, teamColor, true)), when: shown, progress: matchProgress(lg?.sport ?? '', c?.status?.displayClock ?? shown) };
+    return { ...base(live, 'live', sides(live, favId, favColor)), when: shown, progress: matchProgress(lg?.sport ?? '', c?.status?.displayClock ?? shown) };
   }
   const lastE = (results?.events ?? []).find((e: any) => st(e) === 'post');
-  const lastS = lastE ? sides(lastE, favId, teamColor, false) : null;
+  const lastS = lastE ? sides(lastE, favId, favColor) : null;
   const next = (fixtures?.events ?? []).find((e: any) => st(e) === 'pre');
   if (next) {
     return {
-      ...base(next, 'next', sides(next, favId, teamColor, false)),
+      ...base(next, 'next', sides(next, favId, favColor)),
       when: dayLabel(next.date, now),
       time: clock(new Date(next.date)),
       last: lastS ? { text: `${lastS.home.code} ${lastS.home.score ?? ''}–${lastS.away.score ?? ''} ${lastS.away.code}`, result: resultFor(lastS.home, lastS.away) } : null,
@@ -145,7 +151,7 @@ export async function loadWidgetState(prefs: any, now = new Date()): Promise<Wid
   const url = (q: string) => `${SITE}/${lg.espnSport}/${lg.slug}/teams/${espnId}/schedule${q}`;
   try {
     const [r, f] = await Promise.all([fetch(url('')).then((x) => x.json()), fetch(url('?fixture=true')).then((x) => x.json())]);
-    const s = stateFrom(r, f, lg.slug, fav.color ?? '#2CF59A', now, espnId);
+    const s = stateFrom(r, f, lg.slug, fav.color ?? null, now, espnId);
     if (s.kind === 'next') {
       const start = (f?.events ?? []).find((e: any) => `${lg.slug}~${e.id}` === s.matchId)?.date;
       if (start) s.ai = await aiFor(s, lg.slug, start).catch(() => null);

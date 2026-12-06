@@ -39,13 +39,13 @@ function Crest({ t, size }: { t: WidgetTeam; size: number }) {
   );
 }
 
-function Side({ t, crest }: { t: WidgetTeam; crest: number }) {
+function Side({ t, crest, tall }: { t: WidgetTeam; crest: number; tall: boolean }) {
   return (
     // width 0 + flex: both sides get the same width (with wrap_content, Android shares out only the space left
     // after each name, and a long name would push the score off centre)
     <FlexWidget style={{ width: 0, flex: 1, flexDirection: 'column', alignItems: 'center' }}>
       <Crest t={t} size={crest} />
-      <TextWidget text={(t.name || t.code).toUpperCase()} maxLines={1} truncate="END" style={{ fontSize: 15, fontFamily: DISPLAY, letterSpacing: 0.4, color: t.fav ? WHITE : DIM, marginTop: 5 }} />
+      <TextWidget text={(t.name || t.code).toUpperCase()} maxLines={1} truncate="END" style={{ fontSize: tall ? 17 : 15, fontFamily: DISPLAY, letterSpacing: 0.4, color: t.fav ? WHITE : DIM, marginTop: tall ? 6 : 5 }} />
       {/* your team: a short brand-green line under the name */}
       <FlexWidget style={{ width: 18, height: 3, borderRadius: 2, marginTop: 2, backgroundColor: t.fav ? BRAND : '#00000000' }} />
     </FlexWidget>
@@ -78,18 +78,18 @@ function Refresh({ updated }: { updated: string }) {
   );
 }
 
-function Centre({ s, roomy }: { s: WidgetMatch; roomy: boolean }) {
+function Centre({ s, roomy, tall }: { s: WidgetMatch; roomy: boolean; tall: boolean }) {
   if (s.kind === 'next') {
     return (
       <FlexWidget style={{ flexDirection: 'column', alignItems: 'center', paddingHorizontal: 6 }}>
-        <TextWidget text={s.when.toUpperCase()} maxLines={1} style={{ fontSize: 12, fontFamily: SEMI, letterSpacing: 1, color: DIM }} />
-        <TextWidget text={s.time ?? 'TBC'} style={{ fontSize: roomy ? 34 : 28, fontFamily: DISPLAY, color: WHITE }} />
+        <TextWidget text={s.when.toUpperCase()} maxLines={1} style={{ fontSize: tall ? 13 : 12, fontFamily: SEMI, letterSpacing: 1, color: DIM }} />
+        <TextWidget text={s.time ?? 'TBC'} style={{ fontSize: tall ? 42 : roomy ? 34 : 28, fontFamily: DISPLAY, color: WHITE }} />
       </FlexWidget>
     );
   }
   return (
     <FlexWidget style={{ flexDirection: 'column', alignItems: 'center', paddingHorizontal: 6 }}>
-      <TextWidget text={`${s.home.score ?? 0}–${s.away.score ?? 0}`} style={{ fontSize: roomy ? 40 : 32, fontFamily: DISPLAY, color: WHITE }} />
+      <TextWidget text={`${s.home.score ?? 0}–${s.away.score ?? 0}`} style={{ fontSize: tall ? 48 : roomy ? 40 : 32, fontFamily: DISPLAY, color: WHITE }} />
       {s.kind === 'live' && s.progress !== null ? <SvgWidget svg={progressSvg(s.progress)} style={{ width: 96, height: 10, marginTop: 2 }} /> : null}
     </FlexWidget>
   );
@@ -129,6 +129,9 @@ function Card({ color, size, accent, mark, click, children }: { color: string; s
 
 export function MyTeamWidget({ s, size = null }: { s: WidgetState; size?: WidgetSize | null }) {
   const roomy = !size || size.height >= 140;
+  // a big widget (4×2 on a large phone is about 400×210 dp): larger crests and time instead of empty space
+  const tall = !!size && size.height >= 180;
+  const crest = tall ? 58 : roomy ? 46 : 36;
   const wide = !size || size.width >= 300;
   if (s.kind === 'none') {
     const msg =
@@ -165,9 +168,9 @@ export function MyTeamWidget({ s, size = null }: { s: WidgetState; size?: Widget
         )}
       </FlexWidget>
       <FlexWidget style={{ width: 'match_parent', flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-        <Side t={s.home} crest={roomy ? 46 : 36} />
-        <Centre s={s} roomy={roomy} />
-        <Side t={s.away} crest={roomy ? 46 : 36} />
+        <Side t={s.home} crest={crest} tall={tall} />
+        <Centre s={s} roomy={roomy} tall={tall} />
+        <Side t={s.away} crest={crest} tall={tall} />
       </FlexWidget>
       {roomy ? <Footer s={s} wide={wide} /> : null}
     </Card>
