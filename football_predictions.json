@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-05T23:43:28+00:00",
+ "generated_at": "2026-12-06T00:03:19+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -16922,9 +16922,9 @@
    "home_id": "fb-eng-chelsea",
    "away_id": "fb-eng-aston-villa",
    "p": {
-    "home": 0.4201,
-    "draw": 0.2828,
-    "away": 0.2971
+    "home": 0.4202,
+    "draw": 0.2827,
+    "away": 0.2972
    },
    "expected_goals": [
     1.8564,
@@ -16963,12 +16963,12 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4201,
+    "pick_probability": 0.4202,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7172
+     "probability": 0.7173
     }
    },
    "goals": {
@@ -21745,9 +21745,9 @@
      0.3139
     ],
     "gbm_nomkt": [
-     0.4335,
-     0.2864,
-     0.2801
+     0.4318,
+     0.2854,
+     0.2828
     ],
     "market": [
      null,
