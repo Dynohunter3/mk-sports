@@ -22,14 +22,15 @@
 <div class="wrap">
   <a href="./">← MK Sports</a>
   <h1>Privacy policy</h1>
-  <p class="small">Last updated 5 December 2026. Applies to the MK Sports apps for Android and iPhone and the MK Sports web app.</p>
+  <p class="small">Last updated 6 December 2026. Applies to the MK Sports apps for Android and iPhone and the MK Sports web app.</p>
 
   <h2>The short version</h2>
   <ul>
     <li>MK Sports has <b>no accounts, no ads and no tracking</b>.</li>
     <li>Everything you do in the app is <b>kept on your phone</b>: your picks, points, badges, name and avatar, profile picture, favourite team and leagues.</li>
     <li><b>Profile picture:</b> if you add one, the app keeps a small copy (256 by 256 pixels) on your phone and in the backups you make. It is never uploaded: in league tables your friends see your emoji avatar.</li>
-    <li>The one exception is <b>live leagues and server alerts</b>, which you can choose to turn on. They keep a little data on MK Sports' server (below), and you can delete it at any time.</li>
+    <li>One exception is <b>live leagues and server alerts</b>, which you can choose to turn on. They keep a little data on MK Sports' server (below), and you can delete it at any time.</li>
+    <li>The other is <b>crash reports</b>: when the app hits an error, it sends a short report of what broke, with no name, ID or anything else about you, so we can fix it. You can turn them off in <b>Settings › Privacy</b> (below).</li>
     <li>Otherwise we, the people who make MK Sports, <b>never receive your data</b>.</li>
   </ul>
 
@@ -75,6 +76,17 @@
 
   <h2>Notifications</h2>
   <p>Match alerts and reminders are created on your phone, and you can turn them off in Settings. If you turn on server alerts (above), those come through a push service instead.</p>
+
+  <h2 id="crash-reports">Crash reports</h2>
+  <p>When something goes wrong in the app (it stops, a screen shows its error page, or a task in the background fails), the app sends a short report to MK Sports' server on <b>Supabase</b>, so we can find and fix the fault. A report contains only:</p>
+  <ul>
+    <li>the <b>error message</b> and <b>where in the app's code</b> it happened;</li>
+    <li>the <b>kind of screen</b> it happened on, such as "a match page" (written as <code>/match/[id]</code>: which match, league or team is left out);</li>
+    <li>the <b>app version</b>, and whether it's <b>Android, iPhone or the web app</b>, with the Android or iPhone version number.</li>
+  </ul>
+  <p>There is no name, ID, account, device details or location in it, and nothing that links one report to another from the same phone. Before a report leaves your phone, the app removes the parts of web addresses after a <code>?</code> or <code>#</code> (where league links keep their data), email addresses and long codes. The server stores the same error from many phones as one line with a count. Like any website, Supabase sees your device's IP address when a report arrives; it is not saved with the report.</p>
+  <p>Each error is sent at most once a day from a phone, and at most 20 reports a day. If there's no connection, or the app stopped, the report waits on your phone (at most 10, for up to a week) and goes the next time the app opens. Reports are deleted from the server after 30 days. Because they can't be linked to you, a single person's reports can't be picked out and deleted on request, but nothing in them is about you.</p>
+  <p>Crash reports are on unless you turn them off: <b>Settings › Privacy › Send crash reports</b>. Turning them off also deletes any reports still waiting on your phone. Only the people who make MK Sports can read them.</p>
 
   <h2>Problem reports and updates</h2>
   <p>If live data arrives in a form the app doesn't recognise, the app offers a <b>Report it</b> button. It opens an email that you can read before you send it. The email contains only the app version, your phone type (Android, iPhone or web) and which data check failed. Nothing is sent unless you send it.</p>

@@ -3,6 +3,8 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 import { setDisabledSources } from '@/data/predict';
 import { readJSON, writeJSON } from '@/lib/storage';
 
+import { PREFS_KEY } from './prefsKey';
+
 /** The user's one favourite team: prioritised on Home and in its own tab. */
 export type FavouriteTeam = { id: string; name: string; short_name: string; code: string; color: string; logo: string | null; sport: string; leagues: string[] };
 
@@ -31,6 +33,8 @@ export type Prefs = {
   followed: string[];
   /** Alerts sent by MK Sports' server (live leagues), all off until turned on: see src/live/push.ts. */
   liveAlerts?: { kickoff: boolean; results: boolean; league: boolean };
+  /** Anonymous crash and error reports to MK Sports' server (src/lib/crash.ts); unset means on. */
+  crashReports?: boolean;
 };
 
 const DEFAULTS: Prefs = {
@@ -50,7 +54,7 @@ const DEFAULTS: Prefs = {
   followed: [],
 };
 
-const KEY = 'prefs:v2';
+const KEY = PREFS_KEY;
 
 type Ctx = { prefs: Prefs; ready: boolean; update: (patch: Partial<Prefs>) => void };
 const PrefsCtx = createContext<Ctx>({ prefs: DEFAULTS, ready: false, update: () => undefined });

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 
 import { Button, Icon, Text } from '@/components/ui';
+import { reportScreenError } from '@/lib/crashReports';
 import { space, useTheme } from '@/theme/theme';
 
 function canGoBack() {
@@ -16,11 +17,15 @@ function canGoBack() {
 /**
  * Shown in place of a screen that crashed while drawing (bad data from a feed, an unexpected missing field), so one
  * broken screen does not take the whole app down. Each route re-exports it as `ErrorBoundary` (expo-router's
- * convention); the root layout's copy is the last resort. Nothing is sent anywhere: the error is only logged.
+ * convention); the root layout's copy is the last resort. The error goes in a crash report (lib/crash.ts) unless
+ * that's turned off in Settings › Privacy.
  */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   const t = useTheme();
-  useEffect(() => console.warn('screen error:', error), [error]);
+  useEffect(() => {
+    console.warn('screen error:', error);
+    reportScreenError(error);
+  }, [error]);
   const back = canGoBack();
   return (
     <View style={{ flex: 1, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center', padding: space.xl, gap: space.md }} accessibilityRole="alert">

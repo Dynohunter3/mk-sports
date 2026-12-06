@@ -15,6 +15,10 @@ Everything below uses free plans. Nothing here needs a payment card, and nothing
 | **Kick-off reminders** (about 30 minutes before) | already on the phone | ✓ from the server |
 | **Full-time results** for your picks | already on the phone | ✓ from the server, for the 10 football-data.org competitions below |
 
+The server also receives the app's **crash reports** (anonymous, on unless a player turns them off in Settings ›
+Privacy; README › Crash reports). Read them in the dashboard: Table editor › `app_errors`, or in the SQL editor
+`select * from app_error_summary;`.
+
 On iPhone, alerts need the web app added to the Home Screen (iOS 16.4 or newer); Safari asks for permission when
 you switch them on in Settings.
 
@@ -197,6 +201,9 @@ within about 5 minutes, even with the app closed.
 - **The pipeline timer:** 52 small requests a day from the database to GitHub (no Edge Function calls). GitHub
   Actions minutes are free for public repositories; the pre-kick-off check takes about 20 seconds when nothing is
   due.
+- **Crash reports:** at most 10,000 rows (and 300 new kinds of error an hour), kept 30 days. That is about 50 MB
+  if every row had the longest message and stack allowed (the Free plan's database holds 500 MB); real reports
+  are a fraction of that.
 - **football-data.org:** 10 calls a minute on the free tier, shared with the data pipeline. The server makes at
   most one call per 5-minute run, and only when a result is due. A refused call is retried at the next run.
 

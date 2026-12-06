@@ -14,6 +14,7 @@ import { api, API_URL } from '@/api/client';
 import type { Me } from '@/api/types';
 import { useAuth } from '@/auth/auth';
 import { Button, Card, Disclaimer, Icon, Row, SectionHeader, Segmented, Text } from '@/components/ui';
+import { clearCrashReports, crashReportsAvailable } from '@/lib/crashReports';
 import { confirm, notify } from '@/lib/dialogs';
 import { askLiveConsent, LIVE_EXPLAINED } from '@/live/consent';
 import { anyServerAlert, applyServerAlerts, NO_SERVER_ALERTS, pushSupport, type ServerAlertPrefs } from '@/live/push';
@@ -456,6 +457,23 @@ export default function Settings() {
           <SectionHeader title="Privacy" />
           <Card style={{ paddingVertical: 4 }}>
             <Item icon="shield-lock-outline" title="Privacy policy" sub={live.liveAvailable() ? 'No accounts, no ads, no tracking. Live leagues and server alerts are optional' : 'No accounts, no ads, no tracking: your data stays on this phone'} onPress={() => Linking.openURL(`${SITE}/privacy.html`).catch(() => undefined)} />
+            {crashReportsAvailable() ? (
+              <Item
+                icon="bug-outline"
+                title="Send crash reports"
+                sub="When the app hits an error, it sends what broke and on which screen, with no name or ID, so it can be fixed"
+                right={
+                  <Switch
+                    value={prefs.crashReports !== false}
+                    onValueChange={(v) => {
+                      update({ crashReports: v });
+                      if (!v) clearCrashReports();
+                    }}
+                    accessibilityLabel="Send crash reports"
+                  />
+                }
+              />
+            ) : null}
             <Item icon="download-outline" title={auth.mode === 'device' ? 'Back up my data' : 'Export my data'} sub={auth.mode === 'device' ? 'Picks, points, badges, leagues and settings, as a file you keep' : 'Everything we hold about you, as JSON'} onPress={exportData} />
             {auth.mode === 'device' ? <Item icon="upload-outline" title="Restore from a backup" sub="On a new phone, or after reinstalling" onPress={importData} /> : null}
             {auth.mode === 'device' ? (

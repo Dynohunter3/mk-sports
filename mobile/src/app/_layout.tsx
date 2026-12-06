@@ -1,4 +1,4 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavThemeProvider, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/auth/auth';
 import { IntroSplash } from '@/components/intro';
 import { setFeedback } from '@/components/motion';
+import { setCrashScreen } from '@/lib/crashReports';
 import { StackTopBar } from '@/components/topbar';
 import { useLive } from '@/live/useLive';
 import { useAlerts } from '@/notify/useAlerts';
@@ -28,6 +29,10 @@ function Navigator() {
   useEffect(() => setFeedback({ haptics: prefs.haptics !== false, motion: prefs.motion !== false }), [prefs.haptics, prefs.motion]);
   useAlerts(ready);
   useLive(ready);
+  // crash reports say which screen it was, by its route pattern (/match/[id]), never the match or league in it
+  const segments = useSegments();
+  const route = `/${segments.join('/')}`;
+  useEffect(() => setCrashScreen(route), [route]);
 
   // the intro takes over from the system splash and hides it; this is a fallback if it never draws
   useEffect(() => {

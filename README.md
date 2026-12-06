@@ -143,10 +143,10 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 | **Season recap** | Best pick, longest streak, the team you call best, and your season against the AI, with a share card. |
 | **F1 podium / tennis pick** | Pick the top three for a race, or a tennis winner and the number of sets. |
 | **Private leagues** | Create, join and share leagues with friends (see [section 4](#4-private-leagues)). |
-| **Settings** | Profile (name, avatar and your own picture), favourite team, sports and competitions; notifications; dark or light theme; animations and vibration; data saver; data sources; the My team widget; contact us; privacy (back up, restore or delete your data; privacy policy); the app version, with a tap to check for a new one (Android). |
+| **Settings** | Profile (name, avatar and your own picture), favourite team, sports and competitions; notifications; dark or light theme; animations and vibration; data saver; data sources; the My team widget (add it, or preview every layout and size on Android); contact us; privacy (send crash reports, on unless turned off; back up, restore or delete your data; privacy policy); the app version, with a tap to check for a new one (Android). |
 | **Update notice** (Android, since 2.7) | When a newer version is published on GitHub, Home shows "MK Sports 2.9.0 is out" with **Update** (downloads the APK) and **Later** (hides that version). **Since 2.13.1** the phone also sends one notification per new version, from its background check (about every 2 hours when no match alert is on; Android decides the exact timing), so nobody has to look in Settings. Tapping it opens Home. It needs notifications allowed; Settings › Notifications › **New version of MK Sports** turns it off. The app checks at most every 3 hours (a small file on GitHub Pages, refreshed when a release is published). |
 | **Live data check** (since 2.7) | If ESPN's data arrives in a shape the app can't read, Home and Scores say so, with **Report it**, which writes an email the user can send. |
-| **Home-screen widget** | "My team": your team's live score, or its next match and last result. Updated every 30 minutes, and every 30 seconds while live tracking runs during your matches. **Redesigned in 2.14:** a card in your team's colour with soft glows, both crests, the score or kick-off time in the display face, your team marked; before a match the AI's call (from the predictions the app last saved, so the widget downloads nothing extra) and the last result as W, D or L; during it a line that fills as the match goes on; after it the result. Tap the clock to refresh. **Since 2.14.1** it can be resized, from the full width down to 2 columns by 1 row, and the widget picker offers it in three starting sizes: the card (4×2), a strip (4×1) and a small square (2×2). It lays itself out for its size: the card (with the AI's call, last result and refresh from 140 dp tall, larger crests and type from 180 dp), a strip on one row (crests, names or codes, the time or score), or a square when narrow (both crests, the time or score). Names are shown in full when they fit and as the team code when they don't. Your team's colour comes from the app (ESPN's team schedule leaves colours out, which left the card grey in 2.14.0). |
+| **Home-screen widget** | "My team": your team's live score, or its next match and last result. Updated every 30 minutes, and every 30 seconds while live tracking runs during your matches. **Redesigned in 2.14:** a card in your team's colour with soft glows, both crests, the score or kick-off time in the display face, your team marked; before a match the AI's call (from the predictions the app last saved, so the widget downloads nothing extra) and the last result as W, D or L; during it a line that fills as the match goes on; after it the result. Tap the clock to refresh. **Since 2.14.1** it can be resized, from the full width down to 2 columns by 1 row, and the widget picker offers it in three starting sizes: the card (4×2), a strip (4×1) and a small square (2×2). It lays itself out for its size: the card (with the AI's call, last result and refresh from 140 dp tall, larger crests and type from 180 dp), a strip on one row (crests, names or codes, the time or score), or a square when narrow (both crests, the time or score). Names are shown in full when they fit and as the team code when they don't. Your team's colour comes from the app (ESPN's team schedule leaves colours out, which left the card grey in 2.14.0). **In the next Android release** (on `main`, not yet in a published APK): each widget can show its own team (hold the widget, then Configure, and pick a team or "Show my team"; on Android 11 and older the choice is offered when the widget is added), so two clubs can sit side by side; TalkBack reads the whole widget as one sentence ("Next match: Liverpool v Leeds, Saturday 12 December at 17:00. Premier League. The AI picks Liverpool to win, 57%…") and the refresh button on its own; layouts allow for a larger system font size; and **Settings › Preview the widget** draws the real widget in every state (next match, live, full time, no team) and size, plus the widgets on your home screen with their teams. |
 
 ### Design
 
@@ -303,6 +303,7 @@ live leagues in `mobile/src/live/` and `supabase/`.
   - **Back up my data:** saves a file with your profile, picks, points, badges, private leagues and settings, anywhere you like (Drive, email, a chat).
   - **Restore from a backup:** loads that file on a new phone or after reinstalling. Files exported by 2.1 also work.
   - **Delete my data.**
+  - **Send crash reports** (on unless turned off): see [Crash reports](#crash-reports) below.
 - **Android Auto Backup:** includes the app's data from 2.2. Tested on an Android 10 emulator: back up, wipe and restore brought the database back intact. In 2.1 the rules left the data out, so a restore brought back nothing.
 - **Accounts (optional):** only in [server mode](#server-mode-optional), which adds sign-in and global leaderboards. The app runs without it.
 
@@ -762,10 +763,21 @@ By default the app runs in **device mode**: no server, account or key.
   - the pipeline and engine tests.
 
   After a change to the app on `main` (or from Run workflow), it also rebuilds the iPhone web app into `pages/app`, commits it and starts the data pipeline, which publishes it.
-- **`release`** builds, checks and publishes the Android APK (see [Get the app](#1-get-the-app)).
+- **`release`** builds, checks and publishes the Android APK (see [Get the app](#1-get-the-app)). Before publishing, `.github/scripts/check_apk.py` checks the finished APK: its signature and certificate, that its permissions, components, SDK levels and home-screen widgets match `mobile/apk-manifest.json`, that every widget can be resized (the 2.14.0 bug), and that its `versionCode` is higher than the last release's. Any difference stops the release; the job summary lists what changed since the last release. First run on a real release-signed build on 6 Dec 2026 (a dry run): all checks passed, with the one expected change since 2.14.1 (the widget's Configure screen).
 - **`data-pipeline`** runs every 6 hours and publishes `pages/`. Once the live server is set up, it also reads from it, so a quiet week doesn't pause the free project.
 - **`supabase-deploy`** runs the server tests on every change to `supabase/`, and sets up or updates the live leagues server from `main` once it's configured ([docs/LIVE_SETUP.md](docs/LIVE_SETUP.md)).
 - The web and Android builds take the server's two public values from the repository variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`; without them the live features stay hidden.
+
+### Crash reports
+
+When the app hits an error, it sends a short anonymous report to the live server (`supabase/migrations/20261206000000_app_errors.sql`, `mobile/src/lib/crash.ts`). Players can turn it off in Settings › Privacy; the [privacy policy](https://dynohunter3.github.io/mk-sports/privacy.html#crash-reports) says what a report holds.
+
+- **What's caught:** uncaught errors and promise failures in the app's JavaScript, and screens that show their error page. On Android also the widget's background task. Connection failures and the server's own faults are not reported.
+- **What a report holds:** the error message, the stack trace (file names only), the screen's route pattern (`/match/[id]`, never the id), the app version and the system. No user id, device id or IP address is stored. Links lose their query strings, and email addresses and long codes are removed before sending.
+- **Limits:** each error at most once a day from a phone, 20 reports a day; on the server at most 300 new kinds of error an hour and 10,000 rows (about 50 MB at the very most), kept 30 days. Identical reports on one day are one row with a count.
+- **Reading them:** Supabase dashboard › Table editor › `app_errors`, or in the SQL editor `select * from app_error_summary;` (one line per error, newest first, with the versions and platforms it was seen on). The app's public key can only send: nobody else can read them.
+- **Where:** the web app sends them from the first rebuild after this change; Android from the next release. Release builds only, and only with the server set up (the same `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` variables as live leagues).
+- **Tested:** the reporter's rules in the app tests, the server function on PostgreSQL (`supabase/tests/test_app_errors.sql`), and the web app's release build in a browser, with the server's address pointed at an intercepted fake: an uncaught error and an unhandled promise were sent with the link and email removed and the screen as `/settings`, a "Failed to fetch" wasn't sent, the same error from the same place went once (also after a reload), and nothing was sent with the setting off.
 
 ### Check ESPN's feeds before a release
 
@@ -808,24 +820,25 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 - Without these settings the APK is signed with the debug key: it installs, but can't update a release-signed copy.
 - Build settings live in `mobile/plugins/` (`withAndroidRelease.js`, `withLiveTracking.js`). The `android/` folder is generated and not committed.
 - The version is set in `mobile/app.json`: `version`, and `android.versionCode`, which must go up with every release.
+- **A new permission, component or widget** (usually from a library update or a new plugin) stops the release until `mobile/apk-manifest.json` is updated in the same commit, so the change shows in review: `python3 .github/scripts/check_apk.py expected MKSports.apk > mobile/apk-manifest.json` (needs `pip install cryptography`). `check_apk.py show A.apk B.apk` lists the differences between two APKs.
 
 ### Tests
 
-Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the app and server counts on 4 Dec 2026 (they also run on GitHub with every change):
+Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the server function count on 4 Dec, the app and deploy script counts on 6 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 157 tests
+cd mobile   && npm test && npx tsc --noEmit   # 208 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd pipeline && python -m pytest -q            # 88 tests
 cd engine   && python -m pytest -q            # 37 tests
 cd backend  && python -m pytest -q            # 71 passed, 2 skipped (Redis tests skip without a local Redis)
 cd supabase && npm ci && npm test             # 19 tests: the alerts function (Web Push encryption, results matching, the job, test alerts)
-PGHOST=… PGUSER=… supabase/tests/run.sh       # database rules and alert queries on a real PostgreSQL
-PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 3 tests: the deploy script against a fake Supabase
+PGHOST=… PGUSER=… supabase/tests/run.sh       # database rules, alert queries and crash reports on a real PostgreSQL
+PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 4 tests: the deploy script against a fake Supabase
 ```
 
-- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), Survivor (the rules, the AI's pick, called-off matches, league cards and backups), the Quick Picks deck, the profile picture, match events (goals and cards from ESPN's two copies of a match), private leagues, player photo matching, notifications, scorelines (including matching the grid to the published chances), published predictions, win probability, player xG, search, backup and restore, colour contrast (and the light-mode pastels and solid fills), fitting long team names, the widget, probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
-- **Live leagues tests:** two phones against a fake Supabase (consent, create, join, sync, sessions, delete my data); on the server, who may read and change what, every alert query, and the weekly awards matching the app's on 2,000 random leagues.
+- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), Survivor (the rules, the AI's pick, called-off matches, league cards and backups), the Quick Picks deck, the profile picture, match events (goals and cards from ESPN's two copies of a match), private leagues, player photo matching, notifications, scorelines (including matching the grid to the published chances), published predictions, win probability, player xG, search, backup and restore, colour contrast (and the light-mode pastels and solid fills), fitting long team names, the widget (layouts for every size and font size, a team per widget, what TalkBack reads), crash reports (what's removed before sending, what isn't sent, the daily limits, waiting while offline, the setting), probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice, and the ESPN format checks against saved real responses from four sports.
+- **Live leagues tests:** two phones against a fake Supabase (consent, create, join, sync, sessions, delete my data); on the server, who may read and change what, every alert query, crash reports (only the app's key may send, nobody may read, repeats counted, oversized reports shortened, the flood limit, removal after 30 days), and the weekly awards matching the app's on 2,000 random leagues.
 - **Pipeline tests:** adapters, the HTTP client's politeness rules, linking, models, picks, production (including RPS and the live record check), the season simulator, the Elo history and the proof index, photos, and player facts (Wikidata cleaning).
 
 ### Server mode (optional)
@@ -897,6 +910,7 @@ Release notes: [docs/RELEASE_2_12.md](docs/RELEASE_2_12.md), [docs/RELEASE_2_11.
 - **Champions League predictions** need football-data.org's free plan for fixtures. From late November 2026 that source was skipped after refusing old seasons (fixed on 5 Dec; it shows once the source's six-hour pause ends). The Champions League fixtures published on 4–5 Dec came from a stray odds call, not a fixture source, and are no longer published.
 - **Fixtures for the nine leagues added in 2.2** reach the published model only 2–4 days ahead; further out the app uses its on-device estimate.
 - **The widget** refreshes every 30 minutes (or when you tap its clock), and about every 30 seconds while live tracking runs for your matches; otherwise a live score can lag.
+- **Crash reports** cover errors in the app's JavaScript, not faults in Android's own code or in native libraries, which still close the app without a report. In the release APK the stack trace points into the packed app code (positions in one large file), so the message, the screen and the version are the main clues.
 - **Win probability** ignores tactics, injuries and substitutions, and assumes goals are equally likely in every minute.
 - **Season forecasts** cover the 15 leagues decided by a plain table, not the Scottish Premiership, Belgium, Greece, MLS or the Champions League. They ignore point deductions and head-to-head tie-breakers.
 - **The xG table** downloads every league match report once (cached afterwards), which is a lot of data the first time.
