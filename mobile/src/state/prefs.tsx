@@ -25,7 +25,8 @@ export type Prefs = {
   /** Include betting-market consensus in forecasts (prices are never shown). */
   useMarket: boolean;
   /** Notification types (all off until the user turns them on and grants permission). */
-  notify: { matchAlerts: boolean; reminders: boolean; pickResults: boolean; liveTracking?: boolean };
+  /** updates: "new version" alerts (Android); unset means on */
+  notify: { matchAlerts: boolean; reminders: boolean; pickResults: boolean; liveTracking?: boolean; updates?: boolean };
   /** Matches with the bell on (alerts even when it's not your team). */
   followed: string[];
   /** Alerts sent by MK Sports' server (live leagues), all off until turned on: see src/live/push.ts. */

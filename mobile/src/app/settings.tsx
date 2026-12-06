@@ -19,7 +19,7 @@ import { askLiveConsent, LIVE_EXPLAINED } from '@/live/consent';
 import { anyServerAlert, applyServerAlerts, NO_SERVER_ALERTS, pushSupport, type ServerAlertPrefs } from '@/live/push';
 import * as live from '@/live/sync';
 import { startLiveTracking } from '@/notify/live';
-import { NOTIFY_SUPPORTED, requestPermission, sendTestAlerts } from '@/notify/notifications';
+import { notificationsAllowed, NOTIFY_SUPPORTED, requestPermission, sendTestAlerts, UPDATE_ALERTS_SUPPORTED, updatesOn } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
 import { space, TAP, useTheme } from '@/theme/theme';
 
@@ -183,6 +183,11 @@ export default function Settings() {
     }
     up0({ notify: { ...p0.notify, ...patch } });
   };
+  // "new version" alerts are on by default but need notifications allowed: the switch shows whether they'll arrive
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (UPDATE_ALERTS_SUPPORTED) notificationsAllowed().then(setAllowed);
+  }, [p0.notify]);
   const t = useTheme();
   const { prefs, update } = usePrefs();
   const auth = useAuth();
@@ -303,6 +308,14 @@ export default function Settings() {
             ) : null}
             <Item icon="alarm" title="Kick-off reminders (30 min before)" right={<Switch value={prefs.notify.reminders} onValueChange={(v) => setNotify({ reminders: v })} accessibilityLabel="Kick-off reminders" />} />
             <Item icon="hand-pointing-right" title="Pick results & points" right={<Switch value={prefs.notify.pickResults} onValueChange={(v) => setNotify({ pickResults: v })} accessibilityLabel="Pick results" />} />
+            {UPDATE_ALERTS_SUPPORTED ? (
+              <Item
+                icon="download-circle-outline"
+                title="New version of MK Sports"
+                sub={allowed === false && updatesOn(prefs.notify) ? 'Turn on to allow notifications: one alert when an update is out' : 'One alert when an update is out, so you never need to check here'}
+                right={<Switch value={updatesOn(prefs.notify) && allowed !== false} onValueChange={(v) => setNotify({ updates: v })} accessibilityLabel="New version alerts" />}
+              />
+            ) : null}
             {Platform.OS === 'android' ? (
               <Item
                 icon="widgets-outline"

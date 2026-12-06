@@ -3,7 +3,7 @@ import { beforeEach, test } from 'node:test';
 
 import { setFetch } from './http';
 import { memoryKV, setKV } from './kv';
-import { checkForUpdate, dismissUpdate, isNewer, parseRelease, RELEASE_COPY, RELEASES_API } from './update';
+import { checkForUpdate, dismissUpdate, isNewer, parseRelease, RELEASE_COPY, RELEASES_API, updateNotice, type UpdateState } from './update';
 
 const release = (tag: string, extra: object = {}) => ({
   tag_name: tag,
@@ -79,14 +79,30 @@ test('the copy on GitHub Pages is read first, and the GitHub API only when it is
   assert.deepEqual(asked, [RELEASE_COPY, RELEASES_API]);
 });
 
-test('GitHub is asked at most every 12 hours, and a failure keeps what was known', async () => {
+test('GitHub is asked at most every 3 hours, and a failure keeps what was known', async () => {
   serve(release('v2.7.0'));
   await checkForUpdate('2.6.0', false, 0);
-  await checkForUpdate('2.6.0', false, 6 * 3600_000);
-  assert.equal(calls, 2); // the copy (missing here), then the API; nothing more within 12 hours
+  await checkForUpdate('2.6.0', false, 2.5 * 3600_000);
+  assert.equal(calls, 2); // the copy (missing here), then the API; nothing more within 3 hours
   serve({ message: 'API rate limit exceeded' }, 403);
-  const s = await checkForUpdate('2.6.0', false, 13 * 3600_000);
-  assert.equal(calls, 4); // asked again after 12 hours, both refused
+  const s = await checkForUpdate('2.6.0', false, 3.5 * 3600_000);
+  assert.equal(calls, 4); // asked again after 3 hours, both refused
   assert.equal(s.latest?.version, '2.7.0');
   assert.ok(s.available);
+});
+
+test('the "new version" alert is posted once per release, and never for a version put off with "Later"', () => {
+  const latest = { version: '2.14.0', apkUrl: 'x', pageUrl: 'y', publishedAt: null };
+  const st = (o: Partial<UpdateState> = {}): UpdateState => ({ current: '2.13.0', latest, available: true, dismissed: false, checkedAt: 0, ...o });
+  const n = updateNotice(st(), null);
+  assert.equal(n?.title, 'MK Sports 2.14.0 is out');
+  assert.equal(n?.id, 'update:2.14.0');
+  assert.match(n!.body, /over this version \(2\.13\.0\)/);
+  // already posted for this version; an older alert doesn't stop the next release's
+  assert.equal(updateNotice(st(), '2.14.0'), null);
+  assert.ok(updateNotice(st(), '2.13.1'));
+  // "Later" on the Home card, up to date, or nothing known
+  assert.equal(updateNotice(st({ dismissed: true }), null), null);
+  assert.equal(updateNotice(st({ available: false }), null), null);
+  assert.equal(updateNotice(st({ latest: null, available: false }), null), null);
 });

@@ -125,13 +125,12 @@ export default function ProfileScreen() {
       </Row>
 
       <SectionHeader title={`Badges · ${earned.length}/${me.badges.length}`} icon="medal-outline" />
-      <Row style={{ flexWrap: 'wrap' }} gap={space.sm}>
+      {/* stretch (not Row's centre): the tiles in each line are equally tall, and nothing needs flexGrow */}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
         {me.badges.map((b) => (
-          <View key={b.slug} style={{ width: '31%' }}>
-            <BadgeMedal b={b} />
-          </View>
+          <BadgeMedal key={b.slug} b={b} style={{ width: '31%' }} />
         ))}
-      </Row>
+      </View>
 
       <SectionHeader title="Pick history" icon="history" />
       <Segmented

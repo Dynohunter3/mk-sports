@@ -6,7 +6,7 @@ import { AppState, Platform } from 'react-native';
 import { usePrefs } from '@/state/prefs';
 
 import { startLiveTracking } from './live';
-import { anyOn, ensureChannels, liveState, NOTIFY_SUPPORTED, runAlertCheck, syncBackground } from './notifications';
+import { anyOn, ensureChannels, liveState, NOTIFY_SUPPORTED, runAlertCheck, syncBackground, updatesOn } from './notifications';
 
 const openFrom = (r: Notifications.NotificationResponse | null) => {
   // server alerts (FCM) shown by Android while the app was closed carry their data on the remote message
@@ -28,6 +28,7 @@ const openFrom = (r: Notifications.NotificationResponse | null) => {
 export function useAlerts(appReady: boolean) {
   const { prefs, ready } = usePrefs();
   const on = anyOn(prefs.notify);
+  const updates = updatesOn(prefs.notify);
 
   // the "My team" home-screen widget: refresh on launch and when the favourite team changes
   useEffect(() => {
@@ -51,7 +52,7 @@ export function useAlerts(appReady: boolean) {
 
   useEffect(() => {
     if (!NOTIFY_SUPPORTED || !ready) return;
-    syncBackground(on).catch(() => undefined);
+    syncBackground(on, updates).catch(() => undefined);
     if (!on) return;
     // while the app is open: check, and start live tracking when one of your matches is on (Android only
     // allows starting it from the foreground; it then keeps running when the app is closed)
@@ -70,5 +71,5 @@ export function useAlerts(appReady: boolean) {
       clearTimeout(first);
       clearInterval(timer);
     };
-  }, [ready, on, prefs.notify.matchAlerts, prefs.notify.reminders, prefs.notify.pickResults, prefs.notify.liveTracking, prefs.favoriteTeam?.id, prefs.followed.length]);
+  }, [ready, on, updates, prefs.notify.matchAlerts, prefs.notify.reminders, prefs.notify.pickResults, prefs.notify.liveTracking, prefs.favoriteTeam?.id, prefs.followed.length]);
 }

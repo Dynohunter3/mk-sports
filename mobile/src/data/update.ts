@@ -4,6 +4,9 @@
  * at most every 12 hours, and offers its MKSports.apk. A notice only appears once the release (and so the APK) is
  * really published. "Later" hides that version; the next one shows again.
  *
+ * With notifications allowed, the phone's background check (notify/task.ts) also posts one "new version" alert per
+ * release (updateNotice below), so nobody has to open Settings to find out.
+ *
  * The iPhone web app updates itself (its service worker fetches each new build), and app-store builds are updated
  * by the store, so this is for Android only.
  */
@@ -17,7 +20,10 @@ export const RELEASES_API = 'https://api.github.com/repos/Dynohunter3/mk-sports/
 export const RELEASE_COPY = `${SITE}/latest-release.json`;
 const CACHE_KEY = 'update:v1';
 const DISMISSED_KEY = 'update:dismissed';
-const MAX_AGE = 12 * 3600 * 1000;
+/** The version the "new version" alert was last posted for (one alert per release). */
+export const NOTIFIED_KEY = 'update:notified';
+/** How long a check is reused. The copy on GitHub Pages is a small static file, refreshed when a release is published. */
+const MAX_AGE = 3 * 3600 * 1000;
 
 export type Release = { version: string; apkUrl: string; pageUrl: string; publishedAt: string | null };
 export type UpdateState = { current: string; latest: Release | null; available: boolean; dismissed: boolean; checkedAt: number | null };
@@ -79,3 +85,14 @@ export async function checkForUpdate(current: string, force = false, now = Date.
 
 /** "Later": hide this version's notice (a newer one shows again). */
 export const dismissUpdate = (version: string) => writeKV(DISMISSED_KEY, version);
+
+/** The "new version" alert to post, or null: once per release, never for a version you chose "Later" on. */
+export function updateNotice(state: UpdateState, notified: string | null): { id: string; title: string; body: string } | null {
+  const v = state.latest?.version;
+  if (!state.available || state.dismissed || !v || notified === v) return null;
+  return {
+    id: `update:${v}`,
+    title: `MK Sports ${v} is out`,
+    body: `Tap to download it. It installs over this version (${state.current}) and keeps your picks, points and leagues.`,
+  };
+}

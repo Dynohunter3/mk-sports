@@ -306,8 +306,10 @@ function MyGame() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
             {(d?.badges ?? []).map((b, i) => {
               return (
+                // the row stretches each Pop to the line's height (alignItems defaults to 'stretch'), so the
+                // medal can fill it: its height is known by then, unlike in a centred row
                 <Pop key={b.slug} delay={i * 40} style={{ width: '31.5%' }}>
-                  <BadgeMedal b={b} />
+                  <BadgeMedal b={b} style={{ flexGrow: 1 }} />
                 </Pop>
               );
             })}

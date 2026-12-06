@@ -8,17 +8,24 @@
  *    otherwise every minute while the app is open and about every 15 minutes in the background
  *    (Android decides that timing and may wait longer in battery saver).
  *  - Pick results: when a pick is settled (won / lost, with points).
+ *  - New version (Android): once per release, from the same background check, unless turned off in Settings.
+ *    Then the check runs about every 2 hours even with every match alert off; it only fetches a small file
+ *    from GitHub Pages, at most every 3 hours (data/update.ts).
  */
 import * as BackgroundTask from 'expo-background-task';
 import * as Notifications from 'expo-notifications';
 import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 
+import Constants from 'expo-constants';
+
 import * as espn from '@/data/espn';
 import * as game from '@/data/game';
 import * as pleagues from '@/data/pleagues';
 import * as survivor from '@/data/survivor';
+import { readKV, writeKV } from '@/data/kv';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
+import { checkForUpdate, NOTIFIED_KEY, updateNotice } from '@/data/update';
 import { readJSON, writeJSON } from '@/lib/storage';
 import type { Prefs } from '@/state/prefs';
 
@@ -31,13 +38,16 @@ const SEEN_KEY = 'notify:seen:v1';
 const SENT_KEY = 'notify:sent:v1';
 const PICKS_KEY = 'notify:picks:v1';
 
-export type NotifyPrefs = { matchAlerts: boolean; reminders: boolean; pickResults: boolean; liveTracking?: boolean };
+export type NotifyPrefs = { matchAlerts: boolean; reminders: boolean; pickResults: boolean; liveTracking?: boolean; updates?: boolean };
 
 /** Watched matches that are live or about to start (for live tracking), from the latest check. */
 export type LiveMatch = { id: string; home: string; away: string; hs: number | null; as: number | null; clock: string | null; status: string };
 let live: { matches: LiveMatch[]; at: number } = { matches: [], at: 0 };
 export const liveState = () => live;
 export const anyOn = (n?: Partial<NotifyPrefs> | null) => !!(n && (n.matchAlerts || n.reminders || n.pickResults));
+/** "New version" alerts: Android only (the app is installed from the download page), on unless turned off. */
+export const UPDATE_ALERTS_SUPPORTED = Platform.OS === 'android';
+export const updatesOn = (n?: Partial<NotifyPrefs> | null) => UPDATE_ALERTS_SUPPORTED && n?.updates !== false;
 
 if (NOTIFY_SUPPORTED) {
   Notifications.setNotificationHandler({
@@ -52,6 +62,7 @@ export async function ensureChannels() {
   await Notifications.setNotificationChannelAsync('picks', { name: 'Pick results', importance: Notifications.AndroidImportance.DEFAULT });
   // sent by MK Sports' server for live leagues: overtakes, weekly awards, pick reminders
   await Notifications.setNotificationChannelAsync('league', { name: "Friends' leagues", importance: Notifications.AndroidImportance.DEFAULT });
+  await Notifications.setNotificationChannelAsync('updates', { name: 'App updates', importance: Notifications.AndroidImportance.DEFAULT });
 }
 
 export async function requestPermission(): Promise<boolean> {
@@ -61,6 +72,12 @@ export async function requestPermission(): Promise<boolean> {
   if (cur.granted) return true;
   if (!cur.canAskAgain) return false;
   return (await Notifications.requestPermissionsAsync()).granted;
+}
+
+/** Are notifications allowed for MK Sports (without asking)? */
+export async function notificationsAllowed(): Promise<boolean> {
+  if (!NOTIFY_SUPPORTED) return false;
+  return (await Notifications.getPermissionsAsync()).granted;
 }
 
 async function show(id: string, title: string, body: string, matchId: string | null, channel: 'match' | 'picks') {
@@ -215,13 +232,43 @@ function survivorReminder(now: number) {
   return [{ id: `svpick:${s.week}`, matchId: '', at, url: '/survivor', title: `Survivor: you need a team 🛡️`, body: `You've survived ${s.run.weeks} week${s.run.weeks === 1 ? '' : 's'}. Pick this week's team before Sunday's last match, or your run ends.` }];
 }
 
-/** Background check about every 15 minutes while any alert type is on. */
-export async function syncBackground(on: boolean) {
+/** Post the "new version" alert if a newer release is out and it hasn't been posted for that version yet.
+ * Never asks for permission (it runs in the background); without it, the card on Home still offers the update. */
+export async function runUpdateCheck(): Promise<boolean> {
+  if (!UPDATE_ALERTS_SUPPORTED) return false;
+  const prefs = await readJSON<Prefs>('prefs:v2');
+  if (!updatesOn(prefs?.notify)) return false;
+  if (!(await Notifications.getPermissionsAsync()).granted) return false;
+  const state = await checkForUpdate(Constants.expoConfig?.version ?? '0.0.0');
+  const notified = (await readKV<string>(NOTIFIED_KEY)) ?? null;
+  // updated already: take down an alert for that version if it's still in the shade
+  if (!state.available && notified) await Notifications.dismissNotificationAsync(`update:${notified}`).catch(() => undefined);
+  const notice = updateNotice(state, notified);
+  if (!notice) return false;
+  await ensureChannels();
+  // a tap opens Home, where the card has Update, Later and what's new
+  await Notifications.scheduleNotificationAsync({
+    identifier: notice.id,
+    content: { title: notice.title, body: notice.body, data: { url: '/' }, sound: 'default' },
+    trigger: { channelId: 'updates' },
+  });
+  await writeKV(NOTIFIED_KEY, state.latest!.version);
+  return true;
+}
+
+const BG_INTERVAL_KEY = 'notify:bg-interval';
+
+/** The background check: about every 15 minutes while any match alert is on; about every 2 hours when only
+ * "new version" alerts are (Android decides the exact timing and may wait longer in battery saver). */
+export async function syncBackground(on: boolean, updates = false) {
   if (!NOTIFY_SUPPORTED) return;
+  const want = on ? 15 : updates ? 120 : 0;
   try {
     const registered = await TaskManager.isTaskRegisteredAsync(ALERT_TASK);
-    if (on && !registered) await BackgroundTask.registerTaskAsync(ALERT_TASK, { minimumInterval: 15 });
-    if (!on && registered) await BackgroundTask.unregisterTaskAsync(ALERT_TASK);
+    const had = (await readJSON<number>(BG_INTERVAL_KEY)) ?? (registered ? 15 : 0);
+    if (registered && (!want || had !== want)) await BackgroundTask.unregisterTaskAsync(ALERT_TASK);
+    if (want && (!registered || had !== want)) await BackgroundTask.registerTaskAsync(ALERT_TASK, { minimumInterval: want });
+    await writeJSON(BG_INTERVAL_KEY, want);
   } catch {
     /* background work restricted on this device: in-app checks still run */
   }

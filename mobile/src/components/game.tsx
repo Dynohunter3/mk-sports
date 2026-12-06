@@ -2,7 +2,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
-import { View } from 'react-native';
+import { StyleProp, View, ViewStyle } from 'react-native';
 
 import { invalidate } from '@/api/cache';
 import { api } from '@/api/client';
@@ -269,14 +269,20 @@ export function GameHub({ game, survivor }: { game: GameSummary | undefined; sur
  * A badge as a medal: earned ones are gold discs with a ring, locked ones a dashed outline with a padlock, so the
  * cabinet reads at a glance. The text stays at full strength either way (dimming the whole tile made it hard to read).
  */
-export function BadgeMedal({ b }: { b: { name: string; description: string; icon: string; awarded_at: string | null } }) {
+/**
+ * A badge tile. It sizes to its content: give it a width, and lay a grid of them out in a row that wraps with the
+ * default alignItems ('stretch'), which makes the tiles in each line equally tall. Don't put flexGrow on it inside a
+ * wrapper of unknown height: on Android (Yoga) the tile then grows to the height of the whole grid and spills over
+ * the next section (seen in 2.13.0 on Profile); browsers don't do this, so the web build can't show it.
+ */
+export function BadgeMedal({ b, style }: { b: { name: string; description: string; icon: string; awarded_at: string | null }; style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
   const on = !!b.awarded_at;
   return (
     <View
       accessible
       accessibilityLabel={`${b.name}: ${b.description}${on ? ', earned' : ', not earned yet'}`}
-      style={{ flexGrow: 1, alignItems: 'center', paddingVertical: space.md, paddingHorizontal: 6, borderRadius: radius.lg, borderWidth: 1, borderColor: on ? alpha(t.gold, 0.55) : t.glassBorder, backgroundColor: on ? alpha(t.gold, t.mode === 'dark' ? 0.1 : 0.08) : t.glass, minHeight: 132 }}
+      style={[{ alignItems: 'center', paddingVertical: space.md, paddingHorizontal: 6, borderRadius: radius.lg, borderWidth: 1, borderColor: on ? alpha(t.gold, 0.55) : t.glassBorder, backgroundColor: on ? alpha(t.gold, t.mode === 'dark' ? 0.1 : 0.08) : t.glass, minHeight: 132 }, style]}
     >
       {on ? (
         <View style={{ shadowColor: '#FFB300', shadowOpacity: 0.55, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 5, borderRadius: 30 }}>

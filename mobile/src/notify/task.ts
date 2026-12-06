@@ -5,15 +5,12 @@
 import * as BackgroundTask from 'expo-background-task';
 import * as TaskManager from 'expo-task-manager';
 
-import { ALERT_TASK, NOTIFY_SUPPORTED, runAlertCheck } from './notifications';
+import { ALERT_TASK, NOTIFY_SUPPORTED, runAlertCheck, runUpdateCheck } from './notifications';
 
 if (NOTIFY_SUPPORTED) {
   TaskManager.defineTask(ALERT_TASK, async () => {
-    try {
-      await runAlertCheck();
-      return BackgroundTask.BackgroundTaskResult.Success;
-    } catch {
-      return BackgroundTask.BackgroundTaskResult.Failed;
-    }
+    // match alerts (if any are on), then the "new version" check (Android): one failing doesn't stop the other
+    const [alerts, update] = await Promise.allSettled([runAlertCheck(), runUpdateCheck()]);
+    return alerts.status === 'rejected' && update.status === 'rejected' ? BackgroundTask.BackgroundTaskResult.Failed : BackgroundTask.BackgroundTaskResult.Success;
   });
 }
