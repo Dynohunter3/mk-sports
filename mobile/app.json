@@ -87,11 +87,15 @@
       [
         "react-native-android-widget",
         {
+          "fonts": [
+            "./node_modules/@expo-google-fonts/barlow-condensed/800ExtraBold/BarlowCondensed_800ExtraBold.ttf",
+            "./node_modules/@expo-google-fonts/barlow-condensed/600SemiBold/BarlowCondensed_600SemiBold.ttf"
+          ],
           "widgets": [
             {
               "name": "MyTeam",
               "label": "MK Sports: my team",
-              "description": "Your team's live score or next match",
+              "description": "Your team's live score, next match and the AI's call",
               "minWidth": "250dp",
               "minHeight": "110dp",
               "targetCellWidth": 4,

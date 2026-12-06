@@ -189,6 +189,15 @@ export function ensureRemoteLoaded() {
   if (!accuracyDoc && bundled && accValid(bundled.accuracy)) accuracyDoc = bundled.accuracy;
 }
 
+/** The copy the app last saved (no download): for the home-screen widget, which runs every 30 minutes and
+ * shouldn't fetch an 800 KB file each time. Nothing (not even the built-in snapshot) if the app never saved one. */
+export async function loadSavedRemote(): Promise<boolean> {
+  if (file) return true;
+  const saved = await readKV<RemoteFile>(KV_KEY);
+  if (valid(saved) && Date.now() - Date.parse(saved.generated_at) < MAX_AGE_MS) install(saved, 'saved');
+  return !!file;
+}
+
 /** Fetch the newest file (best effort, at most every 15 min); keeps the last good copy. */
 export async function refreshRemote(force = false): Promise<boolean> {
   if (loading) return loading;
@@ -262,14 +271,19 @@ export function remoteCovers(league: string): boolean {
 
 /** The published prediction for an ESPN fixture, or null. */
 export function remoteFor(ev: SEvent): RemoteMatch | null {
-  if (!remoteCovers(ev.league)) return null;
-  const t = Date.parse(ev.start);
+  return remoteForTeams(ev.league, ev.start, [ev.home.name, ev.home.short], [ev.away.name, ev.away.short]);
+}
+
+/** The same, from a competition, kick-off time and each side's names (the home-screen widget has no SEvent). */
+export function remoteForTeams(league: string, start: string, homeNames: string[], awayNames: string[]): RemoteMatch | null {
+  if (!remoteCovers(league)) return null;
+  const t = Date.parse(start);
   let best: RemoteMatch | null = null;
   let bestScore = 0;
-  for (const m of byComp.get(ev.league) ?? []) {
+  for (const m of byComp.get(league) ?? []) {
     if (Math.abs(Date.parse(m.kickoff) - t) > 36 * 3600 * 1000) continue;
-    const h = bestSim([ev.home.name, ev.home.short], m.home.aliases);
-    const a = bestSim([ev.away.name, ev.away.short], m.away.aliases);
+    const h = bestSim(homeNames, m.home.aliases);
+    const a = bestSim(awayNames, m.away.aliases);
     // both sides must look alike (every source's spelling is published, so real fixtures score ~1)
     if (Math.min(h, a) < 0.6 || Math.max(h, a) < 0.75) continue;
     const score = h + a - Math.abs(Date.parse(m.kickoff) - t) / (48 * 3600 * 1000);
