@@ -139,6 +139,7 @@ jobs:
         working-directory: site
         env:
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          GH_TOKEN: ${{ github.token }}
         run: bash ../.github/scripts/publish-mirror.sh
       - name: Is GitHub Pages switched on?
         id: pages

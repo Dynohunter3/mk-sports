@@ -465,7 +465,7 @@ export default function Settings() {
           <SectionHeader title="Notifications" />
           <Card style={{ paddingVertical: 4 }}>
             <Text v="tiny" muted style={{ marginTop: space.sm }}>
-              Saved to your account. Push delivery (Firebase Cloud Messaging) arrives in Phase 2.
+              Saved to your account on this server, which doesn't send these alerts itself. Match alerts on this phone are under Notifications above.
             </Text>
             {NOTIFS.map((n) => (
               <Item key={n.key} icon="bell-outline" title={n.title} sub={n.sub} right={<Switch value={!!me.notification_prefs[n.key]} onValueChange={(v) => setNotif(n.key, v)} accessibilityLabel={n.title} />} />

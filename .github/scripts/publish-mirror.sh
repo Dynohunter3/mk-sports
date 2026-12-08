@@ -22,3 +22,13 @@ python ../pipeline/mkmodel/proof.py --site . --previous ../proof.previous.json \
 git add proof.json
 git commit -q -m "Proof index for $(git rev-parse --short HEAD)" || echo "proof index unchanged"
 git push -q origin HEAD:predictions
+
+# The record is append-only for certain only while a repository rule blocks force pushes and deletion of this
+# branch (README, "Proof: a public record before kick-off"). Checked on every run; never fails the run: a warning on
+# the run page if the rule is missing or was switched off. Needs GH_TOKEN (reading the rules needs no extra permission).
+rules=$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/predictions" --jq '[.[].type] | join(",")' 2>/dev/null) || rules="?"
+case ",$rules," in
+  ",?,") echo "::notice title=Prediction record rule not checked::Couldn't read the rules for the predictions branch." ;;
+  *,non_fast_forward,*) case ",$rules," in *,deletion,*) echo "predictions branch: force pushes and deletion are blocked" ;; *) echo "::warning title=The prediction record can be deleted::A rule blocks force pushes to the predictions branch but not its deletion. Settings > Rules > Rulesets: add Restrict deletions." ;; esac ;;
+  *) echo "::warning title=The prediction record isn't protected::No repository rule blocks force pushes and deletion of the predictions branch. Settings > Rules > Rulesets > New ruleset > New branch ruleset: Enforcement status Active, target branch predictions, tick Restrict deletions and Block force pushes." ;;
+esac

@@ -390,7 +390,7 @@ Code: `mobile/src/notify/`, `mobile/src/live/push.ts`, `supabase/functions/alert
 - **The public track record page** (`record.html` on the site) grades every prediction against the result, with the same links.
 - **What it proves:**
   - A commit's own date is written by whoever makes it. The stronger evidence is the GitHub Actions run linked from each entry, whose time GitHub records.
-  - The repository owner could still rewrite the branch. A rule that blocks force pushes to `predictions` (Settings > Rules) closes that gap; it is not switched on yet.
+  - The repository owner could still rewrite the branch. A repository rule that blocks force pushes to `predictions` and its deletion closes that gap. It isn't switched on yet: the owner switches it on in Settings › Rules › Rulesets (a branch ruleset for `predictions` with **Restrict deletions** and **Block force pushes**), and until then every pipeline run shows a warning saying so.
 
 ### How the football model works
 
@@ -909,7 +909,7 @@ Release notes: [docs/RELEASE_2_12.md](docs/RELEASE_2_12.md), [docs/RELEASE_2_11.
 - **Survivor is new** (2.12): runs settle from the results each phone sees, like the rest of the game, so a run shown in a league table could be faked. The AI makes its week's pick only when you make yours, so it plays only the weeks you play.
 - **Full-time results from the server are delayed** (football-data.org's free tier); how late is not measured yet.
 - **GitHub's schedule runs hours late** in this repository, so without the pipeline timer (section 11) the 6-hourly run is late and most pre-kick-off odds slots are missed.
-- **Champions League predictions** need football-data.org's free plan for fixtures. From late November 2026 that source was skipped after refusing old seasons (fixed on 5 Dec; it shows once the source's six-hour pause ends). The Champions League fixtures published on 4–5 Dec came from a stray odds call, not a fixture source, and are no longer published.
+- **Champions League predictions** depend on football-data.org's free plan for their fixtures. When that source is paused or refuses requests, they drop out until it's back. This happened from late November 2026 until a fix on 5 December; they were published again by 8 December.
 - **Fixtures for the nine leagues added in 2.2** reach the published model only 2–4 days ahead; further out the app uses its on-device estimate.
 - **The widget** refreshes every 30 minutes (or when you tap its clock), and about every 30 seconds while live tracking runs for your matches; otherwise a live score can lag.
 - **Crash reports** cover errors in the app's JavaScript, not faults in Android's own code or in native libraries, which still close the app without a report. In the release APK the stack trace points into the packed app code (positions in one large file), so the message, the screen and the version are the main clues.
@@ -917,7 +917,7 @@ Release notes: [docs/RELEASE_2_12.md](docs/RELEASE_2_12.md), [docs/RELEASE_2_11.
 - **Season forecasts** cover the 15 leagues decided by a plain table, not the Scottish Premiership, Belgium, Greece, MLS or the Champions League. They ignore point deductions and head-to-head tie-breakers.
 - **The xG table** downloads every league match report once (cached afterwards), which is a lot of data the first time.
 - **F1 and tennis picks** settle from ESPN's current scoreboards. A match that drops off the scoreboard before the app sees its result is void after 10 days.
-- **The public record starts on 26 Nov 2026.** Force pushes to the `predictions` branch are not blocked by a repository rule yet.
+- **The public record starts on 26 Nov 2026.** Force pushes to the `predictions` branch are not blocked by a repository rule yet (every pipeline run warns until they are).
 - **Player facts** (height, birthplace, career) exist only for players with a photo, and come from volunteer-edited Wikidata: cleaned, but a recent transfer can take a while to appear.
 - **The Zambia Super League isn't covered,** because no free source has complete data.
 - **Predictions are probabilities, not certainties.** Even the strongest calls were wrong about a quarter of the time in testing.
