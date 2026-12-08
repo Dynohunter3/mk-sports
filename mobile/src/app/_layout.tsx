@@ -11,6 +11,7 @@ import { IntroSplash } from '@/components/intro';
 import { setFeedback } from '@/components/motion';
 import { setCrashScreen } from '@/lib/crashReports';
 import { StackTopBar } from '@/components/topbar';
+import { UpdatePrompt } from '@/components/update-prompt';
 import { useLive } from '@/live/useLive';
 import { useAlerts } from '@/notify/useAlerts';
 import { PrefsProvider, usePrefs } from '@/state/prefs';
@@ -92,6 +93,8 @@ function Navigator() {
         <Stack.Screen name="pl" options={{ headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="search" options={{ headerShown: false, animation: 'fade' }} />
           </Stack>
+          {/* a newer version: offered as soon as the app opens (after the intro, and never during onboarding) */}
+          <UpdatePrompt enabled={introDone && prefs.onboarded && segments[0] !== 'onboarding'} />
         </NavThemeProvider>
       ) : null}
       {introDone ? null : <IntroSplash start={prefsReady && (fontsLoaded || !!fontError)} ready={ready} animate={prefs.motion !== false} onDone={endIntro} />}

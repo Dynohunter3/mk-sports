@@ -3,7 +3,7 @@ import { beforeEach, test } from 'node:test';
 
 import { setFetch } from './http';
 import { memoryKV, setKV } from './kv';
-import { checkForUpdate, dismissUpdate, isNewer, parseRelease, RELEASE_COPY, RELEASES_API, updateNotice, type UpdateState } from './update';
+import { AFTER_DOWNLOAD_MS, checkForUpdate, dismissUpdate, formatSize, isNewer, NOT_NOW_MS, parseRelease, PROMPT_MAX_AGE, promptFor, releaseHighlights, RELEASE_COPY, RELEASES_API, updateNotice, type UpdateState } from './update';
 
 const release = (tag: string, extra: object = {}) => ({
   tag_name: tag,
@@ -105,4 +105,77 @@ test('the "new version" alert is posted once per release, and never for a versio
   assert.equal(updateNotice(st({ dismissed: true }), null), null);
   assert.equal(updateNotice(st({ available: false }), null), null);
   assert.equal(updateNotice(st({ latest: null, available: false }), null), null);
+});
+
+const NOTES = [
+  '**Download:** `MKSports.apk` below. It needs Android 7.0 or newer.',
+  '',
+  '**On iPhone?** Everything in this version is already in the web app.',
+  '',
+  '## In 2.16.0',
+  '',
+  "**New: the AI's pick on Quick Picks cards.** Each card now shows the AI's call.",
+  '',
+  '**Fixed: line-ups before kick-off.** Before a match started, the starting players were marked "off".',
+  '',
+  '**Smaller improvements:**',
+  '',
+  '- Times under a minute ago read "just now".',
+  '',
+  '**Fixed: the level badge on Home.** On some phones it read "LV 2 ·".',
+  '',
+  'APK SHA-256: `dfce`',
+].join('\n');
+
+test("the pop-up's what's new comes from the bold leads of the notes' \"In\" part", () => {
+  assert.deepEqual(releaseHighlights(NOTES), ["New: the AI's pick on Quick Picks cards", 'Fixed: line-ups before kick-off', 'Fixed: the level badge on Home']);
+  assert.deepEqual(releaseHighlights(NOTES, 2).length, 2);
+  // nothing before "## In" counts (Download, On iPhone?), and notes without that part give nothing
+  assert.deepEqual(releaseHighlights('**Download:** below\n**New: thing.** text'), []);
+  assert.deepEqual(releaseHighlights(undefined), []);
+  // GitHub's JSON: the APK's size and the highlights
+  const r = parseRelease(release('v2.16.0', { body: NOTES, assets: [{ name: 'MKSports.apk', size: 55263857, browser_download_url: 'https://x/MKSports.apk' }] }))!;
+  assert.equal(r.size, 55263857);
+  assert.equal(r.highlights?.length, 3);
+  assert.equal(parseRelease(release('v2.16.0'))!.size, null);
+});
+
+test('download sizes read as Android shows them', () => {
+  assert.equal(formatSize(55263857), '55\u00a0MB'); // kept on one line
+  assert.equal(formatSize(5_250_000), '5.3\u00a0MB');
+  assert.equal(formatSize(null), null);
+  assert.equal(formatSize(0), null);
+});
+
+test('the pop-up shows at each start while a newer version is out, unless put off', () => {
+  const now = Date.UTC(2026, 11, 8, 12);
+  const latest = { version: '2.17.0', apkUrl: 'x', pageUrl: 'y', publishedAt: null };
+  const state: UpdateState = { current: '2.16.0', latest, available: true, dismissed: false, checkedAt: now };
+  assert.deepEqual(promptFor(state, null, 'wifi', now), { show: true, mobile: false });
+  // on mobile data it says so
+  assert.deepEqual(promptFor(state, null, 'cellular', now), { show: true, mobile: true });
+  // no update, the Home card's "Later" for this version, or no connection: nothing
+  assert.equal(promptFor({ ...state, available: false }, null, 'wifi', now).show, false);
+  assert.equal(promptFor({ ...state, dismissed: true }, null, 'wifi', now).show, false);
+  assert.equal(promptFor(state, null, 'offline', now).show, false);
+  assert.equal(promptFor(null, null, 'wifi', now).show, false);
+  // "Not now": a day; "Download": 6 hours
+  const notNow = { version: '2.17.0', until: now + NOT_NOW_MS };
+  assert.equal(promptFor(state, notNow, 'wifi', now + NOT_NOW_MS - 1).show, false);
+  assert.equal(promptFor(state, notNow, 'wifi', now + NOT_NOW_MS).show, true);
+  assert.equal(promptFor(state, { version: '2.17.0', until: now + AFTER_DOWNLOAD_MS }, 'wifi', now + 3600_000).show, false);
+  // "Wait for Wi-Fi": not on mobile data, yes on Wi-Fi
+  const wifi = { version: '2.17.0', wifi: true };
+  assert.equal(promptFor(state, wifi, 'cellular', now).show, false);
+  assert.deepEqual(promptFor(state, wifi, 'wifi', now), { show: true, mobile: false });
+  // putting off one version doesn't put off the next
+  assert.equal(promptFor({ ...state, latest: { ...latest, version: '2.18.0' } }, notNow, 'wifi', now).show, true);
+});
+
+test('opening the app checks again when the last check is over 30 minutes old', async () => {
+  serve(null, 404, release('v2.16.0'));
+  await checkForUpdate('2.16.0', false, 1_000, PROMPT_MAX_AGE);
+  serve(null, 404, release('v2.17.0'));
+  assert.equal((await checkForUpdate('2.16.0', false, 1_000 + PROMPT_MAX_AGE - 1, PROMPT_MAX_AGE)).available, false);
+  assert.equal((await checkForUpdate('2.16.0', false, 1_000 + PROMPT_MAX_AGE + 1, PROMPT_MAX_AGE)).available, true);
 });

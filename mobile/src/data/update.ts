@@ -5,7 +5,8 @@
  * really published. "Later" hides that version; the next one shows again.
  *
  * With notifications allowed, the phone's background check (notify/task.ts) also posts one "new version" alert per
- * release (updateNotice below), so nobody has to open Settings to find out.
+ * release (updateNotice below), so nobody has to open Settings to find out. Since 2.17.0 the app also offers it in
+ * a pop-up each time it opens (promptFor below; components/update-prompt.tsx).
  *
  * The iPhone web app updates itself (its service worker fetches each new build), and app-store builds are updated
  * by the store, so this is for Android only.
@@ -25,7 +26,9 @@ export const NOTIFIED_KEY = 'update:notified';
 /** How long a check is reused. The copy on GitHub Pages is a small static file, refreshed when a release is published. */
 const MAX_AGE = 3 * 3600 * 1000;
 
-export type Release = { version: string; apkUrl: string; pageUrl: string; publishedAt: string | null };
+/** size: the APK in bytes; highlights: the bold lead lines of the release notes ("New: …", "Fixed: …"). Both are
+ * missing from releases saved by versions before 2.17.0. */
+export type Release = { version: string; apkUrl: string; pageUrl: string; publishedAt: string | null; size?: number | null; highlights?: string[] };
 export type UpdateState = { current: string; latest: Release | null; available: boolean; dismissed: boolean; checkedAt: number | null };
 
 /** "v2.7.0" or "2.7.0" -> [2, 7, 0]; null for anything else. */
@@ -57,15 +60,46 @@ export function parseRelease(json: any): Release | null {
     apkUrl: apk?.browser_download_url ?? `${SITE}/`,
     pageUrl: typeof json.html_url === 'string' ? json.html_url : `${SITE}/`,
     publishedAt: typeof json.published_at === 'string' ? json.published_at : null,
+    size: typeof apk?.size === 'number' && apk.size > 0 ? apk.size : null,
+    highlights: releaseHighlights(json.body),
   };
 }
 
-/** The latest release (cached for 12 hours; `force` asks GitHub now). Never throws. */
-export async function checkForUpdate(current: string, force = false, now = Date.now()): Promise<UpdateState> {
+/**
+ * What's new, for the update pop-up: the bold lead of each paragraph in the notes' "## In 2.16.0" part, such as
+ * "New: the AI's pick on Quick Picks cards". Leads ending with a colon introduce a list ("Smaller improvements:")
+ * and are left out. At most `max`.
+ */
+export function releaseHighlights(body: unknown, max = 4): string[] {
+  if (typeof body !== 'string') return [];
+  const lines = body.split(/\r?\n/);
+  const start = lines.findIndex((l) => /^##\s+In\b/i.test(l.trim()));
+  const out: string[] = [];
+  for (const line of start >= 0 ? lines.slice(start + 1) : []) {
+    if (/^##\s/.test(line.trim())) break;
+    const m = /^\*\*(.+?)\*\*/.exec(line.trim());
+    if (!m) continue;
+    const lead = m[1].trim().replace(/[.\s]+$/, '');
+    if (!lead || lead.endsWith(':')) continue;
+    out.push(lead);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/** 55263857 -> "55 MB" (the size Android's download shows, in millions of bytes; a no-break space keeps it on one line); null when unknown. */
+export function formatSize(bytes: number | null | undefined): string | null {
+  if (!bytes || !Number.isFinite(bytes) || bytes <= 0) return null;
+  const mb = bytes / 1_000_000;
+  return mb >= 10 ? `${Math.round(mb)}\u00a0MB` : `${mb.toFixed(1)}\u00a0MB`;
+}
+
+/** The latest release (cached for `maxAge`, 3 hours by default; `force` asks now). Never throws. */
+export async function checkForUpdate(current: string, force = false, now = Date.now(), maxAge = MAX_AGE): Promise<UpdateState> {
   const saved = await readKV<{ at: number; release: Release | null }>(CACHE_KEY);
   let latest = saved?.release ?? null;
   let checkedAt = saved?.at ?? null;
-  if (force || !saved || now - saved.at > MAX_AGE) {
+  if (force || !saved || now - saved.at > maxAge) {
     for (const url of [RELEASE_COPY, RELEASES_API]) {
       try {
         const found = parseRelease(await get<any>(url, { ttl: 60, retries: 1, timeoutMs: 10000 }));
@@ -96,3 +130,33 @@ export function updateNotice(state: UpdateState, notified: string | null): { id:
     body: `Tap to download it. It installs over this version (${state.current}) and keeps your picks, points and leagues.`,
   };
 }
+
+/**
+ * The pop-up when the app opens (components/update-prompt.tsx). It shows each time the app starts while a newer
+ * version is out, unless put off: "Not now" (a day), "Download" (6 hours, time to install it), "Wait for Wi-Fi"
+ * (until the phone is on Wi-Fi) or the Home card's "Later" (that version, for good). On mobile data it says so
+ * and gives the download's size.
+ */
+export const PROMPT_KEY = 'update:prompt';
+/** How the pop-up was put off, for one version. */
+export type PromptSnooze = { version: string; until?: number; wifi?: boolean };
+export type Connection = 'wifi' | 'cellular' | 'other' | 'offline';
+export const NOT_NOW_MS = 24 * 3600 * 1000;
+export const AFTER_DOWNLOAD_MS = 6 * 3600 * 1000;
+/** A launch checks again when the last check is older than this (the copy on GitHub Pages is a small file). */
+export const PROMPT_MAX_AGE = 30 * 60 * 1000;
+
+/** Whether to show the pop-up now, and in its mobile-data form. */
+export function promptFor(state: UpdateState | null, snooze: PromptSnooze | null, connection: Connection, now = Date.now()): { show: boolean; mobile: boolean } {
+  const v = state?.latest?.version;
+  const no = { show: false, mobile: false };
+  if (!state?.available || state.dismissed || !v || connection === 'offline') return no;
+  if (snooze?.version === v) {
+    if (snooze.until && now < snooze.until) return no;
+    if (snooze.wifi && connection !== 'wifi') return no;
+  }
+  return { show: true, mobile: connection === 'cellular' };
+}
+
+export const snoozePrompt = (s: PromptSnooze) => writeKV(PROMPT_KEY, s);
+export const readPromptSnooze = () => readKV<PromptSnooze>(PROMPT_KEY);
