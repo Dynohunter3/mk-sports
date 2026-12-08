@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T02:21:09+00:00",
+ "generated_at": "2026-12-08T11:57:21+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -22743,7 +22743,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.7134920683907755,
    "call": {
     "pick": "home",
     "pick_probability": 0.4899,
@@ -23095,7 +23095,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.7063052022292718,
    "call": {
     "pick": "home",
     "pick_probability": 0.4935,
@@ -23159,7 +23159,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.7053585192024463,
    "call": {
     "pick": "home",
     "pick_probability": 0.4939,
@@ -23221,7 +23221,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.9640434870465285,
    "call": {
     "pick": "away",
     "pick_probability": 0.3813,
@@ -23281,7 +23281,7 @@
     1,
     3
    ],
-   "log_loss": null,
+   "log_loss": 1.2322374047782008,
    "call": {
     "pick": "home",
     "pick_probability": 0.4455,
@@ -23721,7 +23721,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.8357637383572962,
    "call": {
     "pick": "home",
     "pick_probability": 0.4335,
@@ -23782,7 +23782,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.10933812831306,
    "call": {
     "pick": "away",
     "pick_probability": 0.4108,
@@ -23843,7 +23843,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.4634163738198822,
    "call": {
     "pick": "home",
     "pick_probability": 0.6074,
@@ -23903,7 +23903,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.2315840887043972,
    "call": {
     "pick": "home",
     "pick_probability": 0.4072,
@@ -23965,7 +23965,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3896508034396016,
    "call": {
     "pick": "home",
     "pick_probability": 0.4796,
@@ -24027,7 +24027,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.3797045515356678,
    "call": {
     "pick": "home",
     "pick_probability": 0.6841,
@@ -25028,7 +25028,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.3634315816438705,
    "call": {
     "pick": "away",
     "pick_probability": 0.3974,
@@ -25092,7 +25092,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.1311720354660475,
    "call": {
     "pick": "away",
     "pick_probability": 0.4119,
@@ -25153,7 +25153,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.7192332590807646,
    "call": {
     "pick": "home",
     "pick_probability": 0.6069,
@@ -25213,7 +25213,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.1926157152822099,
    "call": {
     "pick": "home",
     "pick_probability": 0.4286,
@@ -25272,7 +25272,7 @@
     5,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.21171562817075112,
    "call": {
     "pick": "home",
     "pick_probability": 0.8092,
@@ -25331,7 +25331,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.0815814077073733,
    "call": {
     "pick": "away",
     "pick_probability": 0.3792,
@@ -25392,7 +25392,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.4442166135107528,
    "call": {
     "pick": "home",
     "pick_probability": 0.5151,
@@ -25513,7 +25513,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.2030322305128038,
    "call": {
     "pick": "draw",
     "pick_probability": 0.3003,
@@ -25703,7 +25703,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.501081145085613,
    "call": {
     "pick": "away",
     "pick_probability": 0.5199,
@@ -25828,7 +25828,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.240522789864412,
    "call": {
     "pick": "home",
     "pick_probability": 0.4024,
@@ -26082,7 +26082,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.8468434616531423,
    "call": {
     "pick": "home",
     "pick_probability": 0.4288,
@@ -26204,7 +26204,7 @@
     0,
     5
    ],
-   "log_loss": null,
+   "log_loss": 0.569303950846573,
    "call": {
     "pick": "away",
     "pick_probability": 0.5659,
@@ -26367,6 +26367,254 @@
    }
   },
   {
+   "match_id": "usa.1/2026/fb-usa-new-england-revolution~fb-usa-columbus-crew#2",
+   "competition": "usa.1",
+   "kickoff": "2026-12-06T00:30:00+00:00",
+   "home_id": "fb-usa-new-england-revolution",
+   "away_id": "fb-usa-columbus-crew",
+   "p": {
+    "home": 0.3864,
+    "draw": 0.2994,
+    "away": 0.3142
+   },
+   "variant": "with odds",
+   "confidence": 0.9,
+   "confidence_label": "high",
+   "confidence_reasons": [
+    "no shot data for this league"
+   ],
+   "model_version": "fb-2026-12-07126f0e",
+   "made_at": "2026-12-04T22:50:32+00:00",
+   "last_change": "new model version (fb-2026-12-6c2583e3 -> fb-2026-12-07126f0e)",
+   "result": [
+    2,
+    1
+   ],
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.3864,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7006
+    }
+   },
+   "goals": {
+    "over25": 0.5791,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-04T20:52:08+00:00",
+    "fetched_at": "2026-12-04T20:52:08+00:00"
+   },
+   "home": {
+    "id": "fb-usa-new-england-revolution",
+    "name": "New England Revolution",
+    "aliases": [
+     "New England Revolution"
+    ]
+   },
+   "away": {
+    "id": "fb-usa-columbus-crew",
+    "name": "Columbus Crew",
+    "aliases": [
+     "Columbus Crew",
+     "Columbus Crew SC"
+    ]
+   }
+  },
+  {
+   "match_id": "usa.1/2026/fb-usa-charlotte~fb-usa-cincinnati#2",
+   "competition": "usa.1",
+   "kickoff": "2026-12-06T17:00:00+00:00",
+   "home_id": "fb-usa-charlotte",
+   "away_id": "fb-usa-cincinnati",
+   "p": {
+    "home": 0.4383,
+    "draw": 0.2553,
+    "away": 0.3064
+   },
+   "variant": "with odds",
+   "confidence": 0.9,
+   "confidence_label": "high",
+   "confidence_reasons": [
+    "no shot data for this league"
+   ],
+   "model_version": "fb-2026-12-07126f0e",
+   "made_at": "2026-12-04T22:50:32+00:00",
+   "last_change": "new model version (fb-2026-12-6c2583e3 -> fb-2026-12-07126f0e)",
+   "result": [
+    3,
+    1
+   ],
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4383,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7447
+    }
+   },
+   "goals": {
+    "over25": 0.7075,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-04T20:52:08+00:00",
+    "fetched_at": "2026-12-04T20:52:08+00:00"
+   },
+   "home": {
+    "id": "fb-usa-charlotte",
+    "name": "Charlotte",
+    "aliases": [
+     "Charlotte",
+     "Charlotte FC"
+    ]
+   },
+   "away": {
+    "id": "fb-usa-cincinnati",
+    "name": "FC Cincinnati",
+    "aliases": [
+     "FC Cincinnati"
+    ]
+   }
+  },
+  {
+   "match_id": "usa.1/2026/fb-usa-dallas~fb-usa-saint-louis-city#2",
+   "competition": "usa.1",
+   "kickoff": "2026-12-06T20:30:00+00:00",
+   "home_id": "fb-usa-dallas",
+   "away_id": "fb-usa-saint-louis-city",
+   "p": {
+    "home": 0.4999,
+    "draw": 0.2514,
+    "away": 0.2487
+   },
+   "variant": "with odds",
+   "confidence": 0.9,
+   "confidence_label": "high",
+   "confidence_reasons": [
+    "no shot data for this league"
+   ],
+   "model_version": "fb-2026-12-07126f0e",
+   "made_at": "2026-12-04T22:50:32+00:00",
+   "last_change": "new model version (fb-2026-12-6c2583e3 -> fb-2026-12-07126f0e)",
+   "result": [
+    0,
+    2
+   ],
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4999,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7513
+    }
+   },
+   "goals": {
+    "over25": 0.6831,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-04T20:52:08+00:00",
+    "fetched_at": "2026-12-04T20:52:08+00:00"
+   },
+   "home": {
+    "id": "fb-usa-dallas",
+    "name": "FC Dallas",
+    "aliases": [
+     "FC Dallas"
+    ]
+   },
+   "away": {
+    "id": "fb-usa-saint-louis-city",
+    "name": "St. Louis City",
+    "aliases": [
+     "St. Louis City",
+     "St. Louis City SC"
+    ]
+   }
+  },
+  {
+   "match_id": "usa.1/2026/fb-usa-vancouver-whitecaps~fb-usa-san-jose-earthquakes#2",
+   "competition": "usa.1",
+   "kickoff": "2026-12-06T23:30:00+00:00",
+   "home_id": "fb-usa-vancouver-whitecaps",
+   "away_id": "fb-usa-san-jose-earthquakes",
+   "p": {
+    "home": 0.6817,
+    "draw": 0.1868,
+    "away": 0.1314
+   },
+   "variant": "with odds",
+   "confidence": 0.9,
+   "confidence_label": "high",
+   "confidence_reasons": [
+    "no shot data for this league"
+   ],
+   "model_version": "fb-2026-12-07126f0e",
+   "made_at": "2026-12-04T22:50:32+00:00",
+   "last_change": "new model version (fb-2026-12-6c2583e3 -> fb-2026-12-07126f0e)",
+   "result": [
+    4,
+    2
+   ],
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.6817,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8686
+    }
+   },
+   "goals": {
+    "over25": 0.682,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-04T20:52:08+00:00",
+    "fetched_at": "2026-12-04T20:52:08+00:00"
+   },
+   "home": {
+    "id": "fb-usa-vancouver-whitecaps",
+    "name": "Vancouver Whitecaps",
+    "aliases": [
+     "Vancouver Whitecaps",
+     "Vancouver Whitecaps FC"
+    ]
+   },
+   "away": {
+    "id": "fb-usa-san-jose-earthquakes",
+    "name": "San Jose Earthquakes",
+    "aliases": [
+     "San Jose Earthquakes"
+    ]
+   }
+  },
+  {
    "match_id": "ita.1/2026-27/fb-ita-monza~fb-ita-como",
    "competition": "ita.1",
    "kickoff": "2026-12-05T14:00:00+00:00",
@@ -26450,7 +26698,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.239189454130946,
    "call": {
     "pick": "away",
     "pick_probability": 0.427,
@@ -26573,7 +26821,7 @@
     3,
     3
    ],
-   "log_loss": null,
+   "log_loss": 1.3385016937459626,
    "call": {
     "pick": "away",
     "pick_probability": 0.4134,
@@ -26882,7 +27130,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.3254445316458163,
    "call": {
     "pick": "home",
     "pick_probability": 0.5223,
@@ -27135,7 +27383,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.2005850491226648,
    "call": {
     "pick": "home",
     "pick_probability": 0.4449,
@@ -27323,7 +27571,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.9745086902091369,
    "call": {
     "pick": "home",
     "pick_probability": 0.3774,
@@ -27384,7 +27632,7 @@
     1,
     4
    ],
-   "log_loss": null,
+   "log_loss": 1.2573864667855128,
    "call": {
     "pick": "home",
     "pick_probability": 0.3925,
@@ -27444,7 +27692,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.3419086072526468,
    "call": {
     "pick": "home",
     "pick_probability": 0.7104,
@@ -27562,7 +27810,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.7111605583702647,
    "call": {
     "pick": "home",
     "pick_probability": 0.4911,
@@ -27622,7 +27870,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.2543576667825884,
    "call": {
     "pick": "home",
     "pick_probability": 0.7754,
@@ -27681,7 +27929,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.286089179382257,
    "call": {
     "pick": "away",
     "pick_probability": 0.435,
@@ -27740,7 +27988,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.5324717426522211,
    "call": {
     "pick": "away",
     "pick_probability": 0.5872,
@@ -27799,7 +28047,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.1867341599417665,
    "call": {
     "pick": "draw",
     "pick_probability": 0.3052,
@@ -27984,7 +28232,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.9434104288187004,
    "call": {
     "pick": "home",
     "pick_probability": 0.3893,
@@ -28045,7 +28293,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.8216396349432057,
    "call": {
     "pick": "home",
     "pick_probability": 0.4397,
@@ -28107,7 +28355,7 @@
     0,
     3
    ],
-   "log_loss": null,
+   "log_loss": 1.440394641880723,
    "call": {
     "pick": "home",
     "pick_probability": 0.5329,
@@ -28169,7 +28417,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.6552445947108149,
    "call": {
     "pick": "away",
     "pick_probability": 0.5193,
@@ -28229,7 +28477,7 @@
     6,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.2621684677427651,
    "call": {
     "pick": "home",
     "pick_probability": 0.7694,
@@ -28291,7 +28539,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.5661770105130373,
    "call": {
     "pick": "home",
     "pick_probability": 0.6692,
@@ -28667,7 +28915,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.3327866802910093,
    "call": {
     "pick": "home",
     "pick_probability": 0.5156,
@@ -28729,7 +28977,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.3760451538508045,
    "call": {
     "pick": "home",
     "pick_probability": 0.5362,
@@ -28790,7 +29038,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.612138534164688,
    "call": {
     "pick": "home",
     "pick_probability": 0.5422,
@@ -28978,7 +29226,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.373103752933255,
    "call": {
     "pick": "home",
     "pick_probability": 0.6886,
@@ -29101,7 +29349,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3064496582573533,
    "call": {
     "pick": "home",
     "pick_probability": 0.4179,
@@ -29230,7 +29478,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.308500430983834,
    "call": {
     "pick": "away",
     "pick_probability": 0.3988,
@@ -29290,7 +29538,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.244498493852805,
    "call": {
     "pick": "home",
     "pick_probability": 0.4095,
@@ -29416,7 +29664,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.259478218314143,
    "call": {
     "pick": "home",
     "pick_probability": 0.445,
@@ -29476,7 +29724,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.6089464391157247,
    "call": {
     "pick": "home",
     "pick_probability": 0.5439,
@@ -29604,7 +29852,7 @@
     4,
     3
    ],
-   "log_loss": null,
+   "log_loss": 0.6645017988674857,
    "call": {
     "pick": "home",
     "pick_probability": 0.5145,
@@ -29665,7 +29913,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.259704528538126,
    "call": {
     "pick": "home",
     "pick_probability": 0.3595,
@@ -29728,7 +29976,7 @@
     4,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.6302711088746396,
    "call": {
     "pick": "home",
     "pick_probability": 0.5324,
@@ -29789,7 +30037,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.8651287219357267,
    "call": {
     "pick": "away",
     "pick_probability": 0.421,
@@ -30541,7 +30789,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.815889559846511,
    "call": {
     "pick": "home",
     "pick_probability": 0.4422,
@@ -30603,7 +30851,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.5526348661239051,
    "call": {
     "pick": "home",
     "pick_probability": 0.5754,
@@ -30664,7 +30912,7 @@
     6,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.40496923182381184,
    "call": {
     "pick": "home",
     "pick_probability": 0.667,
@@ -30729,7 +30977,7 @@
     4,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.6812895461870732,
    "call": {
     "pick": "home",
     "pick_probability": 0.506,
