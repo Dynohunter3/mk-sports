@@ -1,29 +1,29 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T11:47:38+00:00",
+ "generated_at": "2026-12-09T21:19:48+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "live": {
   "overall": {
-   "n": 371,
-   "correct": 182,
-   "hit_rate": 0.49056603773584906,
-   "log_loss": 1.025615379281762,
-   "brier": 0.6131256437760642,
+   "n": 373,
+   "correct": 183,
+   "hit_rate": 0.4906166219839142,
+   "log_loss": 1.025728870242245,
+   "brier": 0.6131410351648083,
    "by_confidence": {
     "high": {
      "n": 325,
      "hit_rate": 0.5169230769230769
     },
     "medium": {
-     "n": 44,
-     "hit_rate": 0.29545454545454547
+     "n": 46,
+     "hit_rate": 0.30434782608695654
     },
     "low": {
      "n": 2,
      "hit_rate": 0.5
     }
    },
-   "rps": 0.2084885742199243
+   "rps": 0.20816769797765416
   },
   "competitions": {
    "bel.1": {
@@ -293,15 +293,15 @@
     }
    },
    "uefa.champions": {
-    "n": 9,
-    "correct": 4,
-    "hit_rate": 0.4444444444444444,
-    "log_loss": 1.3436392913737523,
-    "brier": 0.7630738375074387,
+    "n": 11,
+    "correct": 5,
+    "hit_rate": 0.45454545454545453,
+    "log_loss": 1.289665137198858,
+    "brier": 0.7363324375564233,
     "by_confidence": {
      "medium": {
-      "n": 7,
-      "hit_rate": 0.42857142857142855
+      "n": 9,
+      "hit_rate": 0.4444444444444444
      },
      "low": {
       "n": 2,
@@ -333,12 +333,12 @@
     "hit_rate": 0.49166666666666664
    },
    "lean": {
-    "n": 142,
-    "hit_rate": 0.4084507042253521
+    "n": 143,
+    "hit_rate": 0.4125874125874126
    },
    "toss-up": {
-    "n": 50,
-    "hit_rate": 0.44
+    "n": 51,
+    "hit_rate": 0.43137254901960786
    }
   },
   "draw_calls": {
@@ -346,14 +346,58 @@
    "hit_rate": 0.5
   },
   "safer_call": {
-   "n": 371,
-   "hit_rate": 0.7520215633423181
+   "n": 373,
+   "hit_rate": 0.7506702412868632
   },
   "over25": {
-   "n": 371,
-   "hit_rate": 0.5849056603773585
+   "n": 373,
+   "hit_rate": 0.5817694369973191
   },
   "recent": [
+   {
+    "match_id": "uefa.champions/2026-27/fb-esp-betis~fb-ita-como",
+    "competition": "uefa.champions",
+    "kickoff": "2026-12-09T17:45:00+00:00",
+    "made_at": "2026-12-09T11:44:56+00:00",
+    "p": {
+     "home": 0.3933,
+     "draw": 0.2513,
+     "away": 0.3554
+    },
+    "home": "Betis",
+    "away": "Como",
+    "score": "0-0",
+    "pick": "home",
+    "probability": 0.3933,
+    "correct": 0,
+    "confidence_label": "medium",
+    "tier": "toss-up",
+    "safer_call": "home or away",
+    "safer_correct": 0,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "uefa.champions/2026-27/fb-svk-slovan-bratislava~fb-ukr-shakhtar-donetsk",
+    "competition": "uefa.champions",
+    "kickoff": "2026-12-09T17:45:00+00:00",
+    "made_at": "2026-12-09T11:44:56+00:00",
+    "p": {
+     "home": 0.2324,
+     "draw": 0.2771,
+     "away": 0.4905
+    },
+    "home": "ŠK Slovan Bratislava",
+    "away": "FK Shakhtar Donetsk",
+    "score": "0-3",
+    "pick": "away",
+    "probability": 0.4905,
+    "correct": 1,
+    "confidence_label": "medium",
+    "tier": "lean",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
    {
     "match_id": "uefa.champions/2026-27/fb-eng-aston-villa~fb-fra-paris-sg",
     "competition": "uefa.champions",
@@ -2949,74 +2993,30 @@
     "safer_call": "home or draw",
     "safer_correct": 0,
     "over25_correct": 0
-   },
-   {
-    "match_id": "sco.1/2026-27/fb-sco-aberdeen~fb-sco-dundee-united",
-    "competition": "sco.1",
-    "kickoff": "2026-12-05T15:00:00+00:00",
-    "made_at": "2026-12-04T22:50:32+00:00",
-    "p": {
-     "home": 0.4286,
-     "draw": 0.2679,
-     "away": 0.3034
-    },
-    "home": "Aberdeen",
-    "away": "Dundee United",
-    "score": "1-2",
-    "pick": "home",
-    "probability": 0.4286,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or away",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "sco.1/2026-27/fb-sco-celtic-2~fb-sco-saint-johnstone",
-    "competition": "sco.1",
-    "kickoff": "2026-12-05T15:00:00+00:00",
-    "made_at": "2026-12-04T22:50:32+00:00",
-    "p": {
-     "home": 0.8092,
-     "draw": 0.1197,
-     "away": 0.0711
-    },
-    "home": "Celtic",
-    "away": "St Johnstone",
-    "score": "5-1",
-    "pick": "home",
-    "probability": 0.8092,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "strong",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 169,
-    "hit_rate": 0.48520710059171596
+    "n": 155,
+    "hit_rate": 0.4645161290322581
    },
    "safer_call": {
-    "n": 169,
-    "hit_rate": 0.7337278106508875
+    "n": 155,
+    "hit_rate": 0.7161290322580646
    },
    "strong": {
-    "n": 36,
-    "hit_rate": 0.6666666666666666
+    "n": 31,
+    "hit_rate": 0.6129032258064516
    }
   },
   "last_30_days": {
    "matches": {
-    "n": 371,
-    "hit_rate": 0.49056603773584906
+    "n": 373,
+    "hit_rate": 0.4906166219839142
    },
    "safer_call": {
-    "n": 371,
-    "hit_rate": 0.7520215633423181
+    "n": 373,
+    "hit_rate": 0.7506702412868632
    },
    "strong": {
     "n": 59,
@@ -3025,12 +3025,12 @@
   },
   "record_check": {
    "status": "within",
-   "n": 371,
-   "live": 0.49056603773584906,
+   "n": 373,
+   "live": 0.4906166219839142,
    "expected": 0.5080773764126743,
-   "band": 0.0508724253601864,
+   "band": 0.050735854844369994,
    "min_n": 100,
-   "message": "Live hit rate 49.1% over 371 matches is within the tested range (45.7–55.9%)."
+   "message": "Live hit rate 49.1% over 373 matches is within the tested range (45.7–55.9%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
@@ -3038,7 +3038,7 @@
    "fresh": null,
    "tue_fri": null,
    "graded_by_odds_source": {
-    "none": 236,
+    "none": 238,
     "the_odds_api": 94,
     "footballdata_uk": 41
    },
