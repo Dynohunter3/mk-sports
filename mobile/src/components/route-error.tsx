@@ -2,6 +2,7 @@ import { type ErrorBoundaryProps, router } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 
+import { hideSplash } from '@/components/intro';
 import { Button, Icon, Text } from '@/components/ui';
 import { reportScreenError } from '@/lib/crashReports';
 import { space, useTheme } from '@/theme/theme';
@@ -23,6 +24,8 @@ function canGoBack() {
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   const t = useTheme();
   useEffect(() => {
+    // if the app broke before its opening animation drew, the splash must not stay over this screen
+    hideSplash();
     console.warn('screen error:', error);
     reportScreenError(error);
   }, [error]);

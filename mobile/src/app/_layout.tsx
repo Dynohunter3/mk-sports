@@ -7,7 +7,7 @@ import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/auth/auth';
-import { IntroSplash } from '@/components/intro';
+import { hideSplash, IntroSplash } from '@/components/intro';
 import { setFeedback } from '@/components/motion';
 import { setCrashScreen } from '@/lib/crashReports';
 import { StackTopBar } from '@/components/topbar';
@@ -37,7 +37,7 @@ function Navigator() {
 
   // the intro takes over from the system splash and hides it; this is a fallback if it never draws
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => undefined);
+    if (ready) hideSplash();
   }, [ready]);
   const [introDone, setIntroDone] = useState(false);
   const endIntro = useCallback(() => setIntroDone(true), []);

@@ -155,7 +155,7 @@ The 2.0 "Matchday" design:
 - **Colours:** each team's own colours on match cards and headers, with bold gradients for big moments.
 - **Motion:** cards dip and spring back with a light haptic tap; lists rise into place; skeleton loaders instead of spinners; confetti for wins.
 - **League tables:** your team's row pulses in its own colours.
-- **Opening animation (2.5):** a 1.5-second intro picks up from the system splash screen: the MK mark pops with a shockwave, the ball over the K hops, and "MK SPORTS" rises before the app zooms in. It plays once per launch and is skipped (a plain fade) when animations are off.
+- **Opening animation ("kick-off", redone in 2.18):** a 1.3-second intro picks up from the system splash screen, which shows the MK mark without its ball. A football rolls in along the swoosh, flicks up off its tip and drops onto the K to become the logo's ball; as it lands the floodlights come on, the logo flashes and sparks fly, and "MK SPORTS" comes in letter by letter. Every moving part runs off one native clock (src/lib/introTimeline.ts, with tests), so it stays in step while the app loads. It plays once per launch; with animations off or reduce motion on, the ball simply appears and the intro fades. On the web the static logo now stays up until the animation has drawn, so there is no blank moment.
 - **Light mode (2.5, made crisper in Dec 2026):**
   - White cards with soft shadows on a clean, neutral off-white, with no tinted wash behind the top of the page.
   - Highlights are solid: the chosen chip, segment and "AI" tag are filled in the brand or competition colour; the level pill is bright gold with dark text.
@@ -827,7 +827,7 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the server function count on 4 Dec, the app and deploy script counts on 6 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 217 tests
+cd mobile   && npm test && npx tsc --noEmit   # 223 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd pipeline && python -m pytest -q            # 88 tests
 cd engine   && python -m pytest -q            # 37 tests
