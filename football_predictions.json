@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T03:23:05+00:00",
+ "generated_at": "2026-12-10T23:08:29+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,109 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "eng.3/2026-27/fb-eng-leicester~fb-eng-sheffield-weds",
-   "competition": "eng.3",
-   "kickoff": "2026-12-10T20:00:00+00:00",
-   "home_id": "fb-eng-leicester",
-   "away_id": "fb-eng-sheffield-weds",
-   "p": {
-    "home": 0.5531,
-    "draw": 0.2272,
-    "away": 0.2197
-   },
-   "expected_goals": [
-    1.4053,
-    1.401
-   ],
-   "elo": [
-    1388.2765,
-    1310.5533
-   ],
-   "components": {
-    "elo": [
-     0.537,
-     0.2548,
-     0.2082
-    ],
-    "dc": [
-     0.3718,
-     0.2584,
-     0.3698
-    ],
-    "dcx": [
-     0.4424,
-     0.2338,
-     0.3239
-    ],
-    "gbm_nomkt": [
-     0.5108,
-     0.2537,
-     0.2355
-    ],
-    "market": [
-     0.5531,
-     0.2272,
-     0.2197
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5531,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7803
-    }
-   },
-   "goals": {
-    "over25": 0.609,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f); bookmaker odds changed; new results updated the ratings",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "versions": 4,
-   "previous": {
-    "p": {
-     "home": 0.5705,
-     "draw": 0.2185,
-     "away": 0.211
-    },
-    "pick": "home",
-    "made_at": "2026-12-04T22:50:32+00:00"
-   },
-   "home": {
-    "id": "fb-eng-leicester",
-    "name": "Leicester",
-    "aliases": [
-     "Leicester",
-     "Leicester City",
-     "Leicester City (ENG)",
-     "Leicester City FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-sheffield-weds",
-    "name": "Sheffield Weds",
-    "aliases": [
-     "Sheffield Wednesday",
-     "Sheffield Wednesday FC",
-     "Sheffield Weds"
-    ]
-   }
-  },
   {
    "match_id": "ger.1/2026-27/fb-ger-hamburg~fb-ger-schalke",
    "competition": "ger.1",
@@ -20976,65 +20873,6 @@
    }
   },
   {
-   "match_id": "eng.1/2026-27/fb-eng-tottenham~fb-eng-fulham",
-   "competition": "eng.1",
-   "kickoff": "2026-12-03T20:00:00+00:00",
-   "home_id": "fb-eng-tottenham",
-   "away_id": "fb-eng-fulham",
-   "p": {
-    "home": 0.5641,
-    "draw": 0.2405,
-    "away": 0.1953
-   },
-   "variant": "with odds",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "sources disagree on this fixture"
-   ],
-   "model_version": "fb-2026-12-ab8d5de9",
-   "made_at": "2026-12-02T03:01:56+00:00",
-   "last_change": "kick-off time changed; bookmaker odds published; new results updated the ratings; schedule changed (rest days / congestion)",
-   "result": [
-    1,
-    1
-   ],
-   "log_loss": 1.4249349543700611,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5641,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8047
-    }
-   },
-   "goals": {
-    "over25": 0.4873,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-eng-tottenham",
-    "name": "Tottenham",
-    "aliases": [
-     "Tottenham",
-     "Tottenham Hotspur",
-     "Tottenham Hotspur (ENG)",
-     "Tottenham Hotspur FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-fulham",
-    "name": "Fulham",
-    "aliases": [
-     "Fulham",
-     "Fulham FC"
-    ]
-   }
-  },
-  {
    "match_id": "ger.1/2026-27/fb-ger-bayern-munchen~fb-ger-paderborn",
    "competition": "ger.1",
    "kickoff": "2026-12-04T19:30:00+00:00",
@@ -29954,7 +29792,7 @@
     0,
     5
    ],
-   "log_loss": null,
+   "log_loss": 0.9472629644096109,
    "call": {
     "pick": "away",
     "pick_probability": 0.3878,
@@ -30514,7 +30352,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.6277869210664718,
    "call": {
     "pick": "home",
     "pick_probability": 0.5338,
@@ -30577,7 +30415,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.1427304987583449,
    "call": {
     "pick": "away",
     "pick_probability": 0.3876,
@@ -30638,7 +30476,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.8327752079297274,
    "call": {
     "pick": "home",
     "pick_probability": 0.4348,
@@ -30698,7 +30536,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.1190023415772563,
    "call": {
     "pick": "home",
     "pick_probability": 0.3792,
@@ -30759,7 +30597,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3668321621567778,
    "call": {
     "pick": "home",
     "pick_probability": 0.5042,
@@ -30821,7 +30659,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.9738200224104798,
    "call": {
     "pick": "home",
     "pick_probability": 0.3776,
@@ -30882,7 +30720,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.53369654346026,
    "call": {
     "pick": "home",
     "pick_probability": 0.5864,
@@ -30943,7 +30781,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.4509568825056214,
    "call": {
     "pick": "home",
     "pick_probability": 0.4836,
@@ -30979,6 +30817,67 @@
     "aliases": [
      "CD Tenerife",
      "Tenerife"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.3/2026-27/fb-eng-leicester~fb-eng-sheffield-weds",
+   "competition": "eng.3",
+   "kickoff": "2026-12-10T20:00:00+00:00",
+   "home_id": "fb-eng-leicester",
+   "away_id": "fb-eng-sheffield-weds",
+   "p": {
+    "home": 0.5531,
+    "draw": 0.2272,
+    "away": 0.2197
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-08T18:48:29+00:00",
+   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f); bookmaker odds changed; new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5531,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7803
+    }
+   },
+   "goals": {
+    "over25": 0.609,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-08T17:00:00+00:00",
+    "fetched_at": "2026-12-08T18:48:15+00:00"
+   },
+   "home": {
+    "id": "fb-eng-leicester",
+    "name": "Leicester",
+    "aliases": [
+     "Leicester",
+     "Leicester City",
+     "Leicester City (ENG)",
+     "Leicester City FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-sheffield-weds",
+    "name": "Sheffield Weds",
+    "aliases": [
+     "Sheffield Wednesday",
+     "Sheffield Wednesday FC",
+     "Sheffield Weds"
     ]
    }
   },
@@ -31124,7 +31023,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.9791107442540258,
    "call": {
     "pick": "home",
     "pick_probability": 0.3756,
@@ -31186,7 +31085,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.1908108806010227,
    "call": {
     "pick": "away",
     "pick_probability": 0.4071,
@@ -31249,7 +31148,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.9461021613365905,
    "call": {
     "pick": "away",
     "pick_probability": 0.3883,
@@ -31311,7 +31210,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.5092681130032948,
    "call": {
     "pick": "home",
     "pick_probability": 0.5716,
@@ -31375,7 +31274,7 @@
     2,
     4
    ],
-   "log_loss": null,
+   "log_loss": 1.743494579201772,
    "call": {
     "pick": "home",
     "pick_probability": 0.6045,
@@ -31436,7 +31335,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.7639361796369137,
    "call": {
     "pick": "home",
     "pick_probability": 0.6178,
@@ -31497,7 +31396,7 @@
     4,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.2600801556854402,
    "call": {
     "pick": "away",
     "pick_probability": 0.4908,
@@ -31555,7 +31454,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.9453769886901209,
    "call": {
     "pick": "home",
     "pick_probability": 0.3885,
@@ -31617,7 +31516,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.019604729749989,
    "call": {
     "pick": "home",
     "pick_probability": 0.3679,
@@ -31678,7 +31577,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.587384343691445,
    "call": {
     "pick": "away",
     "pick_probability": 0.4488,
@@ -31736,7 +31635,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.3445051812443392,
    "call": {
     "pick": "home",
     "pick_probability": 0.3711,
