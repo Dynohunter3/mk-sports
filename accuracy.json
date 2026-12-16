@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T08:47:45+00:00",
+ "generated_at": "2026-12-16T21:21:14+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "live": {
   "overall": {
-   "n": 562,
-   "correct": 271,
-   "hit_rate": 0.4822064056939502,
-   "log_loss": 1.0211745286949503,
-   "brier": 0.6112285201964,
+   "n": 567,
+   "correct": 272,
+   "hit_rate": 0.47971781305114636,
+   "log_loss": 1.021731788224718,
+   "brier": 0.6116203609186391,
    "by_confidence": {
     "high": {
-     "n": 497,
-     "hit_rate": 0.5050301810865191
+     "n": 502,
+     "hit_rate": 0.50199203187251
     },
     "medium": {
      "n": 61,
@@ -23,7 +23,7 @@
      "hit_rate": 0.25
     }
    },
-   "rps": 0.20753627616060666
+   "rps": 0.20785871171238113
   },
   "competitions": {
    "bel.1": {
@@ -74,28 +74,28 @@
     }
    },
    "eng.3": {
-    "n": 25,
+    "n": 28,
     "correct": 9,
-    "hit_rate": 0.36,
-    "log_loss": 1.0856296158816923,
-    "brier": 0.6553548563210525,
+    "hit_rate": 0.32142857142857145,
+    "log_loss": 1.101681140072716,
+    "brier": 0.6670190867255682,
     "by_confidence": {
      "high": {
-      "n": 25,
-      "hit_rate": 0.36
+      "n": 28,
+      "hit_rate": 0.32142857142857145
      }
     }
    },
    "eng.4": {
-    "n": 26,
+    "n": 27,
     "correct": 12,
-    "hit_rate": 0.46153846153846156,
-    "log_loss": 1.0547946254886622,
-    "brier": 0.63329946990965,
+    "hit_rate": 0.4444444444444444,
+    "log_loss": 1.0619765868655417,
+    "brier": 0.6385607449458128,
     "by_confidence": {
      "high": {
-      "n": 26,
-      "hit_rate": 0.46153846153846156
+      "n": 27,
+      "hit_rate": 0.4444444444444444
      }
     }
    },
@@ -190,15 +190,15 @@
     }
    },
    "gre.1": {
-    "n": 20,
-    "correct": 14,
-    "hit_rate": 0.7,
-    "log_loss": 0.8041168382809522,
-    "brier": 0.4583059709797979,
+    "n": 21,
+    "correct": 15,
+    "hit_rate": 0.7142857142857143,
+    "log_loss": 0.788054116895904,
+    "brier": 0.44649613304342967,
     "by_confidence": {
      "high": {
-      "n": 19,
-      "hit_rate": 0.7368421052631579
+      "n": 20,
+      "hit_rate": 0.75
      },
      "medium": {
       "n": 1,
@@ -333,12 +333,12 @@
     "hit_rate": 0.7317073170731707
    },
    "likely": {
-    "n": 178,
-    "hit_rate": 0.5168539325842697
+    "n": 179,
+    "hit_rate": 0.5195530726256983
    },
    "lean": {
-    "n": 211,
-    "hit_rate": 0.3886255924170616
+    "n": 215,
+    "hit_rate": 0.3813953488372093
    },
    "toss-up": {
     "n": 91,
@@ -350,14 +350,124 @@
    "hit_rate": 0.5
   },
   "safer_call": {
-   "n": 562,
-   "hit_rate": 0.7615658362989324
+   "n": 567,
+   "hit_rate": 0.7619047619047619
   },
   "over25": {
-   "n": 562,
-   "hit_rate": 0.5889679715302492
+   "n": 567,
+   "hit_rate": 0.5837742504409171
   },
   "recent": [
+   {
+    "match_id": "gre.1/2026-27/fb-gre-atromitos~fb-gre-aek",
+    "competition": "gre.1",
+    "kickoff": "2026-12-16T17:00:00+00:00",
+    "made_at": "2026-12-15T14:12:14+00:00",
+    "p": {
+     "home": 0.1581,
+     "draw": 0.2149,
+     "away": 0.627
+    },
+    "home": "Atromitos",
+    "away": "AEK",
+    "score": "0-3",
+    "pick": "away",
+    "probability": 0.627,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.3/2026-27/fb-eng-barnsley~fb-eng-milton-keynes-dons",
+    "competition": "eng.3",
+    "kickoff": "2026-12-15T19:45:00+00:00",
+    "made_at": "2026-12-15T14:12:14+00:00",
+    "p": {
+     "home": 0.2939,
+     "draw": 0.2426,
+     "away": 0.4635
+    },
+    "home": "Barnsley",
+    "away": "Milton Keynes Dons",
+    "score": "1-1",
+    "pick": "away",
+    "probability": 0.4635,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or away",
+    "safer_correct": 0,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.3/2026-27/fb-eng-doncaster~fb-eng-oxford",
+    "competition": "eng.3",
+    "kickoff": "2026-12-15T19:45:00+00:00",
+    "made_at": "2026-12-15T14:12:14+00:00",
+    "p": {
+     "home": 0.3141,
+     "draw": 0.2575,
+     "away": 0.4284
+    },
+    "home": "Doncaster",
+    "away": "Oxford",
+    "score": "1-0",
+    "pick": "away",
+    "probability": 0.4284,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or away",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.3/2026-27/fb-eng-peterboro~fb-eng-notts-county",
+    "competition": "eng.3",
+    "kickoff": "2026-12-15T19:45:00+00:00",
+    "made_at": "2026-12-15T14:12:14+00:00",
+    "p": {
+     "home": 0.4051,
+     "draw": 0.2725,
+     "away": 0.3224
+    },
+    "home": "Peterboro",
+    "away": "Notts County",
+    "score": "1-4",
+    "pick": "home",
+    "probability": 0.4051,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or away",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.4/2026-27/fb-eng-colchester~fb-eng-port-vale",
+    "competition": "eng.4",
+    "kickoff": "2026-12-15T19:45:00+00:00",
+    "made_at": "2026-12-15T14:12:14+00:00",
+    "p": {
+     "home": 0.2869,
+     "draw": 0.2774,
+     "away": 0.4357
+    },
+    "home": "Colchester",
+    "away": "Port Vale",
+    "score": "2-1",
+    "pick": "away",
+    "probability": 0.4357,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or away",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
    {
     "match_id": "por.1/2026-27/fb-por-benfica~fb-por-sporting-braga",
     "competition": "por.1",
@@ -2887,126 +2997,16 @@
     "safer_call": "home or draw",
     "safer_correct": 1,
     "over25_correct": 1
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-notts-county~fb-eng-plymouth",
-    "competition": "eng.3",
-    "kickoff": "2026-12-12T15:00:00+00:00",
-    "made_at": "2026-12-12T11:52:05+00:00",
-    "p": {
-     "home": 0.3892,
-     "draw": 0.2623,
-     "away": 0.3485
-    },
-    "home": "Notts County",
-    "away": "Plymouth",
-    "score": "1-0",
-    "pick": "home",
-    "probability": 0.3892,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "toss-up",
-    "safer_call": "home or away",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-oxford~fb-eng-blackpool",
-    "competition": "eng.3",
-    "kickoff": "2026-12-12T15:00:00+00:00",
-    "made_at": "2026-12-12T11:52:05+00:00",
-    "p": {
-     "home": 0.6075,
-     "draw": 0.2211,
-     "away": 0.1714
-    },
-    "home": "Oxford",
-    "away": "Blackpool",
-    "score": "3-1",
-    "pick": "home",
-    "probability": 0.6075,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-peterboro~fb-eng-barnsley",
-    "competition": "eng.3",
-    "kickoff": "2026-12-12T15:00:00+00:00",
-    "made_at": "2026-12-12T11:52:05+00:00",
-    "p": {
-     "home": 0.475,
-     "draw": 0.2363,
-     "away": 0.2887
-    },
-    "home": "Peterboro",
-    "away": "Barnsley",
-    "score": "0-0",
-    "pick": "home",
-    "probability": 0.475,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or away",
-    "safer_correct": 0,
-    "over25_correct": 0
-   },
-   {
-    "match_id": "eng.4/2026-27/fb-eng-barnet~fb-eng-northampton",
-    "competition": "eng.4",
-    "kickoff": "2026-12-12T15:00:00+00:00",
-    "made_at": "2026-12-12T11:52:05+00:00",
-    "p": {
-     "home": 0.5821,
-     "draw": 0.2375,
-     "away": 0.1805
-    },
-    "home": "Barnet",
-    "away": "Northampton",
-    "score": "1-0",
-    "pick": "home",
-    "probability": 0.5821,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "eng.4/2026-27/fb-eng-bristol-rvs~fb-eng-accrington",
-    "competition": "eng.4",
-    "kickoff": "2026-12-12T15:00:00+00:00",
-    "made_at": "2026-12-12T11:52:05+00:00",
-    "p": {
-     "home": 0.4954,
-     "draw": 0.255,
-     "away": 0.2496
-    },
-    "home": "Bristol Rvs",
-    "away": "Accrington",
-    "score": "0-2",
-    "pick": "home",
-    "probability": 0.4954,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or draw",
-    "safer_correct": 0,
-    "over25_correct": 1
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 191,
-    "hit_rate": 0.46596858638743455
+    "n": 174,
+    "hit_rate": 0.46551724137931033
    },
    "safer_call": {
-    "n": 191,
-    "hit_rate": 0.7801047120418848
+    "n": 174,
+    "hit_rate": 0.7873563218390804
    },
    "strong": {
     "n": 23,
@@ -3015,12 +3015,12 @@
   },
   "last_30_days": {
    "matches": {
-    "n": 562,
-    "hit_rate": 0.4822064056939502
+    "n": 567,
+    "hit_rate": 0.47971781305114636
    },
    "safer_call": {
-    "n": 562,
-    "hit_rate": 0.7615658362989324
+    "n": 567,
+    "hit_rate": 0.7619047619047619
    },
    "strong": {
     "n": 82,
@@ -3029,12 +3029,12 @@
   },
   "record_check": {
    "status": "within",
-   "n": 562,
-   "live": 0.4822064056939502,
+   "n": 567,
+   "live": 0.47971781305114636,
    "expected": 0.5080773764126743,
-   "band": 0.04133341040896703,
+   "band": 0.041150760772930894,
    "min_n": 100,
-   "message": "Live hit rate 48.2% over 562 matches is within the tested range (46.7–54.9%)."
+   "message": "Live hit rate 48.0% over 567 matches is within the tested range (46.7–54.9%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
@@ -3050,7 +3050,7 @@
    "graded_by_odds_source": {
     "none": 247,
     "the_odds_api": 132,
-    "footballdata_uk": 183
+    "footballdata_uk": 188
    },
    "odds_api_older_left_out": 122
   }
