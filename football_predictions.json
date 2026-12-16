@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-15T14:12:14+00:00",
+ "generated_at": "2026-12-16T08:45:36+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,371 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "eng.3/2026-27/fb-eng-barnsley~fb-eng-milton-keynes-dons",
-   "competition": "eng.3",
-   "kickoff": "2026-12-15T19:45:00+00:00",
-   "home_id": "fb-eng-barnsley",
-   "away_id": "fb-eng-milton-keynes-dons",
-   "p": {
-    "home": 0.2939,
-    "draw": 0.2426,
-    "away": 0.4635
-   },
-   "expected_goals": [
-    1.6322,
-    2.0612
-   ],
-   "elo": [
-    1257.3211,
-    1395.6134
-   ],
-   "components": {
-    "elo": [
-     0.2617,
-     0.2758,
-     0.4625
-    ],
-    "dc": [
-     0.3067,
-     0.2159,
-     0.4773
-    ],
-    "dcx": [
-     0.4239,
-     0.2461,
-     0.33
-    ],
-    "gbm_nomkt": [
-     0.2728,
-     0.2721,
-     0.4551
-    ],
-    "market": [
-     0.2939,
-     0.2426,
-     0.4635
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4635,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7574
-    }
-   },
-   "goals": {
-    "over25": 0.6066,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "first prediction",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T14:11:59+00:00",
-    "fetched_at": "2026-12-15T14:11:59+00:00"
-   },
-   "versions": 1,
-   "home": {
-    "id": "fb-eng-barnsley",
-    "name": "Barnsley",
-    "aliases": [
-     "Barnsley",
-     "Barnsley FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-milton-keynes-dons",
-    "name": "Milton Keynes Dons",
-    "aliases": [
-     "Milton Keynes Dons"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.3/2026-27/fb-eng-doncaster~fb-eng-oxford",
-   "competition": "eng.3",
-   "kickoff": "2026-12-15T19:45:00+00:00",
-   "home_id": "fb-eng-doncaster",
-   "away_id": "fb-eng-oxford",
-   "p": {
-    "home": 0.3141,
-    "draw": 0.2575,
-    "away": 0.4284
-   },
-   "expected_goals": [
-    1.0766,
-    1.9685
-   ],
-   "elo": [
-    1317.528,
-    1456.9537
-   ],
-   "components": {
-    "elo": [
-     0.2605,
-     0.2755,
-     0.464
-    ],
-    "dc": [
-     0.2004,
-     0.2213,
-     0.5783
-    ],
-    "dcx": [
-     0.2788,
-     0.2484,
-     0.4729
-    ],
-    "gbm_nomkt": [
-     0.2093,
-     0.2621,
-     0.5286
-    ],
-    "market": [
-     0.3141,
-     0.2575,
-     0.4284
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4284,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7425
-    }
-   },
-   "goals": {
-    "over25": 0.5776,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "first prediction",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T14:11:59+00:00",
-    "fetched_at": "2026-12-15T14:11:59+00:00"
-   },
-   "versions": 1,
-   "home": {
-    "id": "fb-eng-doncaster",
-    "name": "Doncaster",
-    "aliases": [
-     "Doncaster",
-     "Doncaster Rovers"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-oxford",
-    "name": "Oxford",
-    "aliases": [
-     "Oxford",
-     "Oxford United",
-     "Oxford United FC",
-     "Oxford Utd"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.3/2026-27/fb-eng-peterboro~fb-eng-notts-county",
-   "competition": "eng.3",
-   "kickoff": "2026-12-15T19:45:00+00:00",
-   "home_id": "fb-eng-peterboro",
-   "away_id": "fb-eng-notts-county",
-   "p": {
-    "home": 0.4051,
-    "draw": 0.2725,
-    "away": 0.3224
-   },
-   "expected_goals": [
-    1.1016,
-    1.0371
-   ],
-   "elo": [
-    1281.6001,
-    1339.0077
-   ],
-   "components": {
-    "elo": [
-     0.3559,
-     0.2885,
-     0.3557
-    ],
-    "dc": [
-     0.365,
-     0.3028,
-     0.3322
-    ],
-    "dcx": [
-     0.3369,
-     0.2926,
-     0.3705
-    ],
-    "gbm_nomkt": [
-     0.3728,
-     0.3136,
-     0.3137
-    ],
-    "market": [
-     0.4051,
-     0.2725,
-     0.3224
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4051,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7275
-    }
-   },
-   "goals": {
-    "over25": 0.4336,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "first prediction",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T14:11:59+00:00",
-    "fetched_at": "2026-12-15T14:11:59+00:00"
-   },
-   "versions": 1,
-   "home": {
-    "id": "fb-eng-peterboro",
-    "name": "Peterboro",
-    "aliases": [
-     "Peterboro",
-     "Peterborough United",
-     "Peterborough United FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-notts-county",
-    "name": "Notts County",
-    "aliases": [
-     "Notts County"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.4/2026-27/fb-eng-colchester~fb-eng-port-vale",
-   "competition": "eng.4",
-   "kickoff": "2026-12-15T19:45:00+00:00",
-   "home_id": "fb-eng-colchester",
-   "away_id": "fb-eng-port-vale",
-   "p": {
-    "home": 0.2869,
-    "draw": 0.2774,
-    "away": 0.4357
-   },
-   "expected_goals": [
-    1.1352,
-    1.1317
-   ],
-   "elo": [
-    1210.3457,
-    1289.3048
-   ],
-   "components": {
-    "elo": [
-     0.3292,
-     0.2875,
-     0.3832
-    ],
-    "dc": [
-     0.3545,
-     0.2928,
-     0.3527
-    ],
-    "dcx": [
-     0.3403,
-     0.2908,
-     0.3688
-    ],
-    "gbm_nomkt": [
-     0.3007,
-     0.2796,
-     0.4197
-    ],
-    "market": [
-     0.2869,
-     0.2774,
-     0.4357
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4357,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7226
-    }
-   },
-   "goals": {
-    "over25": 0.4384,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "first prediction",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T14:11:59+00:00",
-    "fetched_at": "2026-12-15T14:11:59+00:00"
-   },
-   "versions": 1,
-   "home": {
-    "id": "fb-eng-colchester",
-    "name": "Colchester",
-    "aliases": [
-     "Colchester",
-     "Colchester United"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-port-vale",
-    "name": "Port Vale",
-    "aliases": [
-     "Port Vale",
-     "Port Vale FC"
-    ]
-   }
-  },
   {
    "match_id": "gre.1/2026-27/fb-gre-atromitos~fb-gre-aek",
    "competition": "gre.1",
@@ -18710,411 +18345,173 @@
      "Maritimo"
     ]
    }
-  }
- ],
- "recent": [
-  {
-   "match_id": "uefa.champions/2026-27/fb-int-viking~fb-ned-feyenoord",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T17:45:00+00:00",
-   "home_id": "fb-int-viking",
-   "away_id": "fb-ned-feyenoord",
-   "p": {
-    "home": 0.5148,
-    "draw": 0.2213,
-    "away": 0.2639
-   },
-   "variant": "no odds yet",
-   "confidence": 0.54,
-   "confidence_label": "low",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league",
-    "component models disagree strongly"
-   ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-06T00:48:55+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f); new results updated the ratings; schedule changed (rest days / congestion)",
-   "result": [
-    3,
-    2
-   ],
-   "log_loss": 0.6640024942653356,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5148,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7787
-    }
-   },
-   "goals": {
-    "over25": 0.6947,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-int-viking",
-    "name": "Viking FK",
-    "aliases": [
-     "Viking FK"
-    ]
-   },
-   "away": {
-    "id": "fb-ned-feyenoord",
-    "name": "Feyenoord",
-    "aliases": [
-     "Feyenoord",
-     "Feyenoord (NED)",
-     "Feyenoord Rotterdam",
-     "Feyenoord Rotterdam (NED)"
-    ]
-   }
   },
   {
-   "match_id": "uefa.champions/2026-27/fb-eng-aston-villa~fb-fra-paris-sg",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-eng-aston-villa",
-   "away_id": "fb-fra-paris-sg",
+   "match_id": "ita.1/2026-27/fb-ita-genoa~fb-ita-monza",
+   "competition": "ita.1",
+   "kickoff": "2027-01-05T17:30:00+00:00",
+   "home_id": "fb-ita-genoa",
+   "away_id": "fb-ita-monza",
    "p": {
-    "home": 0.2754,
-    "draw": 0.2217,
-    "away": 0.5029
+    "home": 0.4674,
+    "draw": 0.2788,
+    "away": 0.2538
    },
-   "variant": "no odds yet",
-   "confidence": 0.72,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league"
+   "expected_goals": [
+    1.5808,
+    1.2072
    ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-06T00:48:55+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f); new results updated the ratings; schedule changed (rest days / congestion)",
-   "result": [
-    1,
-    1
+   "elo": [
+    1444.3692,
+    1429.8689
    ],
-   "log_loss": 1.5063850039124986,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.5029,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7783
-    }
-   },
-   "goals": {
-    "over25": 0.633,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-eng-aston-villa",
-    "name": "Aston Villa",
-    "aliases": [
-     "Aston Villa",
-     "Aston Villa FC",
-     "Aston Villa FC (ENG)"
+   "components": {
+    "elo": [
+     0.4505,
+     0.2784,
+     0.2712
+    ],
+    "dc": [
+     0.4602,
+     0.2484,
+     0.2914
+    ],
+    "dcx": [
+     0.4317,
+     0.2603,
+     0.3081
+    ],
+    "gbm_nomkt": [
+     0.4173,
+     0.283,
+     0.2997
+    ],
+    "market": [
+     null,
+     null,
+     null
     ]
    },
-   "away": {
-    "id": "fb-fra-paris-sg",
-    "name": "Paris SG",
-    "aliases": [
-     "Paris SG",
-     "Paris Saint Germain",
-     "Paris Saint-Germain",
-     "Paris Saint-Germain (FRA)",
-     "Paris Saint-Germain FC",
-     "Paris Saint-Germain FC (FRA)"
-    ]
-   }
-  },
-  {
-   "match_id": "uefa.champions/2026-27/fb-ger-bayern-munchen~fb-int-slavia-praha",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-ger-bayern-munchen",
-   "away_id": "fb-int-slavia-praha",
-   "p": {
-    "home": 0.9132,
-    "draw": 0.0608,
-    "away": 0.026
-   },
-   "variant": "no odds yet",
-   "confidence": 0.72,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league"
-   ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-06T00:48:55+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f); new results updated the ratings; schedule changed (rest days / congestion)",
-   "result": [
-    3,
-    5
-   ],
-   "log_loss": 3.650349194468665,
    "call": {
     "pick": "home",
-    "pick_probability": 0.9132,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.974
-    }
-   },
-   "goals": {
-    "over25": 0.8309,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-ger-bayern-munchen",
-    "name": "Bayern Munich",
-    "aliases": [
-     "Bayern Munich",
-     "Bayern München",
-     "Bayern München (GER)",
-     "FC Bayern München",
-     "FC Bayern München (GER)"
-    ]
-   },
-   "away": {
-    "id": "fb-int-slavia-praha",
-    "name": "SK Slavia Praha",
-    "aliases": [
-     "SK Slavia Praha"
-    ]
-   }
-  },
-  {
-   "match_id": "uefa.champions/2026-27/fb-esp-villarreal~fb-int-sabah",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T17:45:00+00:00",
-   "home_id": "fb-esp-villarreal",
-   "away_id": "fb-int-sabah",
-   "p": {
-    "home": 0.5939,
-    "draw": 0.2244,
-    "away": 0.1817
-   },
-   "variant": "no odds yet",
-   "confidence": 0.72,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league"
-   ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-06T07:41:25+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    4,
-    2
-   ],
-   "log_loss": 0.5210858451734903,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5939,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8183
-    }
-   },
-   "goals": {
-    "over25": 0.6043,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-esp-villarreal",
-    "name": "Villarreal",
-    "aliases": [
-     "Villarreal",
-     "Villarreal CF"
-    ]
-   },
-   "away": {
-    "id": "fb-int-sabah",
-    "name": "Sabah FK",
-    "aliases": [
-     "Sabah FK"
-    ]
-   }
-  },
-  {
-   "match_id": "uefa.champions/2026-27/fb-esp-barcelona~fb-eng-manchester-city",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-esp-barcelona",
-   "away_id": "fb-eng-manchester-city",
-   "p": {
-    "home": 0.6102,
-    "draw": 0.2042,
-    "away": 0.1857
-   },
-   "variant": "no odds yet",
-   "confidence": 0.72,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league"
-   ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-06T07:41:25+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    2,
-    1
-   ],
-   "log_loss": 0.4940483076897792,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6102,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8143
-    }
-   },
-   "goals": {
-    "over25": 0.8084,
-    "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-esp-barcelona",
-    "name": "Barcelona",
-    "aliases": [
-     "Barcelona",
-     "FC Barcelona",
-     "FC Barcelona (ESP)"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-manchester-city",
-    "name": "Man City",
-    "aliases": [
-     "Man City",
-     "Manchester City",
-     "Manchester City (ENG)",
-     "Manchester City FC",
-     "Manchester City FC (ENG)"
-    ]
-   }
-  },
-  {
-   "match_id": "uefa.champions/2026-27/fb-ita-napoli~fb-int-brugge-kv",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-ita-napoli",
-   "away_id": "fb-int-brugge-kv",
-   "p": {
-    "home": 0.4132,
-    "draw": 0.2388,
-    "away": 0.3481
-   },
-   "variant": "no odds yet",
-   "confidence": 0.72,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league"
-   ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-06T07:41:25+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    2,
-    1
-   ],
-   "log_loss": 0.8839088798501326,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4132,
+    "pick_probability": 0.4674,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
-     "call": "home or away",
-     "probability": 0.7612
+     "call": "home or draw",
+     "probability": 0.7462
     }
    },
    "goals": {
-    "over25": 0.7667,
+    "over25": 0.5127,
     "btts": null
    },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-16T08:45:36+00:00",
+   "last_change": "first prediction",
    "odds": null,
+   "versions": 1,
    "home": {
-    "id": "fb-ita-napoli",
-    "name": "Napoli",
+    "id": "fb-ita-genoa",
+    "name": "Genoa",
     "aliases": [
-     "Napoli",
-     "SSC Napoli",
-     "SSC Napoli (ITA)"
+     "Genoa",
+     "Genoa CFC"
     ]
    },
    "away": {
-    "id": "fb-int-brugge-kv",
-    "name": "Club Brugge KV",
+    "id": "fb-ita-monza",
+    "name": "Monza",
     "aliases": [
-     "Club Brugge KV"
+     "AC Monza",
+     "Monza"
     ]
    }
   },
   {
-   "match_id": "uefa.champions/2026-27/fb-ita-roma~fb-por-sporting-lisbon",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-ita-roma",
-   "away_id": "fb-por-sporting-lisbon",
+   "match_id": "ita.1/2026-27/fb-ita-venezia~fb-ita-roma",
+   "competition": "ita.1",
+   "kickoff": "2027-01-05T17:30:00+00:00",
+   "home_id": "fb-ita-venezia",
+   "away_id": "fb-ita-roma",
    "p": {
-    "home": 0.5088,
-    "draw": 0.2342,
-    "away": 0.257
+    "home": 0.1467,
+    "draw": 0.2188,
+    "away": 0.6345
    },
-   "variant": "no odds yet",
-   "confidence": 0.72,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league"
+   "expected_goals": [
+    0.5707,
+    2.0236
    ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-06T12:09:18+00:00",
-   "last_change": "schedule changed (rest days / congestion)",
-   "result": [
-    0,
-    0
+   "elo": [
+    1401.8921,
+    1662.3178
    ],
-   "log_loss": 1.4515296619351667,
+   "components": {
+    "elo": [
+     0.1535,
+     0.2194,
+     0.6271
+    ],
+    "dc": [
+     0.0936,
+     0.1893,
+     0.7171
+    ],
+    "dcx": [
+     0.261,
+     0.2313,
+     0.5077
+    ],
+    "gbm_nomkt": [
+     0.1406,
+     0.2236,
+     0.6358
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
    "call": {
-    "pick": "home",
-    "pick_probability": 0.5088,
+    "pick": "away",
+    "pick_probability": 0.6345,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
-     "call": "home or away",
-     "probability": 0.7658
+     "call": "away or draw",
+     "probability": 0.8533
     }
    },
    "goals": {
-    "over25": 0.6714,
+    "over25": 0.5469,
     "btts": null
    },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-16T08:45:36+00:00",
+   "last_change": "first prediction",
    "odds": null,
+   "versions": 1,
    "home": {
+    "id": "fb-ita-venezia",
+    "name": "Venezia",
+    "aliases": [
+     "Venezia",
+     "Venezia FC"
+    ]
+   },
+   "away": {
     "id": "fb-ita-roma",
     "name": "Roma",
     "aliases": [
@@ -19122,139 +18519,540 @@
      "AS Roma (ITA)",
      "Roma"
     ]
-   },
-   "away": {
-    "id": "fb-por-sporting-lisbon",
-    "name": "Sp Lisbon",
-    "aliases": [
-     "Sp Lisbon",
-     "Sporting CP",
-     "Sporting CP (POR)",
-     "Sporting Clube de Portugal",
-     "Sporting Clube de Portugal (POR)",
-     "Sporting Lisbon"
-    ]
    }
   },
   {
-   "match_id": "uefa.champions/2026-27/fb-eng-manchester-united~fb-ger-rb-leipzig",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-eng-manchester-united",
-   "away_id": "fb-ger-rb-leipzig",
+   "match_id": "eng.1/2026-27/fb-eng-arsenal~fb-eng-brentford",
+   "competition": "eng.1",
+   "kickoff": "2027-01-05T19:30:00+00:00",
+   "home_id": "fb-eng-arsenal",
+   "away_id": "fb-eng-brentford",
    "p": {
-    "home": 0.5653,
-    "draw": 0.2292,
-    "away": 0.2056
+    "home": 0.631,
+    "draw": 0.2208,
+    "away": 0.1482
    },
-   "variant": "no odds yet",
-   "confidence": 0.54,
-   "confidence_label": "low",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league",
-    "component models disagree strongly"
+   "expected_goals": [
+    1.7725,
+    0.8345
    ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-06T16:04:22+00:00",
-   "last_change": "schedule changed (rest days / congestion)",
-   "result": [
-    1,
-    1
+   "elo": [
+    1856.1759,
+    1724.3698
    ],
-   "log_loss": 1.4732555999405321,
+   "components": {
+    "elo": [
+     0.6094,
+     0.2271,
+     0.1635
+    ],
+    "dc": [
+     0.5853,
+     0.2523,
+     0.1624
+    ],
+    "dcx": [
+     0.6242,
+     0.2399,
+     0.1359
+    ],
+    "gbm_nomkt": [
+     0.6858,
+     0.1949,
+     0.1193
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5653,
+    "pick_probability": 0.631,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7944
+     "probability": 0.8518
     }
    },
    "goals": {
-    "over25": 0.6731,
+    "over25": 0.5245,
     "btts": null
    },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-16T08:45:36+00:00",
+   "last_change": "first prediction",
    "odds": null,
+   "versions": 1,
    "home": {
-    "id": "fb-eng-manchester-united",
-    "name": "Man United",
+    "id": "fb-eng-arsenal",
+    "name": "Arsenal",
     "aliases": [
-     "Man United",
-     "Manchester United",
-     "Manchester United (ENG)",
-     "Manchester United FC"
+     "Arsenal",
+     "Arsenal FC",
+     "Arsenal FC (ENG)"
     ]
    },
    "away": {
-    "id": "fb-ger-rb-leipzig",
-    "name": "RB Leipzig",
+    "id": "fb-eng-brentford",
+    "name": "Brentford",
     "aliases": [
-     "RB Leipzig",
-     "RB Leipzig (GER)"
+     "Brentford",
+     "Brentford FC"
     ]
    }
   },
   {
-   "match_id": "uefa.champions/2026-27/fb-int-pae-aek~fb-tur-galatasaray",
-   "competition": "uefa.champions",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-int-pae-aek",
-   "away_id": "fb-tur-galatasaray",
+   "match_id": "eng.1/2026-27/fb-eng-brighton~fb-eng-bournemouth",
+   "competition": "eng.1",
+   "kickoff": "2027-01-05T19:30:00+00:00",
+   "home_id": "fb-eng-brighton",
+   "away_id": "fb-eng-bournemouth",
    "p": {
-    "home": 0.2265,
-    "draw": 0.235,
-    "away": 0.5385
+    "home": 0.4574,
+    "draw": 0.2793,
+    "away": 0.2633
+   },
+   "expected_goals": [
+    1.6197,
+    1.1084
+   ],
+   "elo": [
+    1722.0859,
+    1694.4719
+   ],
+   "components": {
+    "elo": [
+     0.4683,
+     0.2745,
+     0.2572
+    ],
+    "dc": [
+     0.4808,
+     0.2705,
+     0.2487
+    ],
+    "dcx": [
+     0.444,
+     0.2718,
+     0.2842
+    ],
+    "gbm_nomkt": [
+     0.4824,
+     0.2748,
+     0.2428
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4574,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7367
+    }
+   },
+   "goals": {
+    "over25": 0.5154,
+    "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.72,
+   "confidence": 0.8,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet",
-    "no shot data for this league"
+    "no bookmaker odds yet"
    ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T02:21:09+00:00",
-   "last_change": "new results updated the ratings; schedule changed (rest days / congestion)",
-   "result": [
-    3,
-    3
+   "made_at": "2026-12-16T08:45:36+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-eng-brighton",
+    "name": "Brighton",
+    "aliases": [
+     "Brighton",
+     "Brighton & Hove Albion",
+     "Brighton & Hove Albion FC",
+     "Brighton and Hove Albion"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-bournemouth",
+    "name": "Bournemouth",
+    "aliases": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.1/2026-27/fb-eng-everton~fb-eng-aston-villa",
+   "competition": "eng.1",
+   "kickoff": "2027-01-05T19:30:00+00:00",
+   "home_id": "fb-eng-everton",
+   "away_id": "fb-eng-aston-villa",
+   "p": {
+    "home": 0.342,
+    "draw": 0.2925,
+    "away": 0.3655
+   },
+   "expected_goals": [
+    1.2734,
+    1.3513
    ],
-   "log_loss": 1.4481886351281688,
+   "elo": [
+    1621.5186,
+    1711.2664
+   ],
+   "components": {
+    "elo": [
+     0.3163,
+     0.2864,
+     0.3973
+    ],
+    "dc": [
+     0.3383,
+     0.2872,
+     0.3746
+    ],
+    "dcx": [
+     0.3829,
+     0.281,
+     0.3362
+    ],
+    "gbm_nomkt": [
+     0.3105,
+     0.2953,
+     0.3942
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5385,
+    "pick_probability": 0.3655,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7075
+    }
+   },
+   "goals": {
+    "over25": 0.5128,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-16T08:45:36+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-eng-everton",
+    "name": "Everton",
+    "aliases": [
+     "Everton",
+     "Everton FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-aston-villa",
+    "name": "Aston Villa",
+    "aliases": [
+     "Aston Villa",
+     "Aston Villa FC",
+     "Aston Villa FC (ENG)"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.1/2026-27/fb-eng-nottingham-forest~fb-eng-hull",
+   "competition": "eng.1",
+   "kickoff": "2027-01-05T19:30:00+00:00",
+   "home_id": "fb-eng-nottingham-forest",
+   "away_id": "fb-eng-hull",
+   "p": {
+    "home": 0.6481,
+    "draw": 0.2114,
+    "away": 0.1404
+   },
+   "expected_goals": [
+    0.9189,
+    1.1547
+   ],
+   "elo": [
+    1632.2622,
+    1610.3854
+   ],
+   "components": {
+    "elo": [
+     0.4605,
+     0.2763,
+     0.2632
+    ],
+    "dc": [
+     0.2765,
+     0.3257,
+     0.3979
+    ],
+    "dcx": [
+     0.5446,
+     0.2541,
+     0.2013
+    ],
+    "gbm_nomkt": [
+     0.4843,
+     0.2806,
+     0.2351
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.6481,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8596
+    }
+   },
+   "goals": {
+    "over25": 0.4903,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-16T08:45:36+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-eng-nottingham-forest",
+    "name": "Nott'm Forest",
+    "aliases": [
+     "Nott'm Forest",
+     "Nottingham Forest",
+     "Nottingham Forest FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-hull",
+    "name": "Hull",
+    "aliases": [
+     "Hull",
+     "Hull City",
+     "Hull City AFC"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-milan~fb-ita-fiorentina",
+   "competition": "ita.1",
+   "kickoff": "2027-01-05T19:45:00+00:00",
+   "home_id": "fb-ita-milan",
+   "away_id": "fb-ita-fiorentina",
+   "p": {
+    "home": 0.5407,
+    "draw": 0.2566,
+    "away": 0.2027
+   },
+   "expected_goals": [
+    1.9426,
+    0.9753
+   ],
+   "elo": [
+    1633.197,
+    1442.4109
+   ],
+   "components": {
+    "elo": [
+     0.6832,
+     0.1929,
+     0.1239
+    ],
+    "dc": [
+     0.5993,
+     0.2165,
+     0.1842
+    ],
+    "dcx": [
+     0.4961,
+     0.2407,
+     0.2631
+    ],
+    "gbm_nomkt": [
+     0.6326,
+     0.2352,
+     0.1322
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5407,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7973
+    }
+   },
+   "goals": {
+    "over25": 0.5634,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-16T08:45:36+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-milan",
+    "name": "Milan",
+    "aliases": [
+     "AC Milan",
+     "AC Milan (ITA)",
+     "Milan"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-fiorentina",
+    "name": "Fiorentina",
+    "aliases": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.1/2026-27/fb-eng-sunderland~fb-eng-liverpool",
+   "competition": "eng.1",
+   "kickoff": "2027-01-05T20:15:00+00:00",
+   "home_id": "fb-eng-sunderland",
+   "away_id": "fb-eng-liverpool",
+   "p": {
+    "home": 0.1509,
+    "draw": 0.2224,
+    "away": 0.6267
+   },
+   "expected_goals": [
+    0.9571,
+    1.5042
+   ],
+   "elo": [
+    1576.1101,
+    1732.0162
+   ],
+   "components": {
+    "elo": [
+     0.2435,
+     0.27,
+     0.4866
+    ],
+    "dc": [
+     0.2281,
+     0.2847,
+     0.4872
+    ],
+    "dcx": [
+     0.2476,
+     0.2832,
+     0.4692
+    ],
+    "gbm_nomkt": [
+     0.1942,
+     0.2516,
+     0.5542
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.6267,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.7735
+     "probability": 0.8491
     }
    },
    "goals": {
-    "over25": 0.5351,
+    "over25": 0.4848,
     "btts": null
    },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-16T08:45:36+00:00",
+   "last_change": "first prediction",
    "odds": null,
+   "versions": 1,
    "home": {
-    "id": "fb-int-pae-aek",
-    "name": "PAE AEK",
+    "id": "fb-eng-sunderland",
+    "name": "Sunderland",
     "aliases": [
-     "PAE AEK"
+     "Sunderland",
+     "Sunderland AFC"
     ]
    },
    "away": {
-    "id": "fb-tur-galatasaray",
-    "name": "Galatasaray",
+    "id": "fb-eng-liverpool",
+    "name": "Liverpool",
     "aliases": [
-     "Galatasaray",
-     "Galatasaray (TUR)",
-     "Galatasaray SK"
+     "Liverpool",
+     "Liverpool FC",
+     "Liverpool FC (ENG)"
     ]
    }
-  },
+  }
+ ],
+ "recent": [
   {
    "match_id": "esp.1/2026-27/fb-esp-vallecano~fb-esp-ath-bilbao#2",
    "competition": "esp.1",
@@ -19339,7 +19137,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.7273790813278795,
    "call": {
     "pick": "away",
     "pick_probability": 0.5817,
@@ -19372,508 +19170,6 @@
      "Tottenham Hotspur",
      "Tottenham Hotspur (ENG)",
      "Tottenham Hotspur FC"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-blackburn~fb-eng-norwich",
-   "competition": "eng.2",
-   "kickoff": "2026-12-08T19:45:00+00:00",
-   "home_id": "fb-eng-blackburn",
-   "away_id": "fb-eng-norwich",
-   "p": {
-    "home": 0.284,
-    "draw": 0.2589,
-    "away": 0.4571
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "bookmaker odds changed",
-   "result": [
-    2,
-    2
-   ],
-   "log_loss": 1.3513983553557525,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4571,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7411
-    }
-   },
-   "goals": {
-    "over25": 0.495,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-blackburn",
-    "name": "Blackburn",
-    "aliases": [
-     "Blackburn",
-     "Blackburn Rovers",
-     "Blackburn Rovers FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-norwich",
-    "name": "Norwich",
-    "aliases": [
-     "Norwich",
-     "Norwich City",
-     "Norwich City FC"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-millwall~fb-eng-sheffield-united",
-   "competition": "eng.2",
-   "kickoff": "2026-12-08T19:45:00+00:00",
-   "home_id": "fb-eng-millwall",
-   "away_id": "fb-eng-sheffield-united",
-   "p": {
-    "home": 0.3816,
-    "draw": 0.2819,
-    "away": 0.3365
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "bookmaker odds changed",
-   "result": [
-    2,
-    2
-   ],
-   "log_loss": 1.2661605117505073,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.3816,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7181
-    }
-   },
-   "goals": {
-    "over25": 0.4533,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-millwall",
-    "name": "Millwall",
-    "aliases": [
-     "Millwall",
-     "Millwall FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-sheffield-united",
-    "name": "Sheffield United",
-    "aliases": [
-     "Sheffield United",
-     "Sheffield United FC",
-     "Sheffield Utd"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-queens~fb-eng-wolverhampton",
-   "competition": "eng.2",
-   "kickoff": "2026-12-08T19:45:00+00:00",
-   "home_id": "fb-eng-queens",
-   "away_id": "fb-eng-wolverhampton",
-   "p": {
-    "home": 0.2935,
-    "draw": 0.273,
-    "away": 0.4335
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "bookmaker odds changed",
-   "result": [
-    0,
-    1
-   ],
-   "log_loss": 0.8358845167489029,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4335,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.727
-    }
-   },
-   "goals": {
-    "over25": 0.4904,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-queens",
-    "name": "QPR",
-    "aliases": [
-     "QPR",
-     "Queens Park Rangers",
-     "Queens Park Rangers FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-wolverhampton",
-    "name": "Wolves",
-    "aliases": [
-     "Wolverhampton Wanderers",
-     "Wolverhampton Wanderers FC",
-     "Wolves"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-swansea~fb-eng-bolton",
-   "competition": "eng.2",
-   "kickoff": "2026-12-08T19:45:00+00:00",
-   "home_id": "fb-eng-swansea",
-   "away_id": "fb-eng-bolton",
-   "p": {
-    "home": 0.5881,
-    "draw": 0.2226,
-    "away": 0.1893
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "bookmaker odds changed",
-   "result": [
-    1,
-    2
-   ],
-   "log_loss": 1.6645146962752346,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5881,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8107
-    }
-   },
-   "goals": {
-    "over25": 0.6288,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-swansea",
-    "name": "Swansea",
-    "aliases": [
-     "Swansea",
-     "Swansea City",
-     "Swansea City AFC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-bolton",
-    "name": "Bolton",
-    "aliases": [
-     "Bolton",
-     "Bolton Wanderers",
-     "Bolton Wanderers FC"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-west-brom~fb-eng-cardiff",
-   "competition": "eng.2",
-   "kickoff": "2026-12-08T19:45:00+00:00",
-   "home_id": "fb-eng-west-brom",
-   "away_id": "fb-eng-cardiff",
-   "p": {
-    "home": 0.5865,
-    "draw": 0.2188,
-    "away": 0.1947
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "bookmaker odds changed",
-   "result": [
-    1,
-    1
-   ],
-   "log_loss": 1.5197957675583174,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5865,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8053
-    }
-   },
-   "goals": {
-    "over25": 0.5925,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-west-brom",
-    "name": "West Brom",
-    "aliases": [
-     "West Brom",
-     "West Bromwich Albion",
-     "West Bromwich Albion FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-cardiff",
-    "name": "Cardiff",
-    "aliases": [
-     "Cardiff",
-     "Cardiff City",
-     "Cardiff City FC"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-wrexham~fb-eng-charlton",
-   "competition": "eng.2",
-   "kickoff": "2026-12-08T19:45:00+00:00",
-   "home_id": "fb-eng-wrexham",
-   "away_id": "fb-eng-charlton",
-   "p": {
-    "home": 0.539,
-    "draw": 0.2598,
-    "away": 0.2012
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "bookmaker odds changed",
-   "result": [
-    2,
-    0
-   ],
-   "log_loss": 0.6180922312738016,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.539,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7988
-    }
-   },
-   "goals": {
-    "over25": 0.462,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-wrexham",
-    "name": "Wrexham",
-    "aliases": [
-     "Wrexham",
-     "Wrexham AFC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-charlton",
-    "name": "Charlton",
-    "aliases": [
-     "Charlton",
-     "Charlton Athletic",
-     "Charlton Athletic FC"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-birmingham~fb-eng-watford",
-   "competition": "eng.2",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-eng-birmingham",
-   "away_id": "fb-eng-watford",
-   "p": {
-    "home": 0.6539,
-    "draw": 0.2046,
-    "away": 0.1415
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "bookmaker odds changed",
-   "result": [
-    3,
-    3
-   ],
-   "log_loss": 1.586615633721398,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6539,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8585
-    }
-   },
-   "goals": {
-    "over25": 0.5438,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-birmingham",
-    "name": "Birmingham",
-    "aliases": [
-     "Birmingham",
-     "Birmingham City",
-     "Birmingham City FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-watford",
-    "name": "Watford",
-    "aliases": [
-     "Watford",
-     "Watford FC"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.2/2026-27/fb-eng-west-ham~fb-eng-middlesbrough",
-   "competition": "eng.2",
-   "kickoff": "2026-12-08T20:00:00+00:00",
-   "home_id": "fb-eng-west-ham",
-   "away_id": "fb-eng-middlesbrough",
-   "p": {
-    "home": 0.4193,
-    "draw": 0.2679,
-    "away": 0.3127
-   },
-   "variant": "with odds",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "sources disagree on this fixture"
-   ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "bookmaker odds changed",
-   "result": [
-    0,
-    2
-   ],
-   "log_loss": 1.1623819828474597,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4193,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7321
-    }
-   },
-   "goals": {
-    "over25": 0.6393,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-west-ham",
-    "name": "West Ham",
-    "aliases": [
-     "West Ham",
-     "West Ham United",
-     "West Ham United FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-middlesbrough",
-    "name": "Middlesbrough",
-    "aliases": [
-     "Middlesbrough",
-     "Middlesbrough FC"
     ]
    }
   },
@@ -20389,7 +19685,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.5921776032612299,
    "call": {
     "pick": "home",
     "pick_probability": 0.5531,
@@ -21245,7 +20541,7 @@
     0,
     4
    ],
-   "log_loss": null,
+   "log_loss": 1.0785945683808118,
    "call": {
     "pick": "home",
     "pick_probability": 0.384,
@@ -21306,7 +20602,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3093195124523516,
    "call": {
     "pick": "home",
     "pick_probability": 0.4771,
@@ -21367,7 +20663,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.4647245148403516,
    "call": {
     "pick": "home",
     "pick_probability": 0.5318,
@@ -21428,7 +20724,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.84482335402557,
    "call": {
     "pick": "home",
     "pick_probability": 0.4296,
@@ -21489,7 +20785,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.1374274293416335,
    "call": {
     "pick": "home",
     "pick_probability": 0.4098,
@@ -21550,7 +20846,7 @@
     2,
     4
    ],
-   "log_loss": null,
+   "log_loss": 1.1640995359307125,
    "call": {
     "pick": "home",
     "pick_probability": 0.4139,
@@ -21611,7 +20907,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.456684270305827,
    "call": {
     "pick": "home",
     "pick_probability": 0.6315,
@@ -21672,7 +20968,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.4479627780983761,
    "call": {
     "pick": "home",
     "pick_probability": 0.5937,
@@ -21733,7 +21029,7 @@
     3,
     3
    ],
-   "log_loss": null,
+   "log_loss": 1.3613533549134584,
    "call": {
     "pick": "home",
     "pick_probability": 0.4881,
@@ -21855,7 +21151,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.6773607236838721,
    "call": {
     "pick": "home",
     "pick_probability": 0.5892,
@@ -22225,7 +21521,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.0892182698681818,
    "call": {
     "pick": "home",
     "pick_probability": 0.3763,
@@ -22287,7 +21583,7 @@
     4,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.7700917502373102,
    "call": {
     "pick": "home",
     "pick_probability": 0.463,
@@ -22348,7 +21644,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.761825308256281,
    "call": {
     "pick": "home",
     "pick_probability": 0.7067,
@@ -22409,7 +21705,7 @@
     4,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.9731277818701636,
    "call": {
     "pick": "home",
     "pick_probability": 0.3779,
@@ -22532,7 +21828,7 @@
     3,
     3
    ],
-   "log_loss": null,
+   "log_loss": 1.3470896334798084,
    "call": {
     "pick": "home",
     "pick_probability": 0.5071,
@@ -22593,7 +21889,7 @@
     3,
     3
    ],
-   "log_loss": null,
+   "log_loss": 1.3500014093289952,
    "call": {
     "pick": "away",
     "pick_probability": 0.517,
@@ -22653,7 +21949,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.552735136219488,
    "call": {
     "pick": "home",
     "pick_probability": 0.5754,
@@ -22714,7 +22010,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.1241233836615556,
    "call": {
     "pick": "home",
     "pick_probability": 0.3981,
@@ -22834,7 +22130,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.7523702604510916,
    "call": {
     "pick": "home",
     "pick_probability": 0.4712,
@@ -22894,7 +22190,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.2838644016817846,
    "call": {
     "pick": "home",
     "pick_probability": 0.4365,
@@ -22955,7 +22251,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.3403411021624432,
    "call": {
     "pick": "home",
     "pick_probability": 0.5021,
@@ -23266,7 +22562,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.353285499965291,
    "call": {
     "pick": "home",
     "pick_probability": 0.4343,
@@ -23513,7 +22809,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.7116358044187798,
    "call": {
     "pick": "home",
     "pick_probability": 0.4908,
@@ -23573,7 +22869,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.567096735244182,
    "call": {
     "pick": "home",
     "pick_probability": 0.5744,
@@ -23632,7 +22928,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.3058464787815922,
    "call": {
     "pick": "home",
     "pick_probability": 0.3972,
@@ -23692,7 +22988,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.7213908968375714,
    "call": {
     "pick": "home",
     "pick_probability": 0.4861,
@@ -23814,7 +23110,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.1887534079625663,
    "call": {
     "pick": "draw",
     "pick_probability": 0.3046,
@@ -23875,7 +23171,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.8207716934023709,
    "call": {
     "pick": "away",
     "pick_probability": 0.4401,
@@ -24061,7 +23357,7 @@
     0,
     4
    ],
-   "log_loss": null,
+   "log_loss": 0.19958200530237288,
    "call": {
     "pick": "away",
     "pick_probability": 0.8191,
@@ -24187,7 +23483,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.7701129871295255,
    "call": {
     "pick": "away",
     "pick_probability": 0.463,
@@ -24312,7 +23608,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.2903107377183147,
    "call": {
     "pick": "home",
     "pick_probability": 0.4038,
@@ -24503,7 +23799,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.7166917089134719,
    "call": {
     "pick": "home",
     "pick_probability": 0.4884,
@@ -24630,7 +23926,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.1802631667419097,
    "call": {
     "pick": "home",
     "pick_probability": 0.4205,
@@ -24815,7 +24111,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.6665138100627022,
    "call": {
     "pick": "home",
     "pick_probability": 0.5135,
@@ -24877,7 +24173,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.0181677310288642,
    "call": {
     "pick": "home",
     "pick_probability": 0.3731,
@@ -24938,7 +24234,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.6478412123148894,
    "call": {
     "pick": "home",
     "pick_probability": 0.5232,
@@ -24998,7 +24294,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.9198647290315483,
    "call": {
     "pick": "home",
     "pick_probability": 0.3986,
@@ -25059,7 +24355,7 @@
     4,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.0017082022143873,
    "call": {
     "pick": "home",
     "pick_probability": 0.3673,
@@ -25494,7 +24790,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.4782940217982303,
    "call": {
     "pick": "home",
     "pick_probability": 0.5847,
@@ -25683,7 +24979,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.6368123378764066,
    "call": {
     "pick": "home",
     "pick_probability": 0.529,
@@ -25744,7 +25040,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.6506941976603037,
    "call": {
     "pick": "home",
     "pick_probability": 0.5217,
@@ -25803,7 +25099,7 @@
     4,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.8422353014254236,
    "call": {
     "pick": "home",
     "pick_probability": 0.4307,
@@ -25865,7 +25161,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.7024206546656021,
    "call": {
     "pick": "away",
     "pick_probability": 0.4954,
@@ -25928,7 +25224,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.3294997705923743,
    "call": {
     "pick": "away",
     "pick_probability": 0.4637,
@@ -25990,7 +25286,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.2997034496187465,
    "call": {
     "pick": "home",
     "pick_probability": 0.4832,
@@ -26051,7 +25347,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.7154884298660336,
    "call": {
     "pick": "home",
     "pick_probability": 0.489,
@@ -26114,7 +25410,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.843549587755224,
    "call": {
     "pick": "home",
     "pick_probability": 0.4302,
@@ -26176,7 +25472,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.2133998523848177,
    "call": {
     "pick": "home",
     "pick_probability": 0.4311,
@@ -26237,7 +25533,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.3893045089871465,
    "call": {
     "pick": "away",
     "pick_probability": 0.4728,
@@ -26299,7 +25595,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.4673906729037496,
    "call": {
     "pick": "home",
     "pick_probability": 0.4817,
@@ -26358,7 +25654,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.24940904002616945,
    "call": {
     "pick": "home",
     "pick_probability": 0.7793,
@@ -26417,7 +25713,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.40231675176518744,
    "call": {
     "pick": "away",
     "pick_probability": 0.6688,
@@ -26476,7 +25772,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.4920329690750833,
    "call": {
     "pick": "home",
     "pick_probability": 0.6114,
@@ -26535,7 +25831,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.2425648557883178,
    "call": {
     "pick": "away",
     "pick_probability": 0.3785,
@@ -26597,7 +25893,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.637034231841221,
    "call": {
     "pick": "home",
     "pick_probability": 0.5289,
@@ -26658,7 +25954,7 @@
     4,
     3
    ],
-   "log_loss": null,
+   "log_loss": 0.6230501684338438,
    "call": {
     "pick": "home",
     "pick_probability": 0.5363,
@@ -26720,7 +26016,7 @@
     4,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.19065419715459475,
    "call": {
     "pick": "home",
     "pick_probability": 0.8264,
@@ -26779,7 +26075,7 @@
     0,
     4
    ],
-   "log_loss": null,
+   "log_loss": 0.41573745849143695,
    "call": {
     "pick": "away",
     "pick_probability": 0.6599,
@@ -26838,7 +26134,7 @@
     1,
     4
    ],
-   "log_loss": null,
+   "log_loss": 0.9583451682069359,
    "call": {
     "pick": "away",
     "pick_probability": 0.3835,
@@ -26899,7 +26195,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.616248249296201,
    "call": {
     "pick": "home",
     "pick_probability": 0.54,
@@ -26960,7 +26256,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.9258544628682263,
    "call": {
     "pick": "away",
     "pick_probability": 0.3962,
@@ -27019,7 +26315,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3276069424224146,
    "call": {
     "pick": "home",
     "pick_probability": 0.4232,
@@ -27079,7 +26375,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.46641650552147856,
    "call": {
     "pick": "home",
     "pick_probability": 0.6272,
@@ -27140,7 +26436,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.6878542291893346,
    "call": {
     "pick": "home",
     "pick_probability": 0.5027,
@@ -27202,7 +26498,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.2628238933756348,
    "call": {
     "pick": "home",
     "pick_probability": 0.4165,
@@ -27262,7 +26558,7 @@
     1,
     3
    ],
-   "log_loss": null,
+   "log_loss": 0.469119021742219,
    "call": {
     "pick": "away",
     "pick_probability": 0.6256,
@@ -27327,7 +26623,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.127892975965219,
    "call": {
     "pick": "home",
     "pick_probability": 0.3901,
@@ -27388,7 +26684,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.280809851544901,
    "call": {
     "pick": "away",
     "pick_probability": 0.4611,
@@ -27638,7 +26934,7 @@
     2,
     5
    ],
-   "log_loss": null,
+   "log_loss": 0.5292113346745553,
    "call": {
     "pick": "away",
     "pick_probability": 0.5891,
@@ -27701,7 +26997,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.4003023722760013,
    "call": {
     "pick": "away",
     "pick_probability": 0.5463,
@@ -27763,7 +27059,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.7054438085771337,
    "call": {
     "pick": "home",
     "pick_probability": 0.4939,
@@ -27824,7 +27120,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.0191807284317203,
    "call": {
     "pick": "away",
     "pick_probability": 0.3841,
@@ -28323,7 +27619,7 @@
     2,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.3853842408873346,
    "call": {
     "pick": "home",
     "pick_probability": 0.6802,
@@ -28386,7 +27682,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.502146285399291,
    "call": {
     "pick": "home",
     "pick_probability": 0.6126,
@@ -28449,7 +27745,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.45676466794025733,
    "call": {
     "pick": "home",
     "pick_probability": 0.6333,
@@ -28512,7 +27808,7 @@
     1,
     3
    ],
-   "log_loss": null,
+   "log_loss": 1.8690035503189393,
    "call": {
     "pick": "home",
     "pick_probability": 0.6451,
@@ -28577,7 +27873,7 @@
     0,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.068992282989714,
    "call": {
     "pick": "home",
     "pick_probability": 0.4054,
@@ -28641,7 +27937,7 @@
     4,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.7188233725466487,
    "call": {
     "pick": "home",
     "pick_probability": 0.4873,
@@ -28703,7 +27999,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.9436023130179366,
    "call": {
     "pick": "home",
     "pick_probability": 0.3892,
@@ -28766,7 +28062,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.4984684818145744,
    "call": {
     "pick": "home",
     "pick_probability": 0.6075,
@@ -28831,7 +28127,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.4425350588566113,
    "call": {
     "pick": "home",
     "pick_probability": 0.475,
@@ -28893,7 +28189,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.5411486596910279,
    "call": {
     "pick": "home",
     "pick_probability": 0.5821,
@@ -28954,7 +28250,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3877406377281336,
    "call": {
     "pick": "home",
     "pick_probability": 0.4954,
@@ -29015,7 +28311,7 @@
     4,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.0423575287426676,
    "call": {
     "pick": "away",
     "pick_probability": 0.3704,
@@ -29076,7 +28372,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3300725400242526,
    "call": {
     "pick": "away",
     "pick_probability": 0.4612,
@@ -29135,7 +28431,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.6977056516002618,
    "call": {
     "pick": "home",
     "pick_probability": 0.4977,
@@ -29196,7 +28492,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.5853294823528565,
    "call": {
     "pick": "home",
     "pick_probability": 0.5569,
@@ -29256,7 +28552,7 @@
     3,
     1
    ],
-   "log_loss": null,
+   "log_loss": 0.7426248564144973,
    "call": {
     "pick": "home",
     "pick_probability": 0.4759,
@@ -29317,7 +28613,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.0035735545497602,
    "call": {
     "pick": "away",
     "pick_probability": 0.3666,
@@ -29379,7 +28675,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.5303630414674351,
    "call": {
     "pick": "home",
     "pick_probability": 0.5884,
@@ -29440,7 +28736,7 @@
     2,
     3
    ],
-   "log_loss": null,
+   "log_loss": 0.8895229863174526,
    "call": {
     "pick": "away",
     "pick_probability": 0.4109,
@@ -31348,7 +30644,7 @@
     3,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.6457772768114908,
    "call": {
     "pick": "home",
     "pick_probability": 0.5243,
@@ -31411,7 +30707,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 2.0185379676931023,
    "call": {
     "pick": "home",
     "pick_probability": 0.668,
@@ -31474,7 +30770,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.1870155214015992,
    "call": {
     "pick": "home",
     "pick_probability": 0.3703,
@@ -31539,7 +30835,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.41913735193901486,
    "call": {
     "pick": "home",
     "pick_probability": 0.6576,
@@ -31580,6 +30876,239 @@
      "Sp Braga",
      "Sporting Braga",
      "Sporting Clube de Braga"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.3/2026-27/fb-eng-barnsley~fb-eng-milton-keynes-dons",
+   "competition": "eng.3",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "home_id": "fb-eng-barnsley",
+   "away_id": "fb-eng-milton-keynes-dons",
+   "p": {
+    "home": 0.2939,
+    "draw": 0.2426,
+    "away": 0.4635
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-15T14:12:14+00:00",
+   "last_change": "first prediction",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4635,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7574
+    }
+   },
+   "goals": {
+    "over25": 0.6066,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-15T14:11:59+00:00",
+    "fetched_at": "2026-12-15T14:11:59+00:00"
+   },
+   "home": {
+    "id": "fb-eng-barnsley",
+    "name": "Barnsley",
+    "aliases": [
+     "Barnsley",
+     "Barnsley FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-milton-keynes-dons",
+    "name": "Milton Keynes Dons",
+    "aliases": [
+     "Milton Keynes Dons"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.3/2026-27/fb-eng-doncaster~fb-eng-oxford",
+   "competition": "eng.3",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "home_id": "fb-eng-doncaster",
+   "away_id": "fb-eng-oxford",
+   "p": {
+    "home": 0.3141,
+    "draw": 0.2575,
+    "away": 0.4284
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-15T14:12:14+00:00",
+   "last_change": "first prediction",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4284,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7425
+    }
+   },
+   "goals": {
+    "over25": 0.5776,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-15T14:11:59+00:00",
+    "fetched_at": "2026-12-15T14:11:59+00:00"
+   },
+   "home": {
+    "id": "fb-eng-doncaster",
+    "name": "Doncaster",
+    "aliases": [
+     "Doncaster",
+     "Doncaster Rovers"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-oxford",
+    "name": "Oxford",
+    "aliases": [
+     "Oxford",
+     "Oxford United",
+     "Oxford United FC",
+     "Oxford Utd"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.3/2026-27/fb-eng-peterboro~fb-eng-notts-county",
+   "competition": "eng.3",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "home_id": "fb-eng-peterboro",
+   "away_id": "fb-eng-notts-county",
+   "p": {
+    "home": 0.4051,
+    "draw": 0.2725,
+    "away": 0.3224
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-15T14:12:14+00:00",
+   "last_change": "first prediction",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4051,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7275
+    }
+   },
+   "goals": {
+    "over25": 0.4336,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-15T14:11:59+00:00",
+    "fetched_at": "2026-12-15T14:11:59+00:00"
+   },
+   "home": {
+    "id": "fb-eng-peterboro",
+    "name": "Peterboro",
+    "aliases": [
+     "Peterboro",
+     "Peterborough United",
+     "Peterborough United FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-notts-county",
+    "name": "Notts County",
+    "aliases": [
+     "Notts County"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.4/2026-27/fb-eng-colchester~fb-eng-port-vale",
+   "competition": "eng.4",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "home_id": "fb-eng-colchester",
+   "away_id": "fb-eng-port-vale",
+   "p": {
+    "home": 0.2869,
+    "draw": 0.2774,
+    "away": 0.4357
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-15T14:12:14+00:00",
+   "last_change": "first prediction",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4357,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7226
+    }
+   },
+   "goals": {
+    "over25": 0.4384,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-15T14:11:59+00:00",
+    "fetched_at": "2026-12-15T14:11:59+00:00"
+   },
+   "home": {
+    "id": "fb-eng-colchester",
+    "name": "Colchester",
+    "aliases": [
+     "Colchester",
+     "Colchester United"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-port-vale",
+    "name": "Port Vale",
+    "aliases": [
+     "Port Vale",
+     "Port Vale FC"
     ]
    }
   }
