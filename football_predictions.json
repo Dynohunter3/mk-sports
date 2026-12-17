@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T13:30:19+00:00",
+ "generated_at": "2026-12-17T22:18:51+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "data_version": "efa58d0641cd",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,106 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "eng.4/2026-27/fb-eng-crewe~fb-eng-salford",
-   "competition": "eng.4",
-   "kickoff": "2026-12-17T20:00:00+00:00",
-   "home_id": "fb-eng-crewe",
-   "away_id": "fb-eng-salford",
-   "p": {
-    "home": 0.3139,
-    "draw": 0.2594,
-    "away": 0.4267
-   },
-   "expected_goals": [
-    1.308,
-    1.2632
-   ],
-   "elo": [
-    1245.6698,
-    1332.127
-   ],
-   "components": {
-    "elo": [
-     0.3202,
-     0.2868,
-     0.393
-    ],
-    "dc": [
-     0.3746,
-     0.2719,
-     0.3535
-    ],
-    "dcx": [
-     0.33,
-     0.2756,
-     0.3944
-    ],
-    "gbm_nomkt": [
-     0.3341,
-     0.2963,
-     0.3696
-    ],
-    "market": [
-     0.3139,
-     0.2594,
-     0.4267
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4267,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7406
-    }
-   },
-   "goals": {
-    "over25": 0.4921,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-16T21:16:40+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T17:00:00+00:00",
-    "fetched_at": "2026-12-16T21:16:26+00:00"
-   },
-   "versions": 2,
-   "previous": {
-    "p": {
-     "home": 0.3139,
-     "draw": 0.2594,
-     "away": 0.4267
-    },
-    "pick": "away",
-    "made_at": "2026-12-15T14:12:14+00:00"
-   },
-   "home": {
-    "id": "fb-eng-crewe",
-    "name": "Crewe",
-    "aliases": [
-     "Crewe",
-     "Crewe Alexandra"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-salford",
-    "name": "Salford",
-    "aliases": [
-     "Salford",
-     "Salford City"
-    ]
-   }
-  },
   {
    "match_id": "ita.1/2026-27/fb-ita-frosinone~fb-ita-lazio",
    "competition": "ita.1",
@@ -19774,6 +19674,272 @@
      "Manchester City FC (ENG)"
     ]
    }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-sassuolo~fb-ita-udinese",
+   "competition": "ita.1",
+   "kickoff": "2027-01-07T17:30:00+00:00",
+   "home_id": "fb-ita-sassuolo",
+   "away_id": "fb-ita-udinese",
+   "p": {
+    "home": 0.4165,
+    "draw": 0.2867,
+    "away": 0.2968
+   },
+   "expected_goals": [
+    1.4831,
+    1.3231
+   ],
+   "elo": [
+    1406.9691,
+    1402.2852
+   ],
+   "components": {
+    "elo": [
+     0.4372,
+     0.2809,
+     0.2819
+    ],
+    "dc": [
+     0.4104,
+     0.2516,
+     0.338
+    ],
+    "dcx": [
+     0.3766,
+     0.249,
+     0.3744
+    ],
+    "gbm_nomkt": [
+     0.4207,
+     0.2789,
+     0.3004
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4165,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7133
+    }
+   },
+   "goals": {
+    "over25": 0.5208,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-17T22:18:51+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-sassuolo",
+    "name": "Sassuolo",
+    "aliases": [
+     "Sassuolo",
+     "Sassuolo Calcio",
+     "US Sassuolo Calcio"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-udinese",
+    "name": "Udinese",
+    "aliases": [
+     "Udinese",
+     "Udinese Calcio"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-napoli~fb-ita-cagliari",
+   "competition": "ita.1",
+   "kickoff": "2027-01-07T19:45:00+00:00",
+   "home_id": "fb-ita-napoli",
+   "away_id": "fb-ita-cagliari",
+   "p": {
+    "home": 0.7069,
+    "draw": 0.1829,
+    "away": 0.1102
+   },
+   "expected_goals": [
+    1.6304,
+    0.6598
+   ],
+   "elo": [
+    1570.4039,
+    1411.6167
+   ],
+   "components": {
+    "elo": [
+     0.644,
+     0.2117,
+     0.1442
+    ],
+    "dc": [
+     0.6085,
+     0.2432,
+     0.1483
+    ],
+    "dcx": [
+     0.6336,
+     0.2175,
+     0.1489
+    ],
+    "gbm_nomkt": [
+     0.7477,
+     0.1507,
+     0.1016
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.7069,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8898
+    }
+   },
+   "goals": {
+    "over25": 0.5076,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-17T22:18:51+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-napoli",
+    "name": "Napoli",
+    "aliases": [
+     "Napoli",
+     "SSC Napoli",
+     "SSC Napoli (ITA)"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-cagliari",
+    "name": "Cagliari",
+    "aliases": [
+     "Cagliari",
+     "Cagliari Calcio"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.1/2026-27/fb-eng-manchester-united~fb-eng-newcastle",
+   "competition": "eng.1",
+   "kickoff": "2027-01-07T20:00:00+00:00",
+   "home_id": "fb-eng-manchester-united",
+   "away_id": "fb-eng-newcastle",
+   "p": {
+    "home": 0.4193,
+    "draw": 0.284,
+    "away": 0.2967
+   },
+   "expected_goals": [
+    1.646,
+    1.5861
+   ],
+   "elo": [
+    1615.2508,
+    1670.9393
+   ],
+   "components": {
+    "elo": [
+     0.358,
+     0.2885,
+     0.3535
+    ],
+    "dc": [
+     0.386,
+     0.2535,
+     0.3605
+    ],
+    "dcx": [
+     0.5235,
+     0.2387,
+     0.2378
+    ],
+    "gbm_nomkt": [
+     0.4978,
+     0.2203,
+     0.2819
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4193,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.716
+    }
+   },
+   "goals": {
+    "over25": 0.6318,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-17T22:18:51+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-eng-manchester-united",
+    "name": "Man United",
+    "aliases": [
+     "Man United",
+     "Manchester United",
+     "Manchester United (ENG)",
+     "Manchester United FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-newcastle",
+    "name": "Newcastle",
+    "aliases": [
+     "Newcastle",
+     "Newcastle United",
+     "Newcastle United FC"
+    ]
+   }
   }
  ],
  "recent": [
@@ -19834,70 +20000,6 @@
      "Tottenham Hotspur",
      "Tottenham Hotspur (ENG)",
      "Tottenham Hotspur FC"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.3/2026-27/fb-eng-leicester~fb-eng-sheffield-weds",
-   "competition": "eng.3",
-   "kickoff": "2026-12-10T20:00:00+00:00",
-   "home_id": "fb-eng-leicester",
-   "away_id": "fb-eng-sheffield-weds",
-   "p": {
-    "home": 0.5531,
-    "draw": 0.2272,
-    "away": 0.2197
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-08T18:48:29+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f); bookmaker odds changed; new results updated the ratings",
-   "result": [
-    2,
-    0
-   ],
-   "log_loss": 0.5921776032612299,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5531,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7803
-    }
-   },
-   "goals": {
-    "over25": 0.609,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-08T17:00:00+00:00",
-    "fetched_at": "2026-12-08T18:48:15+00:00"
-   },
-   "home": {
-    "id": "fb-eng-leicester",
-    "name": "Leicester",
-    "aliases": [
-     "Leicester",
-     "Leicester City",
-     "Leicester City (ENG)",
-     "Leicester City FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-sheffield-weds",
-    "name": "Sheffield Weds",
-    "aliases": [
-     "Sheffield Wednesday",
-     "Sheffield Wednesday FC",
-     "Sheffield Weds"
     ]
    }
   },
@@ -30562,6 +30664,64 @@
     "name": "AEK",
     "aliases": [
      "AEK"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.4/2026-27/fb-eng-crewe~fb-eng-salford",
+   "competition": "eng.4",
+   "kickoff": "2026-12-17T20:00:00+00:00",
+   "home_id": "fb-eng-crewe",
+   "away_id": "fb-eng-salford",
+   "p": {
+    "home": 0.3139,
+    "draw": 0.2594,
+    "away": 0.4267
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-cbfa4a1f",
+   "made_at": "2026-12-16T21:16:40+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4267,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7406
+    }
+   },
+   "goals": {
+    "over25": 0.4921,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-15T17:00:00+00:00",
+    "fetched_at": "2026-12-16T21:16:26+00:00"
+   },
+   "home": {
+    "id": "fb-eng-crewe",
+    "name": "Crewe",
+    "aliases": [
+     "Crewe",
+     "Crewe Alexandra"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-salford",
+    "name": "Salford",
+    "aliases": [
+     "Salford",
+     "Salford City"
     ]
    }
   }
