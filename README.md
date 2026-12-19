@@ -182,7 +182,7 @@ Details: [docs/DESIGN_2_0.md](docs/DESIGN_2_0.md).
 - **Quick Picks:** swipe left for the home team, right for the away team, up for a draw, down to skip; buttons do the same.
   - The deck keeps each card in its place while the match list refreshes; new matches join at the back, and a card that kicks off drops out. **Deal more matches** appears at the end when there are more.
   - Without the live fixtures it says it can't load matches, with **Try again**.
-- **Since 2.16.0** each card shows the AI's call and its chances ("AI: Liverpool 65%" and a bar) while **Settings › Show AI prediction when picking** is on (the default; **Hide** on a pick screen turns it off too). After each call a note says whether you went with the AI or against it, with a 5-second undo.
+- **Since 2.16.0** each card shows the AI's call and its chances ("AI: Liverpool 65%" and a bar) while **Settings › Show AI prediction when picking** is on (**Show** and **Hide** on a pick screen switch it too). It is off for new installs since 19 Dec 2026 (after 2.19.0), so you make your own call first; it was on by default before, and phones set up before then keep the setting they had. After each call a note says whether you went with the AI or against it, with a 5-second undo.
 - Picks can also be made, with an optional exact score, from any match page.
 - Picks lock at kick-off and are settled automatically after the final whistle. Cancelled matches void the pick.
 

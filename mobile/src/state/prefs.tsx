@@ -48,7 +48,9 @@ const DEFAULTS: Prefs = {
   haptics: true,
   motion: true,
   dataSaver: false,
-  showAiOnPickScreen: true,
+  // hidden until asked for (Settings, or Show on a pick screen), so people make their own call first; settings saved
+  // before this default changed (19 Dec 2026) keep what they had: an untouched switch looks the same as a chosen one
+  showAiOnPickScreen: false,
   useMarket: true,
   notify: { matchAlerts: false, reminders: false, pickResults: false },
   followed: [],
