@@ -98,6 +98,13 @@ it, the pre-kick-off odds job runs at :11 and :41 as designed. Most league match
 before kick-off, within the free plan's 450 credits a month. The Friday and Monday night matches above get prices at
 all.
 
+**Update, 19 December 2026: the timer is on.** supabase-deploy (18:38 UTC) stored the token and reported "pipeline
+timer: ok". The timer's first start of prekick-odds was at 18:41:00 UTC, on its slot. It found Belgian and Italian
+league matches due and updated the bookmaker odds of 14 predictions just before kick-off. The Odds API had then used
+19 credits this month, with 431 left under the cap. What this does to the live record is not measured yet: the
+freshness figures above are from before the timer, and should be measured again once a few weeks of matches are
+graded with it.
+
 ## Side effect: a mid-month refit
 
 `production.py` is part of the model's code fingerprint (`MODEL_CODE`), so adding the accuracy field to it made the
