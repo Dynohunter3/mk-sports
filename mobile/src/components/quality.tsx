@@ -60,7 +60,7 @@ export function RecordBand({ r, bookmaker }: { r: RecordCheck; bookmaker?: LiveB
           </Text>
         </Row>
         <Text v="small" dim style={{ marginTop: space.sm }}>
-          Live {pct(r.live)} · tested {pct(r.expected)} · chance range {pct(Math.max(0, r.expected - r.band))}–{pct(Math.min(1, r.expected + r.band))}
+          Live {pct(r.live)} · tested {pct(r.expected)} · chance range {`${pct(Math.max(0, r.expected - r.band))}\u2060–\u2060${pct(Math.min(1, r.expected + r.band))}`}
         </Text>
         {bookmaker && bookmaker.n >= MIN_BOOKMAKER_N && bookmaker.bookmaker_hit_rate !== undefined && bookmaker.model_hit_rate !== undefined ? (
           <Text v="small" dim style={{ marginTop: space.xs }}>

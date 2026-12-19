@@ -333,7 +333,8 @@ export function SectionHeader({ title, action, onAction, icon, color }: { title:
       ) : (
         <View style={{ width: 4, height: 22, borderRadius: 2, backgroundColor: c }} />
       )}
-      <Text v="h2" numberOfLines={1} style={{ flex: 1, fontSize: 21, lineHeight: 25, textTransform: 'uppercase' }} accessibilityRole="header">
+      {/* two lines: on a 360dp phone the longer headers ("Football: how good are the probabilities?") ended in "…" */}
+      <Text v="h2" numberOfLines={2} style={{ flex: 1, fontSize: 21, lineHeight: 25, textTransform: 'uppercase' }} accessibilityRole="header">
         {title}
       </Text>
       {action ? (

@@ -263,10 +263,15 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
       .slice(0, 4)
       .map((g, i) => (
         <Row key={`${side}-${i}`} gap={4} style={{ justifyContent: side === 'home' ? 'flex-end' : 'flex-start', flexDirection: side === 'home' ? 'row' : 'row-reverse' }}>
-          <Text v="tiny" dim numberOfLines={1} style={{ flexShrink: 1, textAlign: side === 'home' ? 'right' : 'left' }}>
-            {g.player!.split(' ').slice(-1)[0]} {g.clock ?? ''}
-            {g.type === 'own_goal' ? ' (og)' : g.type === 'penalty_goal' ? ' (p)' : ''}
-          </Text>
+          {/* short of room, the surname gives way ("Frimpo… 25' (og)"): the minute and the og/penalty mark always show */}
+          <Row gap={3} style={{ flexShrink: 1 }}>
+            <Text v="tiny" dim numberOfLines={1} style={{ flexShrink: 1 }}>
+              {g.player!.split(' ').slice(-1)[0]}
+            </Text>
+            <Text v="tiny" dim numberOfLines={1} style={{ flexShrink: 0 }}>
+              {`${g.clock ?? ''}${g.type === 'own_goal' ? ' (og)' : g.type === 'penalty_goal' ? ' (p)' : ''}`.trim()}
+            </Text>
+          </Row>
           <Icon name="soccer" size={11} color={t.textMuted} />
         </Row>
       ));
