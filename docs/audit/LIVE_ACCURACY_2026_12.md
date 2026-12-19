@@ -43,6 +43,9 @@ without prices are left out.
 | Our calls | 495 | 49.1% | 0.2042 |
 | Bookmakers' favourite | 495 | 48.5% | 0.2042 |
 
+The pipeline's own figure, published at 15:02 UTC on 19 December from its store, finds the prices for 546 graded
+matches: our calls 49.5%, the bookmakers' favourite 48.9%, RPS 0.2044 for both.
+
 The call shown differed from the bookmakers' favourite in only 7 of the 495, mostly draw calls. Where prices exist,
 the published forecast stays very close to them, as it was designed to.
 
@@ -94,3 +97,16 @@ The pipeline timer (docs/LIVE_SETUP.md, step 7) needs a fine-grained GitHub toke
 it, the pre-kick-off odds job runs at :11 and :41 as designed. Most league matches then get prices from 20–65 minutes
 before kick-off, within the free plan's 450 credits a month. The Friday and Monday night matches above get prices at
 all.
+
+## Side effect: a mid-month refit
+
+`production.py` is part of the model's code fingerprint (`MODEL_CODE`), so adding the accuracy field to it made the
+next run refit the December bundle. The cutoff was the same (1 December), but the data before it had been corrected
+since the 1 December refit: data version efa58d0641cd became b625f23c2e09. The model version went from
+fb-2026-12-cbfa4a1f to fb-2026-12-7e33852c, and every upcoming forecast got a new version.
+
+The forecasts moved by 0.8 points on average and at most 2.4. 8 of 261 calls changed, all of them on near toss-ups
+(no outcome above 37%). This is the same procedure the 1 January refit will run anyway. Its effect on accuracy is not
+measured. Moving the accuracy code to a module outside the fingerprint would avoid this next time, but that move
+would itself trigger one more refit.
+
