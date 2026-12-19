@@ -196,6 +196,35 @@ test('deploy: a token that may only read, or a read-only project, stops with wha
   }
 });
 
+test('deploy: a secret with line breaks is masked line by line, so none of it reaches the GitHub log', { skip: !process.env.PGHOST && 'PGHOST not set' }, async () => {
+  psql(['-d', 'postgres', '-c', `drop database if exists ${DB}`, '-c', `create database ${DB}`]);
+  psql(['-d', DB, '-f', join(here, 'shim.sql')]);
+  psql(['-d', DB, '-c', STANDINS]);
+  const fake = fakeSupabase();
+  await new Promise((r) => fake.server.listen(0, '127.0.0.1', r));
+  const port = fake.server.address().port;
+  // shaped like a Firebase service account file: pretty-printed JSON, one field per line
+  const fields = { type: 'service_account', project_id: 'mk-fake', private_key: '-----BEGIN PRIVATE KEY-----\\nFAKEKEY\\n-----END PRIVATE KEY-----\\n', client_email: 'fake@mk-fake.iam.gserviceaccount.com' };
+  const fcm = JSON.stringify(fields, null, 2);
+  try {
+    const p = await deploy(port, 'prepare', { GITHUB_ACTIONS: 'true', FCM_SERVICE_ACCOUNT: fcm, FOOTBALL_DATA_ORG_KEY: 'fd-key', PIPELINE_DISPATCH_TOKEN: 'github_pat_fake' });
+    assert.equal(fake.secrets.get('FCM_SERVICE_ACCOUNT'), fcm, 'the function still gets the whole file');
+    // what the GitHub runner does: a ::add-mask:: line is a command (not shown); every other line is shown
+    const lines = p.stdout.split('\n');
+    const masks = lines.filter((l) => l.startsWith('::add-mask::')).map((l) => l.slice('::add-mask::'.length));
+    const shown = lines.filter((l) => !l.startsWith('::'));
+    for (const part of fcm.split('\n').map((l) => l.trim()).filter((t) => !/^[{}[\],]*$/.test(t))) {
+      assert.ok(masks.includes(part), `masked: ${part}`);
+      assert.ok(!shown.some((l) => l.includes(part)), `not shown: ${part}`);
+    }
+    for (const v of ['FAKEKEY', 'fake@mk-fake', 'fd-key', 'github_pat_fake']) assert.ok(!shown.some((l) => l.includes(v)), `${v} is not shown`);
+    assert.ok(!masks.includes('{') && !masks.includes('}'), 'braces are not masked (that would hide every brace in the log)');
+  } finally {
+    fake.server.close();
+    psql(['-d', 'postgres', '-c', `drop database if exists ${DB} with (force)`]);
+  }
+});
+
 test('deploy: the pipeline timer stores its GitHub token, starts both workflows on their own schedules, and turns off', { skip: !process.env.PGHOST && 'PGHOST not set' }, async () => {
   const { readFileSync } = await import('node:fs');
   psql(['-d', 'postgres', '-c', `drop database if exists ${DB}`, '-c', `create database ${DB}`]);

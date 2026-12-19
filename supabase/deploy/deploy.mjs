@@ -28,7 +28,16 @@ const TIMER_JOBS = [
   ['mk-data-pipeline', '17 */6 * * *', 'data-pipeline.yml'],
 ];
 const log = (s) => console.log(s);
-const mask = (v) => v && process.env.GITHUB_ACTIONS && console.log(`::add-mask::${v}`);
+// ::add-mask:: takes one line: anything after a line break is printed into the (public) log as plain text. So a value
+// with line breaks (FCM_SERVICE_ACCOUNT is a JSON file) is masked line by line; lines that are only JSON punctuation
+// are left out, since masking "{" would hide every brace in the rest of the log.
+const mask = (v) => {
+  if (!v || !process.env.GITHUB_ACTIONS) return;
+  for (const line of String(v).split(/\r?\n/)) {
+    const t = line.trim();
+    if (t && !/^[{}[\],]+$/.test(t)) console.log(`::add-mask::${t}`);
+  }
+};
 const summary = (s) => (process.env.GITHUB_STEP_SUMMARY ? appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + '\n') : log(s));
 
 async function api(method, path, body) {
