@@ -9,7 +9,8 @@ import { usePaged } from '@/api/paged';
 import type { F1Board, F1Standing, Leaders, MatchCard, RankRow, StandingRow } from '@/api/types';
 import { Backdrop } from '@/components/glass';
 import { FixtureList } from '@/components/fixtures';
-import { CompetitionBanner, LeagueTableView } from '@/components/leaguetable';
+import { CompetitionBanner, competitionSeason, LeagueTableView } from '@/components/leaguetable';
+import { useSeasonChoice } from '@/components/seasons';
 import { ForecastTable } from '@/components/forecast';
 import { F1StandingsView, F1View, LeadersView, RankingsView } from '@/components/sportviews';
 import { XgTableView } from '@/components/xgtable';
@@ -34,8 +35,17 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
   const t = useTheme();
   const { prefs } = usePrefs();
   const lg = LEAGUE_BY_SLUG[league];
+  const season = useSeasonChoice(league, competitionSeason(league));
+  const past = season.past;
   const tabs: { value: Tab; label: string }[] =
-    lg.format === 'racing'
+    past
+      ? [
+          // a past season: its table, results and player stats (the forecast, xG table and fixtures are this season's)
+          ...(lg.kind !== 'cup' ? [{ value: 'table' as Tab, label: 'Table' }] : []),
+          { value: 'results', label: 'Results' },
+          { value: 'players', label: 'Player stats' },
+        ]
+      : lg.format === 'racing'
       ? [
           { value: 'drivers', label: 'Drivers' },
           { value: 'constructors', label: 'Constructors' },
@@ -64,12 +74,15 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
     return d.toISOString();
   }, []);
   const isMatch = lg.format === 'match';
-  const table = useApi<StandingRow[]>(isMatch && (tab === 'table' || tab === 'forecast') ? `/leagues/${league}/standings` : null, { maxAge: 300 });
+  const sq = season.year !== null ? qs({ season: season.year }) : '';
+  const table = useApi<StandingRow[]>(isMatch && (tab === 'table' || tab === 'forecast') ? `/leagues/${league}/standings${sq}` : null, { maxAge: past ? 86400 : 300 });
   const list = usePaged<MatchCard>(
-    isMatch && (tab === 'fixtures' || tab === 'results') ? `/matches${qs(tab === 'fixtures' ? { league_id: league, from, order: 'asc', limit: 30 } : { league_id: league, status: 'finished', order: 'desc', limit: 30 })}` : null,
-    { maxAge: 60, poll: tab === 'fixtures' && !prefs.dataSaver ? 60 : 0 },
+    isMatch && (tab === 'fixtures' || tab === 'results')
+      ? `/matches${qs(tab === 'fixtures' ? { league_id: league, from, order: 'asc', limit: 30 } : { league_id: league, status: 'finished', order: 'desc', limit: 30, ...(season.year !== null ? { season: season.year } : {}) })}`
+      : null,
+    { maxAge: past ? 86400 : 60, poll: tab === 'fixtures' && !prefs.dataSaver ? 60 : 0 },
   );
-  const leaders = useApi<Leaders>(isMatch && tab === 'players' ? `/leagues/${league}/leaders` : null, { maxAge: 3600 });
+  const leaders = useApi<Leaders>(isMatch && tab === 'players' ? `/leagues/${league}/leaders${sq}` : null, { maxAge: past ? 86400 : 3600 });
   const f1s = useApi<{ drivers: F1Standing[]; constructors: F1Standing[] }>(lg.format === 'racing' && tab !== 'races' ? '/f1/standings' : null, { maxAge: 3600 });
   const f1b = useApi<F1Board>(lg.format === 'racing' && tab === 'races' ? '/f1' : null, { maxAge: 120 });
   const ranks = useApi<RankRow[]>(lg.format === 'tennis' ? `/tennis/${league}/rankings` : null, { maxAge: 6 * 3600 });
@@ -81,9 +94,9 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
     if (loading && !list.items.length && tab !== 'forecast') return <ActivityIndicator color={t.brand} style={{ marginTop: space.xl }} />;
     if (tab === 'table')
       return table.data?.length ? (
-        <LeagueTableView league={league} rows={table.data} highlight={prefs.favoriteTeam ? [prefs.favoriteTeam.id] : []} onTeam={(tm) => router.push({ pathname: '/team/[id]', params: { id: tm.id, league } })} />
+        <LeagueTableView league={league} rows={table.data} past={past} highlight={prefs.favoriteTeam ? [prefs.favoriteTeam.id] : []} onTeam={(tm) => router.push({ pathname: '/team/[id]', params: { id: tm.id, league } })} />
       ) : (
-        <EmptyState icon="table-large" title="No table" body={lg.kind === 'cup' ? 'Knockout competitions have no league table; see Fixtures and Results.' : 'Standings appear once matches have been played.'} />
+        <EmptyState icon="table-large" title="No table" body={past ? `ESPN has no table or results for ${past.label}.` : lg.kind === 'cup' ? 'Knockout competitions have no league table; see Fixtures and Results.' : 'Standings appear once matches have been played.'} />
       );
     if (tab === 'forecast') return <ForecastTable league={league} rows={table.data} onTeam={(id) => router.push({ pathname: '/team/[id]', params: { id, league } })} />;
     if (tab === 'xg') return <XgTableView league={league} onTeam={(id) => router.push({ pathname: '/team/[id]', params: { id: `football:${id}`, league } })} />;
@@ -94,7 +107,7 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
           {list.hasMore ? <Chip label={list.loadingMore ? 'Loading…' : 'Load more'} onPress={list.loadMore} /> : null}
         </View>
       ) : (
-        <EmptyState title={tab === 'fixtures' ? 'No upcoming fixtures' : 'No results yet'} />
+        <EmptyState title={tab === 'fixtures' ? 'No upcoming fixtures' : past ? `No results for ${past.label}` : 'No results yet'} />
       );
     if (tab === 'players') return leaders.data ? <LeadersView categories={leaders.data.categories} league={league} /> : null;
     if (tab === 'drivers') return f1s.data ? <F1StandingsView rows={f1s.data.drivers} /> : null;
@@ -134,7 +147,9 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
               );
             })}
           </ChipRow>
-          <CompetitionBanner league={league} />
+          <CompetitionBanner league={league} season={season.banner} />
+          {season.note}
+          {season.sheet}
           <View style={{ marginTop: space.md }}>
             <Segmented scroll fade={t.bg} options={tabs} value={tab} onChange={setTab} />
           </View>

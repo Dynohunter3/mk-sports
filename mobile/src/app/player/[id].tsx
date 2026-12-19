@@ -7,9 +7,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
-import type { PlayerPage } from '@/api/types';
+import type { LineupPlayer, PlayerMatchExtra, PlayerPage, ShotOutcome } from '@/api/types';
 import { Crest, PlayerShirt } from '@/components/crest';
 import { Glass } from '@/components/glass';
+import { PlayerShotMap, shotMarker } from '@/components/pitch';
 import { EmptyState, Icon, Loading, Row, SectionHeader, StatTile, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { type PlayerFacts, spellYears, usePlayerFacts, type Who } from '@/data/photos';
@@ -44,6 +45,105 @@ export default function PlayerScreen() {
 const SEASON_ORDER = ['G', 'A', 'STRT', 'SUBIN', 'SUB', 'SHOT', 'SOG', 'SV', 'GA', 'CS', 'YC', 'RC', 'FC', 'FA', 'OFF'];
 const SHORT_NAMES: Record<string, string> = { STRT: 'Starts', SUBIN: 'Sub apps', SUB: 'Sub apps', G: 'Goals', A: 'Assists', SHOT: 'Shots', SOG: 'On target', SV: 'Saves', GA: 'Conceded', CS: 'Clean sheets', YC: 'Yellow cards', RC: 'Red cards', FC: 'Fouls', FA: 'Fouled', OFF: 'Offsides' };
 const ordered = (labels: string[]) => labels.map((l, i) => ({ l, i })).sort((a, b) => (SEASON_ORDER.indexOf(a.l) + 1 || 99) - (SEASON_ORDER.indexOf(b.l) + 1 || 99));
+
+const OUTCOME_LABEL: Record<ShotOutcome, string> = { goal: 'Goal', saved: 'Saved', off_target: 'Off target', blocked: 'Blocked', woodwork: 'Hit the woodwork' };
+
+/** "90 minutes", "67 minutes so far", "Unused substitute"; nothing before kick-off. */
+function minutesLine(tm: LineupPlayer, live: boolean): string | null {
+  if (tm.minutes === null || tm.minutes === undefined) return null;
+  if (!tm.starter && tm.subbedIn === null) return live ? 'Not on yet' : 'Unused substitute';
+  return `${tm.minutes} minute${tm.minutes === 1 ? '' : 's'}${live ? ' so far' : ''}`;
+}
+
+/** The player's match: role, minutes, ESPN's numbers, where they led the match, and each of their shots. */
+function ThisMatch({ tm, extra }: { tm: LineupPlayer; extra: PlayerMatchExtra | null }) {
+  const t = useTheme();
+  const live = extra?.state === 'live';
+  const before = tm.minutes === null || tm.minutes === undefined;
+  const mins = minutesLine(tm, live);
+  const unused = !before && !tm.starter && tm.subbedIn === null;
+  const role = before ? (tm.starter ? 'In the starting line-up' : 'On the bench') : tm.starter ? 'Started' : tm.subbedIn !== null ? `Came on ${tm.subbedIn}` : mins;
+  const shots = extra?.shots ?? [];
+  const located = shots.filter((s) => s.x !== null && s.y !== null).length;
+  const onTarget = shots.filter((s) => s.outcome === 'goal' || s.outcome === 'saved').length;
+  const xg = shots.reduce((a, s) => a + (s.xg ?? 0), 0);
+  // always shown, even at 0: a keeper's saves and goals conceded, an outfield player's goals, assists and shots
+  const keeper = tm.position === 'G' || /goalkeeper/i.test(tm.positionName ?? '');
+  const always = keeper ? ['SV', 'GA'] : ['G', 'A', 'SHOT', 'SOG'];
+  const keys = keeper ? [...MATCH_KEYS.filter(([k]) => always.includes(k)), ...MATCH_KEYS.filter(([k]) => !always.includes(k))] : MATCH_KEYS;
+  // an unused substitute has nothing to show but zeros
+  const tiles = unused ? [] : keys.filter(([k]) => tm.stats[k] !== undefined && (tm.stats[k] > 0 || always.includes(k)));
+  return (
+    <>
+      <SectionHeader title={live ? 'This match · live' : 'This match'} icon="whistle" />
+      <Glass>
+        <Text v="small" dim style={{ marginBottom: space.sm }}>
+          {[role, tm.subbedOut !== null ? `off ${tm.subbedOut}` : null, tm.red ? 'sent off' : null, tm.positionName].filter(Boolean).join(' · ')}
+        </Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+          {mins && !before && !unused ? <StatTile label="Minutes" value={String(tm.minutes)} sub={live ? 'so far' : undefined} /> : null}
+          {tiles.map(([k, label]) => (
+            <StatTile key={k} label={label} value={String(tm.stats[k])} color={k === 'G' && tm.stats[k] ? t.brand : k === 'RC' ? t.live : undefined} />
+          ))}
+          {tm.xg ? <StatTile label="xG" value={tm.xg.toFixed(2)} sub="MK Sports model" /> : null}
+        </View>
+        {extra?.highlights.length ? (
+          <View style={{ marginTop: space.md, gap: 6 }}>
+            {extra.highlights.map((h) => (
+              <Row key={h.key} gap={8} style={{ paddingVertical: 8, paddingHorizontal: space.md, borderRadius: radius.md, backgroundColor: soft(t, t.brand, 0.1, 0.95), borderWidth: 1, borderColor: softBorder(t, t.brand, 0.3) }}>
+                <Icon name="star-four-points" size={15} color={t.brand} />
+                <Text v="small" style={{ flex: 1, fontWeight: '700' }}>
+                  {h.text}
+                  {live ? ' so far' : ''}
+                </Text>
+              </Row>
+            ))}
+          </View>
+        ) : null}
+      </Glass>
+
+      {shots.length ? (
+        <>
+          <SectionHeader title="Shots" icon="target" />
+          <Glass>
+            <Text v="small" dim style={{ marginBottom: space.sm }}>
+              {shots.length} shot{shots.length === 1 ? '' : 's'} · {onTarget} on target{located || shots.some((s) => s.penalty) ? ` · ${xg.toFixed(2)} xG` : ''}
+            </Text>
+            {located ? <PlayerShotMap shots={shots} /> : null}
+            <View style={{ marginTop: located ? space.md : 0 }}>
+              {shots.map((s, i) => {
+                const mk = shotMarker(s.outcome);
+                return (
+                  <Row key={i} gap={10} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderColor: t.glassBorder }}>
+                    <View style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: s.x !== null && s.y !== null ? t.pitch : alpha(t.text, 0.12) }}>
+                      <View style={{ position: 'absolute', width: 16, height: 16, borderRadius: 8, backgroundColor: s.x !== null && s.y !== null ? mk.fill : 'transparent', borderWidth: 1.5, borderColor: s.x !== null && s.y !== null ? mk.border : 'transparent', borderStyle: mk.dashed ? 'dashed' : 'solid' }} />
+                      <Text v="tiny" color={s.x !== null && s.y !== null ? mk.ink : t.textDim} style={{ fontSize: 10, lineHeight: 12, fontWeight: '900' }}>
+                        {i + 1}
+                      </Text>
+                    </View>
+                    <Text v="small" style={{ width: 44, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                      {s.minute ?? '-'}
+                    </Text>
+                    <Text v="small" style={{ flex: 1, fontWeight: s.outcome === 'goal' ? '800' : '500' }} numberOfLines={1}>
+                      {OUTCOME_LABEL[s.outcome]}
+                      {s.penalty ? ' · penalty' : ''}
+                    </Text>
+                    <Text v="small" dim style={{ fontVariant: ['tabular-nums'] }}>
+                      {s.xg !== null ? `${s.xg.toFixed(2)} xG` : 'no position'}
+                    </Text>
+                  </Row>
+                );
+              })}
+            </View>
+            <Text v="tiny" muted style={{ marginTop: space.sm }}>
+              Shots and where they were taken come from ESPN&apos;s match data; xG is MK Sports&apos; estimate of each chance.{shots.length > located && located ? ' Shots ESPN gave no position for are listed but not on the map.' : ''}
+            </Text>
+          </Glass>
+        </>
+      ) : null}
+    </>
+  );
+}
 
 function Player({ id, league, match }: { id: string; league: string; match?: string }) {
   const t = useTheme();
@@ -144,24 +244,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
         </LinearGradient>
 
         <View style={{ paddingHorizontal: space.lg }}>
-          {tm ? (
-            <>
-              <SectionHeader title="This match" icon="whistle" />
-              <Glass>
-                <Text v="small" dim style={{ marginBottom: space.sm }}>
-                  {tm.starter ? 'Started' : tm.subbedIn !== null ? `Came on ${tm.subbedIn}` : 'On the bench'}
-                  {tm.subbedOut !== null ? ` · off ${tm.subbedOut}` : ''}
-                  {tm.positionName ? ` · ${tm.positionName}` : ''}
-                  {tm.xg ? ` · ${tm.xg.toFixed(2)} xG from his shots` : ''}
-                </Text>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
-                  {MATCH_KEYS.filter(([k]) => tm.stats[k] !== undefined && (tm.stats[k] > 0 || ['G', 'A', 'SHOT', 'SOG'].includes(k))).map(([k, label]) => (
-                    <StatTile key={k} label={label} value={String(tm.stats[k])} color={k === 'G' && tm.stats[k] ? t.brand : k === 'RC' ? t.live : undefined} />
-                  ))}
-                </View>
-              </Glass>
-            </>
-          ) : null}
+          {tm ? <ThisMatch tm={tm} extra={p.this_match_extra ?? null} /> : null}
 
           {current ? (
             <>

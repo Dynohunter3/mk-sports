@@ -5,7 +5,8 @@
  */
 import type { StandingRow } from '@/api/types';
 
-import { ensureHistory } from './history';
+import { seasonEvents } from './espn';
+import { type Compact, ensureHistory } from './history';
 import { LEAGUE_BY_SLUG } from './leagues';
 import { seasonStart } from './playerxg';
 import { agrees, leagueForm, movement, type Result, tableFromResults, type TableRow } from './tables';
@@ -22,12 +23,20 @@ export type TableExtras = {
 
 const espnOf = (r: StandingRow) => r.team.id.split(':').pop() ?? r.team.id;
 
+async function pastCompact(league: string, start: string, end: string, now: number): Promise<Compact[]> {
+  const evs = await seasonEvents(league, start, end, now);
+  return evs
+    .filter((e) => e.status === 'finished' && e.homeScore !== null && e.awayScore !== null && !e.preseason)
+    .map((e) => [e.espnId, Date.parse(e.start), e.home.espnId, e.away.espnId, e.homeScore!, e.awayScore!, 0] as Compact);
+}
+
 /** Football league tables in one group (not conference tables such as MLS); null when not applicable or not in agreement. */
-export async function tableExtras(league: string, rows: StandingRow[], now = Date.now()): Promise<TableExtras | null> {
+export async function tableExtras(league: string, rows: StandingRow[], now = Date.now(), past?: { start: string; end: string }): Promise<TableExtras | null> {
   const lg = LEAGUE_BY_SLUG[league];
   if (!lg || lg.sport !== 'football' || lg.kind === 'cup' || !rows.length || rows.some((r) => r.group)) return null;
-  const h = await ensureHistory(league);
-  const from = seasonStart(league, now);
+  // a past season: that season's results from ESPN (not kept in the phone's history), and no "last 7 days" movement
+  const h = past ? { matches: await pastCompact(league, past.start, past.end, now) } : await ensureHistory(league);
+  const from = past ? Date.parse(past.start) : seasonStart(league, now);
   const deductions: Record<string, number> = {};
   for (const r of rows) if (r.deduction) deductions[espnOf(r)] = r.deduction;
   const official = rows.map((r) => ({ id: espnOf(r), played: r.played, points: r.points }));
@@ -50,7 +59,7 @@ export async function tableExtras(league: string, rows: StandingRow[], now = Dat
         zone: null, // places are decided by the full table
         deduction: null,
       }));
-  const mv = movement(official, h.matches, { from, now, deductions });
+  const mv = past ? null : movement(official, h.matches, { from, now, deductions });
   return {
     movement: mv ? new Map([...mv].map(([id, d]) => [byId.get(id)!.team.id, d])) : null,
     home: asRows(tableFromResults(h.matches, { from, venue: 'home' })),

@@ -3,7 +3,7 @@ import { memo, useState } from 'react';
 import { LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect } from 'react-native-svg';
 
-import type { Lineup, LineupPlayer, Shot } from '@/api/types';
+import type { Lineup, LineupPlayer, PlayerShot, Shot, ShotOutcome } from '@/api/types';
 import { xgFor } from '@/engine/xg';
 import { alpha, luminance, mix, useTheme } from '@/theme/theme';
 
@@ -211,13 +211,6 @@ export function ShotMap({ shots, homeColor, awayColor, homeName, awayName }: { s
   const h = w * 0.72;
   const [hc, ac] = kitColors(homeColor, awayColor);
   const located = shots.filter((s) => s.x !== null && s.y !== null);
-  const pos = (s: Shot) => {
-    // distance from goal line as a share of half the pitch, and width share
-    const unit = s.x! <= 1 && s.y! <= 1;
-    const dx = unit ? s.x! : (100 - s.x!) / 50;
-    const yf = unit ? s.y! : s.y! / 100;
-    return { left: yf * w, top: Math.min(1, dx) * h };
-  };
   return (
     <View>
       <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: h || 220, borderRadius: 14, overflow: 'hidden', backgroundColor: t.pitch }}>
@@ -227,7 +220,7 @@ export function ShotMap({ shots, homeColor, awayColor, homeName, awayName }: { s
         <View pointerEvents="none" style={{ position: 'absolute', left: '45%', right: '45%', top: 0, height: 6, backgroundColor: 'rgba(255,255,255,0.8)' }} />
         {w
           ? located.map((s, i) => {
-              const p = pos(s);
+              const p = shotSpot(s, w, h);
               const xg = xgFor(s.x!, s.y!, s.penalty);
               const d = 8 + Math.sqrt(xg) * 26;
               const c = s.side === 'home' ? hc : ac;
@@ -260,6 +253,82 @@ export function ShotMap({ shots, homeColor, awayColor, homeName, awayName }: { s
             goal · bigger = higher xG
           </Text>
         </Row>
+      </Row>
+    </View>
+  );
+}
+
+/** Where a shot sits on a half pitch of width w and height h (attacking the top goal): distance from the goal line as a share of half the pitch, and width share. */
+function shotSpot(s: { x: number | null; y: number | null }, w: number, h: number) {
+  const unit = s.x! <= 1 && s.y! <= 1;
+  const dx = unit ? s.x! : (100 - s.x!) / 50;
+  const yf = unit ? s.y! : s.y! / 100;
+  return { left: yf * w, top: Math.min(1, dx) * h };
+}
+
+/** How each outcome is drawn on a player's shot map: filled for on target, a ring for off target, dashed if blocked. */
+export function shotMarker(outcome: ShotOutcome): { fill: string; border: string; dashed: boolean; ink: string } {
+  if (outcome === 'goal') return { fill: '#FFFFFF', border: '#FFFFFF', dashed: false, ink: '#0B1430' };
+  if (outcome === 'saved') return { fill: 'rgba(255,255,255,0.45)', border: '#FFFFFF', dashed: false, ink: '#0B1430' };
+  if (outcome === 'blocked') return { fill: 'rgba(0,0,0,0.25)', border: 'rgba(255,255,255,0.85)', dashed: true, ink: '#FFFFFF' };
+  return { fill: 'rgba(0,0,0,0.25)', border: '#FFFFFF', dashed: false, ink: '#FFFFFF' };
+}
+
+/**
+ * One player's attempts on a half pitch, numbered in the order taken so they match the list underneath.
+ * Size is the chance's xG; shots without a recorded position are left off (the list still has them).
+ */
+export function PlayerShotMap({ shots }: { shots: PlayerShot[] }) {
+  const t = useTheme();
+  const [w, setW] = useState(0);
+  const h = w * 0.72;
+  const located = shots.map((s, i) => ({ s, n: i + 1 })).filter(({ s }) => s.x !== null && s.y !== null);
+  const line = 'rgba(255,255,255,0.35)';
+  return (
+    <View>
+      <View
+        onLayout={(e) => setW(e.nativeEvent.layout.width)}
+        accessible
+        accessibilityLabel={`Shot map: ${located.length} of ${shots.length} shots with a recorded position`}
+        style={{ height: h || 220, borderRadius: 14, overflow: 'hidden', backgroundColor: t.pitch }}
+      >
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { margin: 6, borderWidth: 1.5, borderColor: line }]} />
+        <View pointerEvents="none" style={{ position: 'absolute', left: '20%', right: '20%', top: 6, height: '31%', borderWidth: 1.5, borderTopWidth: 0, borderColor: line }} />
+        <View pointerEvents="none" style={{ position: 'absolute', left: '37%', right: '37%', top: 6, height: '10.5%', borderWidth: 1.5, borderTopWidth: 0, borderColor: line }} />
+        <View pointerEvents="none" style={{ position: 'absolute', left: '45%', right: '45%', top: 0, height: 6, backgroundColor: 'rgba(255,255,255,0.8)' }} />
+        {w
+          ? located.map(({ s, n }) => {
+              const p = shotSpot(s, w, h);
+              const d = 18 + Math.sqrt(s.xg ?? 0) * 22;
+              const mk = shotMarker(s.outcome);
+              return (
+                <View
+                  key={n}
+                  style={{ position: 'absolute', left: p.left - d / 2, top: p.top - d / 2, width: d, height: d, borderRadius: d / 2, backgroundColor: mk.fill, borderWidth: 2, borderColor: mk.border, borderStyle: mk.dashed ? 'dashed' : 'solid', alignItems: 'center', justifyContent: 'center' }}
+                >
+                  <Text v="tiny" color={mk.ink} style={{ fontSize: 10, lineHeight: 12, fontWeight: '900', fontVariant: ['tabular-nums'] }}>
+                    {n}
+                  </Text>
+                </View>
+              );
+            })
+          : null}
+      </View>
+      <Row style={{ justifyContent: 'center', flexWrap: 'wrap', marginTop: 8, rowGap: 4 }} gap={12}>
+        {(['goal', 'saved', 'off_target', 'blocked'] as const).map((o) => {
+          const mk = shotMarker(o);
+          return (
+            <Row key={o} gap={5}>
+              <View style={{ width: 11, height: 11, borderRadius: 6, backgroundColor: o === 'goal' || o === 'saved' ? t.textMuted : 'transparent', opacity: o === 'saved' ? 0.55 : 1, borderWidth: 1.5, borderColor: t.textMuted, borderStyle: mk.dashed ? 'dashed' : 'solid' }} />
+              <Text v="tiny" dim>
+                {o === 'goal' ? 'Goal' : o === 'saved' ? 'Saved' : o === 'off_target' ? 'Off target' : 'Blocked'}
+              </Text>
+            </Row>
+          );
+        })}
+        <Text v="tiny" dim>
+          bigger = higher xG
+        </Text>
       </Row>
     </View>
   );

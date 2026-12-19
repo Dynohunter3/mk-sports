@@ -7,6 +7,7 @@ import { ShotEvent, teamXg, xgFor } from '@/engine/xg';
 
 import { get } from './http';
 import { LEAGUE_BY_SLUG, SportSlug } from './leagues';
+import { attachMinutes, matchClock } from './playermatch';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports';
 const WEB = 'https://site.web.api.espn.com/apis/common/v3/sports';
@@ -43,6 +44,8 @@ export type LineupPlayer = {
   stats: Record<string, number>; // this match: G, A, SHOT, SOG, FC, FA, YC, RC, SV, GA, OFF...
   /** this match's expected goals from the player's shots (MK Sports' model), when shot positions are recorded */
   xg?: number;
+  /** minutes on the pitch so far (data/playermatch.ts): null before kick-off, 0 for an unused substitute */
+  minutes?: number | null;
 };
 
 /** `kit`: the colours of the strip worn in this match (ESPN's uniform), when listed. */
@@ -344,12 +347,14 @@ export function parseCentre(data: any, sport: SportSlug, homeEspnId: string, hom
   const officials: any[] = data?.gameInfo?.officials ?? [];
   const lineups = sport === 'football' ? parseLineups(data, homeEspnId) : null;
   if (lineups && x) attachPlayerXg(lineups, shots);
+  const timeline = sport === 'football' ? parseTimeline(data, homeEspnId, homeName) : [];
+  if (lineups) attachMinutes(lineups, matchClock(data), timeline);
   return {
     lineups,
     stats: parseTeamStats(data, sport, homeEspnId, x ? { home: x.home, away: x.away } : null),
     xg: x ? { home: x.home, away: x.away, shots: x.total, located: x.located } : null,
     shots,
-    timeline: sport === 'football' ? parseTimeline(data, homeEspnId, homeName) : [],
+    timeline,
     commentary: comm,
     performers: sport === 'football' ? [] : parseLeaders(data, homeEspnId),
     referee: officials[0]?.fullName ?? officials[0]?.displayName ?? null,

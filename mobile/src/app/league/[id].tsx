@@ -8,7 +8,8 @@ import { usePaged } from '@/api/paged';
 import type { League, Leaders, MatchCard, StandingRow } from '@/api/types';
 import { FixtureItem } from '@/components/fixtures';
 import { Backdrop } from '@/components/glass';
-import { CompetitionBanner, LeagueTableView } from '@/components/leaguetable';
+import { CompetitionBanner, competitionSeason, LeagueTableView } from '@/components/leaguetable';
+import { useSeasonChoice } from '@/components/seasons';
 import { LeadersView } from '@/components/sportviews';
 import { EmptyState, Loading, Segmented, StatusBanner } from '@/components/ui';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
@@ -30,7 +31,12 @@ function LeagueView({ id }: { id: string }) {
   const t = useTheme();
   const { prefs } = usePrefs();
   const def = LEAGUE_BY_SLUG[id];
-  const [tab, setTab] = useState<Tab>(def?.kind === 'cup' ? 'fixtures' : 'table');
+  const [tabRaw, setTab] = useState<Tab>(def?.kind === 'cup' ? 'fixtures' : 'table');
+  const season = useSeasonChoice(id, competitionSeason(id));
+  const past = season.past;
+  // a past season has no fixtures: its results instead
+  const tab: Tab = past && (tabRaw === 'fixtures' || (tabRaw === 'table' && def?.kind === 'cup')) ? 'results' : tabRaw;
+  const sq = season.year !== null ? qs({ season: season.year }) : '';
   const league = useApi<League>(`/leagues/${id}`, { maxAge: 300 });
   // midnight today (stable for the whole day, so the cached first page is reused)
   const from = useMemo(() => {
@@ -38,10 +44,15 @@ function LeagueView({ id }: { id: string }) {
     d.setHours(0, 0, 0, 0);
     return d.toISOString();
   }, []);
-  const listPath = tab === 'fixtures' ? `/matches${qs({ league_id: id, from, order: 'asc', limit: 30 })}` : tab === 'results' ? `/matches${qs({ league_id: id, status: 'finished', order: 'desc', limit: 30 })}` : null;
-  const matches = usePaged<MatchCard>(listPath, { maxAge: 60, poll: tab === 'fixtures' && !prefs.dataSaver ? 60 : 0 });
-  const table = useApi<StandingRow[]>(tab === 'table' ? `/leagues/${id}/standings` : null, { maxAge: 300 });
-  const leaders = useApi<Leaders>(tab === 'players' ? `/leagues/${id}/leaders` : null, { maxAge: 3600 });
+  const listPath =
+    tab === 'fixtures'
+      ? `/matches${qs({ league_id: id, from, order: 'asc', limit: 30 })}`
+      : tab === 'results'
+        ? `/matches${qs({ league_id: id, status: 'finished', order: 'desc', limit: 30, ...(season.year !== null ? { season: season.year } : {}) })}`
+        : null;
+  const matches = usePaged<MatchCard>(listPath, { maxAge: past ? 86400 : 60, poll: tab === 'fixtures' && !prefs.dataSaver ? 60 : 0 });
+  const table = useApi<StandingRow[]>(tab === 'table' ? `/leagues/${id}/standings${sq}` : null, { maxAge: past ? 86400 : 300 });
+  const leaders = useApi<Leaders>(tab === 'players' ? `/leagues/${id}/leaders${sq}` : null, { maxAge: past ? 86400 : 3600 });
 
   if (league.loading) return <Loading />;
   const lg = league.data;
@@ -49,11 +60,15 @@ function LeagueView({ id }: { id: string }) {
   const header = (
     <View style={{ gap: space.md, marginBottom: space.md }}>
       <Stack.Screen options={{ title: lg?.short_name ?? 'League', headerTransparent: false }} />
-      <CompetitionBanner league={id} />
+      <View>
+        <CompetitionBanner league={id} season={season.banner} />
+        {season.note}
+        {season.sheet}
+      </View>
       <Segmented
         options={[
-          { value: 'table', label: 'Table' },
-          { value: 'fixtures', label: 'Fixtures' },
+          ...(past && def?.kind === 'cup' ? [] : [{ value: 'table' as Tab, label: 'Table' }]),
+          ...(past ? [] : [{ value: 'fixtures' as Tab, label: 'Fixtures' }]),
           { value: 'results', label: 'Results' },
           ...(def?.leaders || sport === 'football' ? [{ value: 'players' as Tab, label: 'Players' }] : []),
         ]}
@@ -75,9 +90,9 @@ function LeagueView({ id }: { id: string }) {
           ) : table.loading ? (
             <ActivityIndicator color={t.brand} />
           ) : table.data?.length ? (
-            <LeagueTableView league={id} rows={table.data} highlight={prefs.favoriteTeam ? [prefs.favoriteTeam.id] : []} onTeam={(tm) => router.push({ pathname: '/team/[id]', params: { id: tm.id, league: id } })} />
+            <LeagueTableView league={id} rows={table.data} past={past} highlight={prefs.favoriteTeam ? [prefs.favoriteTeam.id] : []} onTeam={(tm) => router.push({ pathname: '/team/[id]', params: { id: tm.id, league: id } })} />
           ) : (
-            <EmptyState icon="table-large" title="No table" body={def?.kind === 'cup' ? 'Knockout competitions have no league table; see Fixtures and Results.' : 'Standings appear once matches have been played.'} />
+            <EmptyState icon="table-large" title="No table" body={past ? `ESPN has no table or results for ${past.label}.` : def?.kind === 'cup' ? 'Knockout competitions have no league table; see Fixtures and Results.' : 'Standings appear once matches have been played.'} />
           )}
         </ScrollView>
       </View>
@@ -91,7 +106,7 @@ function LeagueView({ id }: { id: string }) {
         keyExtractor={(m) => String(m.id)}
         renderItem={({ item, index }) => <FixtureItem m={item} prev={matches.items[index - 1]} index={index} />}
         ListHeaderComponent={header}
-        ListEmptyComponent={matches.loading ? <ActivityIndicator color={t.brand} /> : <EmptyState title={tab === 'fixtures' ? 'No upcoming fixtures' : 'No results yet'} body={tab === 'fixtures' ? 'This competition may be between seasons or rounds.' : undefined} />}
+        ListEmptyComponent={matches.loading ? <ActivityIndicator color={t.brand} /> : <EmptyState title={tab === 'fixtures' ? 'No upcoming fixtures' : past ? `No results for ${past.label}` : 'No results yet'} body={tab === 'fixtures' ? 'This competition may be between seasons or rounds.' : undefined} />}
         ListFooterComponent={matches.loadingMore ? <ActivityIndicator color={t.brand} style={{ margin: space.md }} /> : undefined}
         onEndReached={matches.loadMore}
         onEndReachedThreshold={0.5}

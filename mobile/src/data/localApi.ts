@@ -7,7 +7,7 @@ import { ApiError, OfflineError } from '@/api/errors';
 import type { LeagueVsBookmakers, SportVsBookmakers } from '@/api/types';
 import { argmax, Outcome, Probs, SOURCE_INFO, XG_MODEL } from '@/engine';
 import { isProfilePhoto } from '@/lib/photo';
-import { nbaZone, zoneOf } from './tables';
+import { nbaZone, tableFromResults, zoneOf } from './tables';
 
 import { clubEloFixtures } from './clubelo';
 import * as espn from './espn';
@@ -17,9 +17,10 @@ import * as sv from './survivor';
 import * as pl from './pleagues';
 import * as live from '../live/sync';
 import { LiveError } from '../live/client';
-import { ensureSport, historyError, historyVersion, ingest, loadedHistory, onHistoryChange, sportMatches, sportReady, teamInfo } from './history';
+import { type Compact, ensureSport, historyError, historyVersion, ingest, loadedHistory, onHistoryChange, sportMatches, sportReady, teamInfo } from './history';
 import { SourceError } from './http';
 import * as centreApi from './centre';
+import * as pm from './playermatch';
 import { LEAGUE_BY_SLUG, LEAGUES, LeagueDef, MATCH_LEAGUES, SportSlug, SPORTS, sportOf } from './leagues';
 import * as more from './more';
 import { AccAgg, ensureRemoteLoaded, onRemoteChange, refreshRemote, remoteAccuracy, remoteCovers, remoteFile, RemoteMatch, remoteSource } from './remote';
@@ -375,6 +376,15 @@ async function matches(q: URLSearchParams) {
     to = q.get('to') ? Date.parse(q.get('to')!) : status === 'finished' ? now : from + (teamId ? 24 : 30) * DAY;
   }
   let list: SEvent[] = [];
+  const season = q.get('season') ? Number(q.get('season')) : null;
+  if (season !== null && leagueId) {
+    const { current } = await leagueSeasons(leagueId);
+    if (season !== current) {
+      const past = (await pastEvents(leagueId, season)).filter((e) => !teamId || e.home.id === teamId || e.away.id === teamId);
+      past.sort((a, b) => (order === 'asc' ? a.start.localeCompare(b.start) : b.start.localeCompare(a.start)));
+      return { items: past.slice(offset, offset + limit).map((e) => card(e, false)), next_cursor: offset + limit < past.length ? String(offset + limit) : null };
+    }
+  }
   if (status === 'finished' && !q.get('date')) {
     // results come from the stored history (no extra download), plus anything from the last 2 days
     const sports = new Set(leagues.map((s) => LEAGUE_BY_SLUG[s].sport as SportSlug));
@@ -494,11 +504,89 @@ async function matchDetail(id: string) {
   };
 }
 
+// ------------------------------------------------------------------ past seasons
+/** Football competitions offer past seasons: their tables, results and player stats. */
+const hasSeasons = (slug: string) => LEAGUE_BY_SLUG[slug]?.sport === 'football' && LEAGUE_BY_SLUG[slug]?.format === 'match';
+const MAX_SEASONS = 20;
+
+/** The seasons ESPN keeps for a competition (newest first, the current one included), from its current table. */
+async function leagueSeasons(slug: string) {
+  if (!LEAGUE_BY_SLUG[slug]) throw new ApiError(404, 'not_found', 'League not found');
+  if (!hasSeasons(slug)) return { current: null, seasons: [] };
+  const r = await espn.standingsFor(slug, null);
+  const list = (r?.seasons ?? []).filter((x) => x.start && x.end).slice(0, MAX_SEASONS);
+  return { current: r?.year ?? list[0]?.year ?? null, seasons: list.map((x) => ({ year: x.year, label: x.label, start: x.start, end: x.end, has_table: x.hasTable })) };
+}
+
+async function seasonOf(slug: string, year: number) {
+  const s = (await leagueSeasons(slug)).seasons.find((x) => x.year === year);
+  if (!s) throw new ApiError(404, 'not_found', 'Season not found');
+  return s;
+}
+
+/** A past season's finished matches (not added to the app's own history, and never predicted). */
+async function pastEvents(slug: string, year: number) {
+  const s = await seasonOf(slug, year);
+  const list = await espn.seasonEvents(slug, s.start!, s.end!);
+  return list.filter((e) => e.status === 'finished' && e.homeScore !== null && e.awayScore !== null && !e.preseason);
+}
+
+/**
+ * A past season's table: ESPN's own (with its deductions and places). If ESPN has none for that season, a league's
+ * table is worked out from the season's results, and its rows say so (`from_results`).
+ */
+async function pastStandings(slug: string, year: number) {
+  const r = await espn.standingsFor(slug, year);
+  if (r?.rows.length) return r.rows.map((row) => rowOut(slug, row, ''));
+  const lg = LEAGUE_BY_SLUG[slug];
+  if (lg.kind !== 'league' || slug === 'usa.1') return []; // cups and conference leagues: no single table from results
+  const evs = await pastEvents(slug, year);
+  const teams = new Map<string, TeamInfo>();
+  for (const e of evs) {
+    teams.set(e.home.espnId, e.home);
+    teams.set(e.away.espnId, e.away);
+  }
+  const table = tableFromResults(
+    evs.map((e) => [e.espnId, Date.parse(e.start), e.home.espnId, e.away.espnId, e.homeScore!, e.awayScore!, 0] as Compact),
+    { from: 0 },
+  );
+  return table.map((x, i) => ({
+    position: i + 1,
+    group: null,
+    team: teamMini(teams.get(x.id)!),
+    played: x.played,
+    won: x.won,
+    drawn: x.drawn,
+    lost: x.lost,
+    points_for: x.gf,
+    points_against: x.ga,
+    points: x.points,
+    ot_losses: null,
+    win_pct: null,
+    games_behind: null,
+    streak: null,
+    note: null,
+    zone: null,
+    deduction: null,
+    form: '',
+    from_results: true,
+  }));
+}
+
+async function seasonStandings(slug: string, year: number) {
+  const { current } = await leagueSeasons(slug);
+  return year === current ? standingsRows(slug) : pastStandings(slug, year);
+}
+
 async function standingsRows(slug: string) {
   const rows = await espn.standings(slug);
   const sport = LEAGUE_BY_SLUG[slug].sport as SportSlug;
   const entry = bookFor(sport);
-  return rows.map((r) => ({
+  return rows.map((r) => rowOut(slug, r, entry ? entry.book.teamState(r.team.id).recent.slice(0, 5).map((x) => x.result).join('') : ''));
+}
+
+function rowOut(slug: string, r: espn.StandingRowRaw, form: string) {
+  return {
     position: r.position,
     group: r.group,
     team: teamMini(r.team),
@@ -516,8 +604,8 @@ async function standingsRows(slug: string) {
     note: r.note,
     zone: zoneOf(r.note, r.noteColor) ?? (slug === 'nba' ? nbaZone(r.position) : null),
     deduction: r.deductions,
-    form: entry ? entry.book.teamState(r.team.id).recent.slice(0, 5).map((x) => x.result).join('') : '',
-  }));
+    form,
+  };
 }
 
 async function teamsSearch(q: URLSearchParams) {
@@ -1066,19 +1154,30 @@ async function player(id: string, q: URLSearchParams) {
     throw new OfflineError();
   }
   let thisMatch: centreApi.LineupPlayer | null = null;
+  let matchExtra: { state: string; side: 'home' | 'away'; shots: pm.PlayerShot[]; shots_located: boolean; highlights: pm.Highlight[] } | null = null;
   const matchId = q.get('match');
   if (matchId) {
     const c = (await matchCentre(matchId).catch(() => null)) as Awaited<ReturnType<typeof matchCentre>> | null;
-    const all = c?.lineups ? [c.lineups.home, c.lineups.away].flatMap((l) => [...l.rows.flat(), ...l.bench]) : [];
+    const all = c?.lineups ? [c.lineups.home, c.lineups.away].flatMap((l) => pm.allPlayers(l)) : [];
     thisMatch = all.find((p) => p.id === id) ?? null;
+    if (c?.lineups && thisMatch) {
+      const side = pm.allPlayers(c.lineups.home).includes(thisMatch) ? 'home' : 'away';
+      // only players who have been on the pitch are compared
+      const played = all.filter((p) => p.starter || p.subbedIn !== null);
+      matchExtra = { state: c.status, side, shots: pm.playerShots(thisMatch, c.shots), shots_located: !!c.xg, highlights: pm.matchHighlights(thisMatch, played) };
+    }
   }
   const teamLogo = page.team ? teamInfo(LEAGUE_BY_SLUG[league].sport as SportSlug, page.team.espnId)?.logo ?? page.team.logo : null;
-  return { ...page, team: page.team ? { ...page.team, id: `${LEAGUE_BY_SLUG[league].sport}:${page.team.espnId}`, logo: teamLogo } : null, this_match: thisMatch, league };
+  return { ...page, team: page.team ? { ...page.team, id: `${LEAGUE_BY_SLUG[league].sport}:${page.team.espnId}`, logo: teamLogo } : null, this_match: thisMatch, this_match_extra: matchExtra, league };
 }
 
-async function leagueLeaders(slug: string) {
+async function leagueLeaders(slug: string, year: number | null = null) {
   const lg = LEAGUE_BY_SLUG[slug];
   if (!lg) throw new ApiError(404, 'not_found', 'League not found');
+  if (year !== null && hasSeasons(slug)) {
+    const { current } = await leagueSeasons(slug);
+    if (year !== current) return pastLeaders(slug, year);
+  }
   const out: { key: string; label: string; team_stat: boolean; rows: { rank: number; athlete_id: string | null; name: string; position: string | null; headshot: string | null; team: ReturnType<typeof teamMini> | null; value: string }[] }[] = [];
   if (lg.leaders) {
     try {
@@ -1123,6 +1222,53 @@ async function leagueLeaders(slug: string) {
     }
   }
   return { league: slug, season: seasons.get(slug) ?? null, categories: out };
+}
+
+/** A past season's player leaders (ESPN) and team numbers worked out from that season's results. */
+async function pastLeaders(slug: string, year: number) {
+  const lg = LEAGUE_BY_SLUG[slug];
+  const s = await seasonOf(slug, year);
+  const evs = await pastEvents(slug, year);
+  const teams = new Map<string, TeamInfo>();
+  for (const e of evs) {
+    teams.set(e.home.espnId, e.home);
+    teams.set(e.away.espnId, e.away);
+  }
+  const out: { key: string; label: string; team_stat: boolean; rows: { rank: number; athlete_id: string | null; name: string; position: string | null; headshot: string | null; team: ReturnType<typeof teamMini> | null; value: string }[] }[] = [];
+  try {
+    const seasonType = (await espn.standingsFor(slug, null))?.seasons.find((x) => x.year === year)?.type ?? '1';
+    for (const c of await more.leaders(slug, 5, { year, type: seasonType, teams: [...teams.values()] })) {
+      out.push({ key: c.key, label: c.label, team_stat: false, rows: c.rows.map((r) => ({ rank: r.rank, athlete_id: r.athleteId || null, name: r.name, position: r.position, headshot: r.headshot, team: r.team ? teamMini(r.team) : null, value: r.value })) });
+    }
+  } catch {
+    /* ESPN may have no player figures that far back: the team numbers below still show */
+  }
+  const per = new Map<string, { cs: number; gf: number; ga: number; p: number }>();
+  for (const e of evs) {
+    for (const [t, f, a] of [
+      [e.home.espnId, e.homeScore!, e.awayScore!],
+      [e.away.espnId, e.awayScore!, e.homeScore!],
+    ] as const) {
+      const r = per.get(t) ?? { cs: 0, gf: 0, ga: 0, p: 0 };
+      r.p += 1;
+      r.gf += f;
+      r.ga += a;
+      if (a === 0) r.cs += 1;
+      per.set(t, r);
+    }
+  }
+  const rows = (key: 'cs' | 'gf' | 'ga', asc = false) =>
+    [...per.entries()]
+      .filter(([t]) => teams.has(t))
+      .sort((a, b) => (asc ? a[1][key] - b[1][key] : b[1][key] - a[1][key]) || a[1].p - b[1].p)
+      .slice(0, 5)
+      .map(([t, r], i) => ({ rank: i + 1, athlete_id: null, name: teams.get(t)!.name, position: null, headshot: null, team: teamMini(teams.get(t)!), value: `${r[key]} in ${r.p}` }));
+  if (per.size && lg.kind !== 'cup') {
+    out.push({ key: 'cleanSheets', label: 'Clean sheets (team)', team_stat: true, rows: rows('cs') });
+    out.push({ key: 'teamGoals', label: 'Goals scored (team)', team_stat: true, rows: rows('gf') });
+    out.push({ key: 'bestDefence', label: 'Fewest conceded (team)', team_stat: true, rows: rows('ga', true) });
+  }
+  return { league: slug, season: s.label, categories: out };
 }
 
 async function newsFeed(q: URLSearchParams) {
@@ -1221,12 +1367,14 @@ export async function handleLocal(method: string, fullPath: string, body: any): 
     if (seg[0] === 'leagues' && seg.length === 2) {
       const l = LEAGUE_BY_SLUG[seg[1]];
       if (!l) throw new ApiError(404, 'not_found', 'League not found');
-      return { ...leagueOut(l), color: sportOf(l.sport)!.color, history_loaded: !!loadedHistory(l.slug), error: historyError(l.slug) };
+      const logo = await espn.leagueLogo(l.slug).catch(() => null);
+      return { ...leagueOut(l), color: sportOf(l.sport)!.color, history_loaded: !!loadedHistory(l.slug), error: historyError(l.slug), logo: logo?.light ?? null, logo_dark: logo?.dark ?? null };
     }
-    if (seg[0] === 'leagues' && seg[2] === 'standings') return standingsRows(seg[1]);
+    if (seg[0] === 'leagues' && seg[2] === 'seasons') return leagueSeasons(seg[1]);
+    if (seg[0] === 'leagues' && seg[2] === 'standings') return q.get('season') ? seasonStandings(seg[1], Number(q.get('season'))) : standingsRows(seg[1]);
     if (path === '/teams') return teamsSearch(q);
     if (seg[0] === 'teams' && seg.length === 2) return teamHub(decodeURIComponent(seg[1]), q);
-    if (seg[0] === 'leagues' && seg[2] === 'leaders') return leagueLeaders(seg[1]);
+    if (seg[0] === 'leagues' && seg[2] === 'leaders') return leagueLeaders(seg[1], q.get('season') ? Number(q.get('season')) : null);
     if (seg[0] === 'matches' && seg[2] === 'centre') return matchCentre(decodeURIComponent(seg[1]));
     if (seg[0] === 'players' && seg.length === 2) return player(decodeURIComponent(seg[1]), q);
     if (path === '/news') return newsFeed(q);

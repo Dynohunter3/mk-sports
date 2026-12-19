@@ -37,11 +37,15 @@ export type LeaderCategory = { key: string; label: string; rows: LeaderRow[]; no
 
 const SKIP = new Set(['goalsLeaders', 'assistsLeaders']); // duplicates of goals/assists with a combined label
 
-export async function leaders(slug: string, perCategory = 5): Promise<LeaderCategory[]> {
+/**
+ * The season's player leaders. `past` asks for an earlier season (ESPN's year and season type), whose figures no
+ * longer change; `teams` adds clubs that have since left the competition, so their crests still show.
+ */
+export async function leaders(slug: string, perCategory = 5, past?: { year: number; type: string; teams?: TeamInfo[] }): Promise<LeaderCategory[]> {
   const lg = LEAGUE_BY_SLUG[slug];
-  const season = await currentSeason(slug);
+  const season = past ?? (await currentSeason(slug));
   if (!season) return [];
-  const data: any = await get(`${CORE}/${lg.espnSport}/leagues/${slug}/seasons/${season.year}/types/${season.type}/leaders?limit=${perCategory}`, { ttl: 3 * 3600 });
+  const data: any = await get(`${CORE}/${lg.espnSport}/leagues/${slug}/seasons/${season.year}/types/${season.type}/leaders?limit=${perCategory}`, { ttl: past ? 7 * 86400 : 3 * 3600 });
   const cats: any[] = (data?.categories ?? []).filter((c: any) => !SKIP.has(c?.name)).slice(0, 12);
   const refs = new Set<string>();
   for (const c of cats) for (const l of (c?.leaders ?? []).slice(0, perCategory)) if (l?.athlete?.$ref) refs.add(https(l.athlete.$ref));
@@ -54,7 +58,7 @@ export async function leaders(slug: string, perCategory = 5): Promise<LeaderCate
     }
   });
   const teamList = await leagueTeams(slug).catch(() => [] as TeamInfo[]);
-  const byEspn = new Map(teamList.map((t) => [t.espnId, t]));
+  const byEspn = new Map([...(past?.teams ?? []), ...teamList].map((t) => [t.espnId, t]));
   return cats.map((c) => ({
     key: c.name,
     label: c.displayName ?? c.name,

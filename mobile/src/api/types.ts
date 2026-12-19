@@ -47,6 +47,9 @@ export type League = {
   color?: string;
   format?: 'match' | 'tennis' | 'racing' | 'cricket';
   theme?: { primary: string; secondary: string; accent: string };
+  /** the competition's emblem (ESPN): the standard logo, and the one made for dark backgrounds */
+  logo?: string | null;
+  logo_dark?: string | null;
   has_leaders?: boolean;
 };
 
@@ -151,6 +154,8 @@ export type StandingRow = {
   points_for: number;
   points_against: number;
   points: number;
+  /** a past season ESPN has no table for: worked out from its results (no deductions) */
+  from_results?: boolean;
   form: string;
   ot_losses?: number | null;
   win_pct?: number | null;
@@ -352,6 +357,8 @@ export type LineupPlayer = {
   stats: Record<string, number>;
   /** this match's expected goals from the player's shots (MK Sports' model) */
   xg?: number;
+  /** minutes on the pitch so far (null before kick-off, 0 for an unused substitute) */
+  minutes?: number | null;
 };
 export type Lineup = { side: 'home' | 'away'; teamId: string; formation: string | null; rows: LineupPlayer[][]; bench: LineupPlayer[]; color: string | null; kit?: { color: string; alt: string | null } | null };
 export type TeamStat = { key: string; label: string; home: string; away: string; homeValue: number | null; awayValue: number | null; percent?: boolean; note?: string };
@@ -392,8 +399,13 @@ export type PlayerPage = {
   summary: { label: string; value: string }[];
   recent: { eventId: string; date: string; opponent: string; opponentLogo: string | null; home: boolean; score: string; result: string | null; competition: string; stats: { label: string; value: string }[] }[];
   this_match: LineupPlayer | null;
+  /** the player's own shots and where they led the match, worked out from ESPN's match data */
+  this_match_extra?: PlayerMatchExtra | null;
   league: string;
 };
+export type ShotOutcome = 'goal' | 'saved' | 'off_target' | 'blocked' | 'woodwork';
+export type PlayerShot = Shot & { outcome: ShotOutcome; xg: number | null; playerId?: string | null };
+export type PlayerMatchExtra = { state: MatchStatus; side: 'home' | 'away'; shots: PlayerShot[]; shots_located: boolean; highlights: { key: string; text: string; joint: boolean }[] };
 
 // ------------------------------------------------------------------ stats, news, teams
 export type LeaderCategory = { key: string; label: string; team_stat: boolean; rows: { rank: number; athlete_id: string | null; name: string; position: string | null; headshot: string | null; team: TeamMini | null; value: string }[] };
@@ -520,3 +532,7 @@ export type SurvivorSummary = {
 };
 export type SurvivorOption = MatchCard & { chance: { home: number; away: number } | null; used: { home: string | null; away: string | null } };
 export type SurvivorOptions = { week: string; week_ends: string; items: SurvivorOption[]; leagues: { slug: string; short_name: string; n: number }[] };
+
+/** A season the competition has (ESPN's year: 2025 is 2025/26). */
+export type SeasonChoice = { year: number; label: string; start: string; end: string; has_table: boolean };
+export type LeagueSeasons = { current: number | null; seasons: SeasonChoice[] };

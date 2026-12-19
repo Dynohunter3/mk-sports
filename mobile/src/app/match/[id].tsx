@@ -10,6 +10,7 @@ import { MatchShareCard } from '@/components/cards';
 import { Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
 import { ConfidencePill, finalLabel, FormPills, ProbabilityBar, StandingsTable, StatusChip, TeamBadge, TierPill } from '@/components/match';
+import { MatchPlayers } from '@/components/matchplayers';
 import { kitColors, MatchPitch, ShotMap } from '@/components/pitch';
 import { KitShirt } from '@/components/crest';
 import { Float, PressableScale } from '@/components/motion';
@@ -27,7 +28,7 @@ import { NOTIFY_SUPPORTED, requestPermission } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
 import { alpha, BRAND, DarkSurface, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, soft, softBorder, space, TAP, useDarkPalette, useTheme } from '@/theme/theme';
 
-type Tab = 'overview' | 'lineups' | 'stats' | 'timeline' | 'table';
+type Tab = 'overview' | 'lineups' | 'players' | 'stats' | 'timeline' | 'table';
 
 export default function MatchScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -61,6 +62,7 @@ function Match({ id }: { id: string }) {
   const tabs: { value: Tab; label: string }[] = [
     { value: 'overview', label: m.status === 'scheduled' ? 'Preview' : 'Overview' },
     ...(football ? [{ value: 'lineups' as Tab, label: 'Lineups' }] : []),
+    ...(football && (m.status === 'live' || m.status === 'finished') ? [{ value: 'players' as Tab, label: 'Players' }] : []),
     { value: 'stats', label: 'Stats' },
     ...(football ? [{ value: 'timeline' as Tab, label: 'Timeline' }] : []),
     ...(m.standings.length ? [{ value: 'table' as Tab, label: 'Table' }] : []),
@@ -96,6 +98,7 @@ function Match({ id }: { id: string }) {
           <StatusBanner error={detail.error ?? centre.error} offline={detail.offline} updatedAt={detail.updatedAt} onRetry={refresh} />
           {tab === 'overview' ? <Overview m={m} deserved={deservedFor(m, c)} /> : null}
           {tab === 'lineups' ? <Lineups m={m} c={c} loading={centre.loading} /> : null}
+          {tab === 'players' ? <MatchPlayers m={m} c={c} loading={centre.loading} kits={matchKits(m, c)} /> : null}
           {tab === 'stats' ? <Stats m={m} c={c} loading={centre.loading} /> : null}
           {tab === 'timeline' ? <Timeline m={m} c={c} loading={centre.loading} /> : null}
           {tab === 'table' ? (
@@ -723,6 +726,15 @@ function kitOf(l: { kit?: { color: string; alt: string | null } | null; color: s
   const c = l.kit?.color ?? l.color ?? fallback;
   const alt = l.kit?.alt && l.kit.alt.toLowerCase() !== c.toLowerCase() ? l.kit.alt : onColor(c) === '#FFFFFF' ? '#FFFFFF' : '#0B1430';
   return [c, alt];
+}
+
+/** Both teams' shirt and trim colours, told apart from each other (as on the line-ups pitch). */
+function matchKits(m: MatchDetail, c: MatchCentre | undefined): { home: [string, string]; away: [string, string] } {
+  if (!c?.lineups) return { home: [m.home.color, '#FFFFFF'], away: [m.away.color, '#FFFFFF'] };
+  const [hk0, ht] = kitOf(c.lineups.home, m.home.color);
+  const [ak0, at] = kitOf(c.lineups.away, m.away.color);
+  const [hk, ak] = kitColors(hk0, ak0);
+  return { home: [hk, ht], away: [ak, at] };
 }
 
 function Lineups({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined; loading: boolean }) {

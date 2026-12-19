@@ -7,6 +7,7 @@ import { americanToDecimal, impliedFromDecimal, Probs } from '@/engine';
 
 import { CHECKED_SPORTS, checkScoreboard, checkStandings, checkSummary, checkTeams, reportFeed } from './feedhealth';
 import { get } from './http';
+import { readKV, writeKV } from './kv';
 import { LEAGUE_BY_SLUG, LeagueDef, sportOf, SportSlug } from './leagues';
 
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports';
@@ -70,6 +71,39 @@ export function logoOf(t: any): string | null {
   const def = list.find((l) => (l?.rel ?? []).includes('default')) ?? list[0];
   const href = direct ?? def?.href ?? null;
   return typeof href === 'string' && /^https:\/\//.test(href) ? href : null;
+}
+
+/** A competition's emblem as ESPN publishes it: the standard logo, and the one made for dark backgrounds. */
+export type LeagueLogo = { light: string | null; dark: string | null };
+
+export function parseLeagueLogos(logos: unknown): LeagueLogo | null {
+  if (!Array.isArray(logos)) return null;
+  const ok = (l: any) => typeof l?.href === 'string' && /^https:\/\//.test(l.href);
+  const rel = (l: any, r: string) => Array.isArray(l?.rel) && l.rel.includes(r);
+  const light = logos.find((l) => ok(l) && rel(l, 'default')) ?? logos.find((l) => ok(l) && !rel(l, 'dark'));
+  const dark = logos.find((l) => ok(l) && rel(l, 'dark'));
+  return light || dark ? { light: light?.href ?? null, dark: dark?.href ?? null } : null;
+}
+
+// emblems seen in scoreboards (which the app downloads anyway), kept on the phone so the banner has one at once
+const leagueLogos = new Map<string, LeagueLogo>();
+const LOGO_KEY = (slug: string) => `leaguelogo:v1:${slug}`;
+function rememberLeagueLogo(slug: string, logo: LeagueLogo) {
+  const prev = leagueLogos.get(slug);
+  leagueLogos.set(slug, logo);
+  if (!prev || prev.light !== logo.light || prev.dark !== logo.dark) void writeKV(LOGO_KEY(slug), logo);
+}
+
+/** The competition's emblem: from memory, then the phone, then this season's scoreboard. Null if ESPN has none. */
+export async function leagueLogo(slug: string): Promise<LeagueLogo | null> {
+  if (leagueLogos.has(slug)) return leagueLogos.get(slug)!;
+  const saved = await readKV<LeagueLogo>(LOGO_KEY(slug));
+  if (saved && (saved.light || saved.dark)) {
+    leagueLogos.set(slug, saved);
+    return saved;
+  }
+  await scoreboardQuery(slug, null, 300).catch(() => null);
+  return leagueLogos.get(slug) ?? null;
 }
 
 export function team(sport: SportSlug, t: any): TeamInfo {
@@ -266,8 +300,12 @@ async function scoreboardQuery(slug: string, dates: string | null, ttl: number):
   const data: any = await get(`${BASE}/${lg.espnSport}/${slug}/scoreboard${q}`, { ttl });
   const events = (data?.events ?? []).map((e: any) => parseEvent(e, lg)).filter(Boolean) as SEvent[];
   if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('scoreboard', slug, checkScoreboard(data, events.length));
+  const logo = parseLeagueLogos(data?.leagues?.[0]?.logos);
+  if (logo) rememberLeagueLogo(slug, logo);
   const s = data?.leagues?.[0]?.season;
-  if (s?.year) seasonInfo.set(slug, { year: Number(s.year), type: String(s?.type?.id ?? s?.type?.type ?? '1'), start: s?.startDate ?? null, name: s?.displayName ?? String(s.year) });
+  // a past month's scoreboard names its own (older) season: the current season only moves forward
+  const known = seasonInfo.get(slug);
+  if (s?.year && (!known || Number(s.year) >= known.year)) seasonInfo.set(slug, { year: Number(s.year), type: String(s?.type?.id ?? s?.type?.type ?? '1'), start: s?.startDate ?? null, name: s?.displayName ?? String(s.year) });
   return { events, season: s?.displayName ?? (s?.year ? String(s.year) : null) };
 }
 
@@ -401,10 +439,8 @@ export type StandingRowRaw = {
   deductions: number | null;
 };
 
-export async function standings(slug: string): Promise<StandingRowRaw[]> {
-  const lg = LEAGUE_BY_SLUG[slug];
-  const sport = lg.sport as SportSlug;
-  const data: any = await get(`${BASE_V2}/${lg.espnSport}/${slug}/standings`, { ttl: 600 });
+/** Rows of an ESPN standings response (any season). */
+function parseStandingRows(data: any, sport: SportSlug): StandingRowRaw[] {
   const groups: any[] = data?.children?.length ? data.children : [data];
   const out: StandingRowRaw[] = [];
   for (const g of groups) {
@@ -449,8 +485,85 @@ export async function standings(slug: string): Promise<StandingRowRaw[]> {
     rows.forEach((r, i) => (r.position = i + 1));
     out.push(...rows);
   }
-  if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('standings', slug, checkStandings(data, out.length, lg.kind !== 'league'));
   return out;
+}
+
+// ------------------------------------------------------------------ seasons
+/** A season ESPN keeps for a competition: the year as ESPN numbers it (2025 is 2025/26), the label, dates and type. */
+export type SeasonOption = { year: number; label: string; start: string | null; end: string | null; type: string; hasTable: boolean };
+
+/** ESPN's "2025-26" (or "2026") as the app writes seasons: "2025/26". */
+export function seasonOptionLabel(raw: any): string {
+  const y = String(raw?.seasonYears ?? '');
+  const m = /^(\d{4})-(\d{2})$/.exec(y);
+  if (m) return `${m[1]}/${m[2]}`;
+  if (/^\d{4}$/.test(y)) return y;
+  const d = /(\d{4})-(\d{2})\b/.exec(String(raw?.displayName ?? ''));
+  return d ? `${d[1]}/${d[2]}` : String(raw?.year ?? '');
+}
+
+/** The seasons listed in a standings response, newest first. */
+export function parseSeasons(data: any): SeasonOption[] {
+  const list: any[] = Array.isArray(data?.seasons) ? data.seasons : [];
+  return list
+    .map((x) => ({
+      year: Number(x?.year),
+      label: seasonOptionLabel(x),
+      start: typeof x?.startDate === 'string' ? x.startDate : null,
+      end: typeof x?.endDate === 'string' ? x.endDate : null,
+      type: String(x?.types?.[0]?.id ?? '1'),
+      hasTable: Array.isArray(x?.types) && x.types.some((t: any) => t?.hasStandings === true),
+    }))
+    .filter((x) => Number.isInteger(x.year) && x.year > 1900 && x.label)
+    .sort((a, b) => b.year - a.year);
+}
+
+/** The season a standings response is for: ESPN answers with the current table when it has none for the year asked. */
+export function standingsYear(data: any): number | null {
+  const first = (data?.children?.length ? data.children : [data])[0];
+  return num(first?.standings?.season) ?? num(data?.season?.year);
+}
+
+export type StandingsResult = { rows: StandingRowRaw[]; year: number | null; seasons: SeasonOption[] };
+
+/**
+ * A competition's table for `season` (ESPN's year), or the current one for null. Null when ESPN sends a different
+ * season from the one asked for. A past season's table doesn't change, so it is kept for a week.
+ */
+export async function standingsFor(slug: string, season: number | null): Promise<StandingsResult | null> {
+  const lg = LEAGUE_BY_SLUG[slug];
+  const sport = lg.sport as SportSlug;
+  const data: any = await get(`${BASE_V2}/${lg.espnSport}/${slug}/standings${season === null ? '' : `?season=${season}`}`, { ttl: season === null ? 600 : 7 * 86400 });
+  const year = standingsYear(data);
+  if (season !== null && year !== season) return null;
+  const out = parseStandingRows(data, sport);
+  if (season === null && CHECKED_SPORTS.has(lg.espnSport)) reportFeed('standings', slug, checkStandings(data, out.length, lg.kind !== 'league'));
+  return { rows: out, year, seasons: parseSeasons(data) };
+}
+
+export async function standings(slug: string): Promise<StandingRowRaw[]> {
+  return (await standingsFor(slug, null))!.rows;
+}
+
+/**
+ * Every match ESPN has for a past season, read month by month from its scoreboard. Months that are over never
+ * change, so they are kept for a week. These matches are not added to the app's own history (data/history.ts).
+ */
+export async function seasonEvents(slug: string, start: string, end: string, now = Date.now()): Promise<SEvent[]> {
+  const from = Date.parse(start);
+  const to = Math.min(Date.parse(end), now);
+  if (!Number.isFinite(from) || !Number.isFinite(to) || to < from) return [];
+  const months: string[] = [];
+  const cur = new Date(Date.UTC(new Date(from).getUTCFullYear(), new Date(from).getUTCMonth(), 1));
+  while (cur.getTime() <= to) {
+    months.push(monthKey(cur));
+    cur.setUTCMonth(cur.getUTCMonth() + 1);
+  }
+  const thisMonth = monthKey(new Date(now));
+  const parts = await Promise.all(months.map((m) => scoreboardQuery(slug, m, m < thisMonth ? 7 * 86400 : 900)));
+  const byId = new Map<string, SEvent>();
+  for (const p of parts) for (const e of p.events) if (Date.parse(e.start) >= from && Date.parse(e.start) <= to) byId.set(e.id, e);
+  return [...byId.values()].sort((a, b) => a.start.localeCompare(b.start));
 }
 
 export async function teams(slug: string): Promise<TeamInfo[]> {
