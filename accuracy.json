@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T12:36:43+00:00",
+ "generated_at": "2026-12-19T14:41:06+00:00",
  "model_version": "fb-2026-12-cbfa4a1f",
  "live": {
   "overall": {
-   "n": 571,
-   "correct": 276,
-   "hit_rate": 0.48336252189141854,
-   "log_loss": 1.0179715823740176,
-   "brier": 0.6089793774188231,
+   "n": 572,
+   "correct": 277,
+   "hit_rate": 0.48426573426573427,
+   "log_loss": 1.0174798402328307,
+   "brier": 0.6086274667594299,
    "by_confidence": {
     "high": {
-     "n": 504,
-     "hit_rate": 0.503968253968254
+     "n": 505,
+     "hit_rate": 0.504950495049505
     },
     "medium": {
      "n": 63,
@@ -23,7 +23,7 @@
      "hit_rate": 0.25
     }
    },
-   "rps": 0.2070811540031226
+   "rps": 0.20701391064530614
   },
   "competitions": {
    "bel.1": {
@@ -57,15 +57,15 @@
     }
    },
    "eng.2": {
-    "n": 61,
-    "correct": 25,
-    "hit_rate": 0.4098360655737705,
-    "log_loss": 1.0982299209178952,
-    "brier": 0.6704064474667394,
+    "n": 62,
+    "correct": 26,
+    "hit_rate": 0.41935483870967744,
+    "log_loss": 1.092398713767849,
+    "brier": 0.6661690286405968,
     "by_confidence": {
      "high": {
-      "n": 57,
-      "hit_rate": 0.42105263157894735
+      "n": 58,
+      "hit_rate": 0.43103448275862066
      },
      "medium": {
       "n": 4,
@@ -337,8 +337,8 @@
     "hit_rate": 0.5222222222222223
    },
    "lean": {
-    "n": 216,
-    "hit_rate": 0.38425925925925924
+    "n": 217,
+    "hit_rate": 0.3870967741935484
    },
    "toss-up": {
     "n": 91,
@@ -350,14 +350,36 @@
    "hit_rate": 0.5
   },
   "safer_call": {
-   "n": 571,
-   "hit_rate": 0.7635726795096323
+   "n": 572,
+   "hit_rate": 0.763986013986014
   },
   "over25": {
-   "n": 571,
-   "hit_rate": 0.5831873905429071
+   "n": 572,
+   "hit_rate": 0.583916083916084
   },
   "recent": [
+   {
+    "match_id": "eng.2/2026-27/fb-eng-west-brom~fb-eng-sheffield-united",
+    "competition": "eng.2",
+    "kickoff": "2026-12-18T20:00:00+00:00",
+    "made_at": "2026-12-15T14:12:14+00:00",
+    "p": {
+     "home": 0.4787,
+     "draw": 0.2654,
+     "away": 0.2559
+    },
+    "home": "West Brom",
+    "away": "Sheffield United",
+    "score": "2-0",
+    "pick": "home",
+    "probability": 0.4787,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
    {
     "match_id": "ita.1/2026-27/fb-ita-lecce~fb-ita-internazionale",
     "competition": "ita.1",
@@ -2975,52 +2997,30 @@
     "safer_call": "home or draw",
     "safer_correct": 1,
     "over25_correct": 0
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-doncaster~fb-eng-bromley",
-    "competition": "eng.3",
-    "kickoff": "2026-12-12T15:00:00+00:00",
-    "made_at": "2026-12-12T11:52:05+00:00",
-    "p": {
-     "home": 0.6126,
-     "draw": 0.2227,
-     "away": 0.1647
-    },
-    "home": "Doncaster",
-    "away": "Bromley",
-    "score": "1-1",
-    "pick": "home",
-    "probability": 0.6126,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 150,
-    "hit_rate": 0.5066666666666667
+    "n": 138,
+    "hit_rate": 0.5289855072463768
    },
    "safer_call": {
-    "n": 150,
-    "hit_rate": 0.78
+    "n": 138,
+    "hit_rate": 0.782608695652174
    },
    "strong": {
-    "n": 22,
-    "hit_rate": 0.7727272727272727
+    "n": 21,
+    "hit_rate": 0.7619047619047619
    }
   },
   "last_30_days": {
    "matches": {
-    "n": 571,
-    "hit_rate": 0.48336252189141854
+    "n": 572,
+    "hit_rate": 0.48426573426573427
    },
    "safer_call": {
-    "n": 571,
-    "hit_rate": 0.7635726795096323
+    "n": 572,
+    "hit_rate": 0.763986013986014
    },
    "strong": {
     "n": 84,
@@ -3029,12 +3029,12 @@
   },
   "record_check": {
    "status": "within",
-   "n": 571,
-   "live": 0.48336252189141854,
+   "n": 572,
+   "live": 0.48426573426573427,
    "expected": 0.5080773764126743,
-   "band": 0.04100637169344667,
+   "band": 0.04097051128283282,
    "min_n": 100,
-   "message": "Live hit rate 48.3% over 571 matches is within the tested range (46.7–54.9%)."
+   "message": "Live hit rate 48.4% over 572 matches is within the tested range (46.7–54.9%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
@@ -3049,10 +3049,10 @@
    },
    "graded_by_odds_source": {
     "none": 249,
-    "the_odds_api": 134,
+    "the_odds_api": 135,
     "footballdata_uk": 188
    },
-   "odds_api_older_left_out": 123
+   "odds_api_older_left_out": 124
   }
  },
  "backtest": {
