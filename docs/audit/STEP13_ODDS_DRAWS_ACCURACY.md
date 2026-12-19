@@ -129,6 +129,7 @@ RPS (lower is better) of three prices on the same matches. The closing prices st
 ### A2. Live measurement
 
 - `accuracy.json` → `live.odds_split`: on the same matches, the last prediction made with The Odds API's prices against the last earlier one made with Tuesday/Friday prices, by hit rate of the call shown and RPS. `graded_by_odds_source` counts graded predictions by the source of their odds.
+- `accuracy.json` → `live.bookmaker_same_matches` (added December 2026, docs/audit/LIVE_ACCURACY_2026_12.md): the call shown against the bookmakers' favourite on the same graded matches, from the prices each prediction was made with; whole live record and last 30 days.
 - **Nothing to report yet:** the key isn't set, so no prediction has used The Odds API. The app shows the split once matches are graded, with a warning that a few hundred are needed before it means anything.
 - **What to expect:** the most fresher odds can give at kick-off is about +0.5 points of hit rate. That is the closing odds on their own (53.6%) against our model with Tuesday/Friday odds (53.1%) in Step 8. It is an upper bound, not a measured gain: no model has been fed closing odds (the Step 8 report said one had, and is now corrected).
 

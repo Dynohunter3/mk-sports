@@ -251,7 +251,7 @@ export default function AccuracyScreen() {
               </Row>
             ))}
           </Card>
-          {d.football_quality?.record ? <RecordBand r={d.football_quality.record} /> : null}
+          {d.football_quality?.record ? <RecordBand r={d.football_quality.record} bookmaker={d.football_quality.live_bookmaker} /> : null}
           {source !== 'live' && d.football_quality ? <ProbabilityQuality q={d.football_quality} /> : null}
           {source !== 'live' && sims?.tested ? (
             <>

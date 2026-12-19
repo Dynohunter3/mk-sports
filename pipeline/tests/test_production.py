@@ -313,3 +313,30 @@ def test_odds_api_prices_reach_only_the_competitions_step13_cleared(tmp_path):
     got = {m.id: m for m in load(tmp_path / "s.sqlite", comps=["eng.1", "uefa.champions"])}
     assert got[epl.id].pre is not None and got[epl.id].pre_src == "the_odds_api:pinnacle"
     assert got[ucl.id].pre is None and got[ucl.id].pre_src is None
+
+
+def test_live_record_next_to_the_bookmakers_on_the_same_matches():
+    now = 1_800_000_000.0
+    iso = lambda t: P.datetime.fromtimestamp(t, P.timezone.utc).isoformat()  # noqa: E731
+    odds = lambda h, d, a: json.dumps({"odds": {"mk_h": h, "mk_d": d, "mk_a": a}})  # noqa: E731
+    rows = [  # kick-off, the call shown, outcome, the prices the prediction used
+        (now - 2 * P.DAY, "home", "home", odds(0.5, 0.3, 0.2)),   # both right
+        (now - 3 * P.DAY, "draw", "draw", odds(0.4, 0.35, 0.25)),  # our draw call right, the favourite (home) wrong
+        (now - 40 * P.DAY, "away", "home", odds(0.3, 0.3, 0.4)),  # both wrong, older than 30 days
+        (now - 4 * P.DAY, "home", "away", None),                  # no prices: left out
+        (now - 5 * P.DAY, "home", "away", "not json"),            # unreadable inputs: left out
+    ]
+    graded = []
+    for ko, pick, outcome, inputs in rows:
+        p = (0.45, 0.30, 0.25)
+        graded.append({"kickoff": iso(ko), "correct": int(pick == outcome), "outcome": outcome, "rps": P._rps(p, outcome), "market": P._market(inputs)})
+    out = P.bookmaker_same_matches(graded, now)
+    assert out["n"] == 3 and abs(out["model_hit_rate"] - 2 / 3) < 1e-12 and abs(out["bookmaker_hit_rate"] - 1 / 3) < 1e-12
+    want = (P._rps((0.5, 0.3, 0.2), "home") + P._rps((0.4, 0.35, 0.25), "draw") + P._rps((0.3, 0.3, 0.4), "home")) / 3
+    assert abs(out["bookmaker_rps"] - want) < 1e-12
+    assert out["last_30_days"]["n"] == 2 and out["last_30_days"]["bookmaker_hit_rate"] == 0.5
+    assert "favourite" in out["definition"]
+    # prices that don't add up to 1 are normalised; missing or negative ones are no prices
+    assert P._market(odds(0.55, 0.33, 0.22)) == pytest.approx((0.5, 0.3, 0.2))
+    assert P._market(odds(0.5, None, 0.5)) is None and P._market(odds(0.5, -0.1, 0.6)) is None and P._market(json.dumps({})) is None
+    assert P.bookmaker_same_matches([], now) == {"definition": out["definition"], "n": 0, "last_30_days": None}

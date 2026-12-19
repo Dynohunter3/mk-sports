@@ -4,7 +4,7 @@
  */
 import { View } from 'react-native';
 
-import type { FootballQuality, RecordCheck } from '@/api/types';
+import type { FootballQuality, LiveBookmaker, RecordCheck } from '@/api/types';
 import { alpha, space, useTheme } from '@/theme/theme';
 
 import { Card, Row, SectionHeader, Text } from './ui';
@@ -12,7 +12,15 @@ import { Card, Row, SectionHeader, Text } from './ui';
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 /** The live hit rate as a dot on a scale, with the tested hit rate and the range chance allows around it. */
-export function RecordBand({ r }: { r: RecordCheck }) {
+/** Graded matches with prices before the bookmakers' record is worth showing next to ours. */
+const MIN_BOOKMAKER_N = 30;
+
+/** "Same 495 matches: the bookmakers' favourite won 48.5%, our calls 48.7%." */
+export function bookmakerLine(n: number, model: number, bookmaker: number): string {
+  return `Same ${n} matches: the bookmakers' favourite won ${pct(bookmaker)}, our calls ${pct(model)}.`;
+}
+
+export function RecordBand({ r, bookmaker }: { r: RecordCheck; bookmaker?: LiveBookmaker | null }) {
   const t = useTheme();
   if (r.status === 'no_data' || r.expected === null || r.band === null || r.live === undefined) return null;
   const lo = 0.2;
@@ -54,6 +62,11 @@ export function RecordBand({ r }: { r: RecordCheck }) {
         <Text v="small" dim style={{ marginTop: space.sm }}>
           Live {pct(r.live)} · tested {pct(r.expected)} · chance range {pct(Math.max(0, r.expected - r.band))}–{pct(Math.min(1, r.expected + r.band))}
         </Text>
+        {bookmaker && bookmaker.n >= MIN_BOOKMAKER_N && bookmaker.bookmaker_hit_rate !== undefined && bookmaker.model_hit_rate !== undefined ? (
+          <Text v="small" dim style={{ marginTop: space.xs }}>
+            {bookmakerLine(bookmaker.n, bookmaker.model_hit_rate, bookmaker.bookmaker_hit_rate)}
+          </Text>
+        ) : null}
         <Text v="tiny" muted style={{ marginTop: space.xs }}>
           {r.message} The shaded range is where 95% of live records would land by chance if the model is as good as in testing; it narrows as more matches are graded. From {r.min_n} matches, a record outside it is flagged here and in the data pipeline's health check.
         </Text>

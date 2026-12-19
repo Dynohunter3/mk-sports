@@ -210,7 +210,8 @@ test('accuracy: one row per sport against the bookmakers on the same games, neve
   const split = { definition: 'same matches', matches: 12, fresh: { hit_rate: 0.5, rps: 0.2 }, tue_fri: { hit_rate: 0.45, rps: 0.21 } };
   setRemoteForTests(null, {
     schema: 1, generated_at: new Date().toISOString(), model_version: 'fb-test', note: 'published',
-    live: { overall: agg, competitions: { 'eng.1': agg }, recent: [], odds_split: split },
+    live: { overall: agg, competitions: { 'eng.1': agg }, recent: [], odds_split: split, bookmaker_same_matches: { definition: 'same', n: 495, model_hit_rate: 0.487, bookmaker_hit_rate: 0.485, model_rps: 0.2042, bookmaker_rps: 0.2042, last_30_days: null } },
+    track_record: { all_matches: { n: 14423, hit_rate: 0.508 }, rps: 0.2036 },
     backtest: { source: 'step13.json', period: 'p', competitions: { 'eng.1': comp(760, 0.55, [750, 0.57, 0.54]), 'uefa.champions': comp(250, 0.6, null), all: comp(1010, 0.56, [750, 0.57, 0.54]) } },
     sports: {
       football: {
@@ -252,6 +253,9 @@ test('accuracy: one row per sport against the bookmakers on the same games, neve
   const live: any = await handleLocal('GET', '/accuracy?source=live', null);
   assert.deepEqual([live.vs_bookmakers, live.football_leagues], [[], []]);
   assert.equal(live.odds_split.fresh.hit_rate, 0.5);
+  // the live record next to the bookmakers' favourite on the same matches
+  assert.deepEqual([live.football_quality.live_bookmaker.n, live.football_quality.live_bookmaker.bookmaker_hit_rate], [495, 0.485]);
+  assert.equal(live.football_quality.record.status, 'too_few');
   setRemoteForTests(null, null);
 });
 

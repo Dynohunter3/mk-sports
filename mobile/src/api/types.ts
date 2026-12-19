@@ -313,6 +313,8 @@ export type Accuracy = {
 
 export type CalibrationBin = { lo: number; hi: number; n: number; mean_p: number; hit_rate: number };
 export type RecordCheck = { status: 'no_data' | 'too_few' | 'within' | 'below' | 'above'; n: number; live?: number; expected: number | null; band: number | null; min_n: number; message: string };
+/** The live record next to the bookmakers' on the same graded matches (the prices each prediction was made with). */
+export type LiveBookmaker = { n: number; model_hit_rate?: number; bookmaker_hit_rate?: number; model_rps?: number; bookmaker_rps?: number };
 export type FootballQuality = {
   backtest_n: number;
   rps: number | null;
@@ -322,6 +324,7 @@ export type FootballQuality = {
   live_n: number;
   calibration: CalibrationBin[];
   record: RecordCheck | null;
+  live_bookmaker?: LiveBookmaker | null;
 };
 
 export type LocalPoints = { current_week: string; season: string; season_points: number; weeks: { key: string; points: number; picks: number; correct: number; exact: number }[] };

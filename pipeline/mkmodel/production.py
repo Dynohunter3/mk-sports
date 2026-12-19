@@ -809,6 +809,38 @@ def odds_split(db: sqlite3.Connection) -> dict:
             "odds_api_older_left_out": older}
 
 
+def _market(inputs: str | None) -> tuple[float, float, float] | None:
+    """The bookmaker probabilities (margin removed) a prediction was made with, from its stored inputs; None without prices."""
+    try:
+        odds = (json.loads(inputs) if inputs else {}).get("odds") or {}
+    except (TypeError, ValueError, AttributeError):
+        return None
+    p = (odds.get("mk_h"), odds.get("mk_d"), odds.get("mk_a"))
+    if any(not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0 for v in p) or sum(p) <= 0:
+        return None
+    total = sum(p)
+    return (p[0] / total, p[1] / total, p[2] / total)
+
+
+def bookmaker_same_matches(graded: list[dict], now: float) -> dict:
+    """The live record next to the bookmakers' on the same matches: the call the app showed against the bookmakers'
+    favourite, using the prices each prediction was itself made with (matches graded without prices are left out).
+    When both fall short of the backtest together, the matches were harder to call, not the model worse."""
+    def agg(rows: list[dict]) -> dict | None:
+        if not rows:
+            return None
+        n = len(rows)
+        fav = [("home", "draw", "away")[max(range(3), key=lambda i: g["market"][i])] for g in rows]
+        return {"n": n, "model_hit_rate": sum(g["correct"] for g in rows) / n,
+                "bookmaker_hit_rate": sum(int(f == g["outcome"]) for f, g in zip(fav, rows)) / n,
+                "model_rps": sum(g["rps"] for g in rows) / n, "bookmaker_rps": sum(_rps(g["market"], g["outcome"]) for g in rows) / n}
+    rows = [g for g in graded if g.get("market") and g.get("outcome") in ("home", "draw", "away") and g.get("rps") is not None]
+    recent = [g for g in rows if datetime.fromisoformat(g["kickoff"]).timestamp() >= now - 30 * DAY]
+    return {"definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with "
+                          "(margin removed); matches predicted without prices are left out. RPS: lower is better",
+            **(agg(rows) or {"n": 0}), "last_30_days": agg(recent)}
+
+
 def publish_accuracy(store: Path = STORE, publish: Path = PUBLISH, now: float | None = None) -> dict:
     """Every graded (official) prediction, plus the backtest before/after, for the app's accuracy screen."""
     db = sqlite3.connect(store)
@@ -831,7 +863,8 @@ def publish_accuracy(store: Path = STORE, publish: Path = PUBLISH, now: float | 
                        "confidence_label": r["confidence_label"], "model_version": r["model_version"], "tier": r["tier"],
                        "safer_call": r["dc_call"],
                        "safer_correct": None if not r["dc_call"] else int(r["outcome"] in r["dc_call"].replace(" or ", "|").split("|")),
-                       "over25_correct": None if r["p_over25"] is None else int((r["p_over25"] >= 0.5) == (total >= 3))})
+                       "over25_correct": None if r["p_over25"] is None else int((r["p_over25"] >= 0.5) == (total >= 3)),
+                       "outcome": r["outcome"], "market": _market(r["inputs"])})
     comps = sorted({g["competition"] for g in graded})
     def rate(key, rows):
         xs = [g[key] for g in rows if g.get(key) is not None]
@@ -879,6 +912,7 @@ def publish_accuracy(store: Path = STORE, publish: Path = PUBLISH, now: float | 
                     "bookmaker": {k: close[k] for k in ("accuracy", "log_loss", "brier")} if close else None}
             break
     live["odds_split"] = odds_split(db)
+    live["bookmaker_same_matches"] = bookmaker_same_matches(graded, t_now)
     doc = {"schema": 1, "generated_at": datetime.fromtimestamp(now or time.time(), timezone.utc).isoformat(timespec="seconds"),
            "model_version": (current_bundle().version if current_bundle() else None), "live": live, "backtest": backtest,
            "track_record": tr, "sports": sports_figures(),

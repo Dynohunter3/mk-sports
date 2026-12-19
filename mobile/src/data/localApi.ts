@@ -1019,6 +1019,7 @@ async function accuracy(q: URLSearchParams) {
           live_n: ra!.live.overall.n,
           calibration: ra!.track_record.pick_calibration ?? [],
           record: ra!.live.record_check ?? recordCheck(ra!.live.overall.n, ra!.live.overall.hit_rate, ra!.track_record.all_matches.hit_rate),
+          live_bookmaker: ra!.live.bookmaker_same_matches ?? null,
         }
       : null,
     recent: [...fbRecent, ...live.slice(0, 10).map((e) => ({ match_id: e.id, home: e.home, away: e.away, score: e.score, predicted: argmax(e.blended), probability: Math.max(...Object.values(e.blended).map(Number)), correct: argmax(e.blended) === e.outcome, confidence: e.confidence }))].slice(0, 20),

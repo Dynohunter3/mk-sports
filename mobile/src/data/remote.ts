@@ -105,6 +105,8 @@ export type RemoteAccuracy = {
     record_check?: import('@/api/types').RecordCheck;
     /** Step 13: on the same matches, predictions made with bookmaker odds just before kick-off vs Tuesday/Friday odds */
     odds_split?: import('@/api/types').OddsSplit;
+    /** the call shown against the bookmakers' favourite on the same graded matches (those predicted with prices) */
+    bookmaker_same_matches?: import('@/api/types').LiveBookmaker;
   };
   backtest: {
     source: string;
