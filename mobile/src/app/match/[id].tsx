@@ -370,7 +370,7 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
         <Row style={{ flexWrap: 'wrap', marginTop: 6 }} gap={8}>
           {o.top.map((c, i) => (
             <View key={`${c.h}-${c.a}`} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.md, backgroundColor: i === 0 ? soft(t, t.brand, 0.18, 0.92) : alpha(t.text, 0.06), borderWidth: 1, borderColor: i === 0 ? softBorder(t, t.brand, 0.6) : 'transparent', alignItems: 'center' }}>
-              <Text v="h2" style={{ fontSize: 20, lineHeight: 22 }}>
+              <Text v="h2" style={{ fontSize: 20, lineHeight: 22, textAlign: 'center' }}>
                 {c.h}–{c.a}
               </Text>
               <Text v="tiny" dim style={{ fontWeight: '700' }}>

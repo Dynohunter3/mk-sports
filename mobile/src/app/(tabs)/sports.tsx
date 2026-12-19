@@ -81,7 +81,7 @@ function DateStrip({ offset, onChange }: { offset: number; onChange: (d: number)
             <Text v="tiny" color={on ? fg : t.textDim} style={{ fontWeight: '800', letterSpacing: 0.6 }}>
               {d === 0 ? 'TODAY' : date.toLocaleDateString([], { weekday: 'short' }).toUpperCase().replace('.', '')}
             </Text>
-            <Text v="h2" color={fg} style={{ fontSize: 24, lineHeight: 28 }}>
+            <Text v="h2" color={fg} style={{ fontSize: 24, lineHeight: 28, textAlign: 'center' }}>
               {date.getDate()}
             </Text>
             <View style={{ width: 5, height: 5, borderRadius: 3, marginTop: 1, backgroundColor: d === 0 ? (on ? fg : t.brand) : 'transparent' }} />

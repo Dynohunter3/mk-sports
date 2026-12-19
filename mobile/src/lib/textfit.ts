@@ -15,6 +15,10 @@ const EM: Record<string, number> = Object.fromEntries(
 const FALLBACK = 0.56;
 /** The space's advance, for text that has to fit on one line. */
 EM[' '] = 0.2;
+// punctuation in scores, times and percentages ("1–0", "16:30", "62%", "LV 2 · PRO"), from the same font file
+Object.assign(EM, { ':': 0.298, '–': 0.383, '%': 0.761, '·': 0.235, '+': 0.437, ',': 0.223 });
+/** Every digit's advance with tabular figures on (fontVariant 'tabular-nums'): the font's tnum digits. */
+const TABULAR_DIGIT = 0.52;
 
 /** A word's width in em, accents ignored (they don't change the advance). */
 export function wordWidthEm(word: string): number {
@@ -57,4 +61,45 @@ export function joinTextPieces<T>(children: T): T | string {
   if (!Array.isArray(children) || children.length < 2) return children;
   if (!children.every((c) => c === null || c === undefined || typeof c === 'string' || typeof c === 'number' || typeof c === 'boolean')) return children;
   return children.filter((c) => c !== null && c !== undefined && typeof c !== 'boolean').join('');
+}
+
+/**
+ * The width (dp) to reserve on Android for a short piece of display text: a score, a time, a date, a percentage.
+ *
+ * Android measures text, sizes its box to fit, then lays the text out again when it draws it. When the second layout
+ * comes out a fraction of a pixel wider than the first, the last character no longer fits and drops onto a second
+ * line that the box hides. A phone showed "16:30" as "16:3", the 18th as "1" and a 1–0 score as "1–".
+ * A box at least this wide leaves room for that difference. The widths are the display face's ExtraBold
+ * advances, the widest of the faces it is used with (SemiBold and the italic are narrower), plus a margin.
+ */
+export function reserveWidth(text: string, size: number, opts: { letterSpacing?: number; upper?: boolean; tabular?: boolean; fontScale?: number } = {}): number {
+  const str = opts.upper ? text.toUpperCase() : text;
+  let em = 0;
+  let n = 0;
+  for (const ch of str.normalize('NFD').replace(/[̀-ͯ]/g, '')) {
+    em += opts.tabular && ch >= '0' && ch <= '9' ? TABULAR_DIGIT : (EM[ch] ?? FALLBACK);
+    n++;
+  }
+  if (!n) return 0;
+  const width = (em * size + (opts.letterSpacing ?? 0) * n) * (opts.fontScale ?? 1);
+  return Math.ceil(width * 1.03 + 2);
+}
+
+/** Display text this short gets its width reserved; anything longer may need to wrap or shrink to its box. */
+const RESERVE_MAX_CHARS = 12;
+
+/**
+ * The minWidth (dp) to give a piece of display text on Android, or null to leave it alone: only one-line text of a
+ * dozen characters or fewer whose box is sized by its own content. A box sized by its parent (a width, flex) is
+ * already as wide as it needs, and longer text (a name, a heading) is left free to wrap, shrink or end in "…".
+ */
+export function displayReserve(
+  text: unknown,
+  opts: { size: number; letterSpacing?: number; upper?: boolean; tabular?: boolean; fontScale?: number; numberOfLines?: number; shrinks?: boolean; sized?: boolean },
+): number | null {
+  if (typeof text !== 'string' && typeof text !== 'number') return null;
+  const str = String(text);
+  if (!str || str.length > RESERVE_MAX_CHARS || str.includes('\n')) return null;
+  if (opts.sized || opts.shrinks || (opts.numberOfLines !== undefined && opts.numberOfLines !== 1)) return null;
+  return reserveWidth(str, opts.size, opts);
 }

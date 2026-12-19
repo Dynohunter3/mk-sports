@@ -275,7 +275,7 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
       {hs}–{as}
     </Text>
   ) : (
-    <Text v="h2" style={{ fontSize: 26, lineHeight: 30 }}>
+    <Text v="h2" style={{ fontSize: 26, lineHeight: 30, textAlign: 'center' }}>
       {kickoffTime(m.start_time)}
     </Text>
   );

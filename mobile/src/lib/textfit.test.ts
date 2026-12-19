@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { fitFontSize, joinTextPieces, wordWidthEm } from './textfit';
+import { displayReserve, fitFontSize, joinTextPieces, reserveWidth, wordWidthEm } from './textfit';
 
 test('word widths match the display font (measured in a browser from the bundled font file)', () => {
   // these words have no kerning pairs, so the sum of advances is the real width
@@ -54,4 +54,34 @@ test('text written in pieces is drawn as one string (the level badge read "LV 2 
   assert.equal(joinTextPieces(nested), nested);
   const single = ['only'];
   assert.equal(joinTextPieces(single), single);
+});
+
+test('Android: short display numbers get room for their real width, plus a margin', () => {
+  // "16:30" at 26px with 0.2 letter spacing: 1.945 em of advances
+  const time = reserveWidth('16:30', 26, { letterSpacing: 0.2 });
+  assert.ok(time >= 1.945 * 26 + 1 + 2 && time <= 1.945 * 26 + 1 + 5, `16:30 reserves ${time}`);
+  // a 1–0 score chip and the date strip's 18th
+  assert.ok(reserveWidth('1–0', 20, { letterSpacing: 0.2 }) >= (0.294 + 0.383 + 0.456) * 20 + 0.6 + 2);
+  assert.ok(reserveWidth('18', 24, { letterSpacing: 0.2 }) >= (0.294 + 0.446) * 24 + 0.4 + 2);
+  // tabular figures are all as wide as the widest digit, so "11" needs more than it looks
+  assert.ok(reserveWidth('11', 38, { tabular: true }) > reserveWidth('11', 38) + 0.4 * 38 - 1);
+  // a bigger system font size scales the text, and the reservation with it
+  assert.ok(reserveWidth('16:30', 26, { fontScale: 1.3 }) > reserveWidth('16:30', 26) * 1.25);
+  // upper case is measured as drawn
+  assert.ok(reserveWidth('pts', 20, { upper: true }) > reserveWidth('pts', 20));
+});
+
+test('Android: only short one-line text sized by its own content gets a reserved width', () => {
+  const size = 24;
+  assert.ok(displayReserve('18', { size })! > 0);
+  assert.ok(displayReserve(18, { size })! > 0); // a number child
+  assert.ok(displayReserve('16:30', { size, numberOfLines: 1 })! > 0);
+  // names, headings and anything that may wrap, shrink or be sized by its parent are left alone
+  assert.equal(displayReserve('Borussia Mönchengladbach', { size }), null);
+  assert.equal(displayReserve('Leverkusen', { size, numberOfLines: 2 }), null);
+  assert.equal(displayReserve('62%', { size, sized: true }), null);
+  assert.equal(displayReserve('QUICK', { size, shrinks: true }), null);
+  assert.equal(displayReserve('1\n2', { size }), null);
+  assert.equal(displayReserve('', { size }), null);
+  assert.equal(displayReserve(['a', { b: 1 }], { size }), null); // nested Text or icons
 });

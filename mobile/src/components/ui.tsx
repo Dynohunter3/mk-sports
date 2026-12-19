@@ -1,10 +1,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { ComponentProps, memo, ReactNode, useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ActivityIndicator, Pressable, ScrollView, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from 'react-native';
+import { ActivityIndicator, PixelRatio, Platform, Pressable, ScrollView, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fitFontSize, joinTextPieces } from '@/lib/textfit';
+import { displayReserve, fitFontSize, joinTextPieces } from '@/lib/textfit';
 import { FONTS } from '@/theme/fonts';
 import { alpha, cardShadow, mix, onColor, radius, soft, softBorder, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
@@ -45,11 +45,32 @@ export function Text({ v = 'body', dim, muted, color, style, children, ...rest }
     extra = flat;
   }
   // "LV {level} · {name}" becomes one string: Android could hide the end of text written in pieces (lib/textfit)
+  const text = joinTextPieces(children);
+  // Android: a short number in the display face ("16:30", "18", "1–0") gets room for its real width, or the phone
+  // could drop its last character (lib/textfit, reserveWidth)
+  const reserve = Platform.OS === 'android' && DISPLAY.has(v) ? androidReserve(v, text, extra, rest) : null;
   return (
-    <RNText {...rest} style={[VARIANTS[v], { color: color ?? (muted ? t.textMuted : dim ? t.textDim : t.text) }, extra]}>
-      {joinTextPieces(children)}
+    <RNText {...rest} style={[VARIANTS[v], { color: color ?? (muted ? t.textMuted : dim ? t.textDim : t.text) }, extra, reserve ? { minWidth: reserve } : null]}>
+      {text}
     </RNText>
   );
+}
+
+function androidReserve(v: Variant, text: unknown, style: StyleProp<TextStyle>, props: TextProps): number | null {
+  const base = VARIANTS[v];
+  const flat: TextStyle = StyleSheet.flatten(style) ?? {};
+  const variant = flat.fontVariant ?? base.fontVariant;
+  return displayReserve(text, {
+    size: flat.fontSize ?? base.fontSize ?? 15,
+    letterSpacing: flat.letterSpacing ?? base.letterSpacing,
+    upper: (flat.textTransform ?? base.textTransform) === 'uppercase',
+    tabular: Array.isArray(variant) && variant.includes('tabular-nums'),
+    fontScale: props.allowFontScaling === false ? 1 : Math.min(PixelRatio.getFontScale(), props.maxFontSizeMultiplier || Infinity),
+    numberOfLines: props.numberOfLines,
+    shrinks: !!props.adjustsFontSizeToFit,
+    // a box its parent sizes is as wide as it needs to be already
+    sized: [flat.width, flat.minWidth, flat.maxWidth, flat.flex, flat.flexGrow, flat.flexBasis].some((x) => x !== undefined),
+  });
 }
 
 /**
