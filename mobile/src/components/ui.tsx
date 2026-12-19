@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, PixelRatio, Platform, Pressable, ScrollView, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { displayReserve, fitFontSize, joinTextPieces } from '@/lib/textfit';
+import { displayReserve, fitFontSize, joinTextPieces, RESERVE_MAX_CHARS } from '@/lib/textfit';
 import { FONTS } from '@/theme/fonts';
 import { alpha, cardShadow, mix, onColor, radius, soft, softBorder, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
@@ -46,9 +46,9 @@ export function Text({ v = 'body', dim, muted, color, style, children, ...rest }
   }
   // "LV {level} · {name}" becomes one string: Android could hide the end of text written in pieces (lib/textfit)
   const text = joinTextPieces(children);
-  // Android: a short number in the display face ("16:30", "18", "1–0") gets room for its real width, or the phone
-  // could drop its last character (lib/textfit, reserveWidth)
-  const reserve = Platform.OS === 'android' && DISPLAY.has(v) ? androidReserve(v, text, extra, rest) : null;
+  // Android: short text in the display face ("16:30", "18", "1–0", a team code) gets room for its real width, or the
+  // phone could drop its last character (lib/textfit, reserveWidth)
+  const reserve = Platform.OS === 'android' ? androidReserve(v, text, extra, rest) : null;
   return (
     <RNText {...rest} style={[VARIANTS[v], { color: color ?? (muted ? t.textMuted : dim ? t.textDim : t.text) }, extra, reserve ? { minWidth: reserve } : null]}>
       {text}
@@ -56,11 +56,18 @@ export function Text({ v = 'body', dim, muted, color, style, children, ...rest }
   );
 }
 
+/** The condensed sports faces, whether a display variant uses them or a style sets them on another variant. */
+const DISPLAY_FONTS = new Set<string>([FONTS.display, FONTS.displayItalic, FONTS.displaySemi]);
+
 function androidReserve(v: Variant, text: unknown, style: StyleProp<TextStyle>, props: TextProps): number | null {
+  // cheap checks first: this runs for every Text on Android
+  if ((typeof text !== 'string' && typeof text !== 'number') || String(text).length > RESERVE_MAX_CHARS) return null;
+  if (!DISPLAY.has(v) && !style) return null;
   const base = VARIANTS[v];
   const flat: TextStyle = StyleSheet.flatten(style) ?? {};
+  if (!DISPLAY_FONTS.has(flat.fontFamily ?? base.fontFamily ?? '')) return null;
   const variant = flat.fontVariant ?? base.fontVariant;
-  return displayReserve(text, {
+  const reserve = displayReserve(text, {
     size: flat.fontSize ?? base.fontSize ?? 15,
     letterSpacing: flat.letterSpacing ?? base.letterSpacing,
     upper: (flat.textTransform ?? base.textTransform) === 'uppercase',
@@ -69,8 +76,10 @@ function androidReserve(v: Variant, text: unknown, style: StyleProp<TextStyle>, 
     numberOfLines: props.numberOfLines,
     shrinks: !!props.adjustsFontSizeToFit,
     // a box its parent sizes is as wide as it needs to be already
-    sized: [flat.width, flat.minWidth, flat.maxWidth, flat.flex, flat.flexGrow, flat.flexBasis].some((x) => x !== undefined),
+    sized: [flat.width, flat.minWidth, flat.flex, flat.flexGrow, flat.flexBasis].some((x) => x !== undefined),
   });
+  // a maxWidth still applies: the text ends in "…" or wraps there as before
+  return reserve !== null && typeof flat.maxWidth === 'number' ? Math.min(reserve, flat.maxWidth) : reserve;
 }
 
 /**

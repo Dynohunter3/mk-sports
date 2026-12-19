@@ -84,4 +84,9 @@ test('Android: only short one-line text sized by its own content gets a reserved
   assert.equal(displayReserve('1\n2', { size }), null);
   assert.equal(displayReserve('', { size }), null);
   assert.equal(displayReserve(['a', { b: 1 }], { size }), null); // nested Text or icons
+  // text that may wrap keeps wrapping: room for its longest word, not the whole line
+  assert.equal(displayReserve('QUICK PICKS', { size: 40 }), reserveWidth('PICKS', 40));
+  assert.equal(displayReserve('XG TABLE', { size, upper: true }), reserveWidth('TABLE', size, { upper: true }));
+  // one line by request: the whole line
+  assert.equal(displayReserve('XG TABLE', { size, numberOfLines: 1 }), reserveWidth('XG TABLE', size));
 });

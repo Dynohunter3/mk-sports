@@ -86,12 +86,13 @@ export function reserveWidth(text: string, size: number, opts: { letterSpacing?:
 }
 
 /** Display text this short gets its width reserved; anything longer may need to wrap or shrink to its box. */
-const RESERVE_MAX_CHARS = 12;
+export const RESERVE_MAX_CHARS = 12;
 
 /**
- * The minWidth (dp) to give a piece of display text on Android, or null to leave it alone: only one-line text of a
- * dozen characters or fewer whose box is sized by its own content. A box sized by its parent (a width, flex) is
- * already as wide as it needs, and longer text (a name, a heading) is left free to wrap, shrink or end in "…".
+ * The minWidth (dp) to give a piece of display text on Android, or null to leave it alone: only text of a dozen
+ * characters or fewer whose box is sized by its own content. A box sized by its parent (a width, flex) is already as
+ * wide as it needs, and longer text (a name, a heading) is left free to wrap, shrink or end in "…". Text that may wrap
+ * ("QUICK PICKS" on two lines) gets room for its longest word only, so it still wraps where it did.
  */
 export function displayReserve(
   text: unknown,
@@ -101,5 +102,7 @@ export function displayReserve(
   const str = String(text);
   if (!str || str.length > RESERVE_MAX_CHARS || str.includes('\n')) return null;
   if (opts.sized || opts.shrinks || (opts.numberOfLines !== undefined && opts.numberOfLines !== 1)) return null;
+  const words = str.split(/\s+/).filter(Boolean);
+  if (opts.numberOfLines !== 1 && words.length > 1) return Math.max(...words.map((w) => reserveWidth(w, opts.size, opts)));
   return reserveWidth(str, opts.size, opts);
 }
