@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T15:35:21+00:00",
+ "generated_at": "2026-12-20T15:52:03+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,108 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "ned.1/2026-27/fb-ned-go-ahead-eagles~fb-ned-ajax",
-   "competition": "ned.1",
-   "kickoff": "2026-12-20T15:45:00+00:00",
-   "home_id": "fb-ned-go-ahead-eagles",
-   "away_id": "fb-ned-ajax",
-   "p": {
-    "home": 0.1765,
-    "draw": 0.2097,
-    "away": 0.6139
-   },
-   "expected_goals": [
-    1.193,
-    2.0795
-   ],
-   "elo": [
-    1375.2489,
-    1578.8817
-   ],
-   "components": {
-    "elo": [
-     0.1985,
-     0.2485,
-     0.553
-    ],
-    "dc": [
-     0.2086,
-     0.2185,
-     0.5729
-    ],
-    "dcx": [
-     0.3091,
-     0.2343,
-     0.4566
-    ],
-    "gbm_nomkt": [
-     0.1715,
-     0.2058,
-     0.6227
-    ],
-    "market": [
-     0.1934,
-     0.2058,
-     0.6008
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.6139,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.8235
-    }
-   },
-   "goals": {
-    "over25": 0.6682,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 0.85,
-   "confidence_label": "high",
-   "confidence_reasons": [
-    "latest league results not confirmed yet"
-   ],
-   "made_at": "2026-12-20T14:42:57+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T14:42:40+00:00",
-    "fetched_at": "2026-12-20T14:42:40+00:00"
-   },
-   "versions": 22,
-   "previous": {
-    "p": {
-     "home": 0.1583,
-     "draw": 0.2014,
-     "away": 0.6404
-    },
-    "pick": "away",
-    "made_at": "2026-12-20T14:09:39+00:00"
-   },
-   "home": {
-    "id": "fb-ned-go-ahead-eagles",
-    "name": "Go Ahead Eagles",
-    "aliases": [
-     "Go Ahead Eagles"
-    ]
-   },
-   "away": {
-    "id": "fb-ned-ajax",
-    "name": "Ajax",
-    "aliases": [
-     "AFC Ajax",
-     "AFC Ajax (NED)",
-     "Ajax"
-    ]
-   }
-  },
   {
    "match_id": "tur.1/2026-27/fb-tur-besiktas~fb-tur-rizespor",
    "competition": "tur.1",
@@ -19485,6 +19383,93 @@
      "Gil Vicente FC"
     ]
    }
+  },
+  {
+   "match_id": "ned.1/2026-27/fb-ned-groningen~fb-ned-go-ahead-eagles",
+   "competition": "ned.1",
+   "kickoff": "2027-01-10T15:45:00+00:00",
+   "home_id": "fb-ned-groningen",
+   "away_id": "fb-ned-go-ahead-eagles",
+   "p": {
+    "home": 0.526,
+    "draw": 0.2567,
+    "away": 0.2173
+   },
+   "expected_goals": [
+    2.0239,
+    1.5934
+   ],
+   "elo": [
+    1404.1963,
+    1375.2489
+   ],
+   "components": {
+    "elo": [
+     0.4713,
+     0.2729,
+     0.2558
+    ],
+    "dc": [
+     0.4751,
+     0.2227,
+     0.3022
+    ],
+    "dcx": [
+     0.508,
+     0.2209,
+     0.2711
+    ],
+    "gbm_nomkt": [
+     0.4792,
+     0.2407,
+     0.2801
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.526,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7827
+    }
+   },
+   "goals": {
+    "over25": 0.7162,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.68,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
+   ],
+   "made_at": "2026-12-20T15:52:03+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ned-groningen",
+    "name": "Groningen",
+    "aliases": [
+     "FC Groningen",
+     "Groningen"
+    ]
+   },
+   "away": {
+    "id": "fb-ned-go-ahead-eagles",
+    "name": "Go Ahead Eagles",
+    "aliases": [
+     "Go Ahead Eagles"
+    ]
+   }
   }
  ],
  "recent": [
@@ -20400,70 +20385,6 @@
     "aliases": [
      "Montpellier",
      "Montpellier HSC"
-    ]
-   }
-  },
-  {
-   "match_id": "ned.1/2026-27/fb-ned-az-alkmaar~fb-ned-nec",
-   "competition": "ned.1",
-   "kickoff": "2026-12-13T15:45:00+00:00",
-   "home_id": "fb-ned-az-alkmaar",
-   "away_id": "fb-ned-nec",
-   "p": {
-    "home": 0.5806,
-    "draw": 0.2102,
-    "away": 0.2092
-   },
-   "variant": "with odds",
-   "confidence": 0.85,
-   "confidence_label": "high",
-   "confidence_reasons": [
-    "latest league results not confirmed yet"
-   ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-13T04:43:31+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    0,
-    1
-   ],
-   "log_loss": 1.5643411455125864,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5806,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7908
-    }
-   },
-   "goals": {
-    "over25": 0.6323,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T17:00:00+00:00",
-    "fetched_at": "2026-12-13T04:43:20+00:00"
-   },
-   "home": {
-    "id": "fb-ned-az-alkmaar",
-    "name": "AZ Alkmaar",
-    "aliases": [
-     "AZ",
-     "AZ Alkmaar"
-    ]
-   },
-   "away": {
-    "id": "fb-ned-nec",
-    "name": "Nijmegen",
-    "aliases": [
-     "NEC",
-     "NEC Nijmegen",
-     "Nijmegen"
     ]
    }
   },
@@ -28233,7 +28154,7 @@
     3,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.4583688584270648,
    "call": {
     "pick": "home",
     "pick_probability": 0.6323,
@@ -29112,6 +29033,66 @@
     "aliases": [
      "Moreirense",
      "Moreirense FC"
+    ]
+   }
+  },
+  {
+   "match_id": "ned.1/2026-27/fb-ned-go-ahead-eagles~fb-ned-ajax",
+   "competition": "ned.1",
+   "kickoff": "2026-12-20T15:45:00+00:00",
+   "home_id": "fb-ned-go-ahead-eagles",
+   "away_id": "fb-ned-ajax",
+   "p": {
+    "home": 0.1765,
+    "draw": 0.2097,
+    "away": 0.6139
+   },
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.6139,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.8235
+    }
+   },
+   "goals": {
+    "over25": 0.6682,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T14:42:40+00:00",
+    "fetched_at": "2026-12-20T14:42:40+00:00"
+   },
+   "home": {
+    "id": "fb-ned-go-ahead-eagles",
+    "name": "Go Ahead Eagles",
+    "aliases": [
+     "Go Ahead Eagles"
+    ]
+   },
+   "away": {
+    "id": "fb-ned-ajax",
+    "name": "Ajax",
+    "aliases": [
+     "AFC Ajax",
+     "AFC Ajax (NED)",
+     "Ajax"
     ]
    }
   }
