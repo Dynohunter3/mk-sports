@@ -13,6 +13,7 @@ import * as game from '@/data/game';
 import { readKV, writeKV } from '@/data/kv';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { liveTick } from '@/data/localApi';
+import { watchKey, watchList } from '@/notify/watching';
 import { usePrefs } from '@/state/prefs';
 
 import { anyServerAlert, applyServerAlerts, NO_SERVER_ALERTS, serverKinds } from './push';
@@ -33,9 +34,9 @@ export function useLive(appReady: boolean) {
   const alerts = { ...NO_SERVER_ALERTS, ...(prefs.liveAlerts ?? {}) };
   const alertsOn = anyServerAlert(alerts);
   // the latest settings for the timer below, without restarting it on every change
-  const latest = useRef({ alerts, fav: prefs.favoriteTeam, followed: prefs.followed });
-  latest.current = { alerts, fav: prefs.favoriteTeam, followed: prefs.followed };
-  const key = `${alertsOn}|${alerts.kickoff}|${alerts.results}|${alerts.league}|${prefs.favoriteTeam?.id ?? ''}|${prefs.followed.length}`;
+  const latest = useRef({ alerts, prefs });
+  latest.current = { alerts, prefs };
+  const key = `${alertsOn}|${alerts.kickoff}|${alerts.results}|${alerts.league}|${watchKey(prefs)}`;
 
   // web: a tapped alert opens the app at /?open=<path>, or messages an open window
   useEffect(() => {
@@ -57,7 +58,9 @@ export function useLive(appReady: boolean) {
     let stopped = false;
     const pass = async () => {
       if (stopped || !(await live.liveActive())) return;
-      const { alerts, fav, followed } = latest.current;
+      const { alerts, prefs } = latest.current;
+      // My team, the teams you follow and matches with the bell on
+      const { leagues, watched } = watchList(prefs);
       const alertsOn = anyServerAlert(alerts);
       await liveTick().catch(() => undefined);
       if (alertsOn) {
@@ -71,13 +74,11 @@ export function useLive(appReady: boolean) {
       const kinds = serverKinds(alerts);
       let events: espn.SEvent[] = [];
       if (kinds.kickoff || kinds.results) {
-        // the favourite team's and followed matches, from the same feed the app already shows
-        const leagues = new Set<string>([...(fav?.leagues ?? []), ...followed.map((id) => id.split('~')[0])]);
+        // from the same feed the app already shows
         const now = Date.now();
         const res = await Promise.allSettled([...leagues].filter((l) => LEAGUE_BY_SLUG[l]?.format === 'match').map((slug) => espn.scoreboard(slug, new Date(now - DAY / 4), new Date(now + 8 * DAY), 600)));
         events = res.flatMap((r) => (r.status === 'fulfilled' ? r.value.events : []));
       }
-      const watched = (ev: espn.SEvent) => (!!fav && (ev.home.id === fav.id || ev.away.id === fav.id)) || followed.includes(ev.id);
       await live.uploadWatch(watchItems(picks, events, watched)).catch(() => undefined);
     };
     pass();

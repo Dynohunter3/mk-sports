@@ -5,8 +5,9 @@ import { AppState, Platform } from 'react-native';
 
 import { usePrefs } from '@/state/prefs';
 
-import { startLiveTracking } from './live';
+import { startLiveTracking, stopLiveTracking } from './live';
 import { anyOn, ensureChannels, liveState, NOTIFY_SUPPORTED, runAlertCheck, syncBackground, updatesOn } from './notifications';
+import { watchKey } from './watching';
 
 const openFrom = (r: Notifications.NotificationResponse | null) => {
   // server alerts (FCM) shown by Android while the app was closed carry their data on the remote message
@@ -29,6 +30,8 @@ export function useAlerts(appReady: boolean) {
   const { prefs, ready } = usePrefs();
   const on = anyOn(prefs.notify);
   const updates = updatesOn(prefs.notify);
+  // My team, followed teams and matches: a change re-checks at once (new kick-off alerts, reminders, wake-ups)
+  const watching = watchKey(prefs);
 
   // the "My team" home-screen widget: refresh on launch and when the favourite team changes
   useEffect(() => {
@@ -53,9 +56,15 @@ export function useAlerts(appReady: boolean) {
   useEffect(() => {
     if (!NOTIFY_SUPPORTED || !ready) return;
     syncBackground(on, updates).catch(() => undefined);
-    if (!on) return;
-    // while the app is open: check, and start live tracking when one of your matches is on (Android only
-    // allows starting it from the foreground; it then keeps running when the app is closed)
+    // turned off in Settings: end live tracking now, however it was started
+    if (!(prefs.notify.matchAlerts && prefs.notify.liveTracking !== false)) stopLiveTracking().catch(() => undefined);
+    if (!on) {
+      // no checks from here on: one last pass clears the kick-off wake-ups (after the settings are saved)
+      const last = setTimeout(() => runAlertCheck().catch(() => undefined), 1500);
+      return () => clearTimeout(last);
+    }
+    // while the app is open: check, and start live tracking when one of your matches is on (it then keeps running
+    // when the app is closed; with the app closed, only a kick-off wake-up can start it)
     const pass = () =>
       runAlertCheck()
         .then(() => {
@@ -71,5 +80,5 @@ export function useAlerts(appReady: boolean) {
       clearTimeout(first);
       clearInterval(timer);
     };
-  }, [ready, on, updates, prefs.notify.matchAlerts, prefs.notify.reminders, prefs.notify.pickResults, prefs.notify.liveTracking, prefs.favoriteTeam?.id, prefs.followed.length]);
+  }, [ready, on, updates, prefs.notify.matchAlerts, prefs.notify.reminders, prefs.notify.pickResults, prefs.notify.liveTracking, watching]);
 }

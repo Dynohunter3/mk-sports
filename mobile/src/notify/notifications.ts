@@ -1,11 +1,12 @@
 /**
- * Notifications, all generated on the phone (no push server):
- *  - Kick-off reminders: scheduled locally 30 minutes before your team's matches, matches you
- *    follow and matches you've picked. They fire on time even if the app is closed.
+ * Notifications, all generated on the phone (no push server), for the matches in watching.ts (My team, teams you
+ * follow, matches with the bell on, matches you've picked):
+ *  - Kick-off reminders: scheduled locally 30 minutes before. They fire on time even if the app is closed.
  *  - Kick-off: scheduled for the exact kick-off time (an exact alarm), like the reminders.
  *  - Goals and full time: found by checking the live data. While one of your matches is on, live
- *    tracking (live.ts, a foreground service with a live-score notification) checks every 30 seconds;
- *    otherwise every minute while the app is open and about every 15 minutes in the background
+ *    tracking (live.ts, a foreground service with a live-score notification) checks every 30 seconds.
+ *    On Android a kick-off wake-up (an exact alarm two minutes before, wakeup.ts) starts it even when the app
+ *    is closed. Otherwise every minute while the app is open and about every 15 minutes in the background
  *    (Android decides that timing and may wait longer in battery saver).
  *  - Pick results: when a pick is settled (won / lost, with points).
  *  - New version (Android): once per release, from the same background check, unless turned off in Settings.
@@ -29,7 +30,9 @@ import { checkForUpdate, NOTIFIED_KEY, updateNotice } from '@/data/update';
 import { readJSON, writeJSON } from '@/lib/storage';
 import type { Prefs } from '@/state/prefs';
 
-import { diffMatches, IOS_SCHEDULE_BUDGET, reminders, Seen, shareReminderAt, soonestWithin, survivorReminderAt } from './alerts';
+import { diffMatches, IOS_SCHEDULE_BUDGET, reminders, Seen, shareReminderAt, soonestWithin, survivorReminderAt, wakeupTimes } from './alerts';
+import { setWakeups, WAKEUPS_SUPPORTED } from './wakeup';
+import { watchList } from './watching';
 
 export const ALERT_TASK = 'mk-sports-alerts';
 export const NOTIFY_SUPPORTED = Platform.OS === 'android' || Platform.OS === 'ios';
@@ -97,8 +100,9 @@ export function runAlertCheck(fresh = false): Promise<number> {
   return running;
 }
 
-/** Keep the scheduled notifications with this prefix exactly matching `want` (exact alarms). */
-async function syncScheduled(prefix: string, all: { id: string; matchId: string; at: number; title: string; body: string; url?: string }[], channel: 'match' | 'reminders') {
+/** Keep the scheduled notifications with this prefix exactly matching `want` (exact alarms). `prune` false: when
+ * some data didn't load, add and update only, so being offline doesn't cancel alerts that are still wanted. */
+async function syncScheduled(prefix: string, all: { id: string; matchId: string; at: number; title: string; body: string; url?: string }[], channel: 'match' | 'reminders', prune = true) {
   const want = Platform.OS === 'ios' ? soonestWithin(all, IOS_SCHEDULE_BUDGET[prefix] ?? 10) : all;
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
   const have = new Map(scheduled.filter((x) => x.identifier.startsWith(prefix)).map((x) => [x.identifier, x]));
@@ -114,25 +118,35 @@ async function syncScheduled(prefix: string, all: { id: string; matchId: string;
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(r.at), ...(Platform.OS === 'android' ? { channelId: channel } : {}) },
     });
   }
-  for (const id of have.keys()) await Notifications.cancelScheduledNotificationAsync(id); // no longer wanted
+  if (prune) for (const id of have.keys()) await Notifications.cancelScheduledNotificationAsync(id); // no longer wanted
 }
 
 async function check(fresh = false): Promise<number> {
   if (!NOTIFY_SUPPORTED) return 0;
   const prefs = await readJSON<Prefs>('prefs:v2');
   const n = prefs?.notify;
-  if (!anyOn(n)) return 0;
+  if (!anyOn(n)) {
+    setWakeups([]);
+    return 0;
+  }
   const perm = await Notifications.getPermissionsAsync();
-  if (!perm.granted) return 0;
-  const fav = prefs!.favoriteTeam;
-  const followed = prefs!.followed ?? [];
+  if (!perm.granted) {
+    setWakeups([]);
+    return 0;
+  }
   const st = await game.loadGame();
   const picks = Object.values(st.picks);
-  const leagues = new Set<string>([...(fav?.leagues ?? []), ...followed.map((id) => id.split('~')[0]), ...picks.filter((p) => p.status === 'pending').map((p) => p.league)]);
+  // My team, the teams you follow, matches with the bell on and matches you've picked
+  const { leagues, watched } = watchList(prefs!, Object.keys(st.picks), picks.filter((p) => p.status === 'pending').map((p) => p.league));
   const now = Date.now();
-  const res = await Promise.allSettled([...leagues].filter((l) => LEAGUE_BY_SLUG[l]?.format === 'match').map((slug) => espn.scoreboard(slug, new Date(now - 1.5 * DAY), new Date(now + 8 * DAY), fresh ? 15 : 60)));
+  // live tracking wants fresh data only where a watched match is on or about to start: with several teams
+  // followed, the other competitions are checked less often (the 15-minute background check is unchanged)
+  const hot = new Set(live.matches.map((m) => m.id.split('~')[0]));
+  const ttl = (slug: string) => (!fresh ? 60 : hot.has(slug) || !live.at ? 15 : 120);
+  const res = await Promise.allSettled([...leagues].filter((l) => LEAGUE_BY_SLUG[l]?.format === 'match').map((slug) => espn.scoreboard(slug, new Date(now - 1.5 * DAY), new Date(now + 8 * DAY), ttl(slug))));
   const events = [...new Map(res.flatMap((r) => (r.status === 'fulfilled' ? r.value.events : [])).map((e) => [e.id, e])).values()];
-  const watched = (ev: espn.SEvent) => (!!fav && (ev.home.id === fav.id || ev.away.id === fav.id)) || followed.includes(ev.id) || !!st.picks[ev.id];
+  // every competition loaded: what isn't in the data any more can be cancelled (otherwise keep it)
+  const complete = res.every((r) => r.status === 'fulfilled');
   const sent = new Set((await readJSON<string[]>(SENT_KEY)) ?? []);
   let count = 0;
   // what live tracking follows: watched matches that are live, or kick off within 15 minutes
@@ -145,6 +159,7 @@ async function check(fresh = false): Promise<number> {
     };
   }
 
+  const tracking = WAKEUPS_SUPPORTED && n!.liveTracking !== false;
   if (n!.matchAlerts) {
     // kick-off alerts are scheduled for the exact kick-off time (an exact alarm), so they never wait
     // for a background check; the checked kick-off alert is then skipped as already sent
@@ -158,13 +173,17 @@ async function check(fresh = false): Promise<number> {
           matchId: ev.id,
           at: Date.parse(ev.start),
           title: `Kick-off: ${ev.home.short} v ${ev.away.short}`,
-          body: `${LEAGUE_BY_SLUG[ev.league]?.shortName ?? ev.league} · ${yours ? `your pick: ${yours} · ` : ''}open for live tracking`,
+          body: `${LEAGUE_BY_SLUG[ev.league]?.shortName ?? ev.league} · ${yours ? `your pick: ${yours} · ` : ''}${tracking ? 'goal and full-time alerts follow' : 'open for live tracking'}`,
         };
       });
-    await syncScheduled('ko:', kick, 'match');
+    await syncScheduled('ko:', kick, 'match', complete);
     for (const k of kick) sent.add(`${k.matchId}:ko`);
+    // Android: wake live tracking just before each kick-off, so goals and full time arrive within about 30 seconds
+    // even when the app hasn't been opened (modules/kickoff-wakeup)
+    if (complete) setWakeups(tracking ? wakeupTimes(events, watched, now) : []);
   } else {
     await syncScheduled('ko:', [], 'match');
+    setWakeups([]);
   }
 
   if (n!.matchAlerts) {
@@ -204,7 +223,7 @@ async function check(fresh = false): Promise<number> {
       if (!p) return null;
       return p.pick === 'draw' ? 'Draw' : `${p.pick === 'home' ? p.homeName : p.awayName}${p.home_score !== null && p.away_score !== null ? ` ${p.home_score}-${p.away_score}` : ''}`;
     };
-    await syncScheduled('kick:', reminders(events, watched, pickFor, 30, now), 'reminders');
+    await syncScheduled('kick:', reminders(events, watched, pickFor, 30, now), 'reminders', complete);
   } else {
     await syncScheduled('kick:', [], 'reminders');
   }
@@ -288,5 +307,6 @@ export async function sendTestAlerts(): Promise<boolean> {
 
 export async function cancelAll() {
   if (!NOTIFY_SUPPORTED) return;
+  setWakeups([]);
   await Notifications.cancelAllScheduledNotificationsAsync();
 }

@@ -19,7 +19,10 @@ import { confirm, notify } from '@/lib/dialogs';
 import { askLiveConsent, LIVE_EXPLAINED } from '@/live/consent';
 import { anyServerAlert, applyServerAlerts, NO_SERVER_ALERTS, pushSupport, type ServerAlertPrefs } from '@/live/push';
 import * as live from '@/live/sync';
+import { Crest } from '@/components/crest';
 import { startLiveTracking } from '@/notify/live';
+import { WAKEUPS_SUPPORTED } from '@/notify/wakeup';
+import { toggleTeam } from '@/notify/watching';
 import { notificationsAllowed, NOTIFY_SUPPORTED, requestPermission, sendTestAlerts, UPDATE_ALERTS_SUPPORTED, updatesOn } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
 import { space, TAP, useTheme } from '@/theme/theme';
@@ -39,6 +42,40 @@ function UpdateRow() {
     <Card style={{ marginTop: space.sm, paddingVertical: 4 }}>
       <Item icon={latest ? 'download-circle-outline' : 'update'} title={`App version ${current}`} sub={sub} onPress={() => (latest ? openUpdate(latest.apkUrl) : check(true))} />
     </Card>
+  );
+}
+
+/** Teams followed with the bell on their page: every match of theirs alerts. Unfollow here; add from a team's page. */
+function FollowedTeams() {
+  const t = useTheme();
+  const { prefs, update } = usePrefs();
+  const teams = (prefs.followedTeams ?? []).filter((x) => x.id !== prefs.favoriteTeam?.id);
+  return (
+    <View>
+      <Item
+        icon="bell-badge-outline"
+        title="Teams you follow"
+        sub={teams.length ? 'Every match of these teams alerts, like your team\'s. Add more with the bell on a team\'s page.' : 'Tap the bell on any team\'s page to get alerts for all their matches, without following each one.'}
+        onPress={teams.length ? undefined : () => router.push('/search')}
+      />
+      {teams.map((tm) => (
+        <Row key={tm.id} gap={space.md} style={{ minHeight: TAP, paddingLeft: 36 }}>
+          <Crest team={tm} size={24} />
+          <Pressable style={{ flex: 1, minWidth: 0 }} onPress={() => router.push(`/team/${encodeURIComponent(tm.id)}`)} accessibilityRole="link" accessibilityLabel={`Open ${tm.name}`}>
+            <Text numberOfLines={1}>{tm.name}</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => update({ followedTeams: toggleTeam(prefs.followedTeams, tm) })}
+            accessibilityRole="button"
+            accessibilityLabel={`Stop alerts for ${tm.name}`}
+            hitSlop={8}
+            style={{ width: TAP, height: TAP, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Icon name="bell-off-outline" size={20} color={t.textDim} />
+          </Pressable>
+        </Row>
+      ))}
+    </View>
   );
 }
 
@@ -335,7 +372,7 @@ export default function Settings() {
         {NOTIFY_SUPPORTED ? (
           <>
             <Text v="small" dim>
-              For {prefs.favoriteTeam ? prefs.favoriteTeam.name : 'your team'}, matches you've picked and matches you follow with the bell. Reminders and kick-off alerts are scheduled for the exact time.{' '}
+              For {prefs.favoriteTeam ? prefs.favoriteTeam.name : 'your team'}, the teams you follow, matches you've picked and matches you follow with the bell. Reminders and kick-off alerts are scheduled for the exact time.{' '}
               {Platform.OS === 'android'
                 ? 'During your matches, live tracking checks every 30 seconds for goals and full time.'
                 : 'Goals and full time are checked while MK Sports is open, and in the background when your iPhone allows it, so they can arrive late.'}
@@ -345,10 +382,15 @@ export default function Settings() {
               <Item
                 icon="access-point"
                 title="Live tracking during your matches"
-                sub="A live-score notification while your matches are on; goal and full-time alerts within about 30 seconds. Starts when you open the app during a match (the kick-off alert is a handy way in)."
+                sub={
+                  WAKEUPS_SUPPORTED
+                    ? 'A live-score notification while your matches are on; goal and full-time alerts within about 30 seconds. Starts by itself just before kick-off, even with the app closed.'
+                    : 'A live-score notification while your matches are on; goal and full-time alerts within about 30 seconds. Starts when you open the app during a match (the kick-off alert is a handy way in).'
+                }
                 right={<Switch value={prefs.notify.matchAlerts && prefs.notify.liveTracking !== false} disabled={!prefs.notify.matchAlerts} onValueChange={(v) => setNotify({ liveTracking: v })} accessibilityLabel="Live tracking" />}
               />
             ) : null}
+            <FollowedTeams />
             <Item icon="alarm" title="Kick-off reminders (30 min before)" right={<Switch value={prefs.notify.reminders} onValueChange={(v) => setNotify({ reminders: v })} accessibilityLabel="Kick-off reminders" />} />
             <Item icon="hand-pointing-right" title="Pick results & points" right={<Switch value={prefs.notify.pickResults} onValueChange={(v) => setNotify({ pickResults: v })} accessibilityLabel="Pick results" />} />
             {UPDATE_ALERTS_SUPPORTED ? (

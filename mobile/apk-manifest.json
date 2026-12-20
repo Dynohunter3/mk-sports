@@ -57,6 +57,8 @@
     "receiver app.predictpro.mobile.widget.MyTeam",
     "receiver app.predictpro.mobile.widget.MyTeamSmall",
     "receiver app.predictpro.mobile.widget.MyTeamStrip",
+    "receiver app.predictpro.wakeup.KickoffReceiver",
+    "receiver app.predictpro.wakeup.RestoreReceiver",
     "receiver com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
     "receiver com.google.firebase.iid.FirebaseInstanceIdReceiver",
     "receiver expo.modules.notifications.service.NotificationsService",

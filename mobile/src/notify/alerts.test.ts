@@ -93,3 +93,25 @@ test('Survivor reminder: Friday evening, then the weekend mornings; none once pi
   assert.equal(survivorReminderAt(true, true, at('2026-12-01T10:00:00Z')), null);
   assert.equal(survivorReminderAt(false, false, at('2026-12-01T10:00:00Z')), null);
 });
+
+test('kick-off wake-ups: two minutes before each watched kick-off, one per time, soonest first', async () => {
+  const { wakeupTimes, WAKEUP_LEAD_MS, MAX_WAKEUPS } = await import('./alerts');
+  const now = Date.parse('2026-12-20T12:00:00Z');
+  const at = (iso: string) => Date.parse(iso);
+  const events = [
+    ev({ id: 'eng.1~1', start: '2026-12-20T15:00:00Z' }),
+    ev({ id: 'eng.1~2', start: '2026-12-20T15:00:00Z' }), // same kick-off: one wake-up
+    ev({ id: 'eng.1~3', start: '2026-12-20T13:30:00Z' }),
+    ev({ id: 'eng.1~4', start: '2026-12-20T17:30:00Z', status: 'postponed' }), // not happening
+    ev({ id: 'eng.1~5', start: '2026-12-20T11:00:00Z', status: 'live' }), // already on: the running check has it
+    ev({ id: 'eng.1~6', start: '2026-12-30T15:00:00Z' }), // more than 8 days ahead
+    ev({ id: 'eng.1~7', start: '2026-12-20T19:00:00Z' }), // not watched
+    ev({ id: 'eng.1~8', start: '2026-12-20T12:01:00Z' }), // in a minute: as soon as possible, not in the past
+  ];
+  const watched = (e: SEvent) => e.id !== 'eng.1~7';
+  assert.deepEqual(wakeupTimes(events, watched, now), [now + 60_000, at('2026-12-20T13:30:00Z') - WAKEUP_LEAD_MS, at('2026-12-20T15:00:00Z') - WAKEUP_LEAD_MS]);
+  const many = Array.from({ length: 40 }, (_, i) => ev({ id: `eng.1~${100 + i}`, start: new Date(now + (i + 1) * 3600_000).toISOString() }));
+  const times = wakeupTimes(many, () => true, now);
+  assert.equal(times.length, MAX_WAKEUPS);
+  assert.equal(times[0], now + 3600_000 - WAKEUP_LEAD_MS);
+});

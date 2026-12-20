@@ -31,6 +31,8 @@ export type Prefs = {
   notify: { matchAlerts: boolean; reminders: boolean; pickResults: boolean; liveTracking?: boolean; updates?: boolean };
   /** Matches with the bell on (alerts even when it's not your team). */
   followed: string[];
+  /** Teams followed with the bell on their page: every match of theirs alerts like My team's (src/notify/watching.ts). */
+  followedTeams?: FavouriteTeam[];
   /** Alerts sent by MK Sports' server (live leagues), all off until turned on: see src/live/push.ts. */
   liveAlerts?: { kickoff: boolean; results: boolean; league: boolean };
   /** Anonymous crash and error reports to MK Sports' server (src/lib/crash.ts); unset means on. */

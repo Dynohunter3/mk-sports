@@ -1,13 +1,16 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ReactElement, ReactNode, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Linking, Pressable, RefreshControl, ScrollView, TextInput, View } from 'react-native';
 
 import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import type { Team, TeamHub } from '@/api/types';
 import { padToColumns } from '@/lib/format';
 import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
+import { confirm, notify } from '@/lib/dialogs';
+import { NOTIFY_SUPPORTED, requestPermission } from '@/notify/notifications';
+import { toggleTeam } from '@/notify/watching';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
 import { alpha, DarkSurface, forWhiteText, mix, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
@@ -44,6 +47,38 @@ export function toFavourite(t: { id: string; name: string; short_name: string; c
 
 type HubTab = 'overview' | 'fixtures' | 'squad' | 'news';
 
+/** Bell: alerts for every match of this team (kick-off, goals, full time, a reminder), without following each match. */
+function TeamBell({ team }: { team: FavouriteTeam }) {
+  const { prefs, update } = usePrefs();
+  const following = (prefs.followedTeams ?? []).some((x) => x.id === team.id);
+  const active = following && prefs.notify.matchAlerts;
+  const toggle = async () => {
+    if (following) {
+      update({ followedTeams: toggleTeam(prefs.followedTeams, team) });
+      notify(`Stopped following ${team.short_name}`, 'Their matches no longer send alerts, unless you follow a match with its bell.');
+      return;
+    }
+    if (!(await requestPermission())) {
+      const again = await confirm('Notifications are off', 'Allow notifications for MK Sports in your phone settings to follow teams.', 'Open settings');
+      if (again) Linking.openSettings().catch(() => undefined);
+      return;
+    }
+    update({ followedTeams: toggleTeam(prefs.followedTeams, team), notify: { ...prefs.notify, matchAlerts: true, reminders: true } });
+    notify(`Following ${team.short_name}`, 'Every match of theirs now sends kick-off, goal and full-time alerts, and a reminder 30 minutes before. Change these in Settings.');
+  };
+  return (
+    <Pressable
+      onPress={toggle}
+      accessibilityRole="button"
+      accessibilityLabel={active ? `Stop alerts for ${team.name}` : `Alerts for every ${team.name} match`}
+      hitSlop={10}
+      style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: active ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.25)', alignItems: 'center', justifyContent: 'center' }}
+    >
+      <Icon name={active ? 'bell-ring' : 'bell-outline'} size={22} color={active ? '#0B1430' : '#fff'} />
+    </Pressable>
+  );
+}
+
 export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; leagues?: string[]; onBack?: () => void; tab?: boolean }) {
   const t = useTheme();
   const { prefs, update } = usePrefs();
@@ -58,10 +93,15 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
   const hubLeagues = h?.leagues.map((l) => l.id).join(',') ?? '';
   useEffect(() => {
     const fav = prefs.favoriteTeam;
-    if (!h || !fav || fav.id !== id) return;
+    if (!h) return;
     const ids = h.leagues.map((l) => l.id);
-    if (ids.join(',') !== fav.leagues.join(',') || (h.team.logo && h.team.logo !== fav.logo)) {
+    if (fav && fav.id === id && (ids.join(',') !== fav.leagues.join(',') || (h.team.logo && h.team.logo !== fav.logo))) {
       update({ favoriteTeam: { ...fav, leagues: ids, logo: h.team.logo ?? fav.logo }, leagues: [...new Set([...prefs.leagues, ...ids])] });
+    }
+    // a followed team's competitions too, so alerts cover its cup matches
+    const f = prefs.followedTeams?.find((x) => x.id === id);
+    if (f && ids.length && ids.join(',') !== f.leagues.join(',')) {
+      update({ followedTeams: prefs.followedTeams!.map((x) => (x.id === id ? { ...x, leagues: ids, logo: h.team.logo ?? x.logo } : x)) });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hubLeagues, id]);
@@ -91,11 +131,15 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
           ) : (
             <View />
           )}
-          {isFav ? (
-            <Chip label={tab ? 'Change team' : 'My team'} icon={tab ? 'swap-horizontal' : 'star'} onPress={tab ? () => update({ favoriteTeam: null }) : undefined} selected />
-          ) : (
-            <Chip label="Set as my team" icon="star-outline" onPress={setFav} />
-          )}
+          <Row gap={space.sm}>
+            {/* My team's matches always alert; other teams can be followed */}
+            {!isFav && NOTIFY_SUPPORTED ? <TeamBell team={toFavourite(h.team, h.sport, h.leagues.map((l) => l.id))} /> : null}
+            {isFav ? (
+              <Chip label={tab ? 'Change team' : 'My team'} icon={tab ? 'swap-horizontal' : 'star'} onPress={tab ? () => update({ favoriteTeam: null }) : undefined} selected />
+            ) : (
+              <Chip label="Set as my team" icon="star-outline" onPress={setFav} />
+            )}
+          </Row>
         </Row>
         <View style={{ alignItems: 'center', marginTop: space.sm }}>
           <Crest team={h.team} size={96} />

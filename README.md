@@ -326,13 +326,17 @@ live leagues in `mobile/src/live/` and `supabase/`.
 
 ## 6. Notifications
 
-Switch them on in Settings, or with the bell on any match page. They cover your team's matches, matches you follow and matches you've picked.
+Switch them on in Settings, or with the bell on any match or team page. They cover:
+- **your team's** matches;
+- every match of the **teams you follow** (the bell on a team's page): no need to follow each match before it starts. Settings › Notifications › **Teams you follow** lists them, with a button to stop each (up to 20 teams);
+- single **matches you follow** with the bell on the match page;
+- matches you've **picked**.
 
 | Alert | How it's delivered |
 |---|---|
 | **Kick-off reminder** (30 minutes before) | An exact alarm scheduled on the phone, so it arrives on time even with the app closed. |
 | **Kick-off** | Scheduled for the exact kick-off time. |
-| **Goals and full time** | **Live tracking:** while one of your matches is live or within 15 minutes of kick-off, a small live-score notification ("LIVE · ARS 1–0 CHE (63')") checks every 30 seconds, even after you close the app. It stops by itself after your last match. |
+| **Goals and full time** | **Live tracking:** while one of your matches is live or within 15 minutes of kick-off, a small live-score notification ("LIVE · ARS 1–0 CHE (63')") checks every 30 seconds, even after you close the app. It stops by itself after your last match. **On Android it starts by itself** two minutes before each kick-off (a "kick-off wake-up", below), so you don't need to open the app. |
 | **Pick results** | Won or lost, with the points earned. |
 | **New version** (Android, since 2.13.1) | One notification when a new version is published, from the phone's background check. On by default (it needs notifications allowed); turn it off in Settings. See the update notice under [Other screens](#other-screens). |
 
@@ -340,9 +344,24 @@ Switch them on in Settings, or with the bell on any match page. They cover your 
 - **Test my alerts:** one alert now, and one scheduled a minute later.
 - **Alerts late or missing?** Guidance and a shortcut to the app's battery settings. Choose "Unrestricted"; on Tecno, Infinix, itel and Xiaomi phones, also allow Auto-start.
 
+**Kick-off wake-ups (Android, added 20 Dec 2026, not yet in a release):** before this, goal and full-time alerts often
+arrived only when you opened the app. Android lets an app start live tracking only while it is open, so with the app
+closed the alerts waited for Android's background check, which runs about every 15 minutes at best and much less
+often in battery saver. Now the app sets an exact alarm two minutes before each watched kick-off (one per kick-off
+time, up to 24 ahead, within the next 8 days). Android lets an app start a foreground service when one of its
+exact alarms goes off, so the alarm starts live tracking even if the app hasn't been opened. The alarms are set
+again after the phone restarts or the app is updated. Code: `mobile/modules/kickoff-wakeup/` (native, Kotlin)
+and `mobile/src/notify/wakeup.ts`.
+- **Not yet checked on a real phone:** the build compiles and the timing rules are unit-tested, but nobody has yet
+  watched a match with the app closed. Check this before relying on it.
+- Phones that limit MK Sports' battery use (Tecno, Infinix, itel and Xiaomi often do) can still refuse to start
+  it. Then the kick-off alert still arrives, and goals and full time fall back to the background check (late)
+  or to opening the app. Settings › **Alerts late or missing?** explains how to lift the limit.
+
 **Limits:**
-- Android only allows live tracking to **start while the app is open**, so open the app during or just before a match. The kick-off alert is a handy way in.
-- Instant alerts for matches during which the app was never opened would need push notifications from a server, such as Firebase Cloud Messaging.
+- When a wake-up can't start it (or in versions before the wake-ups), live tracking starts only when you open the
+  app during or just before a match. The kick-off alert is a handy way in.
+- No goal alerts come from a server: the free data a server could use is too late for them.
 
 **Server alerts (optional, from 2.9):** Settings › **Live leagues & server alerts** ([docs/LIVE_SETUP.md](docs/LIVE_SETUP.md)
 for the server):
@@ -844,7 +863,7 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the server function count on 4 Dec, the deploy script count on 6 Dec, the app and screen counts on 20 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 251 tests
+cd mobile   && npm test && npx tsc --noEmit   # 258 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd mobile   && npm run screens                # 26 screens (13 screens, dark and light) and the checker's own test
 cd pipeline && python -m pytest -q            # 88 tests

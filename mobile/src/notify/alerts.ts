@@ -111,3 +111,21 @@ export const IOS_SCHEDULE_BUDGET: Record<string, number> = { 'ko:': 30, 'kick:':
 export function soonestWithin<T extends { at: number }>(want: T[], max: number): T[] {
   return want.length <= max ? want : [...want].sort((a, b) => a.at - b.at).slice(0, max);
 }
+
+/** Android kick-off wake-ups (modules/kickoff-wakeup): live tracking starts this long before kick-off. */
+export const WAKEUP_LEAD_MS = 2 * 60_000;
+export const MAX_WAKEUPS = 24;
+
+/**
+ * When to wake live tracking: once per kick-off time of a watched match in the next 8 days (one wake-up covers
+ * every match kicking off together), the soonest first. Matches already live are left to the running check.
+ */
+export function wakeupTimes(events: SEvent[], watched: (ev: SEvent) => boolean, now = Date.now()): number[] {
+  const times = new Set<number>();
+  for (const ev of events) {
+    const k = Date.parse(ev.start);
+    if (ev.status !== 'scheduled' || !watched(ev) || !Number.isFinite(k) || k <= now || k > now + 8 * 86_400_000) continue;
+    times.add(Math.max(k - WAKEUP_LEAD_MS, now + 60_000));
+  }
+  return [...times].sort((a, b) => a - b).slice(0, MAX_WAKEUPS);
+}
