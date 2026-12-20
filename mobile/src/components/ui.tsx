@@ -101,8 +101,11 @@ export function FitText({
   const flat = StyleSheet.flatten(style) ?? {};
   const letterSpacing = typeof flat.letterSpacing === 'number' ? flat.letterSpacing : (VARIANTS[rest.v ?? 'body'].letterSpacing ?? 0);
   const fs = fitFontSize(children, width, size, min, { upper, letterSpacing, oneLine });
+  // minWidth 0: on the web a flex item is never narrower than its longest word, so the measured width grew with the
+  // font size and could settle on a size too big for the box (a 17px "Bournemouth" 14px over a match card, found by
+  // the screen checks). Android's layout already lets it shrink.
   return (
-    <Text {...rest} onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))} style={[style, { fontSize: fs, lineHeight: Math.round(fs * lineRatio) }]}>
+    <Text {...rest} onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))} style={[{ minWidth: 0 }, style, { fontSize: fs, lineHeight: Math.round(fs * lineRatio) }]}>
       {children}
     </Text>
   );
