@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T10:44:08+00:00",
+ "generated_at": "2026-12-20T11:14:05+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -637,9 +637,9 @@
    "home_id": "fb-sco-aberdeen",
    "away_id": "fb-sco-celtic-2",
    "p": {
-    "home": 0.1504,
-    "draw": 0.1892,
-    "away": 0.6604
+    "home": 0.1339,
+    "draw": 0.1778,
+    "away": 0.6883
    },
    "expected_goals": [
     0.8597,
@@ -671,19 +671,19 @@
      0.7625
     ],
     "market": [
-     0.162,
-     0.1979,
-     0.6401
+     0.1455,
+     0.1834,
+     0.6711
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6604,
+    "pick_probability": 0.6883,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8496
+     "probability": 0.8661
     }
    },
    "goals": {
@@ -694,24 +694,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T14:57:26+00:00",
-   "last_change": "new model version (fb-2026-12-cbfa4a1f -> fb-2026-12-7e33852c)",
+   "made_at": "2026-12-20T11:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-18T17:00:00+00:00",
-    "fetched_at": "2026-12-19T12:33:44+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T11:13:50+00:00",
+    "fetched_at": "2026-12-20T11:13:50+00:00"
    },
-   "versions": 2,
+   "versions": 3,
    "previous": {
     "p": {
-     "home": 0.162,
-     "draw": 0.1979,
-     "away": 0.6401
+     "home": 0.1504,
+     "draw": 0.1892,
+     "away": 0.6604
     },
     "pick": "away",
-    "made_at": "2026-12-18T22:14:20+00:00"
+    "made_at": "2026-12-19T14:57:26+00:00"
    },
    "home": {
     "id": "fb-sco-aberdeen",
@@ -2457,9 +2457,9 @@
    "home_id": "fb-sco-rangers",
    "away_id": "fb-sco-hearts",
    "p": {
-    "home": 0.6134,
-    "draw": 0.207,
-    "away": 0.1795
+    "home": 0.633,
+    "draw": 0.1983,
+    "away": 0.1687
    },
    "expected_goals": [
     1.8064,
@@ -2491,19 +2491,19 @@
      0.2914
     ],
     "market": [
-     0.5917,
-     0.2176,
-     0.1908
+     0.6156,
+     0.2083,
+     0.1761
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.6134,
+    "pick_probability": 0.633,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8205
+     "probability": 0.8313
     }
    },
    "goals": {
@@ -2514,24 +2514,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T14:57:26+00:00",
-   "last_change": "new model version (fb-2026-12-cbfa4a1f -> fb-2026-12-7e33852c)",
+   "made_at": "2026-12-20T11:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-18T17:00:00+00:00",
-    "fetched_at": "2026-12-19T12:33:44+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T11:13:50+00:00",
+    "fetched_at": "2026-12-20T11:13:50+00:00"
    },
-   "versions": 2,
+   "versions": 3,
    "previous": {
     "p": {
-     "home": 0.5917,
-     "draw": 0.2176,
-     "away": 0.1908
+     "home": 0.6134,
+     "draw": 0.207,
+     "away": 0.1795
     },
     "pick": "home",
-    "made_at": "2026-12-18T22:14:20+00:00"
+    "made_at": "2026-12-19T14:57:26+00:00"
    },
    "home": {
     "id": "fb-sco-rangers",
