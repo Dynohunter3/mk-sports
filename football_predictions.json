@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T18:20:48+00:00",
+ "generated_at": "2026-12-20T18:40:50+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,110 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "ger.1/2026-27/fb-ger-schalke~fb-ger-monchengladbach",
-   "competition": "ger.1",
-   "kickoff": "2026-12-20T18:30:00+00:00",
-   "home_id": "fb-ger-schalke",
-   "away_id": "fb-ger-monchengladbach",
-   "p": {
-    "home": 0.3949,
-    "draw": 0.2739,
-    "away": 0.3312
-   },
-   "expected_goals": [
-    0.9212,
-    1.1888
-   ],
-   "elo": [
-    1380.0268,
-    1395.7744
-   ],
-   "components": {
-    "elo": [
-     0.4107,
-     0.2839,
-     0.3054
-    ],
-    "dc": [
-     0.2775,
-     0.3084,
-     0.4141
-    ],
-    "dcx": [
-     0.3802,
-     0.2501,
-     0.3697
-    ],
-    "gbm_nomkt": [
-     0.3926,
-     0.2334,
-     0.374
-    ],
-    "market": [
-     0.4014,
-     0.2658,
-     0.3329
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.3949,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7261
-    }
-   },
-   "goals": {
-    "over25": 0.5246,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-20T17:44:29+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T17:44:07+00:00",
-    "fetched_at": "2026-12-20T17:44:07+00:00"
-   },
-   "versions": 20,
-   "previous": {
-    "p": {
-     "home": 0.3972,
-     "draw": 0.2727,
-     "away": 0.3301
-    },
-    "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
-   },
-   "home": {
-    "id": "fb-ger-schalke",
-    "name": "Schalke 04",
-    "aliases": [
-     "FC Schalke 04",
-     "FC Schalke 04 (GER)",
-     "Schalke 04"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-monchengladbach",
-    "name": "M'gladbach",
-    "aliases": [
-     "Bor. Mönchengladbach",
-     "Bor. Mönchengladbach (GER)",
-     "Borussia Monchengladbach",
-     "Borussia Mönchengladbach",
-     "M'gladbach"
-    ]
-   }
-  },
   {
    "match_id": "ned.1/2026-27/fb-ned-psv-eindhoven~fb-ned-zwolle",
    "competition": "ned.1",
@@ -18534,67 +18430,6 @@
    }
   },
   {
-   "match_id": "ita.2/2026-27/fb-ita-modena~fb-ita-catanzaro",
-   "competition": "ita.2",
-   "kickoff": "2026-12-13T18:30:00+00:00",
-   "home_id": "fb-ita-modena",
-   "away_id": "fb-ita-catanzaro",
-   "p": {
-    "home": 0.6272,
-    "draw": 0.217,
-    "away": 0.1557
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-11T15:25:55+00:00",
-   "last_change": "first prediction",
-   "result": [
-    1,
-    0
-   ],
-   "log_loss": 0.46641650552147856,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6272,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8443
-    }
-   },
-   "goals": {
-    "over25": 0.5562,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T15:25:42+00:00",
-    "fetched_at": "2026-12-11T15:25:42+00:00"
-   },
-   "home": {
-    "id": "fb-ita-modena",
-    "name": "Modena",
-    "aliases": [
-     "Modena",
-     "Modena FC"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-catanzaro",
-    "name": "Catanzaro",
-    "aliases": [
-     "Catanzaro",
-     "US Catanzaro"
-    ]
-   }
-  },
-  {
    "match_id": "esp.2/2026-27/fb-esp-valladolid~fb-esp-tenerife",
    "competition": "esp.2",
    "kickoff": "2026-12-13T20:00:00+00:00",
@@ -18900,70 +18735,6 @@
     "aliases": [
      "Montpellier",
      "Montpellier HSC"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.1/2026-27/fb-ger-werder-bremen~fb-ger-leverkusen",
-   "competition": "ger.1",
-   "kickoff": "2026-12-13T18:30:00+00:00",
-   "home_id": "fb-ger-werder-bremen",
-   "away_id": "fb-ger-leverkusen",
-   "p": {
-    "home": 0.2603,
-    "draw": 0.2247,
-    "away": 0.5149
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-13T04:43:31+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    0,
-    3
-   ],
-   "log_loss": 0.6637216628009375,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.5149,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7753
-    }
-   },
-   "goals": {
-    "over25": 0.6591,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T17:00:00+00:00",
-    "fetched_at": "2026-12-13T04:43:20+00:00"
-   },
-   "home": {
-    "id": "fb-ger-werder-bremen",
-    "name": "Werder Bremen",
-    "aliases": [
-     "SV Werder Bremen",
-     "Werder Bremen"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-leverkusen",
-    "name": "Leverkusen",
-    "aliases": [
-     "Bayer 04 Leverkusen",
-     "Bayer 04 Leverkusen (GER)",
-     "Bayer Leverkusen",
-     "Bayer Leverkusen (GER)",
-     "Leverkusen"
     ]
    }
   },
@@ -26907,7 +26678,7 @@
     1,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.790424733114107,
    "call": {
     "pick": "home",
     "pick_probability": 0.4537,
@@ -26968,7 +26739,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.1663424881820148,
    "call": {
     "pick": "home",
     "pick_probability": 0.388,
@@ -27387,7 +27158,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.709759950279733,
    "call": {
     "pick": "away",
     "pick_probability": 0.4918,
@@ -27567,7 +27338,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.1497069879528747,
    "call": {
     "pick": "home",
     "pick_probability": 0.3831,
@@ -27630,7 +27401,7 @@
     0,
     0
    ],
-   "log_loss": null,
+   "log_loss": 1.5620963528623442,
    "call": {
     "pick": "away",
     "pick_probability": 0.6139,
@@ -28075,6 +27846,68 @@
      "CS Maritimo",
      "CS Marítimo",
      "Maritimo"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-schalke~fb-ger-monchengladbach",
+   "competition": "ger.1",
+   "kickoff": "2026-12-20T18:30:00+00:00",
+   "home_id": "fb-ger-schalke",
+   "away_id": "fb-ger-monchengladbach",
+   "p": {
+    "home": 0.3949,
+    "draw": 0.2739,
+    "away": 0.3312
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-20T17:44:29+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.3949,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7261
+    }
+   },
+   "goals": {
+    "over25": 0.5246,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T17:44:07+00:00",
+    "fetched_at": "2026-12-20T17:44:07+00:00"
+   },
+   "home": {
+    "id": "fb-ger-schalke",
+    "name": "Schalke 04",
+    "aliases": [
+     "FC Schalke 04",
+     "FC Schalke 04 (GER)",
+     "Schalke 04"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-monchengladbach",
+    "name": "M'gladbach",
+    "aliases": [
+     "Bor. Mönchengladbach",
+     "Bor. Mönchengladbach (GER)",
+     "Borussia Monchengladbach",
+     "Borussia Mönchengladbach",
+     "M'gladbach"
     ]
    }
   }
