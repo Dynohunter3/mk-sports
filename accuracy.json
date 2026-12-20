@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T14:12:54+00:00",
+ "generated_at": "2026-12-20T15:37:31+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 607,
-   "correct": 295,
-   "hit_rate": 0.48599670510708404,
-   "log_loss": 1.0142571170657855,
-   "brier": 0.6065221542224117,
+   "n": 608,
+   "correct": 296,
+   "hit_rate": 0.4868421052631579,
+   "log_loss": 1.0133428271667086,
+   "brier": 0.6058619392273656,
    "by_confidence": {
     "high": {
-     "n": 538,
-     "hit_rate": 0.5055762081784386
+     "n": 539,
+     "hit_rate": 0.5064935064935064
     },
     "medium": {
      "n": 65,
@@ -23,7 +23,7 @@
      "hit_rate": 0.25
     }
    },
-   "rps": 0.2057402746349923
+   "rps": 0.2055315105114348
   },
   "competitions": {
    "bel.1": {
@@ -100,15 +100,15 @@
     }
    },
    "esp.1": {
-    "n": 42,
-    "correct": 22,
-    "hit_rate": 0.5238095238095238,
-    "log_loss": 0.94351397835586,
-    "brier": 0.5541268398303549,
+    "n": 43,
+    "correct": 23,
+    "hit_rate": 0.5348837209302325,
+    "log_loss": 0.9322315337063531,
+    "brier": 0.5460102025606812,
     "by_confidence": {
      "high": {
-      "n": 40,
-      "hit_rate": 0.525
+      "n": 41,
+      "hit_rate": 0.5365853658536586
      },
      "medium": {
       "n": 2,
@@ -333,8 +333,8 @@
     "hit_rate": 0.7415730337078652
    },
    "likely": {
-    "n": 191,
-    "hit_rate": 0.5392670157068062
+    "n": 192,
+    "hit_rate": 0.5416666666666666
    },
    "lean": {
     "n": 230,
@@ -350,14 +350,36 @@
    "hit_rate": 0.5
   },
   "safer_call": {
-   "n": 607,
-   "hit_rate": 0.7627677100494233
+   "n": 608,
+   "hit_rate": 0.7631578947368421
   },
   "over25": {
-   "n": 607,
-   "hit_rate": 0.5881383855024712
+   "n": 608,
+   "hit_rate": 0.5888157894736842
   },
   "recent": [
+   {
+    "match_id": "esp.1/2026-27/fb-esp-vallecano~fb-esp-malaga",
+    "competition": "esp.1",
+    "kickoff": "2026-12-20T13:00:00+00:00",
+    "made_at": "2026-12-20T12:13:04+00:00",
+    "p": {
+     "home": 0.6323,
+     "draw": 0.2179,
+     "away": 0.1498
+    },
+    "home": "Vallecano",
+    "away": "Malaga",
+    "score": "3-2",
+    "pick": "home",
+    "probability": 0.6323,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
    {
     "match_id": "ita.1/2026-27/fb-ita-fiorentina~fb-ita-bologna",
     "competition": "ita.1",
@@ -2975,52 +2997,30 @@
     "safer_call": "home or draw",
     "safer_correct": 1,
     "over25_correct": 0
-   },
-   {
-    "match_id": "ger.2/2026-27/fb-ger-dresden~fb-ger-cottbus",
-    "competition": "ger.2",
-    "kickoff": "2026-12-12T19:30:00+00:00",
-    "made_at": "2026-12-11T15:25:55+00:00",
-    "p": {
-     "home": 0.5232,
-     "draw": 0.2319,
-     "away": 0.2449
-    },
-    "home": "Dresden",
-    "away": "Cottbus",
-    "score": "3-0",
-    "pick": "home",
-    "probability": 0.5232,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or away",
-    "safer_correct": 1,
-    "over25_correct": 1
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 86,
-    "hit_rate": 0.5465116279069767
+    "n": 79,
+    "hit_rate": 0.569620253164557
    },
    "safer_call": {
-    "n": 86,
-    "hit_rate": 0.7558139534883721
+    "n": 79,
+    "hit_rate": 0.7721518987341772
    },
    "strong": {
-    "n": 16,
-    "hit_rate": 0.875
+    "n": 14,
+    "hit_rate": 0.8571428571428571
    }
   },
   "last_30_days": {
    "matches": {
-    "n": 607,
-    "hit_rate": 0.48599670510708404
+    "n": 608,
+    "hit_rate": 0.4868421052631579
    },
    "safer_call": {
-    "n": 607,
-    "hit_rate": 0.7627677100494233
+    "n": 608,
+    "hit_rate": 0.7631578947368421
    },
    "strong": {
     "n": 89,
@@ -3029,44 +3029,44 @@
   },
   "record_check": {
    "status": "within",
-   "n": 607,
-   "live": 0.48599670510708404,
+   "n": 608,
+   "live": 0.4868421052631579,
    "expected": 0.5080773764126743,
-   "band": 0.039771782207832965,
+   "band": 0.03973906169039943,
    "min_n": 100,
-   "message": "Live hit rate 48.6% over 607 matches is within the tested range (46.8–54.8%)."
+   "message": "Live hit rate 48.7% over 608 matches is within the tested range (46.8–54.8%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
-   "matches": 25,
+   "matches": 26,
    "fresh": {
-    "hit_rate": 0.6,
-    "rps": 0.16679607705068272
+    "hit_rate": 0.6153846153846154,
+    "rps": 0.16341206206842737
    },
    "tue_fri": {
-    "hit_rate": 0.64,
-    "rps": 0.1695076127860769
+    "hit_rate": 0.6538461538461539,
+    "rps": 0.1667189011218611
    },
    "graded_by_odds_source": {
     "none": 249,
-    "the_odds_api": 165,
+    "the_odds_api": 166,
     "footballdata_uk": 193
    },
    "odds_api_older_left_out": 136
   },
   "bookmaker_same_matches": {
    "definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with (margin removed); matches predicted without prices are left out. RPS: lower is better",
-   "n": 575,
-   "model_hit_rate": 0.4973913043478261,
-   "bookmaker_hit_rate": 0.49217391304347824,
-   "model_rps": 0.20272767895588836,
-   "bookmaker_rps": 0.2027382245798,
+   "n": 576,
+   "model_hit_rate": 0.4982638888888889,
+   "bookmaker_hit_rate": 0.4930555555555556,
+   "model_rps": 0.20251254702629837,
+   "bookmaker_rps": 0.20252117842001163,
    "last_30_days": {
-    "n": 575,
-    "model_hit_rate": 0.4973913043478261,
-    "bookmaker_hit_rate": 0.49217391304347824,
-    "model_rps": 0.20272767895588836,
-    "bookmaker_rps": 0.2027382245798
+    "n": 576,
+    "model_hit_rate": 0.4982638888888889,
+    "bookmaker_hit_rate": 0.4930555555555556,
+    "model_rps": 0.20251254702629837,
+    "bookmaker_rps": 0.20252117842001163
    }
   }
  },
