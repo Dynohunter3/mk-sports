@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T16:44:18+00:00",
+ "generated_at": "2026-12-20T17:13:53+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -30,115 +30,15 @@
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
   {
-   "match_id": "ita.1/2026-27/fb-ita-genoa~fb-ita-udinese",
-   "competition": "ita.1",
-   "kickoff": "2026-12-20T17:00:00+00:00",
-   "home_id": "fb-ita-genoa",
-   "away_id": "fb-ita-udinese",
-   "p": {
-    "home": 0.4357,
-    "draw": 0.3071,
-    "away": 0.2573
-   },
-   "expected_goals": [
-    1.3151,
-    1.0709
-   ],
-   "elo": [
-    1444.3692,
-    1402.2852
-   ],
-   "components": {
-    "elo": [
-     0.4893,
-     0.2684,
-     0.2423
-    ],
-    "dc": [
-     0.4217,
-     0.275,
-     0.3033
-    ],
-    "dcx": [
-     0.396,
-     0.2739,
-     0.3301
-    ],
-    "gbm_nomkt": [
-     0.44,
-     0.2756,
-     0.2843
-    ],
-    "market": [
-     0.428,
-     0.3138,
-     0.2582
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4357,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7427
-    }
-   },
-   "goals": {
-    "over25": 0.4299,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-20T14:09:39+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:58+00:00",
-    "fetched_at": "2026-12-20T13:13:58+00:00"
-   },
-   "versions": 29,
-   "previous": {
-    "p": {
-     "home": 0.4357,
-     "draw": 0.3071,
-     "away": 0.2573
-    },
-    "pick": "home",
-    "made_at": "2026-12-20T13:14:11+00:00"
-   },
-   "home": {
-    "id": "fb-ita-genoa",
-    "name": "Genoa",
-    "aliases": [
-     "Genoa",
-     "Genoa CFC"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-udinese",
-    "name": "Udinese",
-    "aliases": [
-     "Udinese",
-     "Udinese Calcio"
-    ]
-   }
-  },
-  {
    "match_id": "bel.1/2026-27/fb-bel-saint-gilloise~fb-bel-brugge",
    "competition": "bel.1",
    "kickoff": "2026-12-20T17:30:00+00:00",
    "home_id": "fb-bel-saint-gilloise",
    "away_id": "fb-bel-brugge",
    "p": {
-    "home": 0.449,
-    "draw": 0.2631,
-    "away": 0.288
+    "home": 0.4482,
+    "draw": 0.265,
+    "away": 0.2868
    },
    "expected_goals": [
     1.6394,
@@ -170,19 +70,19 @@
      0.1832
     ],
     "market": [
-     0.439,
-     0.2587,
-     0.3023
+     0.4388,
+     0.26,
+     0.3012
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.449,
+    "pick_probability": 0.4482,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7369
+     "probability": 0.735
     }
    },
    "goals": {
@@ -193,24 +93,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T16:44:18+00:00",
+   "made_at": "2026-12-20T17:13:53+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T16:43:57+00:00",
-    "fetched_at": "2026-12-20T16:43:57+00:00"
+    "quoted_at": "2026-12-20T17:13:39+00:00",
+    "fetched_at": "2026-12-20T17:13:39+00:00"
    },
-   "versions": 6,
+   "versions": 7,
    "previous": {
     "p": {
-     "home": 0.4543,
-     "draw": 0.2521,
-     "away": 0.2936
+     "home": 0.449,
+     "draw": 0.2631,
+     "away": 0.288
     },
     "pick": "home",
-    "made_at": "2026-12-20T14:21:53+00:00"
+    "made_at": "2026-12-20T16:44:18+00:00"
    },
    "home": {
     "id": "fb-bel-saint-gilloise",
@@ -737,9 +637,9 @@
    "home_id": "fb-por-estrela",
    "away_id": "fb-por-maritimo",
    "p": {
-    "home": 0.4472,
-    "draw": 0.2931,
-    "away": 0.2597
+    "home": 0.4383,
+    "draw": 0.2941,
+    "away": 0.2676
    },
    "expected_goals": [
     1.921,
@@ -771,19 +671,19 @@
      0.221
     ],
     "market": [
-     0.4372,
-     0.2932,
-     0.2696
+     0.4259,
+     0.2943,
+     0.2798
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4472,
+    "pick_probability": 0.4383,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7403
+     "probability": 0.7324
     }
    },
    "goals": {
@@ -794,24 +694,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T14:42:57+00:00",
+   "made_at": "2026-12-20T17:13:53+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T14:42:39+00:00",
-    "fetched_at": "2026-12-20T14:42:39+00:00"
+    "quoted_at": "2026-12-20T17:13:38+00:00",
+    "fetched_at": "2026-12-20T17:13:38+00:00"
    },
-   "versions": 22,
+   "versions": 23,
    "previous": {
     "p": {
-     "home": 0.4729,
-     "draw": 0.2745,
-     "away": 0.2527
+     "home": 0.4472,
+     "draw": 0.2931,
+     "away": 0.2597
     },
     "pick": "home",
-    "made_at": "2026-12-20T01:04:26+00:00"
+    "made_at": "2026-12-20T14:42:57+00:00"
    },
    "home": {
     "id": "fb-por-estrela",
@@ -1452,9 +1352,9 @@
    "home_id": "fb-por-santa-clara",
    "away_id": "fb-por-guimaraes",
    "p": {
-    "home": 0.3563,
-    "draw": 0.3179,
-    "away": 0.3258
+    "home": 0.3578,
+    "draw": 0.3145,
+    "away": 0.3277
    },
    "expected_goals": [
     1.0965,
@@ -1486,19 +1386,19 @@
      0.2858
     ],
     "market": [
-     0.3539,
-     0.3128,
-     0.3332
+     0.3573,
+     0.3076,
+     0.3351
     ]
    },
    "call": {
     "pick": "draw",
-    "pick_probability": 0.3179,
+    "pick_probability": 0.3145,
     "tier": "toss-up",
     "draw_call": true,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.6742
+     "probability": 0.6723
     }
    },
    "goals": {
@@ -1509,24 +1409,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T14:42:57+00:00",
+   "made_at": "2026-12-20T17:13:53+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T14:42:39+00:00",
-    "fetched_at": "2026-12-20T14:42:39+00:00"
+    "quoted_at": "2026-12-20T17:13:38+00:00",
+    "fetched_at": "2026-12-20T17:13:38+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
-     "home": 0.3779,
-     "draw": 0.3053,
-     "away": 0.3168
+     "home": 0.3563,
+     "draw": 0.3179,
+     "away": 0.3258
     },
-    "pick": "home",
-    "made_at": "2026-12-20T01:04:26+00:00"
+    "pick": "draw",
+    "made_at": "2026-12-20T14:42:57+00:00"
    },
    "home": {
     "id": "fb-por-santa-clara",
@@ -1651,9 +1551,9 @@
    "home_id": "fb-por-rio-ave",
    "away_id": "fb-por-benfica",
    "p": {
-    "home": 0.0626,
-    "draw": 0.0999,
-    "away": 0.8375
+    "home": 0.0629,
+    "draw": 0.1002,
+    "away": 0.8369
    },
    "expected_goals": [
     0.7265,
@@ -1685,19 +1585,19 @@
      0.7847
     ],
     "market": [
-     0.0561,
-     0.0938,
-     0.8501
+     0.0565,
+     0.0942,
+     0.8494
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.8375,
+    "pick_probability": 0.8369,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9374
+     "probability": 0.9371
     }
    },
    "goals": {
@@ -1708,24 +1608,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T14:42:57+00:00",
+   "made_at": "2026-12-20T17:13:53+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T14:42:39+00:00",
-    "fetched_at": "2026-12-20T14:42:39+00:00"
+    "quoted_at": "2026-12-20T17:13:38+00:00",
+    "fetched_at": "2026-12-20T17:13:38+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
-     "home": 0.0628,
-     "draw": 0.1002,
-     "away": 0.837
+     "home": 0.0626,
+     "draw": 0.0999,
+     "away": 0.8375
     },
     "pick": "away",
-    "made_at": "2026-12-20T01:04:26+00:00"
+    "made_at": "2026-12-20T14:42:57+00:00"
    },
    "home": {
     "id": "fb-por-rio-ave",
@@ -2058,9 +1958,9 @@
    "home_id": "fb-por-famalicao",
    "away_id": "fb-por-porto",
    "p": {
-    "home": 0.1266,
-    "draw": 0.2162,
-    "away": 0.6571
+    "home": 0.1256,
+    "draw": 0.218,
+    "away": 0.6564
    },
    "expected_goals": [
     0.7538,
@@ -2092,19 +1992,19 @@
      0.5751
     ],
     "market": [
-     0.1316,
-     0.2043,
-     0.6642
+     0.1301,
+     0.2066,
+     0.6633
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6571,
+    "pick_probability": 0.6564,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8734
+     "probability": 0.8744
     }
    },
    "goals": {
@@ -2115,24 +2015,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T14:42:57+00:00",
+   "made_at": "2026-12-20T17:13:53+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T14:42:39+00:00",
-    "fetched_at": "2026-12-20T14:42:39+00:00"
+    "quoted_at": "2026-12-20T17:13:38+00:00",
+    "fetched_at": "2026-12-20T17:13:38+00:00"
    },
-   "versions": 24,
+   "versions": 25,
    "previous": {
     "p": {
-     "home": 0.1269,
-     "draw": 0.2172,
-     "away": 0.6559
+     "home": 0.1266,
+     "draw": 0.2162,
+     "away": 0.6571
     },
     "pick": "away",
-    "made_at": "2026-12-20T01:04:26+00:00"
+    "made_at": "2026-12-20T14:42:57+00:00"
    },
    "home": {
     "id": "fb-por-famalicao",
@@ -4842,9 +4742,9 @@
    "home_id": "fb-por-santa-clara",
    "away_id": "fb-por-estrela",
    "p": {
-    "home": 0.4808,
-    "draw": 0.2778,
-    "away": 0.2414
+    "home": 0.4771,
+    "draw": 0.2773,
+    "away": 0.2457
    },
    "expected_goals": [
     1.488,
@@ -4876,43 +4776,47 @@
      0.2165
     ],
     "market": [
-     null,
-     null,
-     null
+     0.4797,
+     0.275,
+     0.2454
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4808,
+    "pick_probability": 0.4771,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7586
+     "probability": 0.7543
     }
    },
    "goals": {
     "over25": 0.4052,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-20T01:04:26+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 11,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-20T17:13:53+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-20T17:13:38+00:00",
+    "fetched_at": "2026-12-20T17:13:38+00:00"
+   },
+   "versions": 12,
    "previous": {
     "p": {
-     "home": 0.482,
-     "draw": 0.2775,
-     "away": 0.2405
+     "home": 0.4808,
+     "draw": 0.2778,
+     "away": 0.2414
     },
     "pick": "home",
-    "made_at": "2026-12-19T21:32:48+00:00"
+    "made_at": "2026-12-20T01:04:26+00:00"
    },
    "home": {
     "id": "fb-por-santa-clara",
@@ -19064,6 +18968,95 @@
      "Leverkusen"
     ]
    }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-torino~fb-ita-atalanta",
+   "competition": "ita.1",
+   "kickoff": "2027-01-10T17:00:00+00:00",
+   "home_id": "fb-ita-torino",
+   "away_id": "fb-ita-atalanta",
+   "p": {
+    "home": 0.2941,
+    "draw": 0.2814,
+    "away": 0.4245
+   },
+   "expected_goals": [
+    1.1613,
+    1.7618
+   ],
+   "elo": [
+    1448.1355,
+    1550.6977
+   ],
+   "components": {
+    "elo": [
+     0.3017,
+     0.2834,
+     0.4149
+    ],
+    "dc": [
+     0.251,
+     0.2346,
+     0.5144
+    ],
+    "dcx": [
+     0.3221,
+     0.2429,
+     0.435
+    ],
+    "gbm_nomkt": [
+     0.2633,
+     0.2635,
+     0.4732
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4245,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7186
+    }
+   },
+   "goals": {
+    "over25": 0.5792,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-20T17:13:53+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-torino",
+    "name": "Torino",
+    "aliases": [
+     "Torino",
+     "Torino FC"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-atalanta",
+    "name": "Atalanta",
+    "aliases": [
+     "Atalanta",
+     "Atalanta (ITA)",
+     "Atalanta BC",
+     "Atalanta BC (ITA)"
+    ]
+   }
   }
  ],
  "recent": [
@@ -19124,66 +19117,6 @@
      "Tottenham Hotspur",
      "Tottenham Hotspur (ENG)",
      "Tottenham Hotspur FC"
-    ]
-   }
-  },
-  {
-   "match_id": "gre.1/2026-27/fb-gre-aek~fb-gre-volos-nfc",
-   "competition": "gre.1",
-   "kickoff": "2026-12-13T17:00:00+00:00",
-   "home_id": "fb-gre-aek",
-   "away_id": "fb-gre-volos-nfc",
-   "p": {
-    "home": 0.8264,
-    "draw": 0.1147,
-    "away": 0.0589
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-11T15:25:55+00:00",
-   "last_change": "first prediction",
-   "result": [
-    4,
-    0
-   ],
-   "log_loss": 0.19065419715459475,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.8264,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.9411
-    }
-   },
-   "goals": {
-    "over25": 0.6162,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T15:25:42+00:00",
-    "fetched_at": "2026-12-11T15:25:42+00:00"
-   },
-   "home": {
-    "id": "fb-gre-aek",
-    "name": "AEK",
-    "aliases": [
-     "AEK",
-     "AEK Athens"
-    ]
-   },
-   "away": {
-    "id": "fb-gre-volos-nfc",
-    "name": "Volos NFC",
-    "aliases": [
-     "Volos NFC"
     ]
    }
   },
@@ -19856,68 +19789,6 @@
     "aliases": [
      "Montpellier",
      "Montpellier HSC"
-    ]
-   }
-  },
-  {
-   "match_id": "ita.1/2026-27/fb-ita-parma~fb-ita-fiorentina",
-   "competition": "ita.1",
-   "kickoff": "2026-12-13T17:00:00+00:00",
-   "home_id": "fb-ita-parma",
-   "away_id": "fb-ita-fiorentina",
-   "p": {
-    "home": 0.1722,
-    "draw": 0.2262,
-    "away": 0.6016
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-13T04:43:31+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    1,
-    0
-   ],
-   "log_loss": 1.759037007607225,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.6016,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.8278
-    }
-   },
-   "goals": {
-    "over25": 0.4719,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T17:00:00+00:00",
-    "fetched_at": "2026-12-13T04:43:20+00:00"
-   },
-   "home": {
-    "id": "fb-ita-parma",
-    "name": "Parma",
-    "aliases": [
-     "Parma",
-     "Parma Calcio 1913",
-     "Parma FC"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-fiorentina",
-    "name": "Fiorentina",
-    "aliases": [
-     "ACF Fiorentina",
-     "Fiorentina"
     ]
    }
   },
@@ -28254,6 +28125,64 @@
      "Hoffenheim",
      "TSG 1899 Hoffenheim",
      "TSG Hoffenheim"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-genoa~fb-ita-udinese",
+   "competition": "ita.1",
+   "kickoff": "2026-12-20T17:00:00+00:00",
+   "home_id": "fb-ita-genoa",
+   "away_id": "fb-ita-udinese",
+   "p": {
+    "home": 0.4357,
+    "draw": 0.3071,
+    "away": 0.2573
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-20T14:09:39+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4357,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7427
+    }
+   },
+   "goals": {
+    "over25": 0.4299,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T13:13:58+00:00",
+    "fetched_at": "2026-12-20T13:13:58+00:00"
+   },
+   "home": {
+    "id": "fb-ita-genoa",
+    "name": "Genoa",
+    "aliases": [
+     "Genoa",
+     "Genoa CFC"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-udinese",
+    "name": "Udinese",
+    "aliases": [
+     "Udinese",
+     "Udinese Calcio"
     ]
    }
   },
