@@ -6,7 +6,7 @@ const globals = require('globals');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'android/*', 'ios/*', 'web-build/*', 'node_modules/*'],
+    ignores: ['dist/*', 'dist-screens/*', 'screens-out/*', 'android/*', 'ios/*', 'web-build/*', 'node_modules/*'],
   },
   {
     rules: {
@@ -26,7 +26,7 @@ module.exports = defineConfig([
     },
   },
   {
-    files: ['scripts/**/*.js'],
+    files: ['scripts/**/*.js', 'screens/**/*.js'],
     languageOptions: { globals: globals.node },
   },
 ]);

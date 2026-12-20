@@ -20,6 +20,7 @@ import { xgFor } from '@/engine/xg';
 import { chancesVerdict, Deserved, deservedLine, deservedResult } from '@/engine/xgresult';
 import { commitUrl, proofFor, RECORD_PAGE, useProof } from '@/data/published';
 import { WinProbabilityCard } from '@/components/winprob';
+import { TeamCompare } from '@/components/comparecard';
 import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { MatchSkeleton } from '@/components/skeletons';
 import { confirm, notify } from '@/lib/dialogs';
@@ -160,7 +161,8 @@ function MatchHero({ m, xg, deserved }: { m: MatchDetail; xg: MatchCentre['xg'];
       />
       {/* dark mode: the hero melts into the page; light mode keeps it deep to the edge, so the white names stay readable */}
       <LinearGradient colors={['rgba(0,0,0,0)', t.mode === 'dark' ? alpha(t.bg, 0.85) : 'rgba(0,0,0,0.28)']} start={{ x: 0, y: 0.55 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-      <Text v="hero" color="rgba(255,255,255,0.07)" style={{ position: 'absolute', alignSelf: 'center', top: 70, fontSize: 170, lineHeight: 180 }}>
+      {/* decoration only: screen readers skip it */}
+      <Text v="hero" color="rgba(255,255,255,0.07)" aria-hidden style={{ position: 'absolute', alignSelf: 'center', top: 70, fontSize: 170, lineHeight: 180 }}>
         VS
       </Text>
       <SafeAreaView edges={['top']}>
@@ -673,6 +675,8 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
       <Glass>
         <FormCard matchId={m.id} home={m.home} away={m.away} form={m.form} />
       </Glass>
+
+      <TeamCompare m={m} />
 
       <SectionHeader title="Head to head" icon="sword-cross" />
       <Glass>

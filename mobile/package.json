@@ -45,6 +45,7 @@
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
+    "playwright": "1.63.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
@@ -56,7 +57,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test src/lib/*.test.ts src/engine/*.test.ts src/data/*.test.ts src/notify/*.test.ts src/widget/*.test.ts src/live/*.test.ts",
     "export:web": "expo export --platform web",
-    "lint": "eslint src scripts",
+    "lint": "eslint src scripts screens",
+    "screens": "expo export --platform web --output-dir dist-screens && node --test screens/check.test.js && node screens/check.js dist-screens",
     "espn-check": "tsx scripts/espn-check.ts"
   },
   "private": true

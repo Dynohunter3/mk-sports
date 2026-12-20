@@ -53,9 +53,14 @@ export function matchShots(data: any): MatchShots {
   return out;
 }
 
-async function forMatch(league: string, id: string): Promise<MatchShots | null> {
+/**
+ * A finished league match's shots, saved on the phone after the first download (the team comparison on the match
+ * page reads the same saves). With `download: false` only the saved copy is read: undefined when there is none.
+ */
+export async function shotsFor(league: string, id: string, download = true): Promise<MatchShots | null | undefined> {
   const saved = await readKV<MatchShots>(KEY(league, id));
   if (saved && saved.v === 1) return saved;
+  if (!download) return undefined;
   try {
     const r = matchShots(await get<any>(summaryUrl(league, id), { ttl: 3600, timeoutMs: 15000, retries: 1 }));
     await writeKV(KEY(league, id), r); // finished matches only (from the results history): final figures
@@ -117,7 +122,7 @@ export async function buildXgTable(league: string, onProgress?: (done: number, t
   const worker = async () => {
     while (queue.length) {
       const id = queue.shift()!;
-      shots.set(id, await forMatch(league, id));
+      shots.set(id, (await shotsFor(league, id)) ?? null);
       onProgress?.(++done, list.length);
     }
   };

@@ -40,6 +40,44 @@ jobs:
       - name: Lint
         run: npm run lint
 
+  screens:
+    # Opens every main screen of the web build in Chromium (360 points wide, dark and light mode) over a made-up
+    # season (screens/season.js; no network), and fails when a screen does not render, text is cut off or spills
+    # out of its box, or a page is wider than the screen. The screenshots and report.md are kept for a week.
+    name: Screen checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build the web app
+        env:
+          EXPO_NO_TELEMETRY: "1"
+          CI: "1"
+        run: npx expo export --platform web --output-dir dist-screens
+      - name: Test the checker
+        run: node --test screens/check.test.js
+      - name: Check every screen
+        run: node screens/check.js dist-screens --out screens-out
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screens
+          path: mobile/screens-out
+          retention-days: 7
+          if-no-files-found: ignore
+
   python:
     name: Pipeline and engine tests
     runs-on: ubuntu-latest
@@ -60,7 +98,7 @@ jobs:
 
   web-app:
     name: Rebuild the iPhone web app
-    needs: app
+    needs: [app, screens] # a screen that breaks never reaches the iPhone web app
     # also from Run workflow, e.g. after setting the SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY variables
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

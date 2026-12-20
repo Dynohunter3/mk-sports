@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { clampScore, dayLabel, flag, initials, matchProgress, outcomeLabel, padToColumns, pct, relative, rulesText } from './format';
+import { clampScore, dayLabel, flag, initials, matchProgress, ordinal, outcomeLabel, padToColumns, pct, relative, rulesText } from './format';
 
 test('relative times', () => {
   const now = Date.UTC(2026, 10, 3, 12, 0, 0);
@@ -57,4 +57,8 @@ test('a live football clock becomes the share of the match played', () => {
   assert.equal(matchProgress('football', null), null);
   assert.equal(matchProgress('basketball', 'Q3 5:12'), null);
   assert.equal(matchProgress('football', 'Postponed'), null);
+});
+
+test('ordinals for table places', () => {
+  assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 20, 21, 22, 23, 101, 111, 112].map(ordinal), ['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '20th', '21st', '22nd', '23rd', '101st', '111th', '112th']);
 });

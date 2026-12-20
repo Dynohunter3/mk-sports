@@ -7,6 +7,9 @@ node_modules/
 .expo/
 dist/
 web-build/
+# screen checks (screens/check.js)
+dist-screens/
+screens-out/
 expo-env.d.ts
 
 # Native

@@ -101,10 +101,11 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 
 ### Match centre
 
-- **Header:** the score in a split of both teams' colours, with expected goals (xG) for football. The score always fits, even with large text sizes. During a live football match, a line under the score shows how far the match has gone (kick-off, half-time, 90').
+- **Header:** the score in a split of both teams' colours, with expected goals (xG) for football. The score always fits, even with large text sizes. During a live football match, a line under the score shows how far the match has gone (kick-off, half-time, 90'). The large faint "VS" behind the teams is decoration, and screen readers skip it (since 20 Dec 2026; TalkBack used to read it out).
 - **Overview:**
   - the AI prediction and its call (see [section 7](#7-ai-predictions)), the goals outlook, form, head-to-head and the table;
   - **Recent form** (redesigned in 2.20.0): each team's last five matches as columns, oldest on the left, each with the date, the opponent's crest and code with (H) or (A), and the score from that team's side in a pill coloured by the result (green win, red loss, grey draw), plus the points taken from the five. **Upcoming** switches to each team's next five matches in the same competition (date, crest, kick-off time; tap one to open it). Cup and European ties in other competitions aren't included there.
+  - **Team comparison** (since 20 Dec 2026 in the iPhone web app, on Android with the next release; football league matches): both teams' league season so far, side by side: league position (before kick-off only, from the table), points per game with won, drawn and lost, goals scored and conceded per game, clean sheets, xG for and against per game, and points per game at home for the home side and away for the away side. The better number in each line is bold, with a bar in the competition's colour. Only matches played before this one kicked off count, so a finished match shows how the teams went into it. It is worked out on the phone from the results the app already keeps and, for xG, from the match reports the xG table uses (each downloaded once and kept; with data saver on, only when you tap **Add xG**). It needs three league matches each, and isn't shown for cup ties, where the two teams' seasons are in different competitions.
   - **Match events:** each goal with its scorer ("(pen)", "(og)") and each yellow and red card with the player, home on the left and away on the right, in match order with added time (45'+2').
     - ESPN describes each match twice. The scoreboard lists goals and cards. The match summary lists goals and red cards in one place, naming the player in a different field, and yellow cards in another. The phone reads both and merges them: goals from the summary (the newer copy), cards from both, each shown once.
     - **Fixed (Dec 2026):** goals from the summary used to show only the minute, with no scorer, and the yellow cards went missing.
@@ -548,6 +549,7 @@ xG is the probability that a shot is scored, given where it was taken from.
 - **xG table:** Stats > xG table ranks a league by expected points, so you can see who has been lucky and who is due to improve.
   - Expected points come from each match's shots: the exact chance of each result if every shot scores with probability equal to its xG.
   - It is worked out on the phone; each finished match is downloaded once and kept.
+- **Team comparison:** the match page's xG for and against per game comes from the same saved match reports.
   - With data saver on, the app asks before downloading.
   - Matches without shot positions are left out for both teams, and the table says how many.
 - **Player xG:** the player page adds up each player's shots over their team's league matches this season. Minutes come from the line-ups. Matches without shot positions are left out, and the page says how many.
@@ -766,6 +768,7 @@ By default the app runs in **device mode**: no server, account or key.
 
 - **`app-checks`** runs on every change to `mobile/`, `pipeline/` or `engine/`:
   - the app's tests, type check and lint;
+  - **screen checks** (since 20 Dec 2026): the web build opens every main screen in Chromium, 360 points wide, in dark and light mode, over a made-up season (`mobile/screens/season.js`: 16 played rounds of the Premier League built from saved ESPN responses, so no network is used and every run is the same). The job fails when a screen doesn't render (the error screen, a JavaScript error, or its expected text missing after 30 seconds), when text is cut off or shortened where it shouldn't be (a number or short label with an ellipsis), sticks out of its box, is wider than its box or runs off the screen, or when a page is wider than the screen. Icon glyphs and decoration hidden from screen readers are skipped. The screenshots and a report are kept for a week as the run's `screens` artifact. A broken screen also stops the iPhone web app from being rebuilt. Run it locally with `cd mobile && npm run screens` (Playwright's Chromium needed: `npx playwright install chromium`);
   - the pipeline and engine tests.
 
   After a change to the app on `main` (or from Run workflow), it also rebuilds the iPhone web app into `pages/app`, commits it and starts the data pipeline, which publishes it.
@@ -830,11 +833,12 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 
 ### Tests
 
-Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the server function count on 4 Dec, the app and deploy script counts on 6 Dec 2026 (they also run on GitHub with every change):
+Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the server function count on 4 Dec, the deploy script count on 6 Dec, the app and screen counts on 20 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 239 tests
+cd mobile   && npm test && npx tsc --noEmit   # 245 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
+cd mobile   && npm run screens                # 26 screens (13 screens, dark and light) and the checker's own test
 cd pipeline && python -m pytest -q            # 88 tests
 cd engine   && python -m pytest -q            # 37 tests
 cd backend  && python -m pytest -q            # 71 passed, 2 skipped (Redis tests skip without a local Redis)
@@ -843,7 +847,7 @@ PGHOST=… PGUSER=… supabase/tests/run.sh       # database rules, alert querie
 PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 4 tests: the deploy script against a fake Supabase
 ```
 
-- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), Survivor (the rules, the AI's pick, called-off matches, league cards and backups), the Quick Picks deck, the profile picture, match events (goals and cards from ESPN's two copies of a match), private leagues, player photo matching, notifications, scorelines (including matching the grid to the published chances), published predictions, win probability, player xG, search, backup and restore, colour contrast (and the light-mode pastels and solid fills), fitting long team names, the widget (layouts for every size and font size, a team per widget, what TalkBack reads), crash reports (what's removed before sending, what isn't sent, the daily limits, waiting while offline, the setting), probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the season forecast, the update notice and pop-up (when it shows, what puts it off, mobile data, what's new from the release notes), and the ESPN format checks against saved real responses from four sports.
+- **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), Survivor (the rules, the AI's pick, called-off matches, league cards and backups), the Quick Picks deck, the profile picture, match events (goals and cards from ESPN's two copies of a match), private leagues, player photo matching, notifications, scorelines (including matching the grid to the published chances), published predictions, win probability, player xG, search, backup and restore, colour contrast (and the light-mode pastels and solid fills), fitting long team names, the widget (layouts for every size and font size, a team per widget, what TalkBack reads), crash reports (what's removed before sending, what isn't sent, the daily limits, waiting while offline, the setting), probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the team comparison (which matches count, records at home and away, clean sheets, xG from usable matches only), the season forecast, the update notice and pop-up (when it shows, what puts it off, mobile data, what's new from the release notes), and the ESPN format checks against saved real responses from four sports.
 - **Live leagues tests:** two phones against a fake Supabase (consent, create, join, sync, sessions, delete my data); on the server, who may read and change what, every alert query, crash reports (only the app's key may send, nobody may read, repeats counted, oversized reports shortened, the flood limit, removal after 30 days), and the weekly awards matching the app's on 2,000 random leagues.
 - **Pipeline tests:** adapters, the HTTP client's politeness rules, linking, models, picks, production (including RPS and the live record check), the season simulator, the Elo history and the proof index, photos, and player facts (Wikidata cleaning).
 
@@ -926,7 +930,8 @@ Release notes: [docs/RELEASE_2_12.md](docs/RELEASE_2_12.md), [docs/RELEASE_2_11.
 - **Crash reports** cover errors in the app's JavaScript, not faults in Android's own code or in native libraries, which still close the app without a report. In the release APK the stack trace points into the packed app code (positions in one large file), so the message, the screen and the version are the main clues.
 - **Win probability** ignores tactics, injuries and substitutions, and assumes goals are equally likely in every minute.
 - **Season forecasts** cover the 15 leagues decided by a plain table, not the Scottish Premiership, Belgium, Greece, MLS or the Champions League. They ignore point deductions and head-to-head tie-breakers.
-- **The xG table** downloads every league match report once (cached afterwards), which is a lot of data the first time.
+- **The xG table** downloads every league match report once (cached afterwards), which is a lot of data the first time. The team comparison downloads the two teams' match reports the same way, once each (32 after 16 rounds).
+- **The screen checks** run the web build in Chromium, so they don't see problems that only Android's own text rendering causes (such as the digit clipping fixed in 2.18.1); the Android build is still checked by eye. They check one screen width (360 points), at the default text size.
 - **F1 and tennis picks** settle from ESPN's current scoreboards. A match that drops off the scoreboard before the app sees its result is void after 10 days.
 - **The public record starts on 26 Nov 2026.** Force pushes to the `predictions` branch are not blocked by a repository rule yet (every pipeline run warns until they are).
 - **Player facts** (height, birthplace, career) exist only for players with a photo, and come from volunteer-edited Wikidata: cleaned, but a recent transfer can take a while to appear.

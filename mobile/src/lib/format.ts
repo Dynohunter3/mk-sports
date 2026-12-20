@@ -56,6 +56,12 @@ export function relative(targetMs: number, nowMs: number = Date.now()): string {
   return diff >= 0 ? `in ${text}` : `${text} ago`;
 }
 
+/** 1st, 2nd, 3rd, 4th … 11th, 12th, 13th … 21st, 22nd, 101st. */
+export function ordinal(n: number): string {
+  const teen = n % 100 >= 11 && n % 100 <= 13;
+  return `${n}${teen ? 'th' : (['st', 'nd', 'rd'][(n % 10) - 1] ?? 'th')}`;
+}
+
 export function pct(x: number | null | undefined, digits = 0): string {
   if (x === null || x === undefined || Number.isNaN(x)) return '–';
   return `${(x * 100).toFixed(digits)}%`;
