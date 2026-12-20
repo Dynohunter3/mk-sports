@@ -138,7 +138,8 @@ function findProblems() {
     if (!doneX && parent && !scrolls(getComputedStyle(parent), 'x')) {
       const pr = parent.getBoundingClientRect();
       const over = Math.max(pr.left - r.left, r.right - pr.right);
-      if (pr.width >= 1 && over > 2 && getComputedStyle(el).position !== 'absolute') out.push({ kind: 'text wider than its box', text, detail: `${Math.round(over)}px over` });
+      if (pr.width >= 1 && over > 2 && getComputedStyle(el).position !== 'absolute')
+        out.push({ kind: 'text wider than its box', text, detail: `${Math.round(over)}px over: text ${Math.round(r.width)}px at ${cs.fontSize} ${cs.fontFamily.split(',')[0]}, box ${Math.round(pr.width)}px` });
     }
     // 4. off the side of the screen, unless it's in a row that scrolls sideways
     if (!doneX && (r.right > W + 1 || r.left < -1)) out.push({ kind: 'text off the screen', text, detail: `${Math.round(r.left)} to ${Math.round(r.right)}px` });
@@ -230,6 +231,10 @@ async function run() {
         results.push({ theme, screen: s.name, problems: kept });
         console.log(`${kept.length ? '✗' : '✓'} ${theme.padEnd(5)} ${s.name}${kept.length ? `: ${kept.length} problem${kept.length > 1 ? 's' : ''}` : ''}`);
         for (const p of kept) console.log(`    - ${describe(p)}`); // in the log too: the report is in the artifact
+        if (kept.length)
+          console.log(
+            `    ${await page.evaluate(() => `window ${innerWidth}px, page ${document.documentElement.clientWidth}px; fonts: ${[...document.fonts].map((f) => `${f.family} ${f.status}`).join(', ') || 'none'}`)}`,
+          );
       }
       await ctx.close();
     }
