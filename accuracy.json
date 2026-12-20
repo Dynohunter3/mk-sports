@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T19:25:39+00:00",
+ "generated_at": "2026-12-20T19:39:04+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 620,
+   "n": 621,
    "correct": 304,
-   "hit_rate": 0.49032258064516127,
-   "log_loss": 1.0114190579585711,
-   "brier": 0.6045938621960458,
+   "hit_rate": 0.4895330112721417,
+   "log_loss": 1.0119764526934178,
+   "brier": 0.604966015240738,
    "by_confidence": {
     "high": {
-     "n": 547,
-     "hit_rate": 0.506398537477148
+     "n": 548,
+     "hit_rate": 0.5054744525547445
     },
     "medium": {
      "n": 69,
@@ -23,7 +23,7 @@
      "hit_rate": 0.25
     }
    },
-   "rps": 0.20503000465408192
+   "rps": 0.20529679630018483
   },
   "competitions": {
    "bel.1": {
@@ -207,15 +207,15 @@
     }
    },
    "ita.1": {
-    "n": 44,
+    "n": 45,
     "correct": 21,
-    "hit_rate": 0.4772727272727273,
-    "log_loss": 1.0497283086501807,
-    "brier": 0.6279542689919629,
+    "hit_rate": 0.4666666666666667,
+    "log_loss": 1.0565690393090297,
+    "brier": 0.6325708608576942,
     "by_confidence": {
      "high": {
-      "n": 38,
-      "hit_rate": 0.47368421052631576
+      "n": 39,
+      "hit_rate": 0.46153846153846156
      },
      "medium": {
       "n": 6,
@@ -337,8 +337,8 @@
     "hit_rate": 0.538860103626943
    },
    "lean": {
-    "n": 235,
-    "hit_rate": 0.3829787234042553
+    "n": 236,
+    "hit_rate": 0.3813559322033898
    },
    "toss-up": {
     "n": 101,
@@ -350,14 +350,36 @@
    "hit_rate": 0.5714285714285714
   },
   "safer_call": {
-   "n": 620,
-   "hit_rate": 0.7677419354838709
+   "n": 621,
+   "hit_rate": 0.7665056360708534
   },
   "over25": {
-   "n": 620,
-   "hit_rate": 0.5903225806451613
+   "n": 621,
+   "hit_rate": 0.5909822866344605
   },
   "recent": [
+   {
+    "match_id": "ita.1/2026-27/fb-ita-genoa~fb-ita-udinese",
+    "competition": "ita.1",
+    "kickoff": "2026-12-20T17:00:00+00:00",
+    "made_at": "2026-12-20T14:09:39+00:00",
+    "p": {
+     "home": 0.4357,
+     "draw": 0.3071,
+     "away": 0.2573
+    },
+    "home": "Genoa",
+    "away": "Udinese",
+    "score": "0-2",
+    "pick": "home",
+    "probability": 0.4357,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or draw",
+    "safer_correct": 0,
+    "over25_correct": 1
+   },
    {
     "match_id": "eng.1/2026-27/fb-eng-arsenal~fb-eng-manchester-united",
     "competition": "eng.1",
@@ -2975,38 +2997,16 @@
     "safer_call": "home or away",
     "safer_correct": 1,
     "over25_correct": 1
-   },
-   {
-    "match_id": "ned.1/2026-27/fb-ned-psv-eindhoven~fb-ned-telstar",
-    "competition": "ned.1",
-    "kickoff": "2026-12-13T11:15:00+00:00",
-    "made_at": "2026-12-13T04:43:31+00:00",
-    "p": {
-     "home": 0.8423,
-     "draw": 0.099,
-     "away": 0.0587
-    },
-    "home": "PSV Eindhoven",
-    "away": "Telstar",
-    "score": "4-1",
-    "pick": "home",
-    "probability": 0.8423,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "strong",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 72,
-    "hit_rate": 0.5416666666666666
+    "n": 73,
+    "hit_rate": 0.5342465753424658
    },
    "safer_call": {
-    "n": 72,
-    "hit_rate": 0.7916666666666666
+    "n": 73,
+    "hit_rate": 0.7808219178082192
    },
    "strong": {
     "n": 13,
@@ -3015,12 +3015,12 @@
   },
   "last_30_days": {
    "matches": {
-    "n": 620,
-    "hit_rate": 0.49032258064516127
+    "n": 621,
+    "hit_rate": 0.4895330112721417
    },
    "safer_call": {
-    "n": 620,
-    "hit_rate": 0.7677419354838709
+    "n": 621,
+    "hit_rate": 0.7665056360708534
    },
    "strong": {
     "n": 91,
@@ -3029,12 +3029,12 @@
   },
   "record_check": {
    "status": "within",
-   "n": 620,
-   "live": 0.49032258064516127,
+   "n": 621,
+   "live": 0.4895330112721417,
    "expected": 0.5080773764126743,
-   "band": 0.039352611066633916,
+   "band": 0.03932091342873449,
    "min_n": 100,
-   "message": "Live hit rate 49.0% over 620 matches is within the tested range (46.9–54.7%)."
+   "message": "Live hit rate 49.0% over 621 matches is within the tested range (46.9–54.7%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
@@ -3049,24 +3049,24 @@
    },
    "graded_by_odds_source": {
     "none": 249,
-    "the_odds_api": 178,
+    "the_odds_api": 179,
     "footballdata_uk": 193
    },
-   "odds_api_older_left_out": 137
+   "odds_api_older_left_out": 138
   },
   "bookmaker_same_matches": {
    "definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with (margin removed); matches predicted without prices are left out. RPS: lower is better",
-   "n": 588,
-   "model_hit_rate": 0.5017006802721088,
-   "bookmaker_hit_rate": 0.49489795918367346,
-   "model_rps": 0.20204535983286778,
-   "bookmaker_rps": 0.20210402853249926,
+   "n": 589,
+   "model_hit_rate": 0.5008488964346349,
+   "bookmaker_hit_rate": 0.4940577249575552,
+   "model_rps": 0.20233171341020414,
+   "bookmaker_rps": 0.20238357247027092,
    "last_30_days": {
-    "n": 588,
-    "model_hit_rate": 0.5017006802721088,
-    "bookmaker_hit_rate": 0.49489795918367346,
-    "model_rps": 0.20204535983286778,
-    "bookmaker_rps": 0.20210402853249926
+    "n": 589,
+    "model_hit_rate": 0.5008488964346349,
+    "bookmaker_hit_rate": 0.4940577249575552,
+    "model_rps": 0.20233171341020414,
+    "bookmaker_rps": 0.20238357247027092
    }
   }
  },
