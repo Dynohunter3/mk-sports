@@ -102,7 +102,7 @@ export function ProbabilityQuality({ q }: { q: FootballQuality }) {
                     {sub}
                   </Text>
                 </View>
-                <Text v="h2" style={{ fontSize: 20 }} color={c}>
+                <Text v="h2" style={{ fontSize: 16 }} color={c}>
                   {v.toFixed(3)}
                 </Text>
               </Row>

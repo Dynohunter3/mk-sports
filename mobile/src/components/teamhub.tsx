@@ -28,10 +28,10 @@ const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['
 function HeroStat({ value, label }: { value: string; label: string }) {
   return (
     <View style={{ flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: radius.lg, backgroundColor: 'rgba(0,0,0,0.24)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' }}>
-      <Text v="h2" color="#FFFFFF" style={{ fontSize: 26, lineHeight: 30 }} numberOfLines={1}>
+      <Text v="h2" color="#FFFFFF" style={{ fontSize: 21, lineHeight: 24 }} numberOfLines={1}>
         {value}
       </Text>
-      <Text v="tiny" color="rgba(255,255,255,0.75)" style={{ letterSpacing: 1, textTransform: 'uppercase' }}>
+      <Text v="tiny" color="rgba(255,255,255,0.75)" style={{ fontWeight: '500' }}>
         {label}
       </Text>
     </View>
@@ -135,6 +135,7 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
           ]}
           value={section}
           onChange={setSection}
+          scroll
         />
         <StatusBanner error={hub.error} offline={hub.offline} updatedAt={hub.updatedAt} onRetry={hub.refresh} />
       </View>
@@ -148,19 +149,19 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
       <View style={pad}>
         {next ? (
           <>
-            <SectionHeader title={next.status === 'live' ? 'Live now' : 'Next match'} icon={next.status === 'live' ? 'access-point' : 'calendar-arrow-right'} color={next.status === 'live' ? t.live : undefined} />
+            <SectionHeader title={next.status === 'live' ? 'Live now' : 'Next match'} />
             <MatchRow m={next} />
           </>
         ) : null}
         {h.recent[0] ? (
           <>
-            <SectionHeader title="Last result" icon="flag-checkered" />
+            <SectionHeader title="Last result" />
             <MatchRow m={h.recent[0]} />
           </>
         ) : null}
         {h.table.length ? (
           <>
-            <SectionHeader title={`${h.league.short_name} table`} icon="table-large" action="Full table" onAction={() => router.push(`/league/${h.league.id}`)} />
+            <SectionHeader title={`${h.league.short_name} table`} action="Full table" onAction={() => router.push(`/league/${h.league.id}`)} />
             <Glass>
               <StandingsTable rows={h.table} sport={h.sport} highlight={[h.team.id]} compact onTeam={(tm) => tm.id !== h.team.id && router.push({ pathname: '/team/[id]', params: { id: tm.id } })} />
             </Glass>
@@ -174,13 +175,13 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
         ) : null}
         {h.leaders.length ? (
           <>
-            <SectionHeader title="Top players this season" icon="account-star" />
+            <SectionHeader title="Top players this season" />
             <LeadersView categories={h.leaders.slice(0, 4)} league={h.league.id} />
           </>
         ) : null}
         {h.news.length ? (
           <>
-            <SectionHeader title="Latest news" icon="newspaper-variant-outline" action="More" onAction={() => setSection('news')} />
+            <SectionHeader title="Latest news" action="More" onAction={() => setSection('news')} />
             <Glass padded={false} style={{ paddingHorizontal: space.md }}>
               {h.news.slice(0, 3).map((a) => (
                 <ArticleRow key={a.id} a={a} />
@@ -193,9 +194,9 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
   } else if (section === 'fixtures') {
     content = (
       <View style={pad}>
-        <SectionHeader title="Coming up" icon="calendar-arrow-right" />
+        <SectionHeader title="Coming up" />
         {h.upcoming.length ? h.upcoming.map((m) => <MatchRow key={m.id} m={m} />) : <Text dim>No fixtures in the next six weeks.</Text>}
-        <SectionHeader title="Recent results" icon="flag-checkered" />
+        <SectionHeader title="Recent results" />
         {h.recent.length ? h.recent.map((m) => <MatchRow key={m.id} m={m} />) : <Text dim>No recent results.</Text>}
       </View>
     );
@@ -280,7 +281,7 @@ export function TeamPicker({ onPick, title = 'Choose your team', sub = 'Their fi
         {q.length < 2 ? (
           <ChipRow>
             {leagues.map((l) => (
-              <Chip key={l.slug} label={l.shortName} icon={SPORT_ICONS[l.sport]} selected={l.slug === league} color={l.theme.accent} onPress={() => setLeague(l.slug)} />
+              <Chip key={l.slug} label={l.shortName} icon={SPORT_ICONS[l.sport]} selected={l.slug === league} onPress={() => setLeague(l.slug)} />
             ))}
           </ChipRow>
         ) : null}

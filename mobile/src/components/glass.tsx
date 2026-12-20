@@ -52,7 +52,7 @@ export function Glass({
   const base: StyleProp<ViewStyle> = [
     { borderRadius: radius, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: t.glassBorder, backgroundColor: fill, overflow: 'hidden' },
     cardShadow(t),
-    padded && { padding: 14 },
+    padded && { padding: 16 },
     style,
   ];
   if (onPress) {
@@ -83,9 +83,9 @@ export function GlassBar({ children, style, radius = R.xl }: { children: ReactNo
 type Glow = { c: string; o: number; cx: string; cy: string; rx: string; ry: string };
 
 /**
- * The colour behind the top of a screen: soft glows (an aurora) that fade into the page. Dark mode: the competition's
- * deep colour from the top left, with the brand green and violet at the edges. Light mode: none, a plain neutral page
- * (even faint glows tinted the whites; a see-through deep colour turned it a dull lavender-grey).
+ * The colour behind the top of a screen. Dark mode: one soft glow of the competition's deep colour (MK navy on
+ * most screens) from the top, fading into the page. Light mode: none, a plain neutral page (even faint glows tinted
+ * the whites). Earlier versions added green and violet glows at the edges; with one accent colour they went.
  */
 export function Backdrop({ height = 420 }: { height?: number }) {
   const t = useTheme();
@@ -93,9 +93,7 @@ export function Backdrop({ height = 420 }: { height?: number }) {
   const glows: Glow[] =
     t.mode === 'dark'
       ? [
-          { c: t.heroFrom, o: 1, cx: '18%', cy: '0%', rx: '95%', ry: '60%' },
-          { c: t.brand, o: 0.38, cx: '100%', cy: '12%', rx: '72%', ry: '36%' },
-          { c: t.violet, o: 0.32, cx: '0%', cy: '50%', rx: '66%', ry: '34%' },
+          { c: t.heroFrom, o: 0.7, cx: '30%', cy: '0%', rx: '110%', ry: '55%' },
         ]
       : // light mode: a plain, neutral page so whites stay white (coloured glows tinted the top of every screen)
         [];
@@ -125,7 +123,6 @@ export function Hero({ children, style }: { children: ReactNode; style?: StylePr
   const t = useTheme();
   return (
     <LinearGradient colors={[t.heroFrom, t.heroTo]} start={{ x: 0, y: 0 }} end={{ x: 0.4, y: 1 }} style={[{ borderRadius: R.xl, padding: 16, overflow: 'hidden' }, style]}>
-      <View pointerEvents="none" style={{ position: 'absolute', right: -40, top: -40, width: 160, height: 160, borderRadius: 80, backgroundColor: alpha(t.brand, 0.16) }} />
       <DarkSurface>{children}</DarkSurface>
     </LinearGradient>
   );

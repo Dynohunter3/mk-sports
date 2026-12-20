@@ -4,10 +4,10 @@ import { useColorScheme, type ViewStyle } from 'react-native';
 import { LEAGUE_BY_SLUG, type LeagueTheme as LeagueColors } from '@/data/leagues';
 import { usePrefs } from '@/state/prefs';
 
-import { alpha, forWhiteText, hsl, luminance, mix, onColor, pastel, rgb } from './color';
+import { alpha, forWhiteText, hsl, luminance, mix, pastel, rgb } from './color';
 import { dark, light, type Palette } from './palette';
 
-export { BRAND, dark, LIGHT_HERO, light, type Palette } from './palette';
+export { BRAND, dark, HERO, light, type Palette } from './palette';
 
 /** Fallback sport colours (the API sends the authoritative ones). */
 export const SPORT_COLORS: Record<string, string> = {
@@ -92,19 +92,16 @@ export function matchColors(home: string | null | undefined, away: string | null
   return [h, a];
 }
 
-/** A competition's colours applied on top of the base palette. */
+/**
+ * A competition's colours on top of the base palette: only its headers (heroFrom to heroTo) take them. Buttons, tabs,
+ * links and highlights keep the one MK Sports accent on every screen, so a Premier League page and a LaLiga page
+ * look like the same app.
+ */
 export function leaguePalette(base: Palette, th: LeagueColors): Palette {
-  const accentOk = base.mode === 'dark' ? luminance(th.accent) > 0.32 : luminance(th.accent) < 0.62;
-  const brand = accentOk ? th.accent : base.mode === 'dark' ? mix(th.accent, '#FFFFFF', 0.45) : mix(th.primary, '#000000', 0.1);
   return {
     ...base,
-    brand,
-    brandText: onColor(brand),
-    accent2: base.mode === 'dark' ? mix(th.primary, '#FFFFFF', 0.35) : th.primary,
     heroFrom: th.primary,
     heroTo: base.mode === 'dark' ? mix(th.secondary, base.bg, 0.35) : mix(th.primary, '#0B1222', 0.45),
-    glass: base.mode === 'dark' ? alpha(mix(th.primary, '#FFFFFF', 0.2), 0.1) : base.glass,
-    glassBorder: base.mode === 'dark' ? alpha(mix(th.primary, '#FFFFFF', 0.6), 0.16) : base.glassBorder,
   };
 }
 
@@ -126,7 +123,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Re-themes everything inside it in a competition's colours (null = MK Sports colours). */
+/** Gives the headers inside it a competition's colours (null = MK Sports colours); see leaguePalette. */
 export function LeagueTheme({ league, children }: { league: string | null | undefined; children: ReactNode }) {
   const base = useContext(BaseCtx);
   const value = useMemo(() => {

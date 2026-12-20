@@ -84,7 +84,7 @@ export function UpdatePromptView({
             <Text v="label" color={t.brand} style={{ marginTop: space.sm }}>
               {mobile ? 'Mobile data' : 'Update available'}
             </Text>
-            <Text v="h2" accessibilityRole="header" style={{ fontSize: 30, lineHeight: 34, textAlign: 'center' }}>
+            <Text v="h2" accessibilityRole="header" style={{ fontSize: 24, lineHeight: 28, textAlign: 'center' }}>
               {mobile ? 'Download the update over mobile data?' : `MK Sports ${release.version} is ready`}
             </Text>
             <Text dim style={{ textAlign: 'center' }}>
@@ -109,7 +109,7 @@ export function UpdatePromptView({
 
           {highlights.length ? (
             <View style={{ gap: space.sm, padding: space.lg, borderRadius: radius.lg, backgroundColor: t.glass, borderWidth: 1, borderColor: t.glassBorder }}>
-              <Text v="label" dim style={{ fontSize: 13 }}>
+              <Text v="label" dim style={{ fontSize: 12 }}>
                 What's new
               </Text>
               {highlights.map((h) => (

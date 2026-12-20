@@ -15,7 +15,7 @@ import { FeedHealthBanner } from '@/components/feedhealth';
 import { Chip, ChipRow, EmptyState, Icon, Loading, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
 import { addDays, dateKey, dayLabel, deviceTimeZone } from '@/lib/format';
 import { usePrefs } from '@/state/prefs';
-import { alpha, cardShadow, LeagueTheme, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
+import { LeagueTheme, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
 const DAYS = [-2, -1, 0, 1, 2, 3, 4, 5, 6];
 
@@ -73,15 +73,14 @@ function DateStrip({ offset, onChange }: { offset: number; onChange: (d: number)
             accessibilityLabel={`${dayLabel(date)}, ${date.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })}`}
             scaleTo={0.94}
             style={[
-              { width: 50, height: 60, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-              on ? { backgroundColor: t.brand, borderColor: t.brand } : { backgroundColor: t.glass, borderColor: d === 0 ? alpha(t.brand, 0.7) : t.glassBorder },
-              on ? { shadowColor: t.brand, shadowOpacity: 0.3, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 } : cardShadow(t),
+              { width: 50, height: 60, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+              on ? { backgroundColor: t.brand } : null,
             ]}
           >
-            <Text v="tiny" color={on ? fg : t.textDim} style={{ fontWeight: '800', letterSpacing: 0.6 }}>
-              {d === 0 ? 'TODAY' : date.toLocaleDateString([], { weekday: 'short' }).toUpperCase().replace('.', '')}
+            <Text v="tiny" color={on ? fg : t.textMuted} style={{ fontWeight: on ? '600' : '500' }}>
+              {d === 0 ? 'Today' : date.toLocaleDateString([], { weekday: 'short' }).replace('.', '')}
             </Text>
-            <Text v="h2" color={fg} style={{ fontSize: 20, lineHeight: 24, textAlign: 'center' }}>
+            <Text v="body" color={fg} style={{ fontWeight: '700', textAlign: 'center' }}>
               {date.getDate()}
             </Text>
             <View style={{ width: 5, height: 5, borderRadius: 3, marginTop: 1, backgroundColor: d === 0 ? (on ? fg : t.brand) : 'transparent' }} />
@@ -137,7 +136,6 @@ function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueI
             key={s.slug}
             label={s.name}
             icon={SPORT_ICONS[s.slug]}
-            color={s.color}
             selected={sport?.slug === s.slug}
             onPress={() => {
               setSportSlug(s.slug);
@@ -155,9 +153,9 @@ function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueI
       <>
       <SectionHeader title="Competitions" />
       <ChipRow>
-        <Chip label="All" selected={leagueId === null} onPress={() => setLeagueId(null)} color={sport?.color} />
+        <Chip label="All" selected={leagueId === null} onPress={() => setLeagueId(null)} />
         {leagueList.map((lg) => (
-          <Chip key={lg.id} label={lg.short_name} selected={leagueId === lg.id} onPress={() => setLeagueId(lg.id === leagueId ? null : lg.id)} color={sport?.color} />
+          <Chip key={lg.id} label={lg.short_name} selected={leagueId === lg.id} onPress={() => setLeagueId(lg.id === leagueId ? null : lg.id)} />
         ))}
       </ChipRow>
       {leagueId ? (

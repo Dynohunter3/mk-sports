@@ -54,7 +54,7 @@ function DeckCard({ m, drag }: { m: MatchCard; drag?: Animated.ValueXY }) {
       : 0;
   const stamp = (o: 'home' | 'away' | 'draw', label: string, color: string, pos: object) => (
     <Animated.View pointerEvents="none" style={[styles.stamp, pos, { borderColor: color, opacity: hint(o) }]}>
-      <Text v="display" color={color} style={{ fontSize: 30, lineHeight: 32 }}>
+      <Text v="display" color={color} style={{ fontSize: 26, lineHeight: 27 }}>
         {label}
       </Text>
     </Animated.View>
@@ -79,7 +79,7 @@ function DeckCard({ m, drag }: { m: MatchCard; drag?: Animated.ValueXY }) {
             <Float distance={6} duration={side === 'home' ? 1700 : 2100}>
               <TeamBadge team={m[side]} size={92} plate />
             </Float>
-            <FitText v="title" color="#fff" size={30} min={18} lineRatio={34 / 30} upper numberOfLines={2} adjustsFontSizeToFit style={{ alignSelf: 'stretch', textAlign: 'center', marginTop: space.md }}>
+            <FitText v="title" color="#fff" size={24} min={16} numberOfLines={2} adjustsFontSizeToFit style={{ alignSelf: 'stretch', textAlign: 'center', marginTop: space.md }}>
               {m[side].short_name}
             </FitText>
           </View>
@@ -239,7 +239,7 @@ export default function PlayScreen() {
         <Icon name="close" size={22} color={t.text} />
       </PressableScale>
       <View style={{ alignItems: 'center' }}>
-        <Text v="h2">QUICK PICKS</Text>
+        <Text v="h2">Quick Picks</Text>
         {current ? (
           <Text v="tiny" dim style={{ fontWeight: '700' }}>
             {position} of {total} · free to play
@@ -248,7 +248,7 @@ export default function PlayScreen() {
       </View>
       {/* light mode: solid gold (a see-through tint of the darker text gold went khaki) */}
       <View style={[styles.round, { backgroundColor: t.mode === 'light' ? dark.gold : alpha(t.gold, 0.16) }]}>
-        <Text v="h2" color={t.mode === 'light' ? onColor(dark.gold) : t.gold} style={{ fontSize: 18 }}>
+        <Text v="h2" color={t.mode === 'light' ? onColor(dark.gold) : t.gold} style={{ fontSize: 15 }}>
           {gameApi.data?.level.level ?? 1}
         </Text>
       </View>
@@ -291,7 +291,7 @@ export default function PlayScreen() {
       <View style={{ flex: 1, justifyContent: 'center', padding: space.xl }}>
         <Pop>
           <Text v="hero" style={{ textAlign: 'center' }}>
-            {made.length ? 'ALL CALLED!' : 'ALL CAUGHT UP'}
+            {made.length ? 'All called!' : 'All caught up'}
           </Text>
         </Pop>
         <Text dim style={{ textAlign: 'center', marginTop: space.md }}>
@@ -322,19 +322,19 @@ export default function PlayScreen() {
         </View>
         <Row style={{ justifyContent: 'center', paddingVertical: space.lg }} gap={space.md}>
           <PressableScale onPress={() => fling('home')} accessibilityLabel={`Pick ${current.home.name} to win`} accessibilityHint="Saves your pick and shows the AI's call" style={[styles.choice, { borderColor: matchColors(current.home.color, current.away.color, t)[0] }]}>
-            <Text v="h2" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 18 }}>
+            <Text v="h2" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 15 }}>
               {current.home.code}
             </Text>
           </PressableScale>
           {hasDraw(current) ? (
             <PressableScale onPress={() => fling('draw')} accessibilityLabel="Pick a draw" accessibilityHint="Saves your pick and shows the AI's call" style={[styles.choice, { borderColor: t.draw }]}>
-              <Text v="h2" style={{ fontSize: 18 }}>
+              <Text v="h2" style={{ fontSize: 15 }}>
                 DRAW
               </Text>
             </PressableScale>
           ) : null}
           <PressableScale onPress={() => fling('away')} accessibilityLabel={`Pick ${current.away.name} to win`} accessibilityHint="Saves your pick and shows the AI's call" style={[styles.choice, { borderColor: matchColors(current.home.color, current.away.color, t)[1] }]}>
-            <Text v="h2" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 18 }}>
+            <Text v="h2" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 15 }}>
               {current.away.code}
             </Text>
           </PressableScale>
@@ -355,8 +355,8 @@ export default function PlayScreen() {
         {header}
         {body}
         {reveal ? (
-          <Pop key={`${reveal.m.id}-${reveal.saved}`} style={[styles.toast, { backgroundColor: t.glassStrong, borderColor: reveal.error ? t.loss : same ? t.brand : t.hot }]}>
-            <Icon name={reveal.error ? 'alert-circle' : 'robot-outline'} size={26} color={reveal.error ? t.loss : same ? t.brand : t.hot} />
+          <Pop key={`${reveal.m.id}-${reveal.saved}`} style={[styles.toast, { backgroundColor: t.glassStrong, borderColor: reveal.error ? t.loss : same ? t.brand : t.border }]}>
+            <Icon name={reveal.error ? 'alert-circle' : 'robot-outline'} size={26} color={reveal.error ? t.loss : same ? t.brand : t.textDim} />
             <View style={{ flex: 1 }}>
               <Text v="small" style={{ fontWeight: '800' }} numberOfLines={1}>
                 You: {nameOf(reveal.m, reveal.pick)}

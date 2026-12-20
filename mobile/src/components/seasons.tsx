@@ -107,7 +107,7 @@ function SeasonSheet({ visible, seasons, current, chosen, onChoose, onClose }: {
                   style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, borderTopWidth: i ? 1 : 0, borderColor: t.glassBorder }}
                 >
                   <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-                    <Text v="h2" color={on ? t.brand : t.text} style={{ fontSize: 21, lineHeight: 25 }}>
+                    <Text v="h2" color={on ? t.brand : t.text} style={{ fontSize: 17, lineHeight: 20 }}>
                       {s.label}
                     </Text>
                     {s.year === current ? (

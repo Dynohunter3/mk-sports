@@ -4,9 +4,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, PixelRatio, Platform, Pressable, ScrollView, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { displayReserve, fitFontSize, joinTextPieces, RESERVE_MAX_CHARS } from '@/lib/textfit';
-import { FONTS } from '@/theme/fonts';
-import { alpha, cardShadow, mix, onColor, radius, soft, softBorder, solidAccent, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
+import { displayReserve, Face, fitFontSize, joinTextPieces, RESERVE_MAX_CHARS } from '@/lib/textfit';
+import { calmWeight, FONTS, sansFace } from '@/theme/fonts';
+import { alpha, cardShadow, radius, soft, softBorder, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
 import { Backdrop, Glass } from './glass';
 import { BouncingBall, Float, haptic, PressableScale } from './motion';
@@ -19,79 +19,98 @@ export function Icon({ name, size = 20, color, style }: { name: string; size?: n
 }
 
 type Variant = 'hero' | 'score' | 'display' | 'title' | 'h2' | 'h3' | 'body' | 'small' | 'tiny' | 'label' | 'mono';
-// display variants use the condensed sports face; Android cannot combine a custom family with fontWeight, so
-// any weight passed to them is dropped (the face itself is the weight)
-const DISPLAY = new Set<Variant>(['hero', 'score', 'display', 'title', 'h2', 'label']);
+/**
+ * The type scale, in one face (Figtree) and sentence case: weight and size carry the hierarchy, so headings no longer
+ * shout in capitals. Every weight is its own font file (theme/fonts), so a variant's weight picks the file and no
+ * fontWeight reaches the platform (Android can't combine one with a custom family; a browser would fake a bolder one).
+ */
 const VARIANTS: Record<Variant, TextStyle> = {
-  hero: { fontFamily: FONTS.displayItalic, fontSize: 40, lineHeight: 44, letterSpacing: 0.3 },
-  score: { fontFamily: FONTS.display, fontSize: 34, lineHeight: 38, fontVariant: ['tabular-nums'] },
-  display: { fontFamily: FONTS.display, fontSize: 28, lineHeight: 32, letterSpacing: 0.2, textTransform: 'uppercase' },
-  title: { fontFamily: FONTS.display, fontSize: 26, lineHeight: 30, letterSpacing: 0.3, textTransform: 'uppercase' },
-  h2: { fontFamily: FONTS.display, fontSize: 21, lineHeight: 25, letterSpacing: 0.2 },
-  h3: { fontSize: 16, fontWeight: '700' },
+  hero: { fontSize: 30, lineHeight: 36, letterSpacing: -0.6 },
+  score: { fontSize: 30, lineHeight: 36, fontVariant: ['tabular-nums'] },
+  display: { fontSize: 24, lineHeight: 30, letterSpacing: -0.4 },
+  title: { fontSize: 22, lineHeight: 28, letterSpacing: -0.3 },
+  h2: { fontSize: 17, lineHeight: 22, letterSpacing: -0.2 },
+  h3: { fontSize: 16 },
   body: { fontSize: 15 },
   small: { fontSize: 13 },
   tiny: { fontSize: 11 },
-  label: { fontFamily: FONTS.displaySemi, fontSize: 14, letterSpacing: 1, textTransform: 'uppercase' },
-  mono: { fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  label: { fontSize: 13, lineHeight: 18 },
+  mono: { fontSize: 15, fontVariant: ['tabular-nums'] },
 };
+const WEIGHT: Record<Variant, number> = { hero: 800, score: 700, display: 700, title: 700, h2: 700, h3: 600, body: 400, small: 400, tiny: 400, label: 600, mono: 600 };
+const BASE = Object.fromEntries(
+  (Object.keys(VARIANTS) as Variant[]).map((v) => [v, { ...VARIANTS[v], fontFamily: sansFace(WEIGHT[v]) }]),
+) as Record<Variant, TextStyle>;
+
+/**
+ * A style's own changes to its variant: a weight becomes its font file (one step lighter, see calmWeight), and a
+ * size without a line height keeps the variant's spacing between lines.
+ */
+function ownStyle(v: Variant, style: StyleProp<TextStyle>): TextStyle | null {
+  if (!style) return null;
+  const flat: { -readonly [K in keyof TextStyle]: TextStyle[K] } = { ...(StyleSheet.flatten(style) ?? {}) };
+  if (flat.fontWeight != null) {
+    if (!flat.fontFamily) flat.fontFamily = sansFace(calmWeight(flat.fontWeight));
+    delete flat.fontWeight;
+  }
+  const base = VARIANTS[v];
+  if (typeof flat.fontSize === 'number' && flat.lineHeight == null && base.lineHeight && base.fontSize) {
+    flat.lineHeight = Math.round((flat.fontSize * base.lineHeight) / base.fontSize);
+  }
+  return flat;
+}
 
 export function Text({ v = 'body', dim, muted, color, style, children, ...rest }: TextProps & { v?: Variant; dim?: boolean; muted?: boolean; color?: string }) {
   const t = useTheme();
-  let extra = style;
-  if (DISPLAY.has(v) && style) {
-    const flat = { ...(StyleSheet.flatten(style) ?? {}) };
-    delete flat.fontWeight;
-    extra = flat;
-  }
+  const extra = ownStyle(v, style);
   // "LV {level} · {name}" becomes one string: Android could hide the end of text written in pieces (lib/textfit)
   const text = joinTextPieces(children);
-  // Android: short text in the display face ("16:30", "18", "1–0", a team code) gets room for its real width, or the
-  // phone could drop its last character (lib/textfit, reserveWidth)
+  // Android: short text ("16:30", "18", "1–0", a team code) gets room for its real width, or the phone could drop its
+  // last character (lib/textfit, reserveWidth)
   const reserve = Platform.OS === 'android' ? androidReserve(v, text, extra, rest) : null;
   return (
-    <RNText {...rest} style={[VARIANTS[v], { color: color ?? (muted ? t.textMuted : dim ? t.textDim : t.text) }, extra, reserve ? { minWidth: reserve } : null]}>
+    <RNText {...rest} style={[BASE[v], { color: color ?? (muted ? t.textMuted : dim ? t.textDim : t.text) }, extra, reserve ? { minWidth: reserve } : null]}>
       {text}
     </RNText>
   );
 }
 
-/** The condensed sports faces, whether a display variant uses them or a style sets them on another variant. */
+/** The condensed sports faces (the wordmark), which have their own width table. */
 const DISPLAY_FONTS = new Set<string>([FONTS.display, FONTS.displayItalic, FONTS.displaySemi]);
+const faceOf = (family: string | undefined): Face => (family && DISPLAY_FONTS.has(family) ? 'display' : 'sans');
 
-function androidReserve(v: Variant, text: unknown, style: StyleProp<TextStyle>, props: TextProps): number | null {
+function androidReserve(v: Variant, text: unknown, flat: TextStyle | null, props: TextProps): number | null {
   // cheap checks first: this runs for every Text on Android
   if ((typeof text !== 'string' && typeof text !== 'number') || String(text).length > RESERVE_MAX_CHARS) return null;
-  if (!DISPLAY.has(v) && !style) return null;
-  const base = VARIANTS[v];
-  const flat: TextStyle = StyleSheet.flatten(style) ?? {};
-  if (!DISPLAY_FONTS.has(flat.fontFamily ?? base.fontFamily ?? '')) return null;
-  const variant = flat.fontVariant ?? base.fontVariant;
+  const base = BASE[v];
+  const s: TextStyle = flat ?? {};
+  const variant = s.fontVariant ?? base.fontVariant;
   const reserve = displayReserve(text, {
-    size: flat.fontSize ?? base.fontSize ?? 15,
-    letterSpacing: flat.letterSpacing ?? base.letterSpacing,
-    upper: (flat.textTransform ?? base.textTransform) === 'uppercase',
+    face: faceOf(s.fontFamily ?? base.fontFamily),
+    size: s.fontSize ?? base.fontSize ?? 15,
+    letterSpacing: s.letterSpacing ?? base.letterSpacing,
+    upper: (s.textTransform ?? base.textTransform) === 'uppercase',
     tabular: Array.isArray(variant) && variant.includes('tabular-nums'),
     fontScale: props.allowFontScaling === false ? 1 : Math.min(PixelRatio.getFontScale(), props.maxFontSizeMultiplier || Infinity),
     numberOfLines: props.numberOfLines,
     shrinks: !!props.adjustsFontSizeToFit,
     // a box its parent sizes is as wide as it needs to be already
-    sized: [flat.width, flat.minWidth, flat.flex, flat.flexGrow, flat.flexBasis].some((x) => x !== undefined),
+    sized: [s.width, s.minWidth, s.flex, s.flexGrow, s.flexBasis].some((x) => x !== undefined),
   });
   // a maxWidth still applies: the text ends in "…" or wraps there as before
-  return reserve !== null && typeof flat.maxWidth === 'number' ? Math.min(reserve, flat.maxWidth) : reserve;
+  return reserve !== null && typeof s.maxWidth === 'number' ? Math.min(reserve, s.maxWidth) : reserve;
 }
 
 /**
- * Display text (a team name) sized so its longest word fits the width it is given, on every platform
- * (adjustsFontSizeToFit does nothing on the web; see lib/textfit). Give it a width that does not depend on its text
- * (flex: 1 in a row, or alignSelf: 'stretch' in a column), or it would only ever measure itself.
+ * Text (a team name) sized so its longest word fits the width it is given, on every platform (adjustsFontSizeToFit
+ * does nothing on the web; see lib/textfit). Give it a width that does not depend on its text (flex: 1 in a row, or
+ * alignSelf: 'stretch' in a column), or it would only ever measure itself.
  */
 export function FitText({
   children,
   size,
-  min = 13,
-  lineRatio = 1.15,
+  min = 12,
+  lineRatio = 1.2,
   upper,
   oneLine,
   style,
@@ -99,8 +118,9 @@ export function FitText({
 }: Omit<ComponentProps<typeof Text>, 'children'> & { children: string; size: number; min?: number; lineRatio?: number; upper?: boolean; oneLine?: boolean }) {
   const [width, setWidth] = useState(0);
   const flat = StyleSheet.flatten(style) ?? {};
-  const letterSpacing = typeof flat.letterSpacing === 'number' ? flat.letterSpacing : (VARIANTS[rest.v ?? 'body'].letterSpacing ?? 0);
-  const fs = fitFontSize(children, width, size, min, { upper, letterSpacing, oneLine });
+  const base = VARIANTS[rest.v ?? 'body'];
+  const letterSpacing = typeof flat.letterSpacing === 'number' ? flat.letterSpacing : (base.letterSpacing ?? 0);
+  const fs = fitFontSize(children, width, size, min, { upper, letterSpacing, oneLine, face: faceOf(flat.fontFamily) });
   // minWidth 0: on the web a flex item is never narrower than its longest word, so the measured width grew with the
   // font size and could settle on a size too big for the box (a 17px "Bournemouth" 14px over a match card, found by
   // the screen checks). Android's layout already lets it shrink.
@@ -147,6 +167,17 @@ export function Screen({
   );
 }
 
+/** An icon on a soft disc of the brand colour: how a card or row shows what it is, in place of coloured tiles. */
+export function IconCircle({ name, size = 40, color }: { name: string; size?: number; color?: string }) {
+  const t = useTheme();
+  const c = color ?? t.brand;
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: t.mode === 'light' ? soft(t, c, 0.1) : alpha(c, 0.14) }}>
+      <Icon name={name} size={Math.round(size * 0.52)} color={c} />
+    </View>
+  );
+}
+
 export function Card({ children, style, onPress, accessibilityLabel, tint }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; accessibilityLabel?: string; tint?: string | null }) {
   return (
     <Glass style={style} onPress={onPress} accessibilityLabel={accessibilityLabel} tint={tint}>
@@ -185,25 +216,22 @@ export function Button({
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled }}
       feedback={kind === 'primary' ? 'thud' : 'tap'}
-      style={[styles.button, { backgroundColor: bg, borderColor: kind === 'secondary' ? t.glassBorder : 'transparent', opacity: disabled ? 0.45 : 1, overflow: 'hidden' }, style]}
+      style={[styles.button, { backgroundColor: bg, borderColor: kind === 'secondary' ? t.border : 'transparent', opacity: disabled ? 0.45 : 1 }, style]}
     >
-      {base ? (
-        <LinearGradient pointerEvents="none" colors={[mix(base, '#FFFFFF', 0.18), base, mix(base, '#000000', 0.12)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      ) : null}
-      {loading ? <ActivityIndicator color={fg} /> : icon ? <Icon name={icon} color={fg} size={20} /> : null}
-      <Text v="h2" color={fg} style={{ fontSize: 19, lineHeight: 22, letterSpacing: 0.8, textTransform: 'uppercase' }}>
+      {loading ? <ActivityIndicator color={fg} /> : icon ? <Icon name={icon} color={fg} size={19} /> : null}
+      <Text v="h3" color={fg}>
         {title}
       </Text>
     </PressableScale>
   );
 }
 
-export const Chip = memo(function Chip({ label, selected, onPress, color, icon, disabled, badge, left }: { label: string; selected?: boolean; onPress?: () => void; color?: string; icon?: string; disabled?: boolean; badge?: string; left?: ReactNode }) {
+export const Chip = memo(function Chip({ label, selected, onPress, icon, disabled, badge, left }: { label: string; selected?: boolean; onPress?: () => void; icon?: string; disabled?: boolean; badge?: string; left?: ReactNode }) {
   const t = useTheme();
-  // light mode: the chosen chip is filled solid (a see-through tint on white looks washed out), deep enough for white text
+  // one accent for every chosen chip: light mode fills it with the brand colour, dark mode tints it
   const solid = !!selected && t.mode === 'light';
-  const accent = color ? (solid ? solidAccent(color, t) : color) : t.brand;
-  const fg = solid ? onColor(accent) : selected ? t.text : t.textDim;
+  const accent = t.brand;
+  const fg = solid ? t.brandText : selected ? t.text : t.textDim;
   return (
     <PressableScale
       onPress={onPress}
@@ -213,16 +241,16 @@ export const Chip = memo(function Chip({ label, selected, onPress, color, icon, 
       hitSlop={{ top: 6, bottom: 6 }}
       accessibilityRole="button"
       accessibilityState={{ selected: !!selected, disabled: !!disabled }}
-      style={[styles.chip, { borderColor: selected ? accent : t.glassBorder, backgroundColor: solid ? accent : selected ? alpha(accent, 0.22) : t.glass, opacity: disabled ? 0.45 : 1 }, !selected && cardShadow(t, 0.5)]}
+      style={[styles.chip, { borderColor: selected ? accent : t.border, backgroundColor: solid ? accent : selected ? alpha(accent, 0.16) : 'transparent', opacity: disabled ? 0.45 : 1 }]}
     >
       {left ?? null}
-      {icon ? <Icon name={icon} size={18} color={solid ? fg : selected ? accent : t.textDim} /> : null}
-      <Text v="small" style={{ fontWeight: selected ? '700' : '500' }} color={fg}>
+      {icon ? <Icon name={icon} size={17} color={solid ? fg : selected ? accent : t.textMuted} /> : null}
+      <Text v="small" style={{ fontWeight: selected ? '600' : '500' }} color={fg}>
         {label}
       </Text>
       {badge ? (
         <View style={{ minWidth: 20, paddingHorizontal: 5, borderRadius: 10, backgroundColor: solid ? fg : selected ? accent : alpha(t.text, 0.1), alignItems: 'center' }}>
-          <Text v="tiny" color={solid ? accent : selected ? '#04120B' : t.textDim} style={{ fontWeight: '800' }}>
+          <Text v="tiny" color={solid ? accent : selected ? t.brandText : t.textDim} style={{ fontWeight: '700' }}>
             {badge}
           </Text>
         </View>
@@ -253,7 +281,7 @@ function ScrollTabs<T extends string>({ options, value, onChange, fade }: { opti
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: space.lg, paddingVertical: space.xs }}
+        contentContainerStyle={{ gap: space.xl, paddingVertical: space.xs }}
         onLayout={(e) => {
           const w = e.nativeEvent.layout.width;
           setBox((b) => (b.w === w ? b : { ...b, w }));
@@ -277,12 +305,12 @@ function ScrollTabs<T extends string>({ options, value, onChange, fade }: { opti
               }}
               accessibilityRole="tab"
               accessibilityState={{ selected: on }}
-              style={{ minHeight: 40, justifyContent: 'center' }}
+              style={{ minHeight: 44, justifyContent: 'center' }}
             >
-              <Text v="h2" color={on ? t.brand : t.textDim} style={{ fontSize: 18, lineHeight: 22, letterSpacing: 0.4, textTransform: 'uppercase' }}>
+              <Text v="body" color={on ? t.text : t.textMuted} style={{ fontWeight: on ? '700' : '500' }}>
                 {o.label}
               </Text>
-              <View style={{ height: 3, borderRadius: 1.5, marginTop: 3, backgroundColor: on ? t.brand : 'transparent', width: on ? 24 : 0, alignSelf: 'center' }} />
+              <View style={{ height: 3, borderRadius: 1.5, marginTop: 6, backgroundColor: on ? t.brand : 'transparent' }} />
             </Pressable>
           );
         })}
@@ -298,7 +326,7 @@ export function Segmented<T extends string>({ options, value, onChange, scroll, 
   const t = useTheme();
   if (scroll) return <ScrollTabs options={options} value={value} onChange={onChange} fade={fade} />;
   return (
-    <View style={[styles.segmented, { backgroundColor: t.glass, borderColor: t.glassBorder }]}>
+    <View style={[styles.segmented, { backgroundColor: t.mode === 'light' ? t.surface2 : alpha('#FFFFFF', 0.06) }]}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -310,9 +338,9 @@ export function Segmented<T extends string>({ options, value, onChange, scroll, 
             }}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
-            style={[styles.segment, on && (t.mode === 'light' ? { backgroundColor: t.brand } : { backgroundColor: alpha(t.brand, 0.18), borderColor: alpha(t.brand, 0.6), borderWidth: 1 })]}
+            style={[styles.segment, on && [{ backgroundColor: t.mode === 'light' ? '#FFFFFF' : alpha('#FFFFFF', 0.12) }, cardShadow(t, 0.6)]]}
           >
-            <Text v="small" style={{ fontWeight: on ? '800' : '500' }} dim={!on} color={on && t.mode === 'light' ? t.brandText : undefined}>
+            <Text v="small" style={{ fontWeight: on ? '700' : '500' }} muted={!on}>
               {o.label}
             </Text>
           </Pressable>
@@ -322,37 +350,21 @@ export function Segmented<T extends string>({ options, value, onChange, scroll, 
   );
 }
 
-/** A section's title: its icon on a coloured tile and the title in the display face, with an optional action pill. */
-export function SectionHeader({ title, action, onAction, icon, color }: { title: string; action?: string; onAction?: () => void; icon?: string; color?: string }) {
+/** A section's title in plain text, with an optional link on the right ("See all"). */
+export function SectionHeader({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
   const t = useTheme();
-  const c = color ?? t.brand;
-  const light = t.mode === 'light';
   return (
     <View style={styles.sectionHeader}>
-      {icon ? (
-        // light mode: a solid tile with a white or black icon; dark mode: a glowing tint of the colour
-        <View style={{ width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: light ? c : alpha(c, 0.16), borderWidth: light ? 0 : 1, borderColor: alpha(c, 0.4) }}>
-          <Icon name={icon} size={15} color={light ? onColor(c) : c} />
-        </View>
-      ) : (
-        <View style={{ width: 3, height: 18, borderRadius: 1.5, backgroundColor: c }} />
-      )}
       {/* two lines: on a 360dp phone the longer headers ("Football: how good are the probabilities?") ended in "…" */}
-      <Text v="h2" numberOfLines={2} style={{ flex: 1, fontSize: 18, lineHeight: 22, textTransform: 'uppercase' }} accessibilityRole="header">
+      <Text v="h2" numberOfLines={2} style={{ flex: 1 }} accessibilityRole="header">
         {title}
       </Text>
       {action ? (
-        <PressableScale
-          onPress={onAction}
-          hitSlop={8}
-          accessibilityRole="button"
-          feedback="select"
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 2, paddingLeft: 10, paddingRight: 6, paddingVertical: 5, borderRadius: 14, backgroundColor: light ? soft(t, t.brand, 0.12) : alpha(t.brand, 0.12) }}
-        >
-          <Text v="tiny" color={t.brand} style={{ fontWeight: '800' }}>
+        <PressableScale onPress={onAction} hitSlop={10} accessibilityRole="button" feedback="select" style={{ flexDirection: 'row', alignItems: 'center', gap: 1, paddingVertical: 4 }}>
+          <Text v="small" color={t.brand} style={{ fontWeight: '600' }}>
             {action}
           </Text>
-          <Icon name="chevron-right" size={15} color={t.brand} />
+          <Icon name="chevron-right" size={17} color={t.brand} />
         </PressableScale>
       ) : null}
     </View>
@@ -434,22 +446,19 @@ export function Row({ children, style, gap = space.sm }: { children: ReactNode; 
   return <View style={[{ flexDirection: 'row', alignItems: 'center', gap }, style]}>{children}</View>;
 }
 
-/** A number with its label: a glow of its colour from the top edge, so a row of them reads as a set of gauges. */
+/** A number with its label. A colour is for meaning only (red for a red card, green above expectation). */
 export function StatTile({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
   const t = useTheme();
-  const c = color ?? t.brand;
   return (
-    <View style={[styles.stat, { backgroundColor: t.glass, borderColor: t.glassBorder, overflow: 'hidden' }, cardShadow(t)]}>
-      <LinearGradient pointerEvents="none" colors={[alpha(c, t.mode === 'dark' ? 0.22 : 0.12), alpha(c, 0)]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />
-      <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 3, backgroundColor: c }} />
-      <Text v="tiny" muted style={{ fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6 }}>
+    <View style={[styles.stat, { backgroundColor: t.glass, borderColor: t.glassBorder }, cardShadow(t)]}>
+      <Text v="small" muted>
         {label}
       </Text>
-      <Text v="display" color={color} style={{ marginTop: 2, fontSize: 26, lineHeight: 30 }}>
+      <Text v="title" color={color} style={{ marginTop: 4 }}>
         {value}
       </Text>
       {sub ? (
-        <Text v="tiny" dim>
+        <Text v="tiny" muted>
           {sub}
         </Text>
       ) : null}
@@ -458,13 +467,13 @@ export function StatTile({ label, value, sub, color }: { label: string; value: s
 }
 
 export const styles = StyleSheet.create({
-  button: { minHeight: TAP, borderRadius: radius.md, paddingHorizontal: space.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, borderWidth: 1 },
-  chip: { minHeight: 36, paddingHorizontal: space.md, borderRadius: radius.pill, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  segmented: { flexDirection: 'row', borderRadius: radius.md, padding: 3, borderWidth: StyleSheet.hairlineWidth },
-  segment: { flex: 1, minHeight: 36, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.xl, marginBottom: space.sm },
+  button: { minHeight: TAP, borderRadius: radius.md, paddingHorizontal: space.xl, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, borderWidth: 1 },
+  chip: { minHeight: 36, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  segmented: { flexDirection: 'row', borderRadius: radius.md, padding: 3 },
+  segment: { flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.xxl, marginBottom: space.md },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xl },
   banner: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, borderRadius: radius.md, borderWidth: 1, marginVertical: space.sm, minHeight: TAP },
   disclaimer: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start', paddingVertical: space.md, marginTop: space.lg, borderTopWidth: StyleSheet.hairlineWidth },
-  stat: { flex: 1, minWidth: 96, padding: space.md, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth },
+  stat: { flex: 1, minWidth: 96, padding: space.lg, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth },
 });

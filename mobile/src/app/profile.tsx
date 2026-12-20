@@ -110,7 +110,7 @@ export default function ProfileScreen() {
         </View>
       </Row>
       <Row style={{ flexWrap: 'wrap', marginTop: space.lg }}>
-        <StatTile label="Points" value={String(s.total_points)} color={t.brand} />
+        <StatTile label="Points" value={String(s.total_points)} />
         <StatTile label="Accuracy" value={pct(s.accuracy)} sub={`${s.picks_correct}/${s.picks_settled}`} />
         <StatTile label="Streak" value={`${s.current_streak}🔥`} sub={`best ${s.best_streak}`} />
       </Row>
@@ -124,7 +124,7 @@ export default function ProfileScreen() {
         )}
       </Row>
 
-      <SectionHeader title={`Badges · ${earned.length}/${me.badges.length}`} icon="medal-outline" />
+      <SectionHeader title={`Badges · ${earned.length}/${me.badges.length}`} />
       {/* stretch (not Row's centre): the tiles in each line are equally tall, and nothing needs flexGrow */}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
         {me.badges.map((b) => (
@@ -132,7 +132,7 @@ export default function ProfileScreen() {
         ))}
       </View>
 
-      <SectionHeader title="Pick history" icon="history" />
+      <SectionHeader title="Pick history" />
       <Segmented
         options={[
           { value: 'all', label: 'All' },

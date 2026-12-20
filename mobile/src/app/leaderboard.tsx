@@ -15,10 +15,10 @@ import { Backdrop, Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
 import { TopBar } from '@/components/topbar';
 import { CountUp, FadeIn, Pop, PressableScale, useGrow } from '@/components/motion';
-import { Button, Card, Chip, ChipRow, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatTile, StatusBanner, Text } from '@/components/ui';
+import { Button, Card, Chip, ChipRow, Disclaimer, EmptyState, Icon, IconCircle, Loading, Row, SectionHeader, Segmented, StatTile, StatusBanner, Text } from '@/components/ui';
 import { ListSkeleton } from '@/components/skeletons';
 import { flag, initials } from '@/lib/format';
-import { alpha, radius, space, TAP, useTheme } from '@/theme/theme';
+import { alpha, HERO, radius, soft, space, TAP, useTheme } from '@/theme/theme';
 
 type Period = 'week' | 'season' | 'all';
 const PERIODS: { value: Period; label: string }[] = [
@@ -137,7 +137,7 @@ function LevelRing({ level, progress, size = 108, color }: { level: number; prog
       <Text v="tiny" color="rgba(255,255,255,0.8)" style={{ fontWeight: '800', letterSpacing: 1 }}>
         LEVEL
       </Text>
-      <Text v="hero" color="#fff" style={{ fontSize: 44, lineHeight: 46 }}>
+      <Text v="hero" color="#fff" style={{ fontSize: 33, lineHeight: 35 }}>
         {level}
       </Text>
     </View>
@@ -165,7 +165,7 @@ function MyGame() {
       <View style={{ flex: 1, backgroundColor: t.bg }}>
         <Backdrop height={460} />
         <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-          <TopBar title="MY GAME" />
+          <TopBar title="My game" />
           <ListSkeleton hero chips={false} rows={3} />
         </SafeAreaView>
       </View>
@@ -175,18 +175,17 @@ function MyGame() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Backdrop height={460} />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <TopBar title="MY GAME" />
+        <TopBar title="My game" />
         <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xxl }} refreshControl={<RefreshControl refreshing={g.refreshing} onRefresh={g.refresh} tintColor={t.brand} />}>
           {/* level */}
           <FadeIn>
-            <LinearGradient colors={[t.violet, t.hot]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.lg, overflow: 'hidden' }}>
-              <View style={{ position: 'absolute', right: -40, top: -40, width: 170, height: 170, borderRadius: 85, backgroundColor: 'rgba(255,255,255,0.10)' }} />
-              <LevelRing level={d?.level.level ?? 1} progress={d?.level.progress ?? 0} color={t.gold} />
+            <LinearGradient colors={[...HERO]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.lg, overflow: 'hidden' }}>
+              <LevelRing level={d?.level.level ?? 1} progress={d?.level.progress ?? 0} color="#FFFFFF" />
               <View style={{ flex: 1 }}>
                 <Text v="display" color="#fff">
-                  {(d?.level.name ?? 'Rookie').toUpperCase()}
+                  {d?.level.name ?? 'Rookie'}
                 </Text>
-                <CountUp value={d?.level.points ?? 0} render={(v) => <Text v="h2" color="#fff">{Math.round(v)} PTS</Text>} />
+                <CountUp value={d?.level.points ?? 0} render={(v) => <Text v="h2" color="#fff">{Math.round(v)} pts</Text>} />
                 <Text v="small" color="rgba(255,255,255,0.85)" style={{ marginTop: 4 }}>
                   {d?.level.next && d.level.to !== null ? `${d.level.to - d.level.points} pt${d.level.to - d.level.points === 1 ? '' : 's'} to ${d.level.next}` : 'Top level reached. GOAT status.'}
                 </Text>
@@ -199,34 +198,31 @@ function MyGame() {
             <Glass style={{ marginTop: space.md }}>
               <Row style={{ justifyContent: 'space-between' }}>
                 <Text v="label">You vs the AI</Text>
-                <Icon name="sword-cross" size={20} color={t.hot} />
+                <Icon name="sword-cross" size={20} color={t.textMuted} />
               </Row>
-              {/* a face-off: you on green, the AI on pink, a crown on whoever leads */}
+              {/* a face-off: you on a soft wash of the brand colour, the AI on grey, a crown on whoever leads */}
               <View style={{ flexDirection: 'row', gap: 8, marginTop: space.sm, marginBottom: space.md }}>
                 {(
                   [
-                    { who: 'you', label: 'YOU', icon: 'account', n: vs?.you ?? 0, colors: ['#2CF59A', '#11A66A'], ink: '#04120B' },
-                    { who: 'ai', label: 'AI', icon: 'robot-outline', n: vs?.ai ?? 0, colors: ['#D92B6B', '#8E1248'], ink: '#FFFFFF' },
+                    { who: 'you', label: 'You', n: vs?.you ?? 0, bg: t.mode === 'light' ? soft(t, t.brand, 0.1) : alpha(t.brand, 0.14), ink: t.brand },
+                    { who: 'ai', label: 'AI', n: vs?.ai ?? 0, bg: t.mode === 'light' ? t.surface2 : alpha('#FFFFFF', 0.07), ink: t.text },
                   ] as const
                 ).map((x) => (
-                  <LinearGradient key={x.who} colors={[...x.colors]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1, borderRadius: 18, paddingVertical: space.md, alignItems: 'center', overflow: 'hidden' }}>
-                    <View pointerEvents="none" style={{ position: 'absolute', bottom: -18, [x.who === 'you' ? 'left' : 'right']: -14 }}>
-                      <Icon name={x.icon} size={86} color={x.who === 'you' ? 'rgba(4,18,11,0.10)' : 'rgba(255,255,255,0.12)'} />
-                    </View>
+                  <View key={x.who} style={{ flex: 1, borderRadius: 18, paddingVertical: space.lg, alignItems: 'center', backgroundColor: x.bg }}>
                     <Row gap={4}>
                       {vs?.matches && vs.leader === x.who ? <Icon name="crown" size={16} color={x.ink} /> : null}
-                      <Text v="label" color={x.ink} style={{ fontSize: 14 }}>
+                      <Text v="label" color={x.ink} style={{ fontSize: 13 }}>
                         {x.label}
                       </Text>
                     </Row>
-                    <CountUp value={x.n} render={(v) => <Text v="hero" color={x.ink} style={{ fontSize: 56, lineHeight: 60 }}>{Math.round(v)}</Text>} />
-                    <Text v="tiny" color={x.ink} style={{ fontWeight: '800' }}>
+                    <CountUp value={x.n} render={(v) => <Text v="hero" color={x.ink} style={{ fontSize: 42, lineHeight: 45 }}>{Math.round(v)}</Text>} />
+                    <Text v="tiny" muted>
                       {vs?.matches ? `right of ${vs.matches}` : 'right'}
                     </Text>
-                  </LinearGradient>
+                  </View>
                 ))}
                 <View pointerEvents="none" style={{ position: 'absolute', left: '50%', top: '50%', marginLeft: -21, marginTop: -21, width: 42, height: 42, borderRadius: 21, backgroundColor: t.mode === 'dark' ? t.surface : '#FFFFFF', borderWidth: 2, borderColor: t.glassBorder, alignItems: 'center', justifyContent: 'center' }}>
-                  <Text v="h2" style={{ fontSize: 16, lineHeight: 19 }}>
+                  <Text v="h2" style={{ fontSize: 13, lineHeight: 15 }}>
                     VS
                   </Text>
                 </View>
@@ -254,9 +250,9 @@ function MyGame() {
           {/* streak, accuracy, exact scores */}
           <FadeIn delay={140}>
             <Row style={{ marginTop: space.md }}>
-              <StatTile label="Streak" value={(d?.stats.current_streak ?? 0) > 0 ? `${d?.stats.current_streak}\u00a0🔥` : '0'} sub={`best ${d?.stats.best_streak ?? 0}`} color={t.gold} />
-              <StatTile label="Correct" value={d?.stats.accuracy !== null && d?.stats.accuracy !== undefined ? `${Math.round(d.stats.accuracy * 100)}%` : '–'} sub={`${d?.stats.picks_correct ?? 0}/${d?.stats.picks_settled ?? 0}`} color={t.brand} />
-              <StatTile label="Exact" value={String(d?.stats.exact_scores ?? 0)} sub="scores" color={t.accent2} />
+              <StatTile label="Streak" value={(d?.stats.current_streak ?? 0) > 0 ? `${d?.stats.current_streak}\u00a0🔥` : '0'} sub={`best ${d?.stats.best_streak ?? 0}`} />
+              <StatTile label="Correct" value={d?.stats.accuracy !== null && d?.stats.accuracy !== undefined ? `${Math.round(d.stats.accuracy * 100)}%` : '–'} sub={`${d?.stats.picks_correct ?? 0}/${d?.stats.picks_settled ?? 0}`} />
+              <StatTile label="Exact" value={String(d?.stats.exact_scores ?? 0)} sub="scores" />
             </Row>
           </FadeIn>
 
@@ -266,27 +262,25 @@ function MyGame() {
           {/* season recap */}
           {d?.recap && d.recap.picks ? (
             <PressableScale onPress={() => router.push('/recap')} accessibilityRole="button" accessibilityLabel={`Season ${d.recap.season} recap`} style={{ marginTop: space.md }}>
-              <LinearGradient colors={[alpha(t.violet, 0.85), alpha(t.accent2, 0.6)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.lg, padding: space.md, flexDirection: 'row', alignItems: 'center', gap: space.md }}>
-                <Icon name="movie-open-star-outline" size={28} color="#fff" />
+              <Glass style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+                <IconCircle name="movie-open-star-outline" />
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: '900' }} color="#fff">
-                    Your {d.recap.season} season so far
-                  </Text>
-                  <Text v="small" color="rgba(255,255,255,0.9)">
+                  <Text style={{ fontWeight: '700' }}>Your {d.recap.season} season so far</Text>
+                  <Text v="small" dim>
                     Best pick, longest streak, the team you call best, and you against the AI.
                   </Text>
                 </View>
-                <Icon name="chevron-right" size={24} color="#fff" />
-              </LinearGradient>
+                <Icon name="chevron-right" size={22} color={t.textMuted} />
+              </Glass>
             </PressableScale>
           ) : null}
 
           {/* this week's banker */}
-          <Card style={{ marginTop: space.lg, borderColor: d?.banker ? alpha(t.gold, 0.7) : t.glassBorder, borderWidth: 1 }}>
+          <Card style={{ marginTop: space.lg, borderColor: d?.banker ? alpha(t.brand, 0.6) : t.glassBorder, borderWidth: 1 }}>
             <Row gap={space.md}>
               <Text style={{ fontSize: 26 }}>⭐</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontWeight: '800' }}>{d?.banker ? `Banker: ${d.banker.home} v ${d.banker.away}` : 'No banker this week'}</Text>
+                <Text style={{ fontWeight: '700' }}>{d?.banker ? `Banker: ${d.banker.home} v ${d.banker.away}` : 'No banker this week'}</Text>
                 <Text v="small" dim>
                   {d?.banker
                     ? d.banker.status === 'pending'
@@ -302,7 +296,7 @@ function MyGame() {
           <OtherSportsPicks specials={d?.specials ?? []} />
 
           {/* badges */}
-          <SectionHeader title={`Badges · ${(d?.badges ?? []).filter((b) => b.awarded_at).length}/${d?.badges.length ?? 0}`} icon="medal-outline" color={t.gold} />
+          <SectionHeader title={`Badges · ${(d?.badges ?? []).filter((b) => b.awarded_at).length}/${d?.badges.length ?? 0}`} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
             {(d?.badges ?? []).map((b, i) => {
               return (
@@ -316,7 +310,7 @@ function MyGame() {
           </View>
 
           {/* recent results */}
-          <SectionHeader title="Recent results" icon="history" />
+          <SectionHeader title="Recent results" />
           {(d?.recent ?? []).length ? (
             (d?.recent ?? []).map((p, i) => {
               const won = p.status === 'won';
@@ -351,7 +345,7 @@ function MyGame() {
           {/* weekly points */}
           {weeks.length ? (
             <>
-              <SectionHeader title="Points by week" icon="chart-bar" color={t.accent2} />
+              <SectionHeader title="Points by week" />
               <Glass>
                 {weeks.map((w) => (
                   <Row key={w.key} style={{ minHeight: 30 }} gap={space.sm}>
@@ -359,7 +353,7 @@ function MyGame() {
                       Wk {w.key.split('-W')[1]}
                     </Text>
                     <View style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: alpha(t.text, 0.06), overflow: 'hidden' }}>
-                      <View style={{ width: `${(w.points / maxWeek) * 100}%`, height: '100%', borderRadius: 5, backgroundColor: t.accent2 }} />
+                      <View style={{ width: `${(w.points / maxWeek) * 100}%`, height: '100%', borderRadius: 5, backgroundColor: t.brand }} />
                     </View>
                     <Text v="small" style={{ width: 36, textAlign: 'right', fontWeight: '800' }}>
                       {w.points}
@@ -373,15 +367,15 @@ function MyGame() {
           {/* season archive */}
           {(d?.seasons ?? []).length ? (
             <>
-              <SectionHeader title="Season archive" icon="archive-outline" color={t.violet} />
+              <SectionHeader title="Season archive" />
               {(d?.seasons ?? []).map((s) => (
-                <Glass key={s.season} style={{ marginBottom: space.sm, borderColor: s.current ? alpha(t.violet, 0.6) : undefined }}>
+                <Glass key={s.season} style={{ marginBottom: space.sm, borderColor: s.current ? alpha(t.brand, 0.5) : undefined }}>
                   <Row style={{ justifyContent: 'space-between' }}>
-                    <Text v="h2" style={{ fontSize: 20 }}>
+                    <Text v="h2" style={{ fontSize: 16 }}>
                       {s.season.replace('-', '–')}
                       {s.current ? ' · this season' : ''}
                     </Text>
-                    <Text v="h2" style={{ fontSize: 20 }} color={t.gold}>
+                    <Text v="h2" style={{ fontSize: 16 }}>
                       {s.points} pts
                     </Text>
                   </Row>
@@ -419,7 +413,7 @@ export default function LeaderboardScreen() {
   return (
     <View style={{ flex: 1 }}>
       <SafeAreaView edges={['top']}>
-        <TopBar title="LEADERBOARD" />
+        <TopBar title="Leaderboard" />
       </SafeAreaView>
       <GlobalLeaderboard />
     </View>
@@ -432,7 +426,7 @@ function ProbabilityRecordCard({ p }: { p: GameSummary['probability'] }) {
     <Glass style={{ marginTop: space.md }}>
       <Row style={{ justifyContent: 'space-between' }}>
         <Text v="label">Probability picks</Text>
-        <Icon name="percent-outline" size={20} color={t.accent2} />
+        <Icon name="percent-outline" size={20} color={t.textMuted} />
       </Row>
       {p && p.matches && p.you !== null && p.ai !== null ? (
         <>
@@ -452,7 +446,7 @@ function ProbabilityRecordCard({ p }: { p: GameSummary['probability'] }) {
               <Text v="tiny" dim style={{ fontWeight: '800' }}>
                 AI
               </Text>
-              <Text v="display" color={p.leader === 'ai' ? t.hot : t.text}>
+              <Text v="display">
                 {p.ai.toFixed(3)}
               </Text>
             </View>
@@ -476,7 +470,7 @@ function OtherSportsPicks({ specials }: { specials: NonNullable<GameSummary['spe
   const shown = specials.slice(0, 6);
   return (
     <>
-      <SectionHeader title="F1 and tennis picks" icon="flag-checkered" color={t.live} />
+      <SectionHeader title="F1 and tennis picks" />
       <Glass>
         {shown.length ? (
           shown.map((x, i) => (

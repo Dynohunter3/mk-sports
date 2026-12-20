@@ -70,7 +70,7 @@ export function TeamCompare({ m }: { m: MatchDetail }) {
   const partial = c.xg && (c.xg.home.matches < c.counted.home || c.xg.away.matches < c.counted.away);
   return (
     <>
-      <SectionHeader title="Team comparison" icon="compare-horizontal" />
+      <SectionHeader title="Team comparison" />
       <Glass>
         <Row style={{ marginBottom: space.md }}>
           <Row gap={8} style={{ flex: 1 }}>

@@ -11,6 +11,7 @@ import { alpha, readable, space, useTheme } from '@/theme/theme';
 
 import { Glass } from './glass';
 import { SectionHeader, Text } from './ui';
+import { SANS } from '@/theme/fonts';
 
 const H = 150;
 const PAD_L = 34;
@@ -60,7 +61,7 @@ export function EloHistoryCard({ league, names, color, leagueName }: { league: s
   const n = doc.teams.length;
   return (
     <>
-      <SectionHeader title="Team strength" icon="chart-line" />
+      <SectionHeader title="Team strength" />
       <Glass>
         <Text v="h3" accessibilityLabel={`Rating ${team.rating}, ${ord(team.rank)} of ${n} by rating`}>
           Rating {team.rating} · {ord(team.rank)} of {n} by rating
@@ -75,7 +76,7 @@ export function EloHistoryCard({ league, names, color, leagueName }: { league: s
                 <Line key={v} x1={PAD_L} x2={w} y1={y(v)} y2={y(v)} stroke={alpha(t.text, 0.08)} strokeWidth={1} />
               ))}
               {ticks.map((v) => (
-                <SvgText key={`l${v}`} x={PAD_L - 4} y={y(v) + 4} fontSize={10} fill={t.textMuted} textAnchor="end" fontFamily="sans-serif">
+                <SvgText key={`l${v}`} x={PAD_L - 4} y={y(v) + 4} fontSize={10} fill={t.textMuted} textAnchor="end" fontFamily={SANS.medium}>
                   {Math.round(v)}
                 </SvgText>
               ))}
@@ -84,7 +85,7 @@ export function EloHistoryCard({ league, names, color, leagueName }: { league: s
               ))}
               {seasons.map((d, i) =>
                 i % every === 0 ? (
-                  <SvgText key={`s${d}`} x={x(d) + 2} y={H + 15} fontSize={10} fill={t.textMuted} fontFamily="sans-serif">
+                  <SvgText key={`s${d}`} x={x(d) + 2} y={H + 15} fontSize={10} fill={t.textMuted} fontFamily={SANS.medium}>
                     {`${String(new Date(d * DAY_MS).getUTCFullYear()).slice(2)}/${String(new Date(d * DAY_MS).getUTCFullYear() + 1).slice(2)}`}
                   </SvgText>
                 ) : null,

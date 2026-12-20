@@ -14,6 +14,7 @@ import { alpha, matchColors, space, useTheme } from '@/theme/theme';
 import { Glass } from './glass';
 import { PulseDot } from './motion';
 import { Row, SectionHeader, Text } from './ui';
+import { SANS } from '@/theme/fonts';
 
 const H = 140;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -55,7 +56,7 @@ export function WinProbabilityCard({ m, expected }: { m: MatchDetail; expected: 
   const label = `Win probability${live ? ' now' : ', final'}: ${m.home.short_name} ${pct(now.home)}, draw ${pct(now.draw)}, ${m.away.short_name} ${pct(now.away)}`;
   return (
     <>
-      <SectionHeader title="Win probability" icon="chart-areaspline" color={t.accent2} />
+      <SectionHeader title="Win probability" />
       <Glass>
         <View accessible accessibilityLabel={label} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, justifyContent: 'space-between' }}>
           {(
@@ -66,7 +67,7 @@ export function WinProbabilityCard({ m, expected }: { m: MatchDetail; expected: 
             ] as const
           ).map(([name, v, c]) => (
             <View key={name} style={{ flex: 1, alignItems: name === 'Draw' ? 'center' : name === m.home.short_name ? 'flex-start' : 'flex-end' }}>
-              <Text v="h2" style={{ fontSize: 26, lineHeight: 28 }} color={c}>
+              <Text v="h2" style={{ fontSize: 21, lineHeight: 23 }} color={c}>
                 {pct(v)}
               </Text>
               <Text v="tiny" muted numberOfLines={1}>
@@ -103,7 +104,7 @@ export function WinProbabilityCard({ m, expected }: { m: MatchDetail; expected: 
                 [45, 'HT'],
                 [90, "90'"],
               ].map(([min, l]) => (
-                <SvgText key={String(l)} x={Math.max(10, Math.min(w - 12, x(min as number)))} y={H + 14} fontSize={10} fontFamily="sans-serif" fontWeight="bold" textAnchor="middle" fill={t.textMuted}>
+                <SvgText key={String(l)} x={Math.max(10, Math.min(w - 12, x(min as number)))} y={H + 14} fontSize={10} fontFamily={SANS.semibold} textAnchor="middle" fill={t.textMuted}>
                   {l as string}
                 </SvgText>
               ))}

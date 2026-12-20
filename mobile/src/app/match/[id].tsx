@@ -21,14 +21,14 @@ import { chancesVerdict, Deserved, deservedLine, deservedResult } from '@/engine
 import { commitUrl, proofFor, RECORD_PAGE, useProof } from '@/data/published';
 import { WinProbabilityCard } from '@/components/winprob';
 import { TeamCompare } from '@/components/comparecard';
-import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, IconCircle, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { MatchSkeleton } from '@/components/skeletons';
 import { confirm, notify } from '@/lib/dialogs';
 import { dayLabel, kickoffTime, matchProgress, outcomeLabel, relative, rulesText } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { NOTIFY_SUPPORTED, requestPermission } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
-import { alpha, DarkSurface, LIGHT_HERO, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, soft, softBorder, space, TAP, useDarkPalette, useTheme } from '@/theme/theme';
+import { alpha, HERO, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, soft, softBorder, space, TAP, useTheme } from '@/theme/theme';
 
 type Tab = 'overview' | 'lineups' | 'players' | 'stats' | 'timeline' | 'table';
 
@@ -144,8 +144,8 @@ function MatchHero({ m, xg, deserved }: { m: MatchDetail; xg: MatchCentre['xg'];
           <TeamBadge team={tm} size={84} plate />
         </View>
       </Float>
-      <FitText v="h2" color="#FFFFFF" size={22} min={14} upper style={{ alignSelf: 'stretch', textAlign: 'center' }} numberOfLines={2}>
-        {tm.short_name.toUpperCase()}
+      <FitText v="h2" color="#FFFFFF" size={18} min={13} style={{ alignSelf: 'stretch', textAlign: 'center' }} numberOfLines={2}>
+        {tm.short_name}
       </FitText>
     </PressableScale>
   );
@@ -162,7 +162,7 @@ function MatchHero({ m, xg, deserved }: { m: MatchDetail; xg: MatchCentre['xg'];
       {/* dark mode: the hero melts into the page; light mode keeps it deep to the edge, so the white names stay readable */}
       <LinearGradient colors={['rgba(0,0,0,0)', t.mode === 'dark' ? alpha(t.bg, 0.85) : 'rgba(0,0,0,0.28)']} start={{ x: 0, y: 0.55 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
       {/* decoration only: screen readers skip it */}
-      <Text v="hero" color="rgba(255,255,255,0.07)" aria-hidden style={{ position: 'absolute', alignSelf: 'center', top: 70, fontSize: 170, lineHeight: 180 }}>
+      <Text v="hero" color="rgba(255,255,255,0.07)" aria-hidden style={{ position: 'absolute', alignSelf: 'center', top: 70, fontSize: 128, lineHeight: 135 }}>
         VS
       </Text>
       <SafeAreaView edges={['top']}>
@@ -202,7 +202,7 @@ function MatchHero({ m, xg, deserved }: { m: MatchDetail; xg: MatchCentre['xg'];
                 adjustsFontSizeToFit
                 minimumFontScale={0.5}
                 maxFontSizeMultiplier={1.1}
-                style={[{ alignSelf: 'stretch', textAlign: 'center' }, started ? { fontSize: 50, lineHeight: 56 } : { fontSize: 34, lineHeight: 40, marginTop: 2 }]}
+                style={[{ alignSelf: 'stretch', textAlign: 'center' }, started ? { fontSize: 42, lineHeight: 50, letterSpacing: 0, fontVariant: ['tabular-nums'] } : { fontSize: 28, lineHeight: 34, marginTop: 2 }]}
                 accessibilityLabel={started ? `Score ${m.home_score} to ${m.away_score}` : undefined}
               >
                 {started ? `${m.home_score}–${m.away_score}` : kickoffTime(m.start_time)}
@@ -299,19 +299,17 @@ function FollowBell({ m }: { m: MatchDetail }) {
   );
 }
 
-function CallRow({ icon, color, title, value }: { icon: string; color: string; title: string; value: string }) {
-  const t = useTheme();
+/** One line of "The calls": a brand icon, or a colour when it means something (a chance rising or falling). */
+function CallRow({ icon, title, value, color }: { icon: string; title: string; value: string; color?: string }) {
   return (
     <Row gap={space.md} style={{ alignItems: 'flex-start' }}>
-      <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: soft(t, color, 0.14) }}>
-        <Icon name={icon as never} size={18} color={color} />
-      </View>
-      <View style={{ flex: 1, gap: 2, paddingTop: value ? 0 : 6 }}>
-        <Text v="small" style={{ fontWeight: '700' }}>
+      <IconCircle name={icon} size={34} color={color} />
+      <View style={{ flex: 1, gap: 2, paddingTop: value ? 0 : 7 }}>
+        <Text v="body" style={{ fontWeight: '600' }}>
           {title}
         </Text>
         {value ? (
-          <Text v="tiny" dim>
+          <Text v="small" muted>
             {value}
           </Text>
         ) : null}
@@ -344,7 +342,7 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
   );
   return (
     <>
-      <SectionHeader title="Goals outlook" icon="soccer-field" color={t.accent2} />
+      <SectionHeader title="Goals outlook" />
       <Glass>
         <Text v="small" dim>
           {goalsRead(lh, la, m.home.short_name, m.away.short_name)}
@@ -361,7 +359,7 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
                 {name}
               </Text>
               {bar(v, c)}
-              <Text v="h2" style={{ width: 44, textAlign: 'right', fontSize: 20 }}>
+              <Text v="h2" style={{ width: 44, textAlign: 'right', fontSize: 16 }}>
                 {v.toFixed(1)}
               </Text>
             </Row>
@@ -376,7 +374,7 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
         <Row style={{ flexWrap: 'wrap', marginTop: 6 }} gap={8}>
           {o.top.map((c, i) => (
             <View key={`${c.h}-${c.a}`} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.md, backgroundColor: i === 0 ? soft(t, t.brand, 0.18, 0.92) : alpha(t.text, 0.06), borderWidth: 1, borderColor: i === 0 ? softBorder(t, t.brand, 0.6) : 'transparent', alignItems: 'center' }}>
-              <Text v="h2" style={{ fontSize: 20, lineHeight: 22, textAlign: 'center' }}>
+              <Text v="h2" style={{ fontSize: 16, lineHeight: 18, textAlign: 'center' }}>
                 {c.h}–{c.a}
               </Text>
               <Text v="tiny" dim style={{ fontWeight: '700' }}>
@@ -397,7 +395,7 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
               <Text v="tiny" muted numberOfLines={2} style={{ fontWeight: '700' }}>
                 {label}
               </Text>
-              <Text v="h2" style={{ fontSize: 22 }}>
+              <Text v="h2" style={{ fontSize: 18 }}>
                 {Math.round(v * 100)}%
               </Text>
             </View>
@@ -512,49 +510,42 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
   const t = useTheme();
   const p = m.prediction_full;
   const [shareCard, setShareCard] = useState(false);
-  // the two teams' colours (kept apart and readable), so "favours" arrows can be told apart
-  const factorColors = matchColors(m.home.color, m.away.color, t);
   return (
     <View>
       <PickCta m={m} />
       {p ? (
         <>
-          <SectionHeader title="AI prediction" icon="robot-outline" action={m.prediction && m.status === 'scheduled' ? 'Share' : undefined} onAction={() => setShareCard(true)} />
+          <SectionHeader title="AI prediction" action={m.prediction && m.status === 'scheduled' ? 'Share' : undefined} onAction={() => setShareCard(true)} />
           {m.prediction && m.status === 'scheduled' ? (
             <ShareSheet visible={shareCard} onClose={() => setShareCard(false)} title={`${m.home.short_name} v ${m.away.short_name}: AI prediction`}>
               <MatchShareCard m={m} />
             </ShareSheet>
           ) : null}
-          {/* the prediction itself: the call on a violet header (as on Home), the chances and the reasoning below */}
+          {/* the prediction itself: the call, how strong it is, the chances and the reasoning */}
           <Glass padded={false}>
-            <LinearGradient colors={['#5B2FD6', '#2A1B78']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: space.lg }}>
-              <View pointerEvents="none" style={{ position: 'absolute', right: -16, top: -22 }}>
-                <Icon name="robot-outline" size={110} color="rgba(255,255,255,0.09)" />
+            <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: space.md, padding: space.lg, paddingBottom: 0 }}>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text v="small" muted>
+                  {m.status === 'scheduled' ? 'Most likely' : 'Predicted before kick-off'}
+                </Text>
+                <Text v="display" numberOfLines={2}>
+                  {outcomeLabel(m.prediction!.pick, m.home.short_name, m.away.short_name)} {p.predicted_score[0]}-{p.predicted_score[1]}
+                </Text>
               </View>
-              <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: space.md }}>
-                <View style={{ flex: 1, gap: 2 }}>
-                  <Text v="label" color="rgba(255,255,255,0.8)" style={{ fontSize: 13 }}>
-                    {m.status === 'scheduled' ? 'Most likely' : 'Predicted before kick-off'}
-                  </Text>
-                  <Text v="display" color="#FFFFFF" numberOfLines={2}>
-                    {outcomeLabel(m.prediction!.pick, m.home.short_name, m.away.short_name)} {p.predicted_score[0]}-{p.predicted_score[1]}
-                  </Text>
-                </View>
-                <View style={{ alignItems: 'flex-end', gap: 6 }}>
-                  <DarkSurface>{p.call ? <TierPill tier={p.call.tier} /> : <ConfidencePill level={p.confidence} />}</DarkSurface>
-                  {p.correct !== null ? (
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, backgroundColor: p.correct ? '#16A34A' : '#DC2626' }}>
-                      <Icon name={p.correct ? 'check' : 'close'} size={13} color="#FFFFFF" />
-                      <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '800' }}>
-                        {p.correct ? 'Called it' : 'Missed'}
-                      </Text>
-                    </View>
-                  ) : null}
-                </View>
-              </Row>
-            </LinearGradient>
+              <View style={{ alignItems: 'flex-end', gap: 6 }}>
+                {p.call ? <TierPill tier={p.call.tier} /> : <ConfidencePill level={p.confidence} />}
+                {p.correct !== null ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, backgroundColor: p.correct ? t.win : t.loss }}>
+                    <Icon name={p.correct ? 'check' : 'close'} size={13} color="#FFFFFF" />
+                    <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '700' }}>
+                      {p.correct ? 'Called it' : 'Missed'}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+            </Row>
             <View style={{ padding: space.lg }}>
-              <ProbabilityBar p={{ home: p.probabilities.home ?? 0, draw: p.probabilities.draw ?? null, away: p.probabilities.away ?? 0 }} home={m.home.short_name} away={m.away.short_name} height={10} colors={[m.home.color, m.away.color]} />
+              <ProbabilityBar p={{ home: p.probabilities.home ?? 0, draw: p.probabilities.draw ?? null, away: p.probabilities.away ?? 0 }} home={m.home.short_name} away={m.away.short_name} height={10} />
               <Text dim style={{ marginTop: space.lg, lineHeight: 22 }}>
                 {p.explanation.summary}
               </Text>
@@ -564,28 +555,26 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
           {/* the calls: how sure, the safer call, goals */}
           {p.call ? (
             <>
-              <SectionHeader title="The calls" icon="clipboard-check-outline" />
+              <SectionHeader title="The calls" />
               <Glass>
                 <View style={{ gap: space.lg }}>
                   <CallRow
                     icon={p.call.tier === 'strong' ? 'shield-check' : p.call.tier === 'likely' ? 'thumb-up-outline' : p.call.tier === 'lean' ? 'scale-balance' : 'help-circle-outline'}
-                    color={p.call.tier === 'strong' ? t.win : p.call.tier === 'likely' ? t.brand : p.call.tier === 'lean' ? t.pending : t.textMuted}
                     title={p.call.tier_label}
                     value={p.call.tier_hit_rate !== null ? `Calls like this were ${Math.round(p.call.tier_hit_rate * 100)}% right in backtests` : ''}
                   />
                   <CallRow
                     icon="shield-half-full"
-                    color={t.brand}
                     title={`Safer call: ${p.call.safer.label}`}
                     value={`${Math.round(p.call.safer.probability * 100)}% chance${p.call.safer.hit_rate !== null ? ` · ${Math.round(p.call.safer.hit_rate * 100)}% right in backtests` : ''}`}
                   />
-                  {p.call.draw_note ? <CallRow icon="equal" color={t.accent2} title={p.call.draw_note} value="" /> : null}
+                  {p.call.draw_note ? <CallRow icon="equal" title={p.call.draw_note} value="" /> : null}
                   {p.call.movement && m.prediction ? <Movement mv={p.call.movement} pick={m.prediction.pick} now={p.probabilities} home={m.home.short_name} away={m.away.short_name} /> : null}
                   {p.goals ? (
-                    <CallRow icon="soccer" color={t.pending} title={p.goals.over25 >= 0.5 ? 'Over 2.5 goals' : 'Under 2.5 goals'} value={`${Math.round(Math.max(p.goals.over25, 1 - p.goals.over25) * 100)}% chance`} />
+                    <CallRow icon="soccer" title={p.goals.over25 >= 0.5 ? 'Over 2.5 goals' : 'Under 2.5 goals'} value={`${Math.round(Math.max(p.goals.over25, 1 - p.goals.over25) * 100)}% chance`} />
                   ) : null}
                   {p.goals && p.goals.btts !== null ? (
-                    <CallRow icon="swap-horizontal" color={t.pending} title={p.goals.btts >= 0.5 ? 'Both teams to score' : 'At least one side kept out'} value={`${Math.round(Math.max(p.goals.btts, 1 - p.goals.btts) * 100)}% chance`} />
+                    <CallRow icon="swap-horizontal" title={p.goals.btts >= 0.5 ? 'Both teams to score' : 'At least one side kept out'} value={`${Math.round(Math.max(p.goals.btts, 1 - p.goals.btts) * 100)}% chance`} />
                   ) : null}
                 </View>
                 {m.status === 'finished' && m.home_score !== null && m.away_score !== null ? <Review m={m} p={p} hs={m.home_score} as={m.away_score} deserved={deserved} /> : null}
@@ -599,27 +588,15 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
           {/* why: the key factors */}
           {p.key_factors.length ? (
             <>
-              <SectionHeader title="Key factors" icon="lightbulb-on-outline" />
+              <SectionHeader title="Key factors" />
               <Glass>
-                <Row style={{ flexWrap: 'wrap', marginBottom: space.md }} gap={space.lg}>
-                  {(
-                    [
-                      ['home', factorColors[0], m.home.short_name],
-                      ['away', factorColors[1], m.away.short_name],
-                    ] as const
-                  ).map(([k, c, n]) => (
-                    <Row key={k} gap={4}>
-                      <Icon name="arrow-up-bold" size={14} color={c} />
-                      <Text v="tiny" muted>
-                        favours {n}
-                      </Text>
-                    </Row>
-                  ))}
-                </Row>
+                {/* each factor marked with the crest of the team it favours */}
                 <View style={{ gap: space.md }}>
                   {p.key_factors.map((f, i) => (
-                    <Row key={i} gap={space.sm} style={{ alignItems: 'flex-start' }}>
-                      <Icon name={f.favours === 'neutral' ? 'circle-small' : 'arrow-up-bold'} size={18} color={f.favours === 'home' ? factorColors[0] : f.favours === 'away' ? factorColors[1] : t.textMuted} style={{ marginTop: 2 }} />
+                    <Row key={i} gap={space.md} style={{ alignItems: 'flex-start' }}>
+                      <View style={{ width: 20, alignItems: 'center', marginTop: 1 }}>
+                        {f.favours === 'home' || f.favours === 'away' ? <TeamBadge team={f.favours === 'home' ? m.home : m.away} size={20} /> : <Icon name="circle-small" size={20} color={t.textMuted} />}
+                      </View>
                       <Text style={{ flex: 1, lineHeight: 22 }}>{f.text}</Text>
                     </Row>
                   ))}
@@ -631,7 +608,7 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
           {/* where it comes from: the sources, the method and the model */}
           {p.sources?.length ? (
             <>
-              <SectionHeader title={`Sources · ${p.sources.length}`} icon="scale-balance" />
+              <SectionHeader title={`Sources · ${p.sources.length}`} />
               <Glass>
                 <Sources p={p} home={m.home.short_name} away={m.away.short_name} hasDraws={m.has_draws} />
                 <ModelFooter p={p} />
@@ -653,7 +630,7 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
 
       {m.events.length ? (
         <>
-          <SectionHeader title="Match events" icon="whistle" />
+          <SectionHeader title="Match events" />
           <Glass>
             {m.events.map((e, i) => (
               <Row key={i} style={{ minHeight: 32, flexDirection: e.side === 'home' ? 'row' : 'row-reverse' }}>
@@ -671,14 +648,14 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
         </>
       ) : null}
 
-      <SectionHeader title="Recent form" icon="chart-timeline-variant" />
+      <SectionHeader title="Recent form" />
       <Glass>
         <FormCard matchId={m.id} home={m.home} away={m.away} form={m.form} />
       </Glass>
 
       <TeamCompare m={m} />
 
-      <SectionHeader title="Head to head" icon="sword-cross" />
+      <SectionHeader title="Head to head" />
       <Glass>
         {m.head_to_head.length ? (
           m.head_to_head.map((g) => (
@@ -696,7 +673,7 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
         )}
       </Glass>
 
-      <SectionHeader title="Team news" icon="medical-bag" />
+      <SectionHeader title="Team news" />
       <Glass>
         {m.injuries_available === false ? (
           <Text v="small" dim>
@@ -713,7 +690,7 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
 
       {m.standings.length ? (
         <>
-          <SectionHeader title="Standings" icon="table-large" action="Full table" onAction={() => router.push(`/league/${m.league.id}`)} />
+          <SectionHeader title="Standings" action="Full table" onAction={() => router.push(`/league/${m.league.id}`)} />
           <Glass>
             <StandingsTable rows={m.standings} highlight={[m.home.id, m.away.id]} sport={m.sport} compact />
           </Glass>
@@ -763,7 +740,7 @@ function Lineups({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined
       <Glass padded={false} style={{ flex: 1 }}>
         <Row gap={6} style={{ padding: space.md, paddingBottom: space.sm }}>
           <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: kit, borderWidth: 2, borderColor: trim }} />
-          <Text v="label" style={{ flex: 1, fontSize: 13 }} numberOfLines={1}>
+          <Text v="label" style={{ flex: 1, fontSize: 12 }} numberOfLines={1}>
             {team.short_name}
           </Text>
         </Row>
@@ -819,7 +796,7 @@ function Lineups({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined
       </Row>
       {home.bench.length || away.bench.length ? (
         <>
-          <SectionHeader title="Substitutes" icon="swap-vertical" />
+          <SectionHeader title="Substitutes" />
           <View style={{ flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' }}>
             {bench(home, hk, ht, m.home)}
             {bench(away, ak, at, m.away)}
@@ -898,7 +875,7 @@ function Stats({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined; 
       </Glass>
       {c.xg && c.shots.length ? (
         <>
-          <SectionHeader title="Shot map" icon="target" />
+          <SectionHeader title="Shot map" />
           <Glass>
             <ShotMap shots={c.shots} homeColor={barColors[0]} awayColor={barColors[1]} homeName={m.home.short_name} awayName={m.away.short_name} />
             <Text v="tiny" muted style={{ marginTop: space.sm }}>
@@ -909,7 +886,7 @@ function Stats({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined; 
       ) : null}
       {c.performers.length ? (
         <>
-          <SectionHeader title="Top performers" icon="account-star" />
+          <SectionHeader title="Top performers" />
           <View style={{ flexDirection: 'row', gap: space.sm }}>
             {(['home', 'away'] as const).map((side) => (
               <Glass key={side} style={{ flex: 1 }} padded={false}>
@@ -1000,7 +977,7 @@ function Timeline({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefine
       ) : null}
       {c.commentary.length ? (
         <>
-          <SectionHeader title="Commentary" icon="message-text-outline" />
+          <SectionHeader title="Commentary" />
           <Glass>
             {c.commentary.map((x, i) => (
               <Row key={i} style={{ alignItems: 'flex-start', paddingVertical: 6 }} gap={10}>
@@ -1022,8 +999,6 @@ function Timeline({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefine
 // ------------------------------------------------------------------ pieces kept from the prediction view
 function PickCta({ m }: { m: MatchDetail }) {
   const t = useTheme();
-  const dk = useDarkPalette();
-  const light = t.mode === 'light';
   const now = useNow(m.status === 'scheduled' ? 1000 : 0);
   const p = m.my_pick;
   const locksIn = new Date(m.start_time).getTime() - now;
@@ -1033,19 +1008,18 @@ function PickCta({ m }: { m: MatchDetail }) {
   if (!locked && !p) {
     return (
       <PressableScale onPress={() => router.push(`/pick/${m.id}`)} accessibilityLabel="Make your pick" scaleTo={0.97} feedback="thud" style={{ marginTop: space.md }}>
-        {/* light mode: deep MK green to blue with white text, like the Quick Picks card (the neon green looked off on white) */}
-        <LinearGradient colors={light ? [LIGHT_HERO[0], LIGHT_HERO[1]] : [dk.brand, dk.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md, overflow: 'hidden' }}>
-          <View style={{ position: 'absolute', right: -24, top: -30, width: 120, height: 120, borderRadius: 60, backgroundColor: 'rgba(255,255,255,0.12)' }} />
+        {/* the app's one gradient, as on the Quick Picks card, with white text in both modes */}
+        <LinearGradient colors={[...HERO]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md, overflow: 'hidden' }}>
           <View style={{ flex: 1 }}>
-            <Text v="hero" color={light ? '#FFFFFF' : '#04120B'} style={{ fontSize: 32, lineHeight: 35 }}>
-              CALL IT
+            <Text v="title" color="#FFFFFF">
+              Call it
             </Text>
-            <Text v="small" color={light ? 'rgba(255,255,255,0.88)' : 'rgba(4,18,11,0.85)'} style={{ fontWeight: '700' }}>
+            <Text v="small" color="rgba(255,255,255,0.88)">
               Pick the result before kick-off · {relative(new Date(m.start_time).getTime(), now).replace('in ', '')} left
             </Text>
           </View>
-          <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: light ? '#FFFFFF' : '#04120B', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="hand-pointing-right" size={23} color={light ? LIGHT_HERO[0] : dk.brand} />
+          <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="hand-pointing-right" size={23} color={HERO[0]} />
           </View>
         </LinearGradient>
       </PressableScale>

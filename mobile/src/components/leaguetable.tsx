@@ -9,12 +9,12 @@ import type { League, SeasonChoice, StandingRow, TeamMini } from '@/api/types';
 import { pxFor, sizedImage } from '@/components/crest';
 import { Glass } from '@/components/glass';
 import { StandingsTable, TableLegend, type TableView } from '@/components/match';
-import { Icon, Text } from '@/components/ui';
+import { Icon, Segmented, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { tableExtras, type TableExtras } from '@/data/tableextras';
 import { seasonStart } from '@/data/playerxg';
 import { seasonLabel, type Venue } from '@/data/tables';
-import { alpha, cardShadow, DarkSurface, forWhiteText, mix, radius, space, useTheme, vivid } from '@/theme/theme';
+import { alpha, DarkSurface, forWhiteText, mix, radius, space, useTheme, vivid } from '@/theme/theme';
 
 /** Movement, home/away and form for a table (null until worked out, or when they aren't available). */
 export function useTableExtras(league: string, rows: StandingRow[] | undefined, past?: SeasonChoice | null) {
@@ -36,29 +36,9 @@ export function useTableExtras(league: string, rows: StandingRow[] | undefined, 
 }
 
 /** Equal segments in a rounded track; the chosen one is lifted in the competition's colour. */
-export function PillSwitch<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
-  const t = useTheme();
-  return (
-    // light mode: a neutral grey track with the chosen segment lifted in white (a tinted track looked washed out)
-    <View style={{ flexDirection: 'row', padding: 4, borderRadius: radius.lg, backgroundColor: t.mode === 'dark' ? alpha(t.brand, 0.1) : t.surface2, borderWidth: t.mode === 'dark' ? 1 : 0, borderColor: alpha(t.brand, 0.18) }} accessibilityRole="tablist">
-      {options.map((o) => {
-        const on = o.value === value;
-        return (
-          <Pressable
-            key={o.value}
-            onPress={() => onChange(o.value)}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            style={[{ flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: on ? (t.mode === 'dark' ? alpha('#000000', 0.35) : t.surface) : 'transparent', borderWidth: on && t.mode === 'dark' ? 1 : 0, borderColor: alpha(t.brand, 0.3) }, on && cardShadow(t)]}
-          >
-            <Text v="small" color={on ? t.text : t.textDim} style={{ fontWeight: on ? '900' : '700' }}>
-              {o.label}
-            </Text>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
+/** The table's view switches: the app's segmented control, so they match every other switch. */
+export function PillSwitch<T extends string>(props: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  return <Segmented {...props} />;
 }
 
 const VIEWS: { value: TableView; label: string }[] = [

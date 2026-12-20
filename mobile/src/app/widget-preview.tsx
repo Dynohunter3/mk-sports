@@ -97,7 +97,7 @@ export default function WidgetPreviewScreen() {
       </ChipRow>
       {placed && placed.length ? (
         <>
-          <SectionHeader title="On your home screen" icon="cellphone" />
+          <SectionHeader title="On your home screen" />
           {placed.map((p) => (
             <View key={p.id} style={{ marginBottom: space.lg }}>
               <Text v="tiny" muted style={{ marginBottom: space.xs }}>
@@ -108,7 +108,7 @@ export default function WidgetPreviewScreen() {
           ))}
         </>
       ) : null}
-      <SectionHeader title="Every layout" icon="widgets-outline" />
+      <SectionHeader title="Every layout" />
       {!s ? (
         <Loading label="Loading your team's matches" />
       ) : (

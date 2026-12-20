@@ -9,7 +9,6 @@ import type { Article, MatchCard } from '@/api/types';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { kickoffTime, matchProgress, pct } from '@/lib/format';
 import { alpha, cardShadow, forWhiteText, matchColors, mix, pastel, radius, space, useTheme } from '@/theme/theme';
-import { FONTS } from '@/theme/fonts';
 
 import { ProbabilityBar, StatusPill, TeamBadge } from './match';
 import { PressableScale } from './motion';
@@ -41,7 +40,7 @@ function TileTeam({ team, dim }: { team: MatchCard['home']; dim: boolean }) {
   return (
     <View style={{ flex: 1, alignItems: 'center', gap: 4, opacity: dim ? 0.6 : 1 }}>
       <TeamBadge team={team} size={42} />
-      <Text v="h3" numberOfLines={1} style={{ fontFamily: FONTS.display, fontSize: 16, lineHeight: 19, letterSpacing: 0.3, maxWidth: 76, textAlign: 'center' }}>
+      <Text v="small" numberOfLines={1} style={{ fontWeight: '700', maxWidth: 76, textAlign: 'center' }}>
         {team.short_name}
       </Text>
     </View>
@@ -83,7 +82,7 @@ export const MatchTile = memo(function MatchTile({ m }: { m: MatchCard }) {
       />
       <View style={{ padding: space.md, paddingBottom: space.md - 2 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <Text v="tiny" dim numberOfLines={1} style={{ flex: 1, fontWeight: '800', letterSpacing: 0.4, textTransform: 'uppercase' }}>
+          <Text v="tiny" dim numberOfLines={1} style={{ flex: 1, fontWeight: '600' }}>
             {m.league.short_name}
           </Text>
           <StatusPill m={m} dayOnly />
@@ -92,11 +91,11 @@ export const MatchTile = memo(function MatchTile({ m }: { m: MatchCard }) {
           <TileTeam team={m.home} dim={started && hs < as} />
           <View style={{ width: 92, alignItems: 'center' }}>
             {started ? (
-              <Text v="score" color={live ? t.brand : t.text} numberOfLines={1} style={{ fontSize: score.length <= 3 ? 32 : score.length <= 5 ? 26 : 22, lineHeight: 36 }}>
+              <Text v="score" color={live ? t.brand : t.text} numberOfLines={1} style={{ fontSize: score.length <= 3 ? 28 : score.length <= 5 ? 23 : 19, lineHeight: 32 }}>
                 {score}
               </Text>
             ) : (
-              <Text v="h2" numberOfLines={1} style={{ fontSize: 24, lineHeight: 28 }}>
+              <Text v="h2" numberOfLines={1} style={{ fontSize: 19, lineHeight: 23 }}>
                 {kickoffTime(m.start_time)}
               </Text>
             )}
@@ -105,7 +104,7 @@ export const MatchTile = memo(function MatchTile({ m }: { m: MatchCard }) {
         </Row>
         {!started && p && pick && pickP !== null ? (
           <View style={{ marginTop: 10 }}>
-            <ProbabilityBar p={p} home={m.home.code} away={m.away.code} height={5} showLabels={false} colors={[m.home.color, m.away.color]} />
+            <ProbabilityBar p={p} home={m.home.code} away={m.away.code} height={5} showLabels={false} />
             <Text v="tiny" dim numberOfLines={1} style={{ marginTop: 6, fontWeight: '700' }}>
               AI: {pick} · {pct(pickP)}
             </Text>
@@ -165,13 +164,13 @@ export const ArticleRow = memo(function ArticleRow({ a, big }: { a: Article; big
             {lg ? (
               <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: forWhiteText(lg.theme.primary, 4.5) }}>
                 <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '900', letterSpacing: 0.6 }}>
-                  {lg.shortName.toUpperCase()}
+                  {lg.shortName}
                 </Text>
               </View>
             ) : null}
           </Row>
           <View style={s.bigText}>
-            <Text v="h2" color="#FFFFFF" numberOfLines={3} style={{ fontSize: 25, lineHeight: 29 }}>
+            <Text v="h2" color="#FFFFFF" numberOfLines={3} style={{ fontSize: 20, lineHeight: 23 }}>
               {a.headline}
             </Text>
             <Text v="tiny" color="rgba(255,255,255,0.8)" style={{ fontWeight: '700', marginTop: 6 }}>

@@ -38,12 +38,12 @@ export default function RecapScreen() {
               {r.season} · {r.picks} picks settled
             </Text>
             <Row style={{ marginTop: space.sm }}>
-              <StatTile label="Points" value={String(r.points)} color={t.brand} />
+              <StatTile label="Points" value={String(r.points)} />
               <StatTile label="Right" value={r.accuracy === null ? '–' : pct(r.accuracy)} sub={`${r.correct}/${r.picks}`} />
-              <StatTile label="Best streak" value={`${r.longest_streak}🔥`} color={t.gold} />
+              <StatTile label="Best streak" value={`${r.longest_streak}🔥`} />
             </Row>
             <Glass style={{ marginTop: space.md }}>
-              <Text v="label" color={t.violet}>
+              <Text v="label">
                 Best pick
               </Text>
               {r.best_pick ? (
@@ -88,7 +88,7 @@ export default function RecapScreen() {
               )}
             </Glass>
             <Glass style={{ marginTop: space.md }}>
-              <Text v="label" color={t.hot}>
+              <Text v="label">
                 You vs the AI this season
               </Text>
               <Text v="h3" style={{ marginTop: 4 }}>
@@ -106,8 +106,8 @@ export default function RecapScreen() {
               ) : null}
             </Glass>
             <Row style={{ marginTop: space.md }}>
-              <StatTile label="Exact scores" value={String(r.exact)} color={t.accent2} />
-              <StatTile label="Bankers won" value={`${r.bankers.won}/${r.bankers.played}`} color={t.gold} />
+              <StatTile label="Exact scores" value={String(r.exact)} />
+              <StatTile label="Bankers won" value={`${r.bankers.won}/${r.bankers.played}`} />
               <StatTile label="F1 + tennis" value={String(r.other_sports.points)} sub={`${r.other_sports.picks} picks`} />
             </Row>
             <Button title="Share my recap" icon="share-variant" onPress={() => setShare(true)} style={{ marginTop: space.xl }} />

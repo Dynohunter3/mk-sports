@@ -55,12 +55,12 @@ function News({ tab, setTab }: { tab: string; setTab: (t: string) => void }) {
       </View>
       {live.data?.length ? (
         <>
-          <SectionHeader title="Live now" icon="access-point" color={t.live} />
+          <SectionHeader title="Live now" />
           <MatchStrip items={live.data} />
         </>
       ) : null}
       <StatusBanner error={news.error} offline={news.offline} updatedAt={news.updatedAt} onRetry={news.refresh} />
-      <SectionHeader title={tab === 'mine' ? `${fav?.name ?? 'Team'} news` : 'Trending · latest headlines'} icon="fire" color={t.pending} />
+      <SectionHeader title={tab === 'mine' ? `${fav?.name ?? 'Team'} news` : 'Trending · latest headlines'} />
       {hero ? <ArticleRow a={hero} big /> : null}
     </View>
   );

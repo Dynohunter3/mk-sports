@@ -64,7 +64,7 @@ export function MatchPlayers({ m, c, loading, kits }: { m: MatchDetail; c: Match
                       {[team(side).short_name, p.minutes !== null && p.minutes !== undefined ? `${p.minutes}'` : null, detail].filter(Boolean).join(' · ')}
                     </Text>
                   </View>
-                  <Text v="h2" color={rank === 1 ? t.brand : undefined} style={{ fontSize: 22, lineHeight: 26, fontVariant: ['tabular-nums'] }}>
+                  <Text v="h2" color={rank === 1 ? t.brand : undefined} style={{ fontSize: 18, lineHeight: 21, fontVariant: ['tabular-nums'] }}>
                     {active.fmt(value)}
                   </Text>
                 </Row>

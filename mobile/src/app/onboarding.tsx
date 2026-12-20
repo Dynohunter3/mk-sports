@@ -12,9 +12,9 @@ import { LogoMark } from '@/components/brand';
 import { Backdrop } from '@/components/glass';
 import { TeamBadge } from '@/components/match';
 import { toFavourite } from '@/components/teamhub';
-import { Button, Card, Chip, Icon, Loading, Row, Text } from '@/components/ui';
+import { Button, Card, Chip, Icon, IconCircle, Loading, Row, Text } from '@/components/ui';
 import { usePrefs } from '@/state/prefs';
-import { radius, soft, softBorder, space, SPORT_ICONS, TAP, useTheme } from '@/theme/theme';
+import { radius, space, SPORT_ICONS, TAP, useTheme } from '@/theme/theme';
 
 const STEPS = ['welcome', 'sports', 'leagues', 'teams'] as const;
 
@@ -72,10 +72,10 @@ export default function Onboarding() {
               <LogoMark size={96} />
             </Pop>
             <FadeIn delay={120}>
-              <Text v="hero" style={{ fontSize: 52, lineHeight: 54 }}>
+              <Text v="hero" style={{ fontSize: 39, lineHeight: 41 }}>
                 CALL IT.
               </Text>
-              <Text v="hero" color={t.brand} style={{ fontSize: 52, lineHeight: 54 }}>
+              <Text v="hero" color={t.brand} style={{ fontSize: 39, lineHeight: 41 }}>
                 BEAT THE AI.
               </Text>
             </FadeIn>
@@ -85,19 +85,17 @@ export default function Onboarding() {
               </Text>
             </FadeIn>
             {[
-              ['cards-playing-outline', 'Quick Picks', 'Swipe through the next matches and call each one. Then see if you beat the AI.', t.hot],
-              ['robot-outline', 'AI predictions', 'Win, draw or away calls with their real track record, key factors and a safer call.', t.violet],
-              ['lightning-bolt-outline', 'Live match centre', 'Line-ups in formation, live stats, xG, timelines and player stats.', t.gold],
-              ['trophy-outline', 'Levels, streaks and badges', 'Climb from Rookie to GOAT. Free to play, always.', t.brand],
-            ].map(([icon, title, body, color], i) => (
+              ['cards-playing-outline', 'Quick Picks', 'Swipe through the next matches and call each one. Then see if you beat the AI.'],
+              ['robot-outline', 'AI predictions', 'Win, draw or away calls with their real track record, key factors and a safer call.'],
+              ['lightning-bolt-outline', 'Live match centre', 'Line-ups in formation, live stats, xG, timelines and player stats.'],
+              ['trophy-outline', 'Levels, streaks and badges', 'Climb from Rookie to GOAT. Free to play, always.'],
+            ].map(([icon, title, body], i) => (
               <FadeIn key={title} delay={320 + i * 90}>
                 <Row style={{ alignItems: 'flex-start' }} gap={space.md}>
-                  <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: soft(t, color, 0.18), borderWidth: 1, borderColor: softBorder(t, color, 0.45) }}>
-                    <Icon name={icon} size={24} color={color} />
-                  </View>
+                  <IconCircle name={icon} size={44} />
                   <View style={{ flex: 1 }}>
-                    <Text v="h2" style={{ fontSize: 21, lineHeight: 24 }}>
-                      {title.toUpperCase()}
+                    <Text v="body" style={{ fontWeight: '700' }}>
+                      {title}
                     </Text>
                     <Text v="small" dim>
                       {body}

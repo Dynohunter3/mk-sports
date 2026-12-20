@@ -101,11 +101,11 @@ test('the Home level badge reads as one unbreakable line for every level', () =>
   // level 2 is Amateur (10 to 24 points), as on the badge in the report
   assert.equal(levelFor(10).name, 'Amateur');
   assert.equal(levelFor(24).level, 2);
-  assert.equal(levelChip(2, 'Amateur'), 'LV\u00a02\u00a0·\u00a0AMATEUR');
+  assert.equal(levelChip(2, 'Amateur'), 'Lv\u00a02\u00a0·\u00a0Amateur');
   for (const [i, l] of LEVELS.entries()) {
     const chip = levelChip(i + 1, l.name);
     // no ordinary spaces: Android can't put the name on a second line (where it was hidden)
     assert.ok(!/[ \t\n]/.test(chip), chip);
-    assert.ok(chip.endsWith(l.name.toUpperCase()), chip);
+    assert.ok(chip.endsWith(l.name), chip);
   }
 });

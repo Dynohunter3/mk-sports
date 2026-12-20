@@ -26,7 +26,7 @@ export function TopBar({ title, close = false }: { title: string; close?: boolea
       >
         <Icon name={close ? 'close' : 'arrow-left'} size={22} color={t.text} />
       </PressableScale>
-      <FitText v="title" size={30} min={20} upper oneLine numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
+      <FitText v="title" size={24} min={18} oneLine numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
         {title}
       </FitText>
     </Row>

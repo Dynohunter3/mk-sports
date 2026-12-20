@@ -139,10 +139,8 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
                 <Chip
                   key={slug}
                   label={l.shortName}
-                  color={l.theme.accent}
                   selected={slug === league}
                   onPress={() => setLeague(slug)}
-                  left={<View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: l.theme.primary, borderWidth: 2, borderColor: l.theme.accent }} />}
                 />
               );
             })}

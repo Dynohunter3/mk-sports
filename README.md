@@ -155,9 +155,14 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
 
 ### Design
 
-The 2.0 "Matchday" design:
-- **Type:** Barlow Condensed for titles and scores.
-- **Colours:** each team's own colours on match cards and headers, with bold gradients for big moments.
+**A calmer design (20 Dec 2026; in the iPhone web app now, on Android with the next release).** Modelled on the feel of big official football apps (inspiration only: its own font, colours and layout):
+- **Type:** one face, [Figtree](https://github.com/erikdkennedy/figtree) (SIL Open Font License), for all of the app's text, in sentence case. Headings were condensed extra-bold capitals (Barlow Condensed) and shouted; now size and weight carry the hierarchy: 800 only for the biggest numbers and names, 700 for titles, 600 for labels and team names, 400 for reading text. Each weight is its own font file, so no fake bold. Barlow Condensed stays for the MK SPORTS wordmark, the opening animation, shirt numbers and the home-screen widget.
+- **One accent:** the MK green, on every screen and in both themes, for the chosen tab, chip, switch, link and the AI's pick. Competitions and teams keep their colours only in their own headers (a Premier League page's header is purple; its tabs and buttons are still green).
+  - Gone: the orange, pink and teal tiles on Home, the violet AI predictions and My game banners, the pink and gold level and streak pills, team-colour stripes and glows on match cards, coloured section-header tiles, coloured stat-tile glows, competition dots on chips, and the green and violet glows behind the top of dark-mode screens.
+  - One gradient is left, deep green to teal with white text, for the two cards that invite you to play: Quick Picks and *Call it*.
+  - Probability bars show the likeliest outcome in green and the others in grey; call strength is one grey pill with green bars; a live match is a thin red edge down its card.
+  - Colours that mean something stay: red for live and losses, green for wins, the table's zone bars, result pills.
+- **Room to breathe:** section titles are plain text with an optional "See all"-style link and more space above them; cards have 16-point padding and more space between them; table rows are taller; page sections (league, team) are underlined tabs, with grey segmented switches for the choices inside them.
 - **Motion:** cards dip and spring back with a light haptic tap; lists rise into place; skeleton loaders instead of spinners; confetti for wins.
 - **League tables:** your team's row pulses in its own colours.
 - **Opening animation ("kick-off", redone in 2.18):** a 1.3-second intro picks up from the system splash screen, which shows the MK mark without its ball. A football rolls in along the swoosh, flicks up off its tip and drops onto the K to become the logo's ball; as it lands the floodlights come on, the logo flashes and sparks fly, and "MK SPORTS" comes in letter by letter. Every moving part runs off one native clock (src/lib/introTimeline.ts, with tests), so it stays in step while the app loads. It plays once per launch; with animations off or reduce motion on, the ball simply appears and the intro fades. On the web the static logo now stays up until the animation has drawn, so there is no blank moment.
@@ -168,7 +173,7 @@ The 2.0 "Matchday" design:
   - Soft fills (status pills, icon circles, the tab bar's pill) are clean pastels of the same hue. A see-through tint over white, or a mix with white, keeps the greyness of the darker text colours, which is what made gold look khaki and red dusty pink (`soft()` and `pastel()` in `theme/`).
   - Headers with white text (team, match, player, competition) stay deep in the team's or competition's colour.
   - Every text colour reaches WCAG AA contrast (4.5:1), including pill text on its pastel; tests check it.
-  - **2.20.0 (20 Dec 2026):** one green. The neon green with dark text on Quick Picks and *Call it* is now a deep MK green to blue with white text; the bright sport green on the chosen Football chip is the brand green; the faint coloured glows behind the top of each page are gone, so the page and the cards stay neutral white.
+  - **2.20.0 (20 Dec 2026):** one green (taken further by the calmer design above). The neon green with dark text on Quick Picks and *Call it* is now a deep MK green to blue with white text; the bright sport green on the chosen Football chip is the brand green; the faint coloured glows behind the top of each page are gone, so the page and the cards stay neutral white.
   - Dark mode is unchanged, apart from the shared changes below.
 - **Calmer sizes (2.20.0):** headings, section titles, tabs, scores, kick-off times, stat tiles, match-card crests, chips and the date strip are about 10–15% smaller, with slightly less padding in cards and table rows, so screens feel less crowded. Result pills (form, tables) use the same deep green, red and grey in both themes so their white text reads; small grey text in dark mode is a little brighter (4.5:1); the trailing team's name on a match card is dimmed by colour rather than see-through.
 - **Accessibility:**
@@ -836,7 +841,7 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the server function count on 4 Dec, the deploy script count on 6 Dec, the app and screen counts on 20 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 245 tests
+cd mobile   && npm test && npx tsc --noEmit   # 248 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd mobile   && npm run screens                # 26 screens (13 screens, dark and light) and the checker's own test
 cd pipeline && python -m pytest -q            # 88 tests
@@ -931,6 +936,7 @@ Release notes: [docs/RELEASE_2_12.md](docs/RELEASE_2_12.md), [docs/RELEASE_2_11.
 - **Win probability** ignores tactics, injuries and substitutions, and assumes goals are equally likely in every minute.
 - **Season forecasts** cover the 15 leagues decided by a plain table, not the Scottish Premiership, Belgium, Greece, MLS or the Champions League. They ignore point deductions and head-to-head tie-breakers.
 - **The xG table** downloads every league match report once (cached afterwards), which is a lot of data the first time. The team comparison downloads the two teams' match reports the same way, once each (32 after 16 rounds).
+- **The calmer design (Dec 2026)** was checked in the web app (every main screen, both themes, by eye and by the screen checks) but not yet on an Android phone, where text is drawn by Android itself; it reaches Android with the next release.
 - **The screen checks** run the web build in Chromium, so they don't see problems that only Android's own text rendering causes (such as the digit clipping fixed in 2.18.1); the Android build is still checked by eye. They check one screen width (360 points), at the default text size.
 - **F1 and tennis picks** settle from ESPN's current scoreboards. A match that drops off the scoreboard before the app sees its result is void after 10 days.
 - **The public record starts on 26 Nov 2026.** Force pushes to the `predictions` branch are not blocked by a repository rule yet (every pipeline run warns until they are).

@@ -8,11 +8,11 @@ import { invalidate } from '@/api/cache';
 import { api } from '@/api/client';
 import type { GamePick, GameSummary, MatchCard, SurvivorSummary } from '@/api/types';
 import { levelChip } from '@/data/game';
-import { alpha, dark, LIGHT_HERO, matchColors, onColor, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, HERO, radius, space, useTheme } from '@/theme/theme';
 
 import { TeamBadge } from './match';
 import { Float, haptic, Pop, PressableScale } from './motion';
-import { Icon, Row, Text } from './ui';
+import { Icon, IconCircle, Row, Text } from './ui';
 
 const outcome = (p: GamePick) => {
   const [h, a] = p.final_score ?? [0, 0];
@@ -26,7 +26,6 @@ async function markSeen(ids: string[]) {
 
 /** "Results are in!": settled picks you have not seen yet. Fires `onCelebrate` once (for confetti). */
 export function ResultsCelebration({ game, onCelebrate }: { game: GameSummary | undefined; onCelebrate: () => void }) {
-  const t = useTheme();
   const items = game?.unseen ?? [];
   const fired = useRef(false);
   const won = items.filter((p) => p.status === 'won');
@@ -45,15 +44,14 @@ export function ResultsCelebration({ game, onCelebrate }: { game: GameSummary | 
   const ids = items.map((p) => p.match_id);
   return (
     <Pop style={{ marginTop: space.md }}>
-      <LinearGradient colors={won.length ? [t.gold, t.hot] : [t.violet, '#3B2A7A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, overflow: 'hidden' }}>
-        <View style={{ position: 'absolute', right: -30, top: -30, width: 140, height: 140, borderRadius: 70, backgroundColor: 'rgba(255,255,255,0.14)' }} />
+      <LinearGradient colors={[...HERO]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, overflow: 'hidden' }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <View style={{ flex: 1 }}>
             <Text v="label" color="rgba(255,255,255,0.9)">
               Results are in
             </Text>
             <Text v="hero" color="#fff">
-              {won.length ? `+${points} PTS` : 'NOT THIS TIME'}
+              {won.length ? `+${points} pts` : 'Not this time'}
             </Text>
             <Text v="small" color="rgba(255,255,255,0.92)" style={{ fontWeight: '700' }}>
               {won.length} of {items.length} right{beat ? ` · beat the AI ${beat}×` : ''}
@@ -70,10 +68,10 @@ export function ResultsCelebration({ game, onCelebrate }: { game: GameSummary | 
             return (
               <Row key={p.match_id} style={{ backgroundColor: 'rgba(0,0,0,0.18)', borderRadius: radius.md, padding: 8 }} gap={8}>
                 <Icon name={ok ? 'check-circle' : 'close-circle'} size={20} color={ok ? '#C6FFE0' : 'rgba(255,255,255,0.75)'} />
-                <Text v="small" color="#fff" style={{ flex: 1, fontWeight: '800' }} numberOfLines={1}>
+                <Text v="small" color="#fff" style={{ flex: 1, fontWeight: '600' }} numberOfLines={1}>
                   {p.home} {p.final_score ? `${p.final_score[0]}–${p.final_score[1]}` : ''} {p.away}
                 </Text>
-                <Text v="tiny" color="rgba(255,255,255,0.9)" style={{ fontWeight: '800' }}>
+                <Text v="tiny" color="rgba(255,255,255,0.9)" style={{ fontWeight: '600' }}>
                   {name(p.pick)} · +{p.points}
                 </Text>
               </Row>
@@ -87,8 +85,8 @@ export function ResultsCelebration({ game, onCelebrate }: { game: GameSummary | 
           }}
           style={{ marginTop: space.md, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: radius.pill, paddingHorizontal: space.lg, paddingVertical: 8 }}
         >
-          <Text v="h2" color="#fff" style={{ fontSize: 17, lineHeight: 20 }}>
-            SEE MY GAME →
+          <Text v="small" color="#fff" style={{ fontWeight: '700' }}>
+            See my game →
           </Text>
         </PressableScale>
       </LinearGradient>
@@ -98,46 +96,41 @@ export function ResultsCelebration({ game, onCelebrate }: { game: GameSummary | 
 
 /** The Quick Picks hero: a fanned stack of the next matches and the you-vs-AI score. */
 export function PlayHero({ game, next }: { game: GameSummary | undefined; next: MatchCard[] }) {
-  const t = useDarkPalette();
-  const lightMode = useTheme().mode === 'light';
-  // dark mode: bright with dark text; light mode: deep green to blue with white text (the neon green looked off on white)
-  const ink = lightMode ? '#FFFFFF' : '#04120B';
-  const inkSoft = lightMode ? 'rgba(255,255,255,0.86)' : 'rgba(4,18,11,0.8)';
-  const colors = lightMode ? LIGHT_HERO : ([t.brand, t.accent2, t.violet] as const);
+  // the app's one gradient, the same in both modes, with white text
+  const ink = '#FFFFFF';
+  const inkSoft = 'rgba(255,255,255,0.86)';
   const vs = game?.vs_ai;
   const fan = next.slice(0, 3);
   return (
     <PressableScale onPress={() => router.push('/play')} accessibilityLabel="Quick Picks: call the next matches" scaleTo={0.97} style={{ marginTop: space.md }}>
-      <LinearGradient colors={colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, minHeight: 152, overflow: 'hidden' }}>
-        <View style={{ position: 'absolute', left: -60, bottom: -80, width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.1)' }} />
+      <LinearGradient colors={[...HERO]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, minHeight: 152, overflow: 'hidden' }}>
         <View style={{ flexDirection: 'row' }}>
           <View style={{ flex: 1, paddingRight: space.sm }}>
             <Text v="label" color={inkSoft}>
               Free to play · beat the AI
             </Text>
             <Text v="hero" color={ink}>
-              QUICK PICKS
+              Quick Picks
             </Text>
-            <Text v="small" color={inkSoft} style={{ fontWeight: '700' }}>
+            <Text v="small" color={inkSoft}>
               Swipe to call the next matches.
             </Text>
             <Row style={{ marginTop: space.md }} gap={8}>
-              <View style={{ backgroundColor: lightMode ? '#FFFFFF' : '#04120B', borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                <Icon name="play" size={15} color={lightMode ? LIGHT_HERO[0] : t.brand} />
-                <Text v="h2" color={lightMode ? LIGHT_HERO[0] : '#fff'} style={{ fontSize: 16, lineHeight: 19 }}>
-                  PLAY
+              <View style={{ backgroundColor: '#FFFFFF', borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Icon name="play" size={15} color={HERO[0]} />
+                <Text v="small" color={HERO[0]} style={{ fontWeight: '700' }}>
+                  Play
                 </Text>
               </View>
               {vs?.matches ? (
-                <Text v="h2" color={ink} style={{ fontSize: 17 }}>
-                  YOU {vs.you}–{vs.ai} AI
+                <Text v="small" color={ink} style={{ fontWeight: '600' }}>
+                  You {vs.you}–{vs.ai} AI
                 </Text>
               ) : null}
             </Row>
           </View>
           <Float distance={6} duration={2000} style={{ width: 112, height: 130, justifyContent: 'center' }}>
             {(fan.length ? fan : [null, null, null]).map((m, i) => {
-              const [hc, ac] = m ? matchColors(m.home.color, m.away.color, t) : [t.brand, t.pending];
               return (
                 <View
                   key={m?.id ?? i}
@@ -148,9 +141,9 @@ export function PlayHero({ game, next }: { game: GameSummary | undefined; next: 
                     width: 82,
                     height: 108,
                     borderRadius: 14,
-                    backgroundColor: '#0B1430',
-                    borderWidth: 2,
-                    borderColor: 'rgba(255,255,255,0.85)',
+                    backgroundColor: 'rgba(255,255,255,0.14)',
+                    borderWidth: 1,
+                    borderColor: 'rgba(255,255,255,0.4)',
                     transform: [{ rotate: `${(i - 1) * -10}deg` }],
                     overflow: 'hidden',
                     alignItems: 'center',
@@ -159,11 +152,10 @@ export function PlayHero({ game, next }: { game: GameSummary | undefined; next: 
                     zIndex: 3 - i,
                   }}
                 >
-                  <LinearGradient colors={[alpha(hc, 0.85), alpha(ac, 0.85)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
                   {m ? (
                     <>
                       <TeamBadge team={m.home} size={30} plate />
-                      <Text v="h2" color="#fff" style={{ fontSize: 14, lineHeight: 16 }}>
+                      <Text v="tiny" color="#fff" style={{ fontWeight: '800' }}>
                         VS
                       </Text>
                       <TeamBadge team={m.away} size={30} plate />
@@ -181,28 +173,25 @@ export function PlayHero({ game, next }: { game: GameSummary | undefined; next: 
   );
 }
 
-/** Level and streak, side by side (Home header). */
+/** Level and streak, side by side (Home header): plain outlined pills, the brand colour only on the star. */
 export function GameChips({ game }: { game: GameSummary | undefined }) {
   const t = useTheme();
   if (!game) return null;
-  // light mode: solid gold and pink with dark or white text (see-through tints of the darker text colours went khaki)
-  const solid = t.mode === 'light';
-  const gold = solid ? dark.gold : t.gold;
-  const hot = t.hot;
+  const pill = { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: t.border, backgroundColor: t.mode === 'light' ? t.surface : 'transparent', borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5 } as const;
   return (
     <Row gap={8}>
-      <PressableScale onPress={() => router.push('/leaderboard')} accessibilityLabel={`Level ${game.level.level}, ${game.level.name}`} feedback="select" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: solid ? gold : alpha(gold, 0.16), borderColor: solid ? gold : alpha(gold, 0.5), borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5 }}>
-        <Icon name="star-four-points" size={14} color={solid ? onColor(gold) : gold} />
+      <PressableScale onPress={() => router.push('/leaderboard')} accessibilityLabel={`Level ${game.level.level}, ${game.level.name}`} feedback="select" style={pill}>
+        <Icon name="star-four-points" size={14} color={t.brand} />
         {/* one string on one line, joined by non-breaking spaces and with no extra letter spacing: on some Android
             phones the name was measured on the same line but drawn on a hidden second one ("LV 2 ·" and a gap) */}
-        <Text v="h2" color={solid ? onColor(gold) : gold} numberOfLines={1} style={{ fontSize: 15, lineHeight: 18, letterSpacing: 0 }}>
+        <Text v="small" numberOfLines={1} style={{ fontWeight: '600' }}>
           {levelChip(game.level.level, game.level.name)}
         </Text>
       </PressableScale>
       {game.stats.current_streak > 0 ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: solid ? hot : alpha(hot, 0.16), borderColor: solid ? hot : alpha(hot, 0.5), borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5 }}>
+        <View style={pill}>
           <Text style={{ fontSize: 13 }}>🔥</Text>
-          <Text v="h2" color={solid ? onColor(hot) : hot} style={{ fontSize: 15, lineHeight: 18 }}>
+          <Text v="small" style={{ fontWeight: '600' }}>
             {game.stats.current_streak}
           </Text>
         </View>
@@ -213,60 +202,47 @@ export function GameChips({ game }: { game: GameSummary | undefined }) {
 
 /** Survivor on Home and My game: your run, the AI's, and whether this week's team is in. Tapping opens Survivor. */
 const INK = '#0B1222';
-const HUB_TILES = {
-  game: ['#FFD45C', '#FF8A3D'],
-  leagues: ['#FF92C8', '#A77BFF'],
-  survivor: ['#5BE7FF', '#2CF59A'],
-} as const;
-
 /**
- * Home's shortcuts as three bright tiles (the same in light and dark mode, dark text on each): My game with your
- * points, private leagues, and Survivor with your run, marked when this week's team is still needed.
+ * Home's shortcuts as three plain cards: My game with your points, private leagues, and Survivor with your run,
+ * marked when this week's team is still needed.
  */
 export function GameHub({ game, survivor }: { game: GameSummary | undefined; survivor: SurvivorSummary | undefined }) {
+  const t = useTheme();
   const run = survivor?.run;
   const needsPick = !!survivor?.alive && !survivor.this_week;
   const tiles = [
-    { key: 'game', href: '/leaderboard', icon: 'trophy', title: 'MY GAME', stat: game ? `${game.level.points} PTS · LV ${game.level.level}` : 'Points & badges', colors: HUB_TILES.game, dot: false },
-    { key: 'leagues', href: '/private-leagues', icon: 'account-group', title: 'LEAGUES', stat: 'With friends', colors: HUB_TILES.leagues, dot: false },
+    { key: 'game', href: '/leaderboard', icon: 'trophy-outline', title: 'My game', stat: game ? `${game.level.points} pts · Level ${game.level.level}` : 'Points & badges', dot: false },
+    { key: 'leagues', href: '/private-leagues', icon: 'account-group-outline', title: 'Leagues', stat: 'With friends', dot: false },
     {
       key: 'survivor',
       href: '/survivor',
-      icon: survivor?.alive ? 'shield-check' : 'shield-outline',
-      title: 'SURVIVOR',
-      stat: !run ? 'Beat the AI' : !survivor?.alive ? 'Out · go again' : needsPick ? 'Pick this week' : `${run.weeks} WK${run.weeks === 1 ? '' : 'S'} · IN`,
-      colors: HUB_TILES.survivor,
+      icon: survivor?.alive ? 'shield-check-outline' : 'shield-outline',
+      title: 'Survivor',
+      stat: !run ? 'Beat the AI' : !survivor?.alive ? 'Out · go again' : needsPick ? 'Pick this week' : `${run.weeks} week${run.weeks === 1 ? '' : 's'} · in`,
       dot: needsPick,
     },
   ] as const;
   return (
-    <Row style={{ marginTop: space.sm, alignItems: 'stretch' }} gap={space.sm}>
+    <Row style={{ marginTop: space.md, alignItems: 'stretch' }} gap={space.sm}>
       {tiles.map((x) => (
         <PressableScale
           key={x.key}
           onPress={() => router.push(x.href)}
           accessibilityRole="button"
           accessibilityLabel={`${x.title.toLowerCase()}: ${x.stat}${x.dot ? ', needs this week’s team' : ''}`}
-          scaleTo={0.95}
-          style={{ flex: 1, borderRadius: 22, shadowColor: x.colors[1], shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 }}
+          scaleTo={0.96}
+          style={[{ flex: 1, borderRadius: radius.lg, padding: space.md, minHeight: 112, justifyContent: 'space-between', backgroundColor: t.glass, borderWidth: 1, borderColor: t.glassBorder }, cardShadow(t)]}
         >
-          <LinearGradient colors={[...x.colors]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: 12, minHeight: 116, justifyContent: 'space-between', overflow: 'hidden' }}>
-            <View pointerEvents="none" style={{ position: 'absolute', right: -18, bottom: -20 }}>
-              <Icon name={x.icon} size={84} color="rgba(255,255,255,0.28)" />
-            </View>
-            <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.42)', alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name={x.icon} size={20} color={INK} />
-            </View>
-            <View style={{ marginTop: space.md }}>
-              <Text v="h2" color={INK} numberOfLines={1} style={{ fontSize: 19, lineHeight: 22 }}>
-                {x.title}
-              </Text>
-              <Text v="tiny" color={INK} numberOfLines={1} style={{ fontWeight: '800' }}>
-                {x.stat}
-              </Text>
-            </View>
-            {x.dot ? <View style={{ position: 'absolute', top: 10, right: 10, width: 12, height: 12, borderRadius: 6, backgroundColor: '#E11D48', borderWidth: 2, borderColor: '#FFFFFF' }} /> : null}
-          </LinearGradient>
+          <IconCircle name={x.icon} size={36} />
+          <View style={{ marginTop: space.md }}>
+            <Text v="body" numberOfLines={1} style={{ fontWeight: '700' }}>
+              {x.title}
+            </Text>
+            <Text v="tiny" muted numberOfLines={1}>
+              {x.stat}
+            </Text>
+          </View>
+          {x.dot ? <View style={{ position: 'absolute', top: 12, right: 12, width: 10, height: 10, borderRadius: 5, backgroundColor: t.live }} /> : null}
         </PressableScale>
       ))}
     </Row>
@@ -319,12 +295,12 @@ export function SurvivorStrip({ s, style }: { s: SurvivorSummary | undefined; st
   const run = s.run;
   const needsPick = s.alive && !s.this_week;
   const title = !run
-    ? 'SURVIVOR'
+    ? 'Survivor'
     : !s.alive
-      ? 'SURVIVOR · OUT'
+      ? 'Survivor · out'
       : run.weeks
-        ? `SURVIVOR · ${run.weeks} WEEK${run.weeks === 1 ? '' : 'S'}`
-        : 'SURVIVOR · WEEK 1';
+        ? `Survivor · ${run.weeks} week${run.weeks === 1 ? '' : 's'}`
+        : 'Survivor · week 1';
   const line = !run
     ? 'One team a week. Never the same team twice. Can you outlast the AI?'
     : s.alive
@@ -334,13 +310,12 @@ export function SurvivorStrip({ s, style }: { s: SurvivorSummary | undefined; st
       : run.verdict === 'you'
         ? 'You outlasted the AI. Start a new run with any team.'
         : 'Start a new run: pick any team this week.';
-  const accent = needsPick ? t.pending : t.accent2;
   return (
     <PressableScale onPress={() => router.push('/survivor')} accessibilityRole="button" accessibilityLabel={`${title}. ${line}`} style={[{ marginTop: space.sm }, style]}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.lg, backgroundColor: alpha(accent, t.mode === 'light' ? 0.1 : 0.16), borderWidth: 1, borderColor: alpha(accent, 0.5) }}>
-        <Icon name={s.alive ? 'shield-check' : 'shield-outline'} size={28} color={accent} />
+      <View style={[{ flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderRadius: radius.lg, backgroundColor: t.glass, borderWidth: 1, borderColor: t.glassBorder }, cardShadow(t)]}>
+        <IconCircle name={s.alive ? 'shield-check-outline' : 'shield-outline'} />
         <View style={{ flex: 1 }}>
-          <Text v="h2" style={{ fontSize: 17, lineHeight: 20 }} numberOfLines={1}>
+          <Text v="body" style={{ fontWeight: '700' }} numberOfLines={1}>
             {title}
           </Text>
           <Text v="small" dim numberOfLines={2}>
@@ -348,9 +323,9 @@ export function SurvivorStrip({ s, style }: { s: SurvivorSummary | undefined; st
           </Text>
         </View>
         {needsPick ? (
-          <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, backgroundColor: t.mode === 'light' ? dark.pending : alpha(t.pending, 0.25) }}>
-            <Text v="tiny" color={t.mode === 'light' ? onColor(dark.pending) : t.pending} style={{ fontWeight: '800' }}>
-              PICK
+          <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: t.brand }}>
+            <Text v="tiny" color={t.brandText} style={{ fontWeight: '700' }}>
+              Pick
             </Text>
           </View>
         ) : (

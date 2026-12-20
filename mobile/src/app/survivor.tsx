@@ -20,7 +20,7 @@ import { Button, Chip, ChipRow, Disclaimer, EmptyState, Icon, Loading, Row, Sect
 import { ListSkeleton } from '@/components/skeletons';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
 import { type ChainCell, runChain } from '@/lib/runchain';
-import { alpha, radius, space, TAP, useTheme } from '@/theme/theme';
+import { alpha, HERO, radius, space, TAP, useTheme } from '@/theme/theme';
 
 const mini = (x: SvTeam): TeamMini => ({ id: x.id, name: x.name, short_name: x.name, code: x.code, color: x.color, logo: x.logo });
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -60,7 +60,7 @@ function WeekRow({ wk, mine, ai }: { wk: string; mine: SvPick | null; ai: SvPick
   return (
     <Glass style={{ marginBottom: space.sm }}>
       <Text v="tiny" muted style={{ fontWeight: '800', marginBottom: 6 }}>
-        {weekLabel(wk).toUpperCase()}
+        {weekLabel(wk)}
       </Text>
       {mine ? (
         <Row gap={space.sm}>
@@ -82,7 +82,7 @@ function WeekRow({ wk, mine, ai }: { wk: string; mine: SvPick | null; ai: SvPick
       )}
       {ai ? (
         <Row gap={space.sm} style={{ marginTop: 8, paddingTop: 8, borderTopWidth: 1, borderColor: t.border }}>
-          <Icon name="robot-outline" size={18} color={t.hot} />
+          <Icon name="robot-outline" size={18} color={t.textDim} />
           <Text v="small" dim style={{ flex: 1 }} numberOfLines={1}>
             AI: {ai.team.name} {ai.prob !== null ? `(${pct(ai.prob)})` : ''} · {resultLine(ai).replace(/ · (Today|Tomorrow|\w{3}).*$/, '')}
           </Text>
@@ -220,7 +220,7 @@ function RunLine({ r }: { r: SvRunSummary }) {
   const t = useTheme();
   return (
     <Row gap={space.sm} style={{ paddingVertical: 8, borderBottomWidth: 1, borderColor: t.border }}>
-      <Icon name={r.verdict === 'you' ? 'trophy' : r.verdict === 'ai' ? 'robot' : 'shield-outline'} size={18} color={r.verdict === 'you' ? t.gold : r.verdict === 'ai' ? t.hot : t.textMuted} />
+      <Icon name={r.verdict === 'you' ? 'trophy' : r.verdict === 'ai' ? 'robot' : 'shield-outline'} size={18} color={r.verdict === 'you' ? t.brand : t.textMuted} />
       <Text v="small" style={{ flex: 1 }}>
         {weekLabel(r.started)}: {plural(r.weeks, 'week')} · AI {r.ai_weeks}
       </Text>
@@ -300,7 +300,7 @@ export default function SurvivorScreen() {
       <View style={{ flex: 1, backgroundColor: t.bg }}>
         <Backdrop height={420} />
         <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-          <TopBar title="SURVIVOR" />
+          <TopBar title="Survivor" />
           <ListSkeleton hero chips={false} rows={3} height={96} />
         </SafeAreaView>
       </View>
@@ -313,13 +313,12 @@ export default function SurvivorScreen() {
 
   const hero = (
     <FadeIn>
-      <LinearGradient colors={[t.accent2, t.brand]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, overflow: 'hidden' }}>
-        <View style={{ position: 'absolute', right: -30, top: -30, width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(255,255,255,0.10)' }} />
+      <LinearGradient colors={[...HERO]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, overflow: 'hidden' }}>
         <Row gap={space.md}>
           <Icon name={alive ? 'shield-check' : 'shield-outline'} size={44} color="#fff" />
           <View style={{ flex: 1 }}>
             <Text v="display" color="#fff">
-              {alive && run ? (run.weeks ? `STILL IN · ${plural(run.weeks, 'WEEK')}` : 'WEEK 1 · GAME ON') : run ? 'OUT' : 'SURVIVOR'}
+              {alive && run ? (run.weeks ? `Still in · ${plural(run.weeks, 'week')}` : 'Week 1 · game on') : run ? 'Out' : 'Survivor'}
             </Text>
             <Text v="small" color="rgba(255,255,255,0.9)">
               {alive
@@ -338,7 +337,7 @@ export default function SurvivorScreen() {
               <Text v="tiny" color="rgba(255,255,255,0.8)" style={{ fontWeight: '800' }}>
                 YOU
               </Text>
-              <Text v="hero" color="#fff" style={{ fontSize: 48, lineHeight: 52 }}>
+              <Text v="hero" color="#fff" style={{ fontSize: 36, lineHeight: 39 }}>
                 {run.weeks}
               </Text>
               <Text v="tiny" color="rgba(255,255,255,0.8)">
@@ -352,7 +351,7 @@ export default function SurvivorScreen() {
               <Text v="tiny" color="rgba(255,255,255,0.8)" style={{ fontWeight: '800' }}>
                 AI
               </Text>
-              <Text v="hero" color="#fff" style={{ fontSize: 48, lineHeight: 52 }}>
+              <Text v="hero" color="#fff" style={{ fontSize: 36, lineHeight: 39 }}>
                 {run.ai_weeks}
               </Text>
               <Text v="tiny" color="rgba(255,255,255,0.8)">
@@ -385,14 +384,14 @@ export default function SurvivorScreen() {
     body = (
       <>
         {/* this week */}
-        <SectionHeader title={`This week · ${weekLabel(d?.week ?? '')}`} icon="calendar-week" color={t.brand} />
+        <SectionHeader title={`This week · ${weekLabel(d?.week ?? '')}`} />
         {tw && !picking ? (
           <Pop>
             <Glass>
               <Row gap={space.md}>
                 <TeamBadge team={mini(tw.team)} size={52} plate />
                 <View style={{ flex: 1 }}>
-                  <Text v="title">{tw.team.name.toUpperCase()}</Text>
+                  <Text v="title">{tw.team.name}</Text>
                   <Text v="small" dim>
                     to win {tw.side === 'home' ? 'v' : 'at'} {tw.opponent.name}
                   </Text>
@@ -405,7 +404,7 @@ export default function SurvivorScreen() {
               </Row>
               {d?.ai_this_week ? (
                 <Row gap={space.sm} style={{ marginTop: space.md, paddingTop: space.sm, borderTopWidth: 1, borderColor: t.border }}>
-                  <Icon name="robot-outline" size={20} color={t.hot} />
+                  <Icon name="robot-outline" size={20} color={t.textDim} />
                   <Text v="small" dim style={{ flex: 1 }}>
                     The AI picked {d.ai_this_week.team.name}
                     {d.ai_this_week.prob !== null ? ` (${pct(d.ai_this_week.prob)} to win)` : ''}.
@@ -468,7 +467,7 @@ export default function SurvivorScreen() {
             ) : (
               byDay.map(([day, list]) => (
                 <View key={day}>
-                  <SectionHeader title={day} icon="calendar" />
+                  <SectionHeader title={day} />
                   {list.map((m) => (
                     <OptionRow key={m.id} m={m} chosen={tw && tw.matchId === m.id ? tw.team.id : null} busy={busy} onPick={(side) => pick(m, side)} />
                   ))}
@@ -481,7 +480,7 @@ export default function SurvivorScreen() {
         {/* this run, week by week */}
         {weeks.length ? (
           <>
-            <SectionHeader title={alive ? 'This run' : 'Last run'} icon="shield-half-full" color={t.accent2} />
+            <SectionHeader title={alive ? 'This run' : 'Last run'} />
             {weeks.map((w) => (
               <WeekRow key={w.wk} {...w} />
             ))}
@@ -523,7 +522,7 @@ export default function SurvivorScreen() {
           </Glass>
         ) : null}
 
-        <SectionHeader title="How it works" icon="help-circle-outline" />
+        <SectionHeader title="How it works" />
         <Glass>
           {[
             ['calendar-week', 'Each week (Monday to Sunday) pick one football team to win.'],
@@ -554,7 +553,7 @@ export default function SurvivorScreen() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Backdrop height={420} />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <TopBar title="SURVIVOR" />
+        <TopBar title="Survivor" />
         <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xxl }} refreshControl={<RefreshControl refreshing={s.refreshing} onRefresh={() => (s.refresh(), opts.refresh())} tintColor={t.brand} />}>
           {hero}
           <StatusBanner error={s.error} offline={s.offline} updatedAt={s.updatedAt} onRetry={s.refresh} />

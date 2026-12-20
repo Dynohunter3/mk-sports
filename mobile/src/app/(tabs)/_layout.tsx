@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, Tabs } from 'expo-router';
 import { type ComponentProps, useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, View } from 'react-native';
@@ -9,7 +8,7 @@ import { GlassBar } from '@/components/glass';
 import { haptic, motionEnabled } from '@/components/motion';
 import { Icon, Text } from '@/components/ui';
 import { usePrefs } from '@/state/prefs';
-import { useTheme } from '@/theme/theme';
+import { alpha, useTheme } from '@/theme/theme';
 
 const ICON_SLOT = 34;
 
@@ -64,17 +63,11 @@ function GlassTabBar({ state, navigateToTab }: BottomTabBarProps) {
                 width: slot,
                 height: 54,
                 borderRadius: 18,
-                overflow: 'hidden',
                 transform: [{ translateX: x }],
-                shadowColor: t.brand,
-                shadowOpacity: t.mode === 'dark' ? 0.5 : 0.3,
-                shadowRadius: 10,
-                shadowOffset: { width: 0, height: 3 },
+                // the active tab: a soft wash of the brand colour, its icon and label in the brand colour
+                backgroundColor: alpha(t.brand, t.mode === 'dark' ? 0.16 : 0.1),
               }}
-            >
-              {/* the active tab: a brand gradient (green to cyan), with its icon and label in the colour that reads on it */}
-              <LinearGradient colors={[t.brand, t.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1, borderRadius: 18 }} />
-            </Animated.View>
+            />
           ) : null}
           {state.routes.map((route, i) => {
             const tab = TABS.find((x) => x.name === route.name);
@@ -87,7 +80,7 @@ function GlassTabBar({ state, navigateToTab }: BottomTabBarProps) {
               }
             };
             const center = tab.name === 'team';
-            const color = on ? t.brandText : t.textMuted;
+            const color = on ? t.brand : t.textMuted;
             return (
               <Pressable key={route.key} onPress={go} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={tab.title} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: 68 }}>
                 {/* same-height icon slot for every tab, so icons, crest and labels share one line */}
@@ -104,7 +97,7 @@ function GlassTabBar({ state, navigateToTab }: BottomTabBarProps) {
                   )}
                   </TabIcon>
                 </View>
-                <Text v="tiny" style={{ marginTop: 3, fontWeight: on ? '900' : '600', fontSize: 11 }} color={color} numberOfLines={1}>
+                <Text v="tiny" style={{ marginTop: 3, fontWeight: on ? '700' : '500' }} color={color} numberOfLines={1}>
                   {center && fav ? fav.code : tab.title}
                 </Text>
               </Pressable>

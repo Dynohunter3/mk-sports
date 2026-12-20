@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, SectionList, StyleSheet, View, type ViewStyle } from 'react-native';
@@ -18,19 +17,11 @@ import { UpdateCard } from '@/components/update';
 import { Confetti, FadeIn, PressableScale, Skeleton, stagger } from '@/components/motion';
 import { Avatar } from '@/components/profile';
 import { MatchRow, StatusChip, TeamBadge } from '@/components/match';
-import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
+import { Chip, ChipRow, Disclaimer, EmptyState, Icon, IconCircle, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
 import { dayLabel, deviceTimeZone, kickoffTime, pct } from '@/lib/format';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
-import { alpha, cardShadow, forWhiteText, LeagueTheme, mix, type Palette, soft, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
-
-const SECTION_ICONS: Record<string, string> = {
-  my_teams: 'star',
-  today: 'calendar-today',
-  top_predictions: 'robot-outline',
-  upcoming: 'calendar-arrow-right',
-  results: 'flag-checkered',
-};
+import { alpha, cardShadow, LeagueTheme, type Palette, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
 
 /** The round header buttons: white with a soft shadow in light mode (a grey disc looked dull), see-through in dark mode. */
 function roundButton(t: Palette): ViewStyle[] {
@@ -64,10 +55,8 @@ function LeagueChips() {
           <Chip
             key={slug}
             label={lg.shortName}
-            color={lg.theme.accent}
             selected={prefs.homeLeague === slug}
             onPress={() => update({ homeLeague: prefs.homeLeague === slug ? null : slug })}
-            left={<View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: lg.theme.primary, borderWidth: 2, borderColor: lg.theme.accent }} />}
           />
         );
       })}
@@ -81,9 +70,7 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
     return (
       <Glass onPress={() => router.navigate('/team')} accessibilityLabel="Choose your team" style={{ marginTop: space.md }}>
         <Row gap={space.md}>
-          <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: soft(t, t.brand, 0.2), alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="shield-plus-outline" size={26} color={t.brand} />
-          </View>
+          <IconCircle name="shield-plus-outline" size={44} />
           <View style={{ flex: 1 }}>
             <Text v="h3">Choose your team</Text>
             <Text v="small" dim>
@@ -109,12 +96,12 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
     return (
       <Pressable key={m.id} onPress={() => router.push(`/match/${m.id}`)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
         <Row gap={10}>
-          <Text v="tiny" muted style={{ width: 40, fontWeight: '800' }}>
+          <Text v="small" muted style={{ width: 40 }}>
             {label}
           </Text>
           <TeamBadge team={opp} size={22} />
           <View style={{ flex: 1 }}>
-            <Text v="small" style={{ fontWeight: '700' }} numberOfLines={1}>
+            <Text v="body" style={{ fontWeight: '600' }} numberOfLines={1}>
               {home ? 'vs' : '@'} {opp.short_name}
             </Text>
             <Text v="tiny" muted numberOfLines={1}>
@@ -129,7 +116,7 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
               <Text v="mono">{`${us ?? 0}-${them ?? 0}`}</Text>
               {res ? (
                 <View style={{ width: 22, height: 22, borderRadius: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: res === 'W' ? t.win : res === 'L' ? t.loss : t.draw }}>
-                  <Text v="tiny" color="#fff" style={{ fontWeight: '900' }}>
+                  <Text v="tiny" color="#fff" style={{ fontWeight: '700' }}>
                     {res}
                   </Text>
                 </View>
@@ -142,42 +129,31 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
       </Pressable>
     );
   };
-  // light mode: the top of the card is solid in the team's colour, deep enough for white text (as on the team hub);
-  // a pale tint of the colour over the whole card looked washed out
-  const light = t.mode === 'light';
-  const top = forWhiteText(mix(fav.color || t.brand, '#000000', 0.15), 4.5);
   return (
-    <Glass tint={light ? null : fav.color} style={{ marginTop: space.md }} padded={false}>
-      <Pressable onPress={() => router.navigate('/team')} accessibilityRole="button" accessibilityLabel={`${fav.name} team hub`} style={{ padding: space.lg, paddingBottom: light ? space.md : space.sm }}>
-        {light ? <LinearGradient pointerEvents="none" colors={[top, mix(top, '#0B1222', 0.35)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
+    <Glass style={{ marginTop: space.md }} padded={false}>
+      <Pressable onPress={() => router.navigate('/team')} accessibilityRole="button" accessibilityLabel={`${fav.name} team hub`} style={{ padding: space.lg, paddingBottom: space.sm }}>
         <Row gap={space.md}>
-          {light ? (
-            <View style={{ padding: 3, borderRadius: 34, backgroundColor: '#FFFFFF' }}>
-              <Crest team={fav} size={52} />
-            </View>
-          ) : (
-            <Crest team={fav} size={56} />
-          )}
+          <Crest team={fav} size={48} />
           <View style={{ flex: 1 }}>
-            <Text v="label" dim color={light ? 'rgba(255,255,255,0.82)' : undefined}>
+            <Text v="small" muted>
               My team
             </Text>
-            <Text v="h2" numberOfLines={1} color={light ? '#FFFFFF' : undefined}>
+            <Text v="h2" numberOfLines={1}>
               {fav.name}
             </Text>
           </View>
-          <Row gap={2}>
-            <Text v="small" color={light ? '#FFFFFF' : t.brand} style={{ fontWeight: '800' }}>
+          <Row gap={1}>
+            <Text v="small" color={t.brand} style={{ fontWeight: '600' }}>
               Team hub
             </Text>
-            <Icon name="chevron-right" color={light ? '#FFFFFF' : t.brand} />
+            <Icon name="chevron-right" size={18} color={t.brand} />
           </Row>
         </Row>
       </Pressable>
-      <View style={{ paddingHorizontal: space.lg, paddingTop: light ? space.xs : 0, paddingBottom: space.md }}>
-        {live ? line(live, 'LIVE') : null}
-        {next ? line(next, 'NEXT') : null}
-        {last ? line(last, 'LAST') : null}
+      <View style={{ paddingHorizontal: space.lg, paddingBottom: space.md }}>
+        {live ? line(live, 'Live') : null}
+        {next ? line(next, 'Next') : null}
+        {last ? line(last, 'Last') : null}
         {!live && !next && !last ? (
           <Text v="small" dim style={{ paddingVertical: space.sm }}>
             No matches in the next few days. Open the team hub for the full schedule.
@@ -224,8 +200,8 @@ function Home() {
       .sort((a, b) => a.start_time.localeCompare(b.start_time));
   }, [feed.data]);
   const hour = new Date().getHours();
-  const hello = hour < 5 ? 'LATE NIGHT' : hour < 12 ? 'GOOD MORNING' : hour < 18 ? 'GOOD AFTERNOON' : 'GOOD EVENING';
-  const firstName = me?.display_name && me.display_name !== 'You' ? me.display_name.split(' ')[0].toUpperCase() : null;
+  const hello = hour < 5 ? 'Late night' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const firstName = me?.display_name && me.display_name !== 'You' ? me.display_name.split(' ')[0] : null;
   // upcoming matches where the model's call is in its strongest band
   const strongCalls = useMemo(() => {
     const seen = new Set<string>();
@@ -271,7 +247,7 @@ function Home() {
         <Pressable onPress={() => router.push(`/league/${lg.slug}`)} accessibilityRole="link" style={{ minHeight: 40, justifyContent: 'center' }}>
           <Row gap={6}>
             <Icon name="table-large" size={18} color={t.brand} />
-            <Text v="small" color={t.brand} style={{ fontWeight: '800' }}>
+            <Text v="small" color={t.brand} style={{ fontWeight: '600' }}>
               {lg.name}: table, fixtures and player stats
             </Text>
           </Row>
@@ -296,54 +272,44 @@ function Home() {
       ) : null}
       {liveItems.length ? (
         <>
-          <SectionHeader title={prefs.dataSaver ? 'Live now' : 'Live now · auto-updating'} icon="access-point" color={t.live} />
+          <SectionHeader title={prefs.dataSaver ? 'Live now' : 'Live now · auto-updating'} />
           <MatchStrip items={liveItems} />
         </>
       ) : null}
-      <PressableScale onPress={() => router.push('/predictions')} accessibilityRole="button" accessibilityLabel="All predictions, including draw calls" scaleTo={0.97} style={[{ marginTop: space.md, borderRadius: 22 }, cardShadow(t)]}>
-        {/* a deep violet banner in both modes, white text on it */}
-        <LinearGradient colors={['#5B2FD6', '#2A1B78']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: space.lg, overflow: 'hidden' }}>
-          <View pointerEvents="none" style={{ position: 'absolute', right: -24, top: -30 }}>
-            <Icon name="crystal-ball" size={130} color="rgba(255,255,255,0.10)" />
+      <Glass onPress={() => router.push('/predictions')} accessibilityLabel="All predictions, including draw calls" style={{ marginTop: space.md }}>
+        <Row gap={space.md}>
+          <IconCircle name="crystal-ball" />
+          <View style={{ flex: 1 }}>
+            <Text v="body" style={{ fontWeight: '700' }}>
+              AI predictions
+            </Text>
+            <Text v="small" dim>
+              Every football call this week: wins, draws and safer calls
+            </Text>
           </View>
-          <Row gap={space.md}>
-            <View style={{ width: 50, height: 50, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)', alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="crystal-ball" size={28} color="#FFFFFF" />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text v="h2" color="#FFFFFF">
-                AI PREDICTIONS
-              </Text>
-              <Text v="small" color="rgba(255,255,255,0.86)">
-                Every football call this week: wins, draws and safer calls
-              </Text>
-            </View>
-            <Icon name="chevron-right" size={24} color="#FFFFFF" />
+          <Icon name="chevron-right" size={22} color={t.textMuted} />
+        </Row>
+        {rec30 && rec30.n >= 10 ? (
+          <Row style={{ marginTop: space.md, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }} gap={6}>
+            <Icon name="check-decagram-outline" size={16} color={t.brand} />
+            <Text v="small" style={{ fontWeight: '600' }}>
+              Last 30 days: {Math.round((rec30.hit_rate ?? 0) * 100)}% right
+            </Text>
+            <Text v="small" muted>
+              · {rec30.n} matches graded
+            </Text>
           </Row>
-          {rec30 && rec30.n >= 10 ? (
-            <Row style={{ marginTop: space.md }} gap={space.sm}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.14)' }}>
-                <Icon name="check-decagram" size={14} color="#7CFFC4" />
-                <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '800' }}>
-                  Last 30 days: {Math.round((rec30.hit_rate ?? 0) * 100)}% right
-                </Text>
-              </View>
-              <Text v="tiny" color="rgba(255,255,255,0.8)" style={{ fontWeight: '700' }}>
-                {rec30.n} matches graded
-              </Text>
-            </Row>
-          ) : null}
-        </LinearGradient>
-      </PressableScale>
+        ) : null}
+      </Glass>
       {strongCalls.length ? (
         <>
-          <SectionHeader title="Strongest calls" icon="shield-check" color={t.win} action="All predictions" onAction={() => router.push('/predictions')} />
+          <SectionHeader title="Strongest calls" action="All predictions" onAction={() => router.push('/predictions')} />
           <MatchStrip items={strongCalls} />
         </>
       ) : null}
       {news.data?.items.length ? (
         <>
-          <SectionHeader title="Trending" icon="fire" color={t.pending} action="All news" onAction={() => router.navigate('/news')} />
+          <SectionHeader title="Trending" action="All news" onAction={() => router.navigate('/news')} />
           <Glass padded={false} style={{ paddingHorizontal: space.md }}>
             {news.data.items.slice(0, 3).map((a) => (
               <ArticleRow key={a.id} a={a} />
@@ -372,7 +338,7 @@ function Home() {
               <MatchRow m={item} showLeague={!league} />
             </FadeIn>
           )}
-          renderSectionHeader={({ section }) => <SectionHeader title={section.title} icon={SECTION_ICONS[section.key]} />}
+          renderSectionHeader={({ section }) => <SectionHeader title={section.title} />}
           stickySectionHeadersEnabled={false}
           ListHeaderComponent={header}
           ListEmptyComponent={

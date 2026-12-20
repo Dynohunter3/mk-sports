@@ -75,7 +75,7 @@ function ThisMatch({ tm, extra }: { tm: LineupPlayer; extra: PlayerMatchExtra | 
   const tiles = unused ? [] : keys.filter(([k]) => tm.stats[k] !== undefined && (tm.stats[k] > 0 || always.includes(k)));
   return (
     <>
-      <SectionHeader title={live ? 'This match · live' : 'This match'} icon="whistle" />
+      <SectionHeader title={live ? 'This match · live' : 'This match'} />
       <Glass>
         <Text v="small" dim style={{ marginBottom: space.sm }}>
           {[role, tm.subbedOut !== null ? `off ${tm.subbedOut}` : null, tm.red ? 'sent off' : null, tm.positionName].filter(Boolean).join(' · ')}
@@ -83,7 +83,7 @@ function ThisMatch({ tm, extra }: { tm: LineupPlayer; extra: PlayerMatchExtra | 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
           {mins && !before && !unused ? <StatTile label="Minutes" value={String(tm.minutes)} sub={live ? 'so far' : undefined} /> : null}
           {tiles.map(([k, label]) => (
-            <StatTile key={k} label={label} value={String(tm.stats[k])} color={k === 'G' && tm.stats[k] ? t.brand : k === 'RC' ? t.live : undefined} />
+            <StatTile key={k} label={label} value={String(tm.stats[k])} color={k === 'RC' && tm.stats[k] ? t.live : undefined} />
           ))}
           {tm.xg ? <StatTile label="xG" value={tm.xg.toFixed(2)} sub="MK Sports model" /> : null}
         </View>
@@ -104,7 +104,7 @@ function ThisMatch({ tm, extra }: { tm: LineupPlayer; extra: PlayerMatchExtra | 
 
       {shots.length ? (
         <>
-          <SectionHeader title="Shots" icon="target" />
+          <SectionHeader title="Shots" />
           <Glass>
             <Text v="small" dim style={{ marginBottom: space.sm }}>
               {shots.length} shot{shots.length === 1 ? '' : 's'} · {onTarget} on target{located || shots.some((s) => s.penalty) ? ` · ${xg.toFixed(2)} xG` : ''}
@@ -178,7 +178,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
         <LinearGradient colors={[t.heroFrom, t.heroTo]} start={{ x: 0, y: 0 }} end={{ x: 0.3, y: 1 }}>
           <DarkSurface>
           {p.jersey ? (
-            <Text v="hero" color="rgba(255,255,255,0.07)" style={{ position: 'absolute', right: -6, top: 30, fontSize: 190, lineHeight: 200 }} accessibilityElementsHidden importantForAccessibility="no">
+            <Text v="hero" color="rgba(255,255,255,0.07)" style={{ position: 'absolute', right: -6, top: 30, fontSize: 143, lineHeight: 150 }} accessibilityElementsHidden importantForAccessibility="no">
               {p.jersey}
             </Text>
           ) : null}
@@ -225,7 +225,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.lg }}>
                   {tiles.map((x) => (
                     <View key={x.label} style={{ flexGrow: 1, flexBasis: '40%', minWidth: 0, paddingVertical: 8, paddingHorizontal: 10, borderRadius: radius.md, backgroundColor: 'rgba(0,0,0,0.22)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' }}>
-                      <Text v="tiny" color="rgba(255,255,255,0.7)" style={{ fontWeight: '700', textTransform: 'uppercase' }}>
+                      <Text v="tiny" color="rgba(255,255,255,0.7)" style={{ fontWeight: '600' }}>
                         {x.label}
                       </Text>
                       <Row gap={5} style={{ marginTop: 2 }}>
@@ -248,16 +248,16 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
 
           {current ? (
             <>
-              <SectionHeader title={`Season · ${current.competition}`} icon="chart-box-outline" />
+              <SectionHeader title={`Season · ${current.competition}`} />
               <Glass>
                 <Row gap={space.sm}>
                   {(keeper ? ['SV', 'GA'] : ['G', 'A']).map((k) =>
                     val(current, k) !== null ? (
                       <View key={k} style={{ flex: 1, padding: space.md, borderRadius: radius.md, backgroundColor: soft(t, t.brand, 0.1, 0.95), borderWidth: 1, borderColor: softBorder(t, t.brand, 0.35) }}>
-                        <Text v="tiny" muted style={{ fontWeight: '800', textTransform: 'uppercase' }}>
+                        <Text v="tiny" muted style={{ fontWeight: '600' }}>
                           {SHORT_NAMES[k]}
                         </Text>
-                        <Text v="hero" color={t.brand} style={{ fontSize: 44, lineHeight: 48 }}>
+                        <Text v="hero" color={t.brand} style={{ fontSize: 33, lineHeight: 36 }}>
                           {val(current, k)}
                         </Text>
                       </View>
@@ -269,7 +269,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
                     .filter(({ l }) => !(keeper ? ['SV', 'GA'] : ['G', 'A']).includes(l))
                     .map(({ l, i }) => (
                       <View key={l} style={{ width: '33.33%', paddingVertical: 8, paddingRight: 6 }}>
-                        <Text v="h2" style={{ fontSize: 22, lineHeight: 25 }}>
+                        <Text v="h2" style={{ fontSize: 18, lineHeight: 20 }}>
                           {current.values[i] ?? '-'}
                         </Text>
                         <Text v="tiny" muted numberOfLines={1}>
@@ -286,7 +286,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
 
           {p.recent.length ? (
             <>
-              <SectionHeader title="Recent form · last 5" icon="chart-timeline-variant" />
+              <SectionHeader title="Recent form · last 5" />
               <Glass padded={false}>
                 {p.recent.map((r, i) => {
                   const g = Number(r.stats.find((s) => /goal/i.test(s.label))?.value ?? 0) || 0;
@@ -330,7 +330,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
 
           {p.season.length > 1 ? (
             <>
-              <SectionHeader title="All competitions" icon="trophy-outline" />
+              <SectionHeader title="All competitions" />
               <Glass padded={false}>
                 <Row style={{ paddingHorizontal: space.lg, paddingTop: space.sm, paddingBottom: 4 }}>
                   <Text v="tiny" muted style={{ flex: 1 }}>
@@ -374,7 +374,7 @@ function Career({ facts }: { facts: PlayerFacts }) {
   const clubs = [...facts.clubs].reverse(); // newest first
   return (
     <>
-      <SectionHeader title="Career" icon="timeline-outline" />
+      <SectionHeader title="Career" />
       <Glass padded={false}>
         {facts.nt ? (
           <Row gap={10} style={{ paddingHorizontal: space.lg, paddingVertical: 10 }}>
@@ -422,7 +422,7 @@ function PlayerXg({ league, team, id }: { league: string; team: string; id: stri
   const diff = d ? d.goals - d.xg : 0;
   return (
     <>
-      <SectionHeader title={`Expected goals · ${lg?.shortName ?? 'this season'}`} icon="target" />
+      <SectionHeader title={`Expected goals · ${lg?.shortName ?? 'this season'}`} />
       <Glass>
         {x.loading || !d ? (
           <Text v="small" dim>
@@ -431,7 +431,7 @@ function PlayerXg({ league, team, id }: { league: string; team: string; id: stri
         ) : (
           <>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
-              <StatTile label="xG" value={d.xg.toFixed(2)} color={t.brand} />
+              <StatTile label="xG" value={d.xg.toFixed(2)} />
               <StatTile label="xG per 90" value={d.xgPer90 !== null ? d.xgPer90.toFixed(2) : '-'} />
               <StatTile label="Non-penalty xG" value={d.npxg.toFixed(2)} />
               <StatTile label="Goals" value={String(d.goals)} sub={d.shots ? `from ${d.shots} shots` : undefined} />

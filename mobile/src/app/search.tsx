@@ -78,7 +78,7 @@ export default function SearchScreen() {
             <>
               {res.competitions.length ? (
                 <>
-                  <SectionHeader title="Competitions" icon="trophy-outline" />
+                  <SectionHeader title="Competitions" />
                   {res.competitions.map((l) =>
                     row(
                       l.slug,
@@ -95,7 +95,7 @@ export default function SearchScreen() {
               ) : null}
               {res.teams.length ? (
                 <>
-                  <SectionHeader title="Teams" icon="shield-outline" />
+                  <SectionHeader title="Teams" />
                   {res.teams.map((tm) =>
                     row(
                       tm.id + tm.league,
@@ -110,7 +110,7 @@ export default function SearchScreen() {
               ) : null}
               {res.players.length ? (
                 <>
-                  <SectionHeader title="Players" icon="account-outline" />
+                  <SectionHeader title="Players" />
                   {res.players.map((p) =>
                     row(
                       p.id,

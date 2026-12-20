@@ -74,6 +74,7 @@ function LeagueView({ id }: { id: string }) {
         ]}
         value={tab}
         onChange={setTab}
+        scroll
       />
       <StatusBanner error={matches.error ?? table.error ?? leaders.error} offline={matches.offline || table.offline} onRetry={() => (tab === 'table' ? table.refresh() : tab === 'players' ? leaders.refresh() : matches.refresh())} />
     </View>

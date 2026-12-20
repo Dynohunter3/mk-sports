@@ -4,18 +4,25 @@ The 2.0 overhaul makes the app lively and game-like while keeping every feature 
 
 ## Look
 
-- **Type:** Barlow Condensed (SIL Open Font License) is the display face. It is used for titles, headings, labels, scores and big numbers, through the `hero`, `score`, `display`, `title`, `h2` and `label` text variants. Body text stays on the system font.
-  - Only three weights are bundled (about 315 KB).
-  - Display variants drop any `fontWeight` passed to them, because Android cannot combine a custom font family with a weight.
-- **Colour:**
-  - Base: the existing dark navy and electric green.
-  - Expressive accents: `hot`, `violet` and `gold`, in both themes.
-  - Teams' own colours drive the match cards, probability bars and match header. `readable()` lifts very dark kits on the dark theme and tones very light ones on the light theme. `matchColors()` swaps a clashing away colour for a contrasting palette colour.
-- **Surfaces:** glass cards remain. Hero moments use bold gradients:
-  - Quick Picks: green → cyan → violet;
-  - results: gold → pink;
-  - level: violet → pink;
-  - match header: a diagonal split in the two teams' colours with a "VS" watermark.
+The type and colour of 2.0 were replaced by a calmer design on 20 Dec 2026 (summary in the README, section 2 › Design). As it stands now:
+
+- **Type** (`src/theme/fonts.ts`, `Text` in `src/components/ui.tsx`): Figtree (SIL Open Font License) for all text, in five weights (400–800, about 40 KB each), each its own font file. The `Text` component turns a weight into its file and never passes `fontWeight` on (Android can't combine one with a custom family; a browser would fake the bold). A weight written in a component's style is taken one step lighter and never above bold (`calmWeight`), because the screens were written for a heavier face. The variants, in sentence case:
+
+  | Variant | Size / line | Weight |
+  |---|---|---|
+  | `hero` | 30 / 36 | 800 |
+  | `score` | 30 / 36, tabular figures | 700 |
+  | `display` | 24 / 30 | 700 |
+  | `title` | 22 / 28 | 700 |
+  | `h2` | 17 / 22 | 700 |
+  | `h3` | 16 | 600 |
+  | `body` / `small` / `tiny` | 15 / 13 / 11 | 400 |
+  | `label` | 13 / 18 | 600 |
+  | `mono` | 15, tabular figures | 600 |
+
+  A style that changes the size of a variant with a set line height keeps the variant's spacing between lines. Barlow Condensed stays for the wordmark, the intro, shirt numbers and the widget. `lib/textfit.ts` has the advance widths of both faces, for fitting team names (`FitText`) and Android's width reserve for short numbers.
+- **Colour:** one accent, the brand green, for every active state in both themes. `leaguePalette()` gives a competition's colours to headers only (`heroFrom`, `heroTo`). `HERO` in `theme/palette.ts` is the one gradient (deep green to teal, white text), used by Quick Picks, *Call it*, the results card and the My game, Survivor and private-league headers. `IconCircle` (brand icon on a soft disc of brand) replaces coloured icon tiles. `hot`, `violet`, `gold` and the cyan `accent2` remain in a few small places: confetti, earned badges, the banker and F1 podium marks, and some chart and icon details.
+- **Surfaces:** plain cards (white with a soft shadow in light mode, glass in dark mode); team colours on the match header, the team hub header and crests.
 
 ## Motion and feel (`src/components/motion.tsx`)
 

@@ -78,7 +78,7 @@ export const FixtureRow = memo(function FixtureRow({ m }: { m: MatchCard }) {
         {name('home')}
         <TeamBadge team={m.home} size={28} />
         <View style={[st.box, { backgroundColor: started ? (t.mode === 'dark' ? alpha('#000000', 0.35) : alpha(t.text, 0.06)) : 'transparent', borderColor: live ? t.live : started ? 'transparent' : alpha(t.text, 0.15) }]}>
-          <Text v="h2" color={live ? t.live : t.text} style={{ fontSize: started ? 20 : 17, lineHeight: 24, fontVariant: ['tabular-nums'] }}>
+          <Text v="h2" color={live ? t.live : t.text} style={{ fontSize: started ? 16 : 14, lineHeight: 19, fontVariant: ['tabular-nums'] }}>
             {started ? `${m.home_score ?? 0} - ${m.away_score ?? 0}` : kickoffTime(m.start_time)}
           </Text>
         </View>

@@ -23,7 +23,7 @@ import { askLiveConsent } from '@/live/consent';
 import { confirm, notify } from '@/lib/dialogs';
 import { relative } from '@/lib/format';
 import { shareText, type ShareOutcome } from '@/lib/share';
-import { alpha, radius, soft, softBorder, space, TAP, useTheme } from '@/theme/theme';
+import { alpha, HERO, radius, soft, softBorder, space, TAP, useTheme } from '@/theme/theme';
 
 const MEDAL = ['🥇', '🥈', '🥉'];
 
@@ -85,7 +85,7 @@ function LeagueCard({ l, meId, onChanged, liveAvailable }: { l: PrivateLeague; m
       <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <View style={{ flex: 1 }}>
           <Text v="h2" numberOfLines={1}>
-            {l.name.toUpperCase()}
+            {l.name}
           </Text>
           <Text v="tiny" dim style={{ fontWeight: '700' }}>
             {l.live ? <Text v="tiny" color={t.win} style={{ fontWeight: '900' }}>{'● LIVE · '}</Text> : null}
@@ -111,7 +111,7 @@ function LeagueCard({ l, meId, onChanged, liveAvailable }: { l: PrivateLeague; m
           return (
             <FadeIn key={r.id} delay={i * 40}>
               <Row style={{ minHeight: 48, paddingHorizontal: space.sm, borderRadius: radius.md, backgroundColor: me ? alpha(t.brand, 0.16) : alpha(t.text, 0.04), borderWidth: me ? 1 : 0, borderColor: alpha(t.brand, 0.6) }} gap={space.sm}>
-                <Text v="h2" style={{ width: 30, textAlign: 'center', fontSize: r.rank <= 3 && r.score > 0 ? 20 : 18 }} color={t.textDim}>
+                <Text v="h2" style={{ width: 30, textAlign: 'center', fontSize: r.rank <= 3 && r.score > 0 ? 16 : 15 }} color={t.textDim}>
                   {r.rank <= 3 && r.score > 0 ? MEDAL[r.rank - 1] : r.rank}
                 </Text>
                 <Text style={{ fontSize: 22 }}>{r.avatar}</Text>
@@ -287,7 +287,7 @@ export default function PrivateLeaguesScreen() {
           <PressableScale onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityLabel="Back" style={{ width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(t.text, 0.08) }}>
             <Icon name="arrow-left" size={22} color={t.text} />
           </PressableScale>
-          <Text v="title">PRIVATE LEAGUES</Text>
+          <Text v="title">Private leagues</Text>
         </Row>
         <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xxl }} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={data.refreshing} onRefresh={refresh} tintColor={t.brand} />}>
           {params.code ? (
@@ -313,13 +313,12 @@ export default function PrivateLeaguesScreen() {
           ) : null}
 
           <FadeIn>
-            <LinearGradient colors={[t.violet, t.hot]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, overflow: 'hidden' }}>
-              <View style={{ position: 'absolute', right: -30, top: -30, width: 140, height: 140, borderRadius: 70, backgroundColor: 'rgba(255,255,255,0.12)' }} />
+            <LinearGradient colors={[...HERO]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, overflow: 'hidden' }}>
               <Text v="label" color="rgba(255,255,255,0.9)">
                 Free to play with your crew
               </Text>
-              <Text v="hero" color="#fff" style={{ fontSize: 40, lineHeight: 42 }}>
-                YOUR LEAGUE, YOUR RULES
+              <Text v="hero" color="#fff">
+                Your league, your rules
               </Text>
               <Text v="small" color="rgba(255,255,255,0.92)" style={{ marginTop: 4 }}>
                 {liveAvailable
@@ -331,7 +330,7 @@ export default function PrivateLeaguesScreen() {
 
           {needsProfile || editProfile ? (
             <>
-              <SectionHeader title="Your name and avatar" icon="account-edit-outline" />
+              <SectionHeader title="Your name and avatar" />
               <Glass>
                 <Text v="small" dim style={{ marginBottom: space.sm }}>
                   This is how your friends see you in league tables.
@@ -354,7 +353,7 @@ export default function PrivateLeaguesScreen() {
           {data.loading && !d ? <Loading /> : null}
           {d?.leagues.length ? (
             <>
-              <SectionHeader title={`My leagues · ${d.leagues.length}`} icon="trophy-outline" color={t.gold} />
+              <SectionHeader title={`My leagues · ${d.leagues.length}`} />
               {d.leagues.map((l) => (
                 <LeagueCard key={l.code} l={l} meId={d.me.id} onChanged={refresh} liveAvailable={liveAvailable} />
               ))}
@@ -379,7 +378,7 @@ export default function PrivateLeaguesScreen() {
             </Pop>
           ) : null}
 
-          <SectionHeader title="Create a league" icon="plus-circle-outline" />
+          <SectionHeader title="Create a league" />
           <Glass>
             <Row>
               <TextInput value={name} onChangeText={setName} maxLength={40} placeholder="e.g. Office League" placeholderTextColor={t.textMuted} style={input(t)} accessibilityLabel="League name" />
@@ -405,7 +404,7 @@ export default function PrivateLeaguesScreen() {
             ) : null}
           </Glass>
 
-          <SectionHeader title="Join with a code" icon="ticket-confirmation-outline" />
+          <SectionHeader title="Join with a code" />
           <Glass>
             <Row>
               <TextInput value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" maxLength={6} placeholder="6-character code" placeholderTextColor={t.textMuted} style={[input(t), { letterSpacing: 3, fontWeight: '800' }]} accessibilityLabel="League code" />

@@ -547,7 +547,7 @@ export default function Settings() {
         <Item icon="chart-bell-curve" title="How accurate is the model?" onPress={() => router.push('/accuracy')} />
       </Card>
 
-      <SectionHeader title="Contact us" icon="card-account-phone-outline" />
+      <SectionHeader title="Contact us" />
       <Card style={{ paddingVertical: 4 }}>
         <Item icon="email-outline" title="Email" sub={CONTACT.email} onPress={() => Linking.openURL(`mailto:${CONTACT.email}?subject=${encodeURIComponent('MK Sports')}`).catch(() => notify(CONTACT.email))} />
         <Item icon="phone-outline" title="Call" sub={CONTACT.phoneLabel} onPress={() => Linking.openURL(`tel:${CONTACT.phone}`).catch(() => notify(CONTACT.phoneLabel))} />

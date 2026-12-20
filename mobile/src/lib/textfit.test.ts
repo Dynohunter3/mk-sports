@@ -90,3 +90,14 @@ test('Android: only short one-line text sized by its own content gets a reserved
   // one line by request: the whole line
   assert.equal(displayReserve('XG TABLE', { size, numberOfLines: 1 }), reserveWidth('XG TABLE', size));
 });
+
+test('the text face (Figtree) has its own widths, wider than the condensed face', () => {
+  // ExtraBold advances, measured in a browser from the bundled font file
+  assert.ok(Math.abs(wordWidthEm('Bournemouth', 'sans') - 6.324) < 0.01);
+  assert.ok(wordWidthEm('Bournemouth', 'sans') > wordWidthEm('Bournemouth'));
+  // a long name shrinks to fit a card's column, and fits at the size chosen
+  const fs = fitFontSize('Bournemouth', 80, 15, 12, { face: 'sans' });
+  assert.ok(fs < 15 && fs >= 12, String(fs));
+  // tabular digits: every digit as wide as the font's tnum figures
+  assert.equal(reserveWidth('10', 20, { face: 'sans', tabular: true }), reserveWidth('88', 20, { face: 'sans', tabular: true }));
+});

@@ -195,7 +195,7 @@ export function TeamForecastCard({ league, names, color }: { league: string; nam
   const name = names.find(Boolean) ?? tm.name;
   return (
     <>
-      <SectionHeader title="Season forecast" icon="chart-bell-curve" />
+      <SectionHeader title="Season forecast" />
       <Card accessibilityLabel={z ? `${name}: ${simPct(tm.zones[z.key])} ${LONG[z.key]}` : undefined}>
         {z ? (
           <Text v="h3">
@@ -210,7 +210,7 @@ export function TeamForecastCard({ league, names, color }: { league: string; nam
         <Row style={{ flexWrap: 'wrap', marginTop: space.sm }} gap={6}>
           {lg.zones.map((zz) => (
             <View key={zz.key} style={[st.zone, { borderColor: t.glassBorder, backgroundColor: alpha(zz.key === 'relegation' ? t.loss : t.win, 0.06 + 0.3 * (tm.zones[zz.key] ?? 0)) }]}>
-              <Text v="tiny" muted style={{ fontWeight: '700', textTransform: 'uppercase' }}>
+              <Text v="tiny" muted style={{ fontWeight: '600' }}>
                 {zz.label}
               </Text>
               <Row gap={4}>

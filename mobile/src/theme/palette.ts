@@ -2,8 +2,12 @@
 /** MK Sports brand: electric green -> cyan on deep navy. */
 export const BRAND = { green: '#2CF59A', cyan: '#16C6FF', navy: '#0B1430', ink: '#060A16' };
 
-/** Light mode's deep MK green to blue, for cards with white text (Quick Picks, Call it). */
-export const LIGHT_HERO = ['#067A4E', '#0B5F8A', '#3730A3'] as const;
+/**
+ * The one gradient the app uses, in both modes: deep MK green to teal, with white text, for the cards that invite
+ * you to play (Quick Picks on Home, Call it on a match). Everything else is a plain card with the brand colour as
+ * its only accent.
+ */
+export const HERO = ['#077D52', '#0B5E78'] as const;
 
 export const dark = {
   mode: 'dark' as const,
