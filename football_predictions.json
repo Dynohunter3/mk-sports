@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T00:20:42+00:00",
+ "generated_at": "2026-12-20T01:04:26+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -137,8 +137,8 @@
    "home_id": "fb-ned-nec",
    "away_id": "fb-ned-den-haag",
    "p": {
-    "home": 0.6442,
-    "draw": 0.2014,
+    "home": 0.646,
+    "draw": 0.1996,
     "away": 0.1544
    },
    "expected_goals": [
@@ -166,9 +166,9 @@
      0.1652
     ],
     "gbm_nomkt": [
-     0.6703,
-     0.212,
-     0.1176
+     0.6747,
+     0.2075,
+     0.1179
     ],
     "market": [
      0.6525,
@@ -178,7 +178,7 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.6442,
+    "pick_probability": 0.646,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
@@ -187,7 +187,7 @@
     }
    },
    "goals": {
-    "over25": 0.6904,
+    "over25": 0.6912,
     "btts": null
    },
    "variant": "with odds",
@@ -196,8 +196,8 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-19T22:33:33+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T01:04:26+00:00",
+   "last_change": "schedule changed (rest days / congestion)",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
@@ -205,15 +205,15 @@
     "quoted_at": "2026-12-19T19:13:59+00:00",
     "fetched_at": "2026-12-19T19:13:59+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
-     "home": 0.6447,
-     "draw": 0.2012,
-     "away": 0.1541
+     "home": 0.6442,
+     "draw": 0.2014,
+     "away": 0.1544
     },
     "pick": "home",
-    "made_at": "2026-12-19T21:32:48+00:00"
+    "made_at": "2026-12-19T22:33:33+00:00"
    },
    "home": {
     "id": "fb-ned-nec",
@@ -538,9 +538,9 @@
    "home_id": "fb-por-sporting-braga",
    "away_id": "fb-por-academico-viseu",
    "p": {
-    "home": 0.6881,
-    "draw": 0.1942,
-    "away": 0.1178
+    "home": 0.6867,
+    "draw": 0.1949,
+    "away": 0.1184
    },
    "expected_goals": [
     1.7317,
@@ -567,9 +567,9 @@
      0.1847
     ],
     "gbm_nomkt": [
-     0.542,
-     0.2747,
-     0.1833
+     0.5411,
+     0.2752,
+     0.1837
     ],
     "market": [
      null,
@@ -579,16 +579,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.6881,
+    "pick_probability": 0.6867,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8822
+     "probability": 0.8816
     }
    },
    "goals": {
-    "over25": 0.5557,
+    "over25": 0.5559,
     "btts": null
    },
    "variant": "no odds yet",
@@ -597,18 +597,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 19,
+   "versions": 20,
    "previous": {
     "p": {
-     "home": 0.6874,
-     "draw": 0.1945,
-     "away": 0.1181
+     "home": 0.6881,
+     "draw": 0.1942,
+     "away": 0.1178
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-sporting-braga",
@@ -637,9 +637,9 @@
    "home_id": "fb-por-sporting-lisbon",
    "away_id": "fb-por-estoril",
    "p": {
-    "home": 0.8093,
-    "draw": 0.1325,
-    "away": 0.0582
+    "home": 0.8077,
+    "draw": 0.1339,
+    "away": 0.0584
    },
    "expected_goals": [
     3.293,
@@ -666,9 +666,9 @@
      0.1159
     ],
     "gbm_nomkt": [
-     0.8116,
-     0.1558,
-     0.0326
+     0.8088,
+     0.1587,
+     0.0325
     ],
     "market": [
      null,
@@ -678,16 +678,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.8093,
+    "pick_probability": 0.8077,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9418
+     "probability": 0.9416
     }
    },
    "goals": {
-    "over25": 0.7158,
+    "over25": 0.716,
     "btts": null
    },
    "variant": "no odds yet",
@@ -696,18 +696,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 19,
+   "versions": 20,
    "previous": {
     "p": {
-     "home": 0.8088,
-     "draw": 0.1328,
-     "away": 0.0583
+     "home": 0.8093,
+     "draw": 0.1325,
+     "away": 0.0582
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-sporting-lisbon",
@@ -3187,9 +3187,9 @@
      0.3171
     ],
     "gbm_nomkt": [
-     0.3917,
-     0.2923,
-     0.316
+     0.3923,
+     0.292,
+     0.3157
     ],
     "market": [
      0.3783,
@@ -3208,14 +3208,14 @@
     }
    },
    "goals": {
-    "over25": 0.4643,
+    "over25": 0.4659,
     "btts": null
    },
    "variant": "with odds",
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -3224,7 +3224,7 @@
     "quoted_at": "2026-12-19T19:43:35+00:00",
     "fetched_at": "2026-12-19T19:43:35+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
      "home": 0.3798,
@@ -3232,7 +3232,7 @@
      "away": 0.3047
     },
     "pick": "home",
-    "made_at": "2026-12-19T19:43:59+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-nacional",
@@ -4570,9 +4570,9 @@
    "home_id": "fb-por-estrela",
    "away_id": "fb-por-maritimo",
    "p": {
-    "home": 0.4732,
-    "draw": 0.2743,
-    "away": 0.2525
+    "home": 0.4729,
+    "draw": 0.2745,
+    "away": 0.2527
    },
    "expected_goals": [
     1.921,
@@ -4599,9 +4599,9 @@
      0.2865
     ],
     "gbm_nomkt": [
-     0.5334,
-     0.2441,
-     0.2225
+     0.5327,
+     0.2463,
+     0.221
     ],
     "market": [
      0.4638,
@@ -4611,23 +4611,23 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4732,
+    "pick_probability": 0.4729,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7475
+     "probability": 0.7473
     }
    },
    "goals": {
-    "over25": 0.5358,
+    "over25": 0.5349,
     "btts": null
    },
    "variant": "with odds",
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -4636,15 +4636,15 @@
     "quoted_at": "2026-12-19T19:43:35+00:00",
     "fetched_at": "2026-12-19T19:43:35+00:00"
    },
-   "versions": 20,
+   "versions": 21,
    "previous": {
     "p": {
-     "home": 0.4729,
-     "draw": 0.2747,
-     "away": 0.2524
+     "home": 0.4732,
+     "draw": 0.2743,
+     "away": 0.2525
     },
     "pick": "home",
-    "made_at": "2026-12-19T19:43:59+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-estrela",
@@ -5285,9 +5285,9 @@
    "home_id": "fb-por-santa-clara",
    "away_id": "fb-por-guimaraes",
    "p": {
-    "home": 0.3788,
-    "draw": 0.3045,
-    "away": 0.3167
+    "home": 0.3779,
+    "draw": 0.3053,
+    "away": 0.3168
    },
    "expected_goals": [
     1.0965,
@@ -5314,9 +5314,9 @@
      0.3416
     ],
     "gbm_nomkt": [
-     0.399,
-     0.3162,
-     0.2849
+     0.397,
+     0.3172,
+     0.2858
     ],
     "market": [
      0.3763,
@@ -5326,23 +5326,23 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3788,
+    "pick_probability": 0.3779,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.6955
+     "probability": 0.6947
     }
    },
    "goals": {
-    "over25": 0.3639,
+    "over25": 0.3647,
     "btts": null
    },
    "variant": "with odds",
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -5351,15 +5351,15 @@
     "quoted_at": "2026-12-19T19:43:35+00:00",
     "fetched_at": "2026-12-19T19:43:35+00:00"
    },
-   "versions": 19,
+   "versions": 20,
    "previous": {
     "p": {
-     "home": 0.3783,
-     "draw": 0.3047,
-     "away": 0.317
+     "home": 0.3788,
+     "draw": 0.3045,
+     "away": 0.3167
     },
     "pick": "home",
-    "made_at": "2026-12-19T17:00:23+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-santa-clara",
@@ -5484,9 +5484,9 @@
    "home_id": "fb-por-rio-ave",
    "away_id": "fb-por-benfica",
    "p": {
-    "home": 0.0629,
+    "home": 0.0628,
     "draw": 0.1002,
-    "away": 0.8369
+    "away": 0.837
    },
    "expected_goals": [
     0.7265,
@@ -5513,9 +5513,9 @@
      0.6729
     ],
     "gbm_nomkt": [
-     0.0916,
-     0.1279,
-     0.7805
+     0.0893,
+     0.126,
+     0.7847
     ],
     "market": [
      0.0563,
@@ -5525,12 +5525,12 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.8369,
+    "pick_probability": 0.837,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9371
+     "probability": 0.9372
     }
    },
    "goals": {
@@ -5541,7 +5541,7 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -5550,7 +5550,7 @@
     "quoted_at": "2026-12-19T19:43:35+00:00",
     "fetched_at": "2026-12-19T19:43:35+00:00"
    },
-   "versions": 19,
+   "versions": 20,
    "previous": {
     "p": {
      "home": 0.0629,
@@ -5558,7 +5558,7 @@
      "away": 0.8369
     },
     "pick": "away",
-    "made_at": "2026-12-19T17:00:23+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-rio-ave",
@@ -5948,7 +5948,7 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -5957,15 +5957,15 @@
     "quoted_at": "2026-12-19T19:43:35+00:00",
     "fetched_at": "2026-12-19T19:43:35+00:00"
    },
-   "versions": 22,
+   "versions": 23,
    "previous": {
     "p": {
-     "home": 0.127,
-     "draw": 0.2168,
-     "away": 0.6562
+     "home": 0.1269,
+     "draw": 0.2172,
+     "away": 0.6559
     },
     "pick": "away",
-    "made_at": "2026-12-19T19:43:59+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-famalicao",
@@ -5993,9 +5993,9 @@
    "home_id": "fb-por-sporting-braga",
    "away_id": "fb-por-academico-viseu",
    "p": {
-    "home": 0.6637,
-    "draw": 0.2155,
-    "away": 0.1208
+    "home": 0.6635,
+    "draw": 0.2154,
+    "away": 0.1211
    },
    "expected_goals": [
     1.7317,
@@ -6022,9 +6022,9 @@
      0.1847
     ],
     "gbm_nomkt": [
-     0.5025,
-     0.3101,
-     0.1874
+     0.5042,
+     0.31,
+     0.1858
     ],
     "market": [
      0.6758,
@@ -6034,12 +6034,12 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.6637,
+    "pick_probability": 0.6635,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8792
+     "probability": 0.8789
     }
    },
    "goals": {
@@ -6050,7 +6050,7 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -6059,7 +6059,7 @@
     "quoted_at": "2026-12-19T19:43:35+00:00",
     "fetched_at": "2026-12-19T19:43:35+00:00"
    },
-   "versions": 12,
+   "versions": 13,
    "previous": {
     "p": {
      "home": 0.6637,
@@ -6067,7 +6067,7 @@
      "away": 0.1208
     },
     "pick": "home",
-    "made_at": "2026-12-19T17:00:23+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-sporting-braga",
@@ -6096,9 +6096,9 @@
    "home_id": "fb-por-sporting-lisbon",
    "away_id": "fb-por-estoril",
    "p": {
-    "home": 0.7991,
+    "home": 0.7987,
     "draw": 0.1352,
-    "away": 0.0657
+    "away": 0.0661
    },
    "expected_goals": [
     3.293,
@@ -6125,9 +6125,9 @@
      0.1159
     ],
     "gbm_nomkt": [
-     0.773,
-     0.1787,
-     0.0483
+     0.7742,
+     0.1792,
+     0.0466
     ],
     "market": [
      0.8038,
@@ -6137,23 +6137,23 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.7991,
+    "pick_probability": 0.7987,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9343
+     "probability": 0.9339
     }
    },
    "goals": {
-    "over25": 0.7135,
+    "over25": 0.7149,
     "btts": null
    },
    "variant": "with odds",
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
     "source": "the_odds_api",
@@ -6162,15 +6162,15 @@
     "quoted_at": "2026-12-19T19:43:35+00:00",
     "fetched_at": "2026-12-19T19:43:35+00:00"
    },
-   "versions": 13,
+   "versions": 14,
    "previous": {
     "p": {
-     "home": 0.799,
+     "home": 0.7991,
      "draw": 0.1352,
      "away": 0.0657
     },
     "pick": "home",
-    "made_at": "2026-12-19T19:43:59+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-sporting-lisbon",
@@ -8082,13 +8082,13 @@
    "home_id": "fb-por-benfica",
    "away_id": "fb-por-sporting-lisbon",
    "p": {
-    "home": 0.5684,
-    "draw": 0.2424,
-    "away": 0.1891
+    "home": 0.5677,
+    "draw": 0.243,
+    "away": 0.1893
    },
    "expected_goals": [
-    1.7742,
-    1.469
+    1.774,
+    1.4706
    ],
    "elo": [
     1676.8904,
@@ -8101,19 +8101,19 @@
      0.2834
     ],
     "dc": [
-     0.4548,
+     0.4544,
      0.2196,
-     0.3256
+     0.326
     ],
     "dcx": [
-     0.3901,
-     0.2332,
-     0.3767
+     0.3899,
+     0.2331,
+     0.377
     ],
     "gbm_nomkt": [
-     0.4427,
-     0.2576,
-     0.2996
+     0.4445,
+     0.2587,
+     0.2968
     ],
     "market": [
      null,
@@ -8123,16 +8123,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5684,
+    "pick_probability": 0.5677,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8109
+     "probability": 0.8107
     }
    },
    "goals": {
-    "over25": 0.6365,
+    "over25": 0.6379,
     "btts": null
    },
    "variant": "no odds yet",
@@ -8141,18 +8141,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 11,
+   "versions": 12,
    "previous": {
     "p": {
-     "home": 0.5683,
+     "home": 0.5684,
      "draw": 0.2424,
-     "away": 0.1893
+     "away": 0.1891
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-benfica",
@@ -8185,38 +8185,38 @@
    "home_id": "fb-por-casa-pia",
    "away_id": "fb-por-famalicao",
    "p": {
-    "home": 0.3015,
-    "draw": 0.2868,
-    "away": 0.4117
+    "home": 0.3376,
+    "draw": 0.29,
+    "away": 0.3724
    },
    "expected_goals": [
-    0.842,
-    1.3953
+    0.8436,
+    1.3844
    ],
    "elo": [
-    1300.0391,
+    1304.7053,
     1448.2578
    ],
    "components": {
     "elo": [
-     0.2515,
-     0.2715,
-     0.4769
+     0.2564,
+     0.2731,
+     0.4705
     ],
     "dc": [
-     0.2329,
-     0.2616,
-     0.5055
+     0.235,
+     0.2629,
+     0.5021
     ],
     "dcx": [
-     0.276,
-     0.2649,
-     0.4591
+     0.2779,
+     0.2658,
+     0.4563
     ],
     "gbm_nomkt": [
-     0.2293,
-     0.2684,
-     0.5023
+     0.2335,
+     0.2673,
+     0.4992
     ],
     "market": [
      null,
@@ -8226,16 +8226,16 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4117,
-    "tier": "lean",
+    "pick_probability": 0.3724,
+    "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7132
+     "probability": 0.71
     }
    },
    "goals": {
-    "over25": 0.4281,
+    "over25": 0.4221,
     "btts": null
    },
    "variant": "no odds yet",
@@ -8244,18 +8244,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.3004,
-     "draw": 0.2867,
-     "away": 0.4129
+     "home": 0.3015,
+     "draw": 0.2868,
+     "away": 0.4117
     },
     "pick": "away",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-casa-pia",
@@ -8282,13 +8282,13 @@
    "home_id": "fb-por-estoril",
    "away_id": "fb-por-alverca",
    "p": {
-    "home": 0.3312,
-    "draw": 0.2858,
-    "away": 0.383
+    "home": 0.3302,
+    "draw": 0.2857,
+    "away": 0.3841
    },
    "expected_goals": [
-    1.4765,
-    1.4133
+    1.4766,
+    1.4153
    ],
    "elo": [
     1313.6676,
@@ -8301,19 +8301,19 @@
      0.3652
     ],
     "dc": [
-     0.3959,
-     0.2365,
-     0.3676
+     0.3955,
+     0.2364,
+     0.3681
     ],
     "dcx": [
-     0.4308,
+     0.4305,
      0.2478,
-     0.3214
+     0.3218
     ],
     "gbm_nomkt": [
-     0.3779,
-     0.2737,
-     0.3484
+     0.3767,
+     0.2727,
+     0.3506
     ],
     "market": [
      null,
@@ -8323,16 +8323,16 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.383,
+    "pick_probability": 0.3841,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7142
+     "probability": 0.7143
     }
    },
    "goals": {
-    "over25": 0.521,
+    "over25": 0.5227,
     "btts": null
    },
    "variant": "no odds yet",
@@ -8341,18 +8341,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.3583,
-     "draw": 0.2872,
-     "away": 0.3545
+     "home": 0.3312,
+     "draw": 0.2858,
+     "away": 0.383
     },
-    "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "pick": "away",
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-estoril",
@@ -8379,13 +8379,13 @@
    "home_id": "fb-por-guimaraes",
    "away_id": "fb-por-rio-ave",
    "p": {
-    "home": 0.6201,
-    "draw": 0.2229,
-    "away": 0.157
+    "home": 0.619,
+    "draw": 0.2233,
+    "away": 0.1576
    },
    "expected_goals": [
     1.5779,
-    0.8789
+    0.8801
    ],
    "elo": [
     1372.707,
@@ -8398,14 +8398,14 @@
      0.2238
     ],
     "dc": [
-     0.5439,
+     0.5436,
      0.2408,
-     0.2153
+     0.2156
     ],
     "dcx": [
-     0.5558,
+     0.5556,
      0.2284,
-     0.2158
+     0.2161
     ],
     "gbm_nomkt": [
      0.6096,
@@ -8420,16 +8420,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.6201,
+    "pick_probability": 0.619,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.843
+     "probability": 0.8424
     }
    },
    "goals": {
-    "over25": 0.5016,
+    "over25": 0.5015,
     "btts": null
    },
    "variant": "no odds yet",
@@ -8438,18 +8438,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.6194,
-     "draw": 0.2232,
-     "away": 0.1574
+     "home": 0.6201,
+     "draw": 0.2229,
+     "away": 0.157
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-guimaraes",
@@ -8476,13 +8476,13 @@
    "home_id": "fb-por-moreirense",
    "away_id": "fb-por-academico-viseu",
    "p": {
-    "home": 0.3694,
-    "draw": 0.2924,
-    "away": 0.3382
+    "home": 0.368,
+    "draw": 0.2922,
+    "away": 0.3398
    },
    "expected_goals": [
-    1.1828,
-    1.3648
+    1.183,
+    1.3656
    ],
    "elo": [
     1350.3495,
@@ -8495,13 +8495,13 @@
      0.3122
     ],
     "dc": [
-     0.3305,
-     0.2531,
-     0.4164
+     0.3304,
+     0.253,
+     0.4166
     ],
     "dcx": [
      0.4209,
-     0.2468,
+     0.2467,
      0.3324
     ],
     "gbm_nomkt": [
@@ -8517,16 +8517,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3694,
+    "pick_probability": 0.368,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7076
+     "probability": 0.7078
     }
    },
    "goals": {
-    "over25": 0.4938,
+    "over25": 0.4939,
     "btts": null
    },
    "variant": "no odds yet",
@@ -8535,18 +8535,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 11,
+   "versions": 12,
    "previous": {
     "p": {
-     "home": 0.3684,
-     "draw": 0.2925,
-     "away": 0.3391
+     "home": 0.3694,
+     "draw": 0.2924,
+     "away": 0.3382
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-moreirense",
@@ -8675,13 +8675,13 @@
    "home_id": "fb-por-santa-clara",
    "away_id": "fb-por-estrela",
    "p": {
-    "home": 0.482,
-    "draw": 0.2775,
-    "away": 0.2405
+    "home": 0.4808,
+    "draw": 0.2778,
+    "away": 0.2414
    },
    "expected_goals": [
     1.488,
-    0.8231
+    0.8242
    ],
    "elo": [
     1422.7917,
@@ -8694,14 +8694,14 @@
      0.1768
     ],
     "dc": [
-     0.5351,
+     0.5348,
      0.2511,
-     0.2138
+     0.2141
     ],
     "dcx": [
-     0.4777,
+     0.4774,
      0.2747,
-     0.2476
+     0.2479
     ],
     "gbm_nomkt": [
      0.5095,
@@ -8716,16 +8716,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.482,
+    "pick_probability": 0.4808,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7595
+     "probability": 0.7586
     }
    },
    "goals": {
-    "over25": 0.4044,
+    "over25": 0.4052,
     "btts": null
    },
    "variant": "no odds yet",
@@ -8734,18 +8734,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.4812,
-     "draw": 0.2777,
-     "away": 0.2411
+     "home": 0.482,
+     "draw": 0.2775,
+     "away": 0.2405
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-santa-clara",
@@ -8976,13 +8976,13 @@
    "home_id": "fb-por-maritimo",
    "away_id": "fb-por-sporting-braga",
    "p": {
-    "home": 0.1461,
-    "draw": 0.2118,
-    "away": 0.6421
+    "home": 0.1453,
+    "draw": 0.2113,
+    "away": 0.6434
    },
    "expected_goals": [
-    0.9677,
-    2.3935
+    0.9679,
+    2.3967
    ],
    "elo": [
     1253.9846,
@@ -8995,19 +8995,19 @@
      0.6085
     ],
     "dc": [
-     0.1393,
-     0.1674,
-     0.6933
+     0.139,
+     0.1672,
+     0.6938
     ],
     "dcx": [
-     0.2107,
-     0.2182,
-     0.5711
+     0.2106,
+     0.218,
+     0.5714
     ],
     "gbm_nomkt": [
-     0.157,
-     0.1784,
-     0.6645
+     0.1592,
+     0.1809,
+     0.6599
     ],
     "market": [
      null,
@@ -9017,16 +9017,16 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6421,
+    "pick_probability": 0.6434,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8539
+     "probability": 0.8547
     }
    },
    "goals": {
-    "over25": 0.5578,
+    "over25": 0.558,
     "btts": null
    },
    "variant": "no odds yet",
@@ -9035,18 +9035,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 7,
+   "versions": 8,
    "previous": {
     "p": {
-     "home": 0.1457,
-     "draw": 0.2119,
-     "away": 0.6424
+     "home": 0.1461,
+     "draw": 0.2118,
+     "away": 0.6421
     },
     "pick": "away",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-maritimo",
@@ -9075,38 +9075,38 @@
    "home_id": "fb-por-gil-vicente",
    "away_id": "fb-por-arouca",
    "p": {
-    "home": 0.4161,
-    "draw": 0.2902,
-    "away": 0.2937
+    "home": 0.4627,
+    "draw": 0.2833,
+    "away": 0.254
    },
    "expected_goals": [
-    1.2931,
-    1.0081
+    1.2945,
+    0.9983
    ],
    "elo": [
     1419.6455,
-    1415.7526
+    1411.0864
    ],
    "components": {
     "elo": [
-     0.4371,
-     0.28,
-     0.283
+     0.4434,
+     0.2788,
+     0.2778
     ],
     "dc": [
-     0.4367,
-     0.2669,
-     0.2964
+     0.4394,
+     0.2672,
+     0.2934
     ],
     "dcx": [
-     0.4626,
-     0.2642,
-     0.2733
+     0.4648,
+     0.2644,
+     0.2708
     ],
     "gbm_nomkt": [
-     0.4233,
-     0.3055,
-     0.2713
+     0.4246,
+     0.3052,
+     0.2702
     ],
     "market": [
      null,
@@ -9116,16 +9116,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4161,
+    "pick_probability": 0.4627,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
-     "call": "home or away",
-     "probability": 0.7098
+     "call": "home or draw",
+     "probability": 0.746
     }
    },
    "goals": {
-    "over25": 0.42,
+    "over25": 0.4149,
     "btts": null
    },
    "variant": "no odds yet",
@@ -9134,18 +9134,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 7,
+   "versions": 8,
    "previous": {
     "p": {
-     "home": 0.4488,
-     "draw": 0.2832,
-     "away": 0.268
+     "home": 0.4161,
+     "draw": 0.2902,
+     "away": 0.2937
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-gil-vicente",
@@ -9171,13 +9171,13 @@
    "home_id": "fb-por-porto",
    "away_id": "fb-por-nacional",
    "p": {
-    "home": 0.891,
-    "draw": 0.0749,
-    "away": 0.0341
+    "home": 0.8905,
+    "draw": 0.0752,
+    "away": 0.0343
    },
    "expected_goals": [
-    2.3214,
-    0.5103
+    2.3211,
+    0.511
    ],
    "elo": [
     1693.8457,
@@ -9190,19 +9190,19 @@
      0.0501
     ],
     "dc": [
-     0.7863,
-     0.1453,
-     0.0684
+     0.7861,
+     0.1454,
+     0.0685
     ],
     "dcx": [
-     0.703,
-     0.1755,
-     0.1215
+     0.7027,
+     0.1756,
+     0.1217
     ],
     "gbm_nomkt": [
-     0.8259,
-     0.1311,
-     0.043
+     0.8247,
+     0.131,
+     0.0443
     ],
     "market": [
      null,
@@ -9212,16 +9212,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.891,
+    "pick_probability": 0.8905,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9659
+     "probability": 0.9657
     }
    },
    "goals": {
-    "over25": 0.5953,
+    "over25": 0.5948,
     "btts": null
    },
    "variant": "no odds yet",
@@ -9230,18 +9230,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 8,
+   "versions": 9,
    "previous": {
     "p": {
-     "home": 0.8908,
-     "draw": 0.0751,
+     "home": 0.891,
+     "draw": 0.0749,
      "away": 0.0341
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-porto",
@@ -9365,38 +9365,38 @@
    "home_id": "fb-por-casa-pia",
    "away_id": "fb-por-famalicao",
    "p": {
-    "home": 0.3063,
-    "draw": 0.2871,
-    "away": 0.4066
+    "home": 0.3449,
+    "draw": 0.2898,
+    "away": 0.3653
    },
    "expected_goals": [
-    0.842,
-    1.3953
+    0.8436,
+    1.3844
    ],
    "elo": [
-    1300.0391,
+    1304.7053,
     1448.2578
    ],
    "components": {
     "elo": [
-     0.2515,
-     0.2715,
-     0.4769
+     0.2564,
+     0.2731,
+     0.4705
     ],
     "dc": [
-     0.2329,
-     0.2616,
-     0.5055
+     0.235,
+     0.2629,
+     0.5021
     ],
     "dcx": [
-     0.276,
-     0.2649,
-     0.4591
+     0.2779,
+     0.2658,
+     0.4563
     ],
     "gbm_nomkt": [
-     0.2589,
-     0.286,
-     0.4551
+     0.2624,
+     0.2789,
+     0.4587
     ],
     "market": [
      null,
@@ -9406,16 +9406,16 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4066,
-    "tier": "lean",
+    "pick_probability": 0.3653,
+    "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7129
+     "probability": 0.7102
     }
    },
    "goals": {
-    "over25": 0.4301,
+    "over25": 0.424,
     "btts": null
    },
    "variant": "no odds yet",
@@ -9424,18 +9424,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 7,
+   "versions": 8,
    "previous": {
     "p": {
-     "home": 0.3062,
-     "draw": 0.2869,
-     "away": 0.4068
+     "home": 0.3063,
+     "draw": 0.2871,
+     "away": 0.4066
     },
     "pick": "away",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-casa-pia",
@@ -10830,13 +10830,13 @@
    "home_id": "fb-por-benfica",
    "away_id": "fb-por-sporting-lisbon",
    "p": {
-    "home": 0.5632,
-    "draw": 0.2495,
-    "away": 0.1873
+    "home": 0.5611,
+    "draw": 0.2508,
+    "away": 0.1881
    },
    "expected_goals": [
-    1.7742,
-    1.469
+    1.774,
+    1.4706
    ],
    "elo": [
     1676.8904,
@@ -10849,19 +10849,19 @@
      0.2834
     ],
     "dc": [
-     0.4548,
+     0.4544,
      0.2196,
-     0.3256
+     0.326
     ],
     "dcx": [
-     0.3901,
-     0.2332,
-     0.3767
+     0.3899,
+     0.2331,
+     0.377
     ],
     "gbm_nomkt": [
-     0.4005,
-     0.2798,
-     0.3197
+     0.3986,
+     0.2785,
+     0.323
     ],
     "market": [
      null,
@@ -10871,16 +10871,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5632,
+    "pick_probability": 0.5611,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8127
+     "probability": 0.8119
     }
    },
    "goals": {
-    "over25": 0.6324,
+    "over25": 0.6354,
     "btts": null
    },
    "variant": "no odds yet",
@@ -10889,18 +10889,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 7,
+   "versions": 8,
    "previous": {
     "p": {
-     "home": 0.5618,
-     "draw": 0.2501,
-     "away": 0.1881
+     "home": 0.5632,
+     "draw": 0.2495,
+     "away": 0.1873
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-benfica",
@@ -11615,13 +11615,13 @@
    "home_id": "fb-por-estoril",
    "away_id": "fb-por-alverca",
    "p": {
-    "home": 0.3309,
+    "home": 0.3296,
     "draw": 0.2858,
-    "away": 0.3834
+    "away": 0.3846
    },
    "expected_goals": [
-    1.4765,
-    1.4133
+    1.4766,
+    1.4153
    ],
    "elo": [
     1313.6676,
@@ -11634,19 +11634,19 @@
      0.3652
     ],
     "dc": [
-     0.3959,
-     0.2365,
-     0.3676
+     0.3955,
+     0.2364,
+     0.3681
     ],
     "dcx": [
-     0.4308,
+     0.4305,
      0.2478,
-     0.3214
+     0.3218
     ],
     "gbm_nomkt": [
-     0.3674,
-     0.2732,
-     0.3594
+     0.3661,
+     0.2722,
+     0.3616
     ],
     "market": [
      null,
@@ -11656,7 +11656,7 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.3834,
+    "pick_probability": 0.3846,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
@@ -11665,7 +11665,7 @@
     }
    },
    "goals": {
-    "over25": 0.5227,
+    "over25": 0.5244,
     "btts": null
    },
    "variant": "no odds yet",
@@ -11674,18 +11674,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 7,
+   "versions": 8,
    "previous": {
     "p": {
-     "home": 0.358,
-     "draw": 0.2877,
-     "away": 0.3544
+     "home": 0.3309,
+     "draw": 0.2858,
+     "away": 0.3834
     },
-    "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "pick": "away",
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-estoril",
@@ -15058,13 +15058,13 @@
    "home_id": "fb-por-sporting-lisbon",
    "away_id": "fb-por-santa-clara",
    "p": {
-    "home": 0.766,
-    "draw": 0.1527,
-    "away": 0.0813
+    "home": 0.7652,
+    "draw": 0.1532,
+    "away": 0.0816
    },
    "expected_goals": [
-    2.046,
-    0.6977
+    2.0459,
+    0.6986
    ],
    "elo": [
     1673.3936,
@@ -15077,19 +15077,19 @@
      0.0921
     ],
     "dc": [
-     0.6938,
-     0.1854,
-     0.1208
+     0.6935,
+     0.1855,
+     0.121
     ],
     "dcx": [
-     0.6373,
-     0.2154,
-     0.1472
+     0.6371,
+     0.2155,
+     0.1474
     ],
     "gbm_nomkt": [
-     0.8265,
-     0.112,
-     0.0615
+     0.8256,
+     0.1118,
+     0.0626
     ],
     "market": [
      null,
@@ -15099,16 +15099,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.766,
+    "pick_probability": 0.7652,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9187
+     "probability": 0.9184
     }
    },
    "goals": {
-    "over25": 0.5558,
+    "over25": 0.5526,
     "btts": null
    },
    "variant": "no odds yet",
@@ -15117,18 +15117,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 6,
+   "versions": 7,
    "previous": {
     "p": {
-     "home": 0.7656,
-     "draw": 0.1531,
-     "away": 0.0814
+     "home": 0.766,
+     "draw": 0.1527,
+     "away": 0.0813
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-sporting-lisbon",
@@ -15863,13 +15863,13 @@
    "home_id": "fb-por-moreirense",
    "away_id": "fb-por-academico-viseu",
    "p": {
-    "home": 0.3684,
-    "draw": 0.2926,
-    "away": 0.339
+    "home": 0.367,
+    "draw": 0.2923,
+    "away": 0.3407
    },
    "expected_goals": [
-    1.1829,
-    1.3654
+    1.1828,
+    1.3659
    ],
    "elo": [
     1350.3495,
@@ -15882,14 +15882,14 @@
      0.3122
     ],
     "dc": [
-     0.3304,
-     0.2531,
-     0.4165
+     0.3303,
+     0.253,
+     0.4167
     ],
     "dcx": [
-     0.4208,
+     0.4207,
      0.2467,
-     0.3325
+     0.3326
     ],
     "gbm_nomkt": [
      0.3603,
@@ -15904,16 +15904,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3684,
+    "pick_probability": 0.367,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7074
+     "probability": 0.7077
     }
    },
    "goals": {
-    "over25": 0.4944,
+    "over25": 0.4945,
     "btts": null
    },
    "variant": "no odds yet",
@@ -15922,18 +15922,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 6,
+   "versions": 7,
    "previous": {
     "p": {
-     "home": 0.3678,
-     "draw": 0.2925,
-     "away": 0.3397
+     "home": 0.3684,
+     "draw": 0.2926,
+     "away": 0.339
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-moreirense",
@@ -16869,13 +16869,13 @@
    "home_id": "fb-por-guimaraes",
    "away_id": "fb-por-rio-ave",
    "p": {
-    "home": 0.6179,
-    "draw": 0.2238,
-    "away": 0.1583
+    "home": 0.6164,
+    "draw": 0.2246,
+    "away": 0.1591
    },
    "expected_goals": [
     1.5781,
-    0.8792
+    0.8803
    ],
    "elo": [
     1372.707,
@@ -16888,19 +16888,19 @@
      0.2238
     ],
     "dc": [
-     0.5438,
+     0.5436,
      0.2408,
-     0.2154
+     0.2156
     ],
     "dcx": [
-     0.5557,
+     0.5555,
      0.2284,
-     0.2159
+     0.2161
     ],
     "gbm_nomkt": [
-     0.5931,
-     0.2239,
-     0.1831
+     0.59,
+     0.2255,
+     0.1845
     ],
     "market": [
      null,
@@ -16910,16 +16910,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.6179,
+    "pick_probability": 0.6164,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8417
+     "probability": 0.8409
     }
    },
    "goals": {
-    "over25": 0.5008,
+    "over25": 0.5007,
     "btts": null
    },
    "variant": "no odds yet",
@@ -16928,18 +16928,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 5,
+   "versions": 6,
    "previous": {
     "p": {
-     "home": 0.6172,
-     "draw": 0.2242,
-     "away": 0.1587
+     "home": 0.6179,
+     "draw": 0.2238,
+     "away": 0.1583
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-guimaraes",
@@ -17069,13 +17069,13 @@
    "home_id": "fb-por-estoril",
    "away_id": "fb-por-maritimo",
    "p": {
-    "home": 0.4586,
-    "draw": 0.2781,
-    "away": 0.2633
+    "home": 0.4556,
+    "draw": 0.2799,
+    "away": 0.2644
    },
    "expected_goals": [
-    2.1514,
-    1.2465
+    2.1516,
+    1.2486
    ],
    "elo": [
     1313.6676,
@@ -17088,19 +17088,19 @@
      0.2249
     ],
     "dc": [
-     0.5849,
+     0.5845,
      0.1956,
-     0.2195
+     0.2199
     ],
     "dcx": [
-     0.5384,
+     0.5382,
      0.2189,
-     0.2426
+     0.2429
     ],
     "gbm_nomkt": [
-     0.5696,
-     0.2322,
-     0.1982
+     0.5711,
+     0.2385,
+     0.1904
     ],
     "market": [
      null,
@@ -17110,16 +17110,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4586,
+    "pick_probability": 0.4556,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7367
+     "probability": 0.7356
     }
    },
    "goals": {
-    "over25": 0.5807,
+    "over25": 0.581,
     "btts": null
    },
    "variant": "no odds yet",
@@ -17128,18 +17128,18 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-19T21:32:48+00:00",
+   "made_at": "2026-12-20T01:04:26+00:00",
    "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 3,
+   "versions": 4,
    "previous": {
     "p": {
-     "home": 0.4563,
-     "draw": 0.279,
-     "away": 0.2646
+     "home": 0.4586,
+     "draw": 0.2781,
+     "away": 0.2633
     },
     "pick": "home",
-    "made_at": "2026-12-19T14:57:26+00:00"
+    "made_at": "2026-12-19T21:32:48+00:00"
    },
    "home": {
     "id": "fb-por-estoril",
@@ -21107,38 +21107,38 @@
    "home_id": "fb-por-academico-viseu",
    "away_id": "fb-por-casa-pia",
    "p": {
-    "home": 0.4997,
-    "draw": 0.2682,
-    "away": 0.2322
+    "home": 0.4458,
+    "draw": 0.2811,
+    "away": 0.2731
    },
    "expected_goals": [
-    1.6113,
-    0.8221
+    1.5959,
+    0.8248
    ],
    "elo": [
     1371.8794,
-    1300.0391
+    1304.7053
    ],
    "components": {
     "elo": [
-     0.5302,
-     0.2563,
-     0.2135
+     0.5238,
+     0.2583,
+     0.2178
     ],
     "dc": [
-     0.5667,
-     0.237,
-     0.1964
+     0.5621,
+     0.2387,
+     0.1991
     ],
     "dcx": [
-     0.4767,
-     0.2399,
-     0.2835
+     0.4729,
+     0.2408,
+     0.2863
     ],
     "gbm_nomkt": [
-     0.5207,
-     0.2521,
-     0.2272
+     0.5151,
+     0.2533,
+     0.2315
     ],
     "market": [
      null,
@@ -21148,16 +21148,16 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4997,
+    "pick_probability": 0.4458,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7678
+     "probability": 0.7269
     }
    },
    "goals": {
-    "over25": 0.4895,
+    "over25": 0.4812,
     "btts": null
    },
    "variant": "no odds yet",
@@ -21166,10 +21166,19 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-20T00:20:42+00:00",
-   "last_change": "first prediction",
+   "made_at": "2026-12-20T01:04:26+00:00",
+   "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 1,
+   "versions": 2,
+   "previous": {
+    "p": {
+     "home": 0.4997,
+     "draw": 0.2682,
+     "away": 0.2322
+    },
+    "pick": "home",
+    "made_at": "2026-12-20T00:20:42+00:00"
+   },
    "home": {
     "id": "fb-por-academico-viseu",
     "name": "Academico Viseu",
@@ -21195,38 +21204,38 @@
    "home_id": "fb-por-arouca",
    "away_id": "fb-por-benfica",
    "p": {
-    "home": 0.0899,
-    "draw": 0.1552,
-    "away": 0.7549
+    "home": 0.0766,
+    "draw": 0.1386,
+    "away": 0.7848
    },
    "expected_goals": [
-    0.8935,
-    2.4106
+    0.8839,
+    2.4161
    ],
    "elo": [
-    1415.7526,
+    1411.0864,
     1676.8904
    ],
    "components": {
     "elo": [
-     0.1529,
-     0.2178,
-     0.6294
+     0.1496,
+     0.2151,
+     0.6353
     ],
     "dc": [
-     0.1249,
-     0.1622,
-     0.7129
+     0.1228,
+     0.1613,
+     0.716
     ],
     "dcx": [
-     0.2005,
-     0.2089,
-     0.5906
+     0.1979,
+     0.2084,
+     0.5937
     ],
     "gbm_nomkt": [
-     0.1247,
-     0.1346,
-     0.7407
+     0.1159,
+     0.1357,
+     0.7484
     ],
     "market": [
      null,
@@ -21236,16 +21245,16 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.7549,
+    "pick_probability": 0.7848,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9101
+     "probability": 0.9234
     }
    },
    "goals": {
-    "over25": 0.6264,
+    "over25": 0.6297,
     "btts": null
    },
    "variant": "no odds yet",
@@ -21254,10 +21263,19 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-20T00:20:42+00:00",
-   "last_change": "first prediction",
+   "made_at": "2026-12-20T01:04:26+00:00",
+   "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 1,
+   "versions": 2,
+   "previous": {
+    "p": {
+     "home": 0.0899,
+     "draw": 0.1552,
+     "away": 0.7549
+    },
+    "pick": "away",
+    "made_at": "2026-12-20T00:20:42+00:00"
+   },
    "home": {
     "id": "fb-por-arouca",
     "name": "Arouca",
@@ -21285,13 +21303,13 @@
    "home_id": "fb-por-rio-ave",
    "away_id": "fb-por-moreirense",
    "p": {
-    "home": 0.3653,
+    "home": 0.3642,
     "draw": 0.2903,
-    "away": 0.3445
+    "away": 0.3455
    },
    "expected_goals": [
-    1.2781,
-    1.3196
+    1.278,
+    1.3212
    ],
    "elo": [
     1311.8632,
@@ -21304,19 +21322,19 @@
      0.3326
     ],
     "dc": [
-     0.3646,
-     0.2514,
-     0.384
+     0.3642,
+     0.2513,
+     0.3844
     ],
     "dcx": [
-     0.3953,
-     0.2565,
-     0.3483
+     0.395,
+     0.2564,
+     0.3486
     ],
     "gbm_nomkt": [
-     0.4039,
-     0.2886,
-     0.3075
+     0.4056,
+     0.2866,
+     0.3078
     ],
     "market": [
      null,
@@ -21326,7 +21344,7 @@
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3653,
+    "pick_probability": 0.3642,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
@@ -21335,7 +21353,7 @@
     }
    },
    "goals": {
-    "over25": 0.4845,
+    "over25": 0.4847,
     "btts": null
    },
    "variant": "no odds yet",
@@ -21344,10 +21362,19 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-20T00:20:42+00:00",
-   "last_change": "first prediction",
+   "made_at": "2026-12-20T01:04:26+00:00",
+   "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 1,
+   "versions": 2,
+   "previous": {
+    "p": {
+     "home": 0.3653,
+     "draw": 0.2903,
+     "away": 0.3445
+    },
+    "pick": "home",
+    "made_at": "2026-12-20T00:20:42+00:00"
+   },
    "home": {
     "id": "fb-por-rio-ave",
     "name": "Rio Ave",
@@ -21372,13 +21399,13 @@
    "home_id": "fb-por-sporting-braga",
    "away_id": "fb-por-porto",
    "p": {
-    "home": 0.2327,
-    "draw": 0.2727,
-    "away": 0.4946
+    "home": 0.2322,
+    "draw": 0.2726,
+    "away": 0.4952
    },
    "expected_goals": [
-    0.9617,
-    1.5445
+    0.9615,
+    1.5463
    ],
    "elo": [
     1499.0475,
@@ -21391,19 +21418,19 @@
      0.541
     ],
     "dc": [
-     0.2414,
-     0.2438,
-     0.5148
+     0.2411,
+     0.2436,
+     0.5153
     ],
     "dcx": [
-     0.299,
-     0.2603,
-     0.4407
+     0.2987,
+     0.2602,
+     0.4411
     ],
     "gbm_nomkt": [
-     0.2087,
-     0.2584,
-     0.5329
+     0.2088,
+     0.2586,
+     0.5326
     ],
     "market": [
      null,
@@ -21413,16 +21440,16 @@
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4946,
+    "pick_probability": 0.4952,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.7673
+     "probability": 0.7678
     }
    },
    "goals": {
-    "over25": 0.4882,
+    "over25": 0.49,
     "btts": null
    },
    "variant": "no odds yet",
@@ -21431,10 +21458,19 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "made_at": "2026-12-20T00:20:42+00:00",
-   "last_change": "first prediction",
+   "made_at": "2026-12-20T01:04:26+00:00",
+   "last_change": "new results updated the ratings",
    "odds": null,
-   "versions": 1,
+   "versions": 2,
+   "previous": {
+    "p": {
+     "home": 0.2327,
+     "draw": 0.2727,
+     "away": 0.4946
+    },
+    "pick": "away",
+    "made_at": "2026-12-20T00:20:42+00:00"
+   },
    "home": {
     "id": "fb-por-sporting-braga",
     "name": "Sp Braga",
@@ -31130,7 +31166,10 @@
    "model_version": "fb-2026-12-7e33852c",
    "made_at": "2026-12-19T19:43:59+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
-   "result": null,
+   "result": [
+    1,
+    1
+   ],
    "log_loss": null,
    "call": {
     "pick": "home",

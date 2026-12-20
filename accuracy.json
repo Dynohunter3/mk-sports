@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T00:23:27+00:00",
+ "generated_at": "2026-12-20T01:07:13+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 604,
+   "n": 605,
    "correct": 294,
-   "hit_rate": 0.4867549668874172,
-   "log_loss": 1.014185877082212,
-   "brier": 0.60649400535031,
+   "hit_rate": 0.4859504132231405,
+   "log_loss": 1.0145876479648914,
+   "brier": 0.6067817309214776,
    "by_confidence": {
     "high": {
-     "n": 535,
-     "hit_rate": 0.5065420560747663
+     "n": 536,
+     "hit_rate": 0.5055970149253731
     },
     "medium": {
      "n": 65,
@@ -23,7 +23,7 @@
      "hit_rate": 0.25
     }
    },
-   "rps": 0.20576559877122988
+   "rps": 0.2056474175862003
   },
   "competitions": {
    "bel.1": {
@@ -254,15 +254,15 @@
     }
    },
    "por.1": {
-    "n": 28,
+    "n": 29,
     "correct": 13,
-    "hit_rate": 0.4642857142857143,
-    "log_loss": 0.9286924726659876,
-    "brier": 0.5575768732344252,
+    "hit_rate": 0.4482758620689655,
+    "log_loss": 0.9400222929569255,
+    "brier": 0.5652662216024349,
     "by_confidence": {
      "high": {
-      "n": 27,
-      "hit_rate": 0.48148148148148145
+      "n": 28,
+      "hit_rate": 0.4642857142857143
      },
      "medium": {
       "n": 1,
@@ -337,8 +337,8 @@
     "hit_rate": 0.5368421052631579
    },
    "lean": {
-    "n": 228,
-    "hit_rate": 0.37719298245614036
+    "n": 229,
+    "hit_rate": 0.37554585152838427
    },
    "toss-up": {
     "n": 97,
@@ -350,14 +350,36 @@
    "hit_rate": 0.5
   },
   "safer_call": {
-   "n": 604,
-   "hit_rate": 0.7632450331125827
+   "n": 605,
+   "hit_rate": 0.7636363636363637
   },
   "over25": {
-   "n": 604,
-   "hit_rate": 0.5877483443708609
+   "n": 605,
+   "hit_rate": 0.5884297520661157
   },
   "recent": [
+   {
+    "match_id": "por.1/2026-27/fb-por-arouca~fb-por-casa-pia",
+    "competition": "por.1",
+    "kickoff": "2026-12-19T20:30:00+00:00",
+    "made_at": "2026-12-19T19:43:59+00:00",
+    "p": {
+     "home": 0.4369,
+     "draw": 0.2844,
+     "away": 0.2787
+    },
+    "home": "Arouca",
+    "away": "Casa Pia",
+    "score": "1-1",
+    "pick": "home",
+    "probability": 0.4369,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
    {
     "match_id": "esp.1/2026-27/fb-esp-barcelona~fb-esp-sociedad",
     "competition": "esp.1",
@@ -2975,38 +2997,16 @@
     "safer_call": "home or draw",
     "safer_correct": 1,
     "over25_correct": 1
-   },
-   {
-    "match_id": "por.1/2026-27/fb-por-maritimo~fb-por-rio-ave",
-    "competition": "por.1",
-    "kickoff": "2026-12-12T18:00:00+00:00",
-    "made_at": "2026-12-11T15:25:55+00:00",
-    "p": {
-     "home": 0.4502,
-     "draw": 0.2794,
-     "away": 0.2704
-    },
-    "home": "Maritimo",
-    "away": "Rio Ave",
-    "score": "1-2",
-    "pick": "home",
-    "probability": 0.4502,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or draw",
-    "safer_correct": 0,
-    "over25_correct": 1
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 105,
-    "hit_rate": 0.5238095238095238
+    "n": 106,
+    "hit_rate": 0.5188679245283019
    },
    "safer_call": {
-    "n": 105,
-    "hit_rate": 0.7619047619047619
+    "n": 106,
+    "hit_rate": 0.7641509433962265
    },
    "strong": {
     "n": 19,
@@ -3015,12 +3015,12 @@
   },
   "last_30_days": {
    "matches": {
-    "n": 604,
-    "hit_rate": 0.4867549668874172
+    "n": 605,
+    "hit_rate": 0.4859504132231405
    },
    "safer_call": {
-    "n": 604,
-    "hit_rate": 0.7632450331125827
+    "n": 605,
+    "hit_rate": 0.7636363636363637
    },
    "strong": {
     "n": 89,
@@ -3029,44 +3029,44 @@
   },
   "record_check": {
    "status": "within",
-   "n": 604,
-   "live": 0.4867549668874172,
+   "n": 605,
+   "live": 0.4859504132231405,
    "expected": 0.5080773764126743,
-   "band": 0.03987043084769229,
+   "band": 0.03983746645111176,
    "min_n": 100,
-   "message": "Live hit rate 48.7% over 604 matches is within the tested range (46.8–54.8%)."
+   "message": "Live hit rate 48.6% over 605 matches is within the tested range (46.8–54.8%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
-   "matches": 23,
+   "matches": 24,
    "fresh": {
-    "hit_rate": 0.6086956521739131,
-    "rps": 0.1719442922587458
+    "hit_rate": 0.5833333333333334,
+    "rps": 0.17037436265747882
    },
    "tue_fri": {
-    "hit_rate": 0.6521739130434783,
-    "rps": 0.17416327734939854
+    "hit_rate": 0.625,
+    "rps": 0.17318748509727414
    },
    "graded_by_odds_source": {
     "none": 249,
-    "the_odds_api": 162,
+    "the_odds_api": 163,
     "footballdata_uk": 193
    },
    "odds_api_older_left_out": 136
   },
   "bookmaker_same_matches": {
    "definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with (margin removed); matches predicted without prices are left out. RPS: lower is better",
-   "n": 572,
-   "model_hit_rate": 0.4982517482517482,
-   "bookmaker_hit_rate": 0.493006993006993,
-   "model_rps": 0.20273861950003202,
-   "bookmaker_rps": 0.2027531989265254,
+   "n": 573,
+   "model_hit_rate": 0.4973821989528796,
+   "bookmaker_hit_rate": 0.49214659685863876,
+   "model_rps": 0.202619121004968,
+   "bookmaker_rps": 0.20263119181769115,
    "last_30_days": {
-    "n": 572,
-    "model_hit_rate": 0.4982517482517482,
-    "bookmaker_hit_rate": 0.493006993006993,
-    "model_rps": 0.20273861950003202,
-    "bookmaker_rps": 0.2027531989265254
+    "n": 573,
+    "model_hit_rate": 0.4973821989528796,
+    "bookmaker_hit_rate": 0.49214659685863876,
+    "model_rps": 0.202619121004968,
+    "bookmaker_rps": 0.20263119181769115
    }
   }
  },
