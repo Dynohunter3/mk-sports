@@ -61,6 +61,7 @@ const SCREENS = [
 ];
 
 /** Problems looked at and accepted, as [screen, text it starts with, why]. Keep this short. */
+const describe = (p) => `${p.kind}${p.text ? `: "${p.text.slice(0, 80)}"` : ''}${p.detail ? ` (${p.detail})` : ''}`;
 const ACCEPTED = [];
 
 // ---------------------------------------------------------------- a static server for the build (SPA fallback)
@@ -169,6 +170,8 @@ async function run() {
       });
       await season.install(ctx, origin);
       const page = await ctx.newPage();
+      // MK_SCREENS_CPU=4 runs the page four times slower, to see what a slow machine catches mid-load
+      if (Number(process.env.MK_SCREENS_CPU) > 1) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.MK_SCREENS_CPU) });
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e).split('\n')[0].slice(0, 200)));
       await page.clock.install({ time: NOW });
@@ -212,11 +215,21 @@ async function run() {
         await page.waitForTimeout(1500);
         if (await page.getByText('This screen hit a problem').count()) problems.push({ kind: 'error screen', text: 'This screen hit a problem', detail: '' });
         for (const e of errors) problems.push({ kind: 'error in the page', text: e, detail: '' });
-        problems.push(...(await page.evaluate(findProblems)));
+        // A slow machine can catch a card in the frame before it fits its text (FitText measures, then shrinks):
+        // look again, once a second, until the problems go or stay the same for three looks in a row
+        let found = await page.evaluate(findProblems);
+        for (let i = 0, same = 1; found.length && same < 3 && i < 12; i++) {
+          await page.waitForTimeout(1000);
+          const again = await page.evaluate(findProblems);
+          same = JSON.stringify(again) === JSON.stringify(found) ? same + 1 : 1;
+          found = again;
+        }
+        problems.push(...found);
         await page.screenshot({ path: path.join(OUT, `${theme}-${s.name}.png`) });
         const kept = problems.filter((p) => !ACCEPTED.some(([screen, start]) => screen === s.name && p.text.startsWith(start)));
         results.push({ theme, screen: s.name, problems: kept });
         console.log(`${kept.length ? '✗' : '✓'} ${theme.padEnd(5)} ${s.name}${kept.length ? `: ${kept.length} problem${kept.length > 1 ? 's' : ''}` : ''}`);
+        for (const p of kept) console.log(`    - ${describe(p)}`); // in the log too: the report is in the artifact
       }
       await ctx.close();
     }
@@ -228,7 +241,7 @@ async function run() {
   const lines = [`# Screen checks`, '', `${results.length} screens checked (${THEMES.join(' and ')} mode, 360 points wide, made-up season of ${NOW.toDateString()}); ${bad.length ? `**${bad.length} with problems**` : 'no problems'}.`, ''];
   for (const r of bad) {
     lines.push(`## ${r.screen} (${r.theme})`, '', `Screenshot: ${r.theme}-${r.screen}.png`, '');
-    for (const p of r.problems) lines.push(`- ${p.kind}${p.text ? `: "${p.text.slice(0, 80)}"` : ''}${p.detail ? ` (${p.detail})` : ''}`);
+    for (const p of r.problems) lines.push(`- ${describe(p)}`);
     lines.push('');
   }
   fs.writeFileSync(path.join(OUT, 'report.md'), lines.join('\n'));
