@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T14:42:57+00:00",
+ "generated_at": "2026-12-20T15:13:55+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,204 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "bel.1/2026-27/fb-bel-saint-truiden~fb-bel-kortrijk",
-   "competition": "bel.1",
-   "kickoff": "2026-12-20T15:00:00+00:00",
-   "home_id": "fb-bel-saint-truiden",
-   "away_id": "fb-bel-kortrijk",
-   "p": {
-    "home": 0.7059,
-    "draw": 0.1722,
-    "away": 0.1219
-   },
-   "expected_goals": [
-    2.3581,
-    0.7801
-   ],
-   "elo": [
-    1454.641,
-    1282.1004
-   ],
-   "components": {
-    "elo": [
-     0.6628,
-     0.2024,
-     0.1349
-    ],
-    "dc": [
-     0.7258,
-     0.1682,
-     0.1059
-    ],
-    "dcx": [
-     0.606,
-     0.217,
-     0.177
-    ],
-    "gbm_nomkt": [
-     0.7093,
-     0.1708,
-     0.1199
-    ],
-    "market": [
-     0.6994,
-     0.1726,
-     0.128
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.7059,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8781
-    }
-   },
-   "goals": {
-    "over25": 0.6071,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-20T14:21:53+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T14:21:38+00:00",
-    "fetched_at": "2026-12-20T14:21:38+00:00"
-   },
-   "versions": 5,
-   "previous": {
-    "p": {
-     "home": 0.7095,
-     "draw": 0.1708,
-     "away": 0.1197
-    },
-    "pick": "home",
-    "made_at": "2026-12-20T11:42:59+00:00"
-   },
-   "home": {
-    "id": "fb-bel-saint-truiden",
-    "name": "St Truiden",
-    "aliases": [
-     "Sint Truiden",
-     "St Truiden"
-    ]
-   },
-   "away": {
-    "id": "fb-bel-kortrijk",
-    "name": "Kortrijk",
-    "aliases": [
-     "KV Kortrijk",
-     "Kortrijk"
-    ]
-   }
-  },
-  {
-   "match_id": "gre.1/2026-27/fb-gre-olympiakos~fb-gre-panetolikos",
-   "competition": "gre.1",
-   "kickoff": "2026-12-20T15:00:00+00:00",
-   "home_id": "fb-gre-olympiakos",
-   "away_id": "fb-gre-panetolikos",
-   "p": {
-    "home": 0.8654,
-    "draw": 0.0934,
-    "away": 0.0412
-   },
-   "expected_goals": [
-    2.2624,
-    0.3481
-   ],
-   "elo": [
-    1740.1522,
-    1402.054
-   ],
-   "components": {
-    "elo": [
-     0.8302,
-     0.1108,
-     0.059
-    ],
-    "dc": [
-     0.8025,
-     0.1641,
-     0.0334
-    ],
-    "dcx": [
-     0.7955,
-     0.155,
-     0.0495
-    ],
-    "gbm_nomkt": [
-     0.8721,
-     0.0947,
-     0.0332
-    ],
-    "market": [
-     0.8492,
-     0.1041,
-     0.0467
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.8654,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.9588
-    }
-   },
-   "goals": {
-    "over25": 0.5686,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-19T14:57:26+00:00",
-   "last_change": "new model version (fb-2026-12-cbfa4a1f -> fb-2026-12-7e33852c)",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-18T17:00:00+00:00",
-    "fetched_at": "2026-12-19T12:33:44+00:00"
-   },
-   "versions": 3,
-   "previous": {
-    "p": {
-     "home": 0.8492,
-     "draw": 0.1041,
-     "away": 0.0467
-    },
-    "pick": "home",
-    "made_at": "2026-12-19T12:33:57+00:00"
-   },
-   "home": {
-    "id": "fb-gre-olympiakos",
-    "name": "Olympiakos",
-    "aliases": [
-     "Olympiakos"
-    ]
-   },
-   "away": {
-    "id": "fb-gre-panetolikos",
-    "name": "Panetolikos",
-    "aliases": [
-     "Panetolikos"
-    ]
-   }
-  },
   {
    "match_id": "esp.1/2026-27/fb-esp-celta~fb-esp-ath-madrid",
    "competition": "esp.1",
@@ -740,9 +542,9 @@
    "home_id": "fb-tur-besiktas",
    "away_id": "fb-tur-rizespor",
    "p": {
-    "home": 0.7279,
-    "draw": 0.1603,
-    "away": 0.1118
+    "home": 0.7227,
+    "draw": 0.1616,
+    "away": 0.1157
    },
    "expected_goals": [
     2.2304,
@@ -774,19 +576,19 @@
      0.1394
     ],
     "market": [
-     0.7267,
-     0.1574,
-     0.1159
+     0.72,
+     0.1592,
+     0.1208
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.7279,
+    "pick_probability": 0.7227,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8882
+     "probability": 0.8843
     }
    },
    "goals": {
@@ -797,24 +599,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T12:13:04+00:00",
+   "made_at": "2026-12-20T15:13:55+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T12:12:49+00:00",
-    "fetched_at": "2026-12-20T12:12:49+00:00"
+    "quoted_at": "2026-12-20T15:13:44+00:00",
+    "fetched_at": "2026-12-20T15:13:44+00:00"
    },
-   "versions": 5,
+   "versions": 6,
    "previous": {
     "p": {
-     "home": 0.7144,
-     "draw": 0.1656,
-     "away": 0.12
+     "home": 0.7279,
+     "draw": 0.1603,
+     "away": 0.1118
     },
     "pick": "home",
-    "made_at": "2026-12-20T09:44:22+00:00"
+    "made_at": "2026-12-20T12:13:04+00:00"
    },
    "home": {
     "id": "fb-tur-besiktas",
@@ -19868,184 +19670,6 @@
    }
   },
   {
-   "match_id": "bel.1/2026-27/fb-bel-brugge~fb-bel-westerlo",
-   "competition": "bel.1",
-   "kickoff": "2026-12-13T15:00:00+00:00",
-   "home_id": "fb-bel-brugge",
-   "away_id": "fb-bel-westerlo",
-   "p": {
-    "home": 0.7793,
-    "draw": 0.1258,
-    "away": 0.0949
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-11T15:25:55+00:00",
-   "last_change": "new model version (fb-2026-12-07126f0e -> fb-2026-12-cbfa4a1f); bookmaker odds changed; schedule changed (rest days / congestion)",
-   "result": [
-    2,
-    1
-   ],
-   "log_loss": 0.24940904002616945,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.7793,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.9051
-    }
-   },
-   "goals": {
-    "over25": 0.7561,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T15:25:42+00:00",
-    "fetched_at": "2026-12-11T15:25:42+00:00"
-   },
-   "home": {
-    "id": "fb-bel-brugge",
-    "name": "Club Brugge",
-    "aliases": [
-     "Club Brugge"
-    ]
-   },
-   "away": {
-    "id": "fb-bel-westerlo",
-    "name": "Westerlo",
-    "aliases": [
-     "Westerlo"
-    ]
-   }
-  },
-  {
-   "match_id": "gre.1/2026-27/fb-gre-atromitos~fb-gre-olympiakos",
-   "competition": "gre.1",
-   "kickoff": "2026-12-13T15:00:00+00:00",
-   "home_id": "fb-gre-atromitos",
-   "away_id": "fb-gre-olympiakos",
-   "p": {
-    "home": 0.1236,
-    "draw": 0.2077,
-    "away": 0.6688
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-11T15:25:55+00:00",
-   "last_change": "first prediction",
-   "result": [
-    1,
-    2
-   ],
-   "log_loss": 0.40231675176518744,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.6688,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.8764
-    }
-   },
-   "goals": {
-    "over25": 0.4525,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T15:25:42+00:00",
-    "fetched_at": "2026-12-11T15:25:42+00:00"
-   },
-   "home": {
-    "id": "fb-gre-atromitos",
-    "name": "Atromitos",
-    "aliases": [
-     "Atromitos",
-     "Atromitos Athens"
-    ]
-   },
-   "away": {
-    "id": "fb-gre-olympiakos",
-    "name": "Olympiakos",
-    "aliases": [
-     "Olympiakos"
-    ]
-   }
-  },
-  {
-   "match_id": "sco.1/2026-27/fb-sco-hearts~fb-sco-motherwell",
-   "competition": "sco.1",
-   "kickoff": "2026-12-13T15:00:00+00:00",
-   "home_id": "fb-sco-hearts",
-   "away_id": "fb-sco-motherwell",
-   "p": {
-    "home": 0.6114,
-    "draw": 0.2102,
-    "away": 0.1784
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-11T15:25:55+00:00",
-   "last_change": "first prediction",
-   "result": [
-    3,
-    0
-   ],
-   "log_loss": 0.4920329690750833,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6114,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8216
-    }
-   },
-   "goals": {
-    "over25": 0.5735,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T15:25:42+00:00",
-    "fetched_at": "2026-12-11T15:25:42+00:00"
-   },
-   "home": {
-    "id": "fb-sco-hearts",
-    "name": "Hearts",
-    "aliases": [
-     "Hearts"
-    ]
-   },
-   "away": {
-    "id": "fb-sco-motherwell",
-    "name": "Motherwell",
-    "aliases": [
-     "Motherwell"
-    ]
-   }
-  },
-  {
    "match_id": "esp.2/2026-27/fb-esp-granada~fb-esp-girona",
    "competition": "esp.2",
    "kickoff": "2026-12-13T15:15:00+00:00",
@@ -27513,6 +27137,62 @@
    }
   },
   {
+   "match_id": "gre.1/2026-27/fb-gre-olympiakos~fb-gre-panetolikos",
+   "competition": "gre.1",
+   "kickoff": "2026-12-20T15:00:00+00:00",
+   "home_id": "fb-gre-olympiakos",
+   "away_id": "fb-gre-panetolikos",
+   "p": {
+    "home": 0.8654,
+    "draw": 0.0934,
+    "away": 0.0412
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-19T14:57:26+00:00",
+   "last_change": "new model version (fb-2026-12-cbfa4a1f -> fb-2026-12-7e33852c)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.8654,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.9588
+    }
+   },
+   "goals": {
+    "over25": 0.5686,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-18T17:00:00+00:00",
+    "fetched_at": "2026-12-19T12:33:44+00:00"
+   },
+   "home": {
+    "id": "fb-gre-olympiakos",
+    "name": "Olympiakos",
+    "aliases": [
+     "Olympiakos"
+    ]
+   },
+   "away": {
+    "id": "fb-gre-panetolikos",
+    "name": "Panetolikos",
+    "aliases": [
+     "Panetolikos"
+    ]
+   }
+  },
+  {
    "match_id": "ita.1/2026-27/fb-ita-milan~fb-ita-como",
    "competition": "ita.1",
    "kickoff": "2026-12-19T17:00:00+00:00",
@@ -29499,6 +29179,64 @@
     "name": "Hearts",
     "aliases": [
      "Hearts"
+    ]
+   }
+  },
+  {
+   "match_id": "bel.1/2026-27/fb-bel-saint-truiden~fb-bel-kortrijk",
+   "competition": "bel.1",
+   "kickoff": "2026-12-20T15:00:00+00:00",
+   "home_id": "fb-bel-saint-truiden",
+   "away_id": "fb-bel-kortrijk",
+   "p": {
+    "home": 0.7059,
+    "draw": 0.1722,
+    "away": 0.1219
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-20T14:21:53+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.7059,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8781
+    }
+   },
+   "goals": {
+    "over25": 0.6071,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T14:21:38+00:00",
+    "fetched_at": "2026-12-20T14:21:38+00:00"
+   },
+   "home": {
+    "id": "fb-bel-saint-truiden",
+    "name": "St Truiden",
+    "aliases": [
+     "Sint Truiden",
+     "St Truiden"
+    ]
+   },
+   "away": {
+    "id": "fb-bel-kortrijk",
+    "name": "Kortrijk",
+    "aliases": [
+     "KV Kortrijk",
+     "Kortrijk"
     ]
    }
   }
