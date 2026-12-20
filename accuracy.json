@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T15:53:55+00:00",
+ "generated_at": "2026-12-20T16:22:05+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 608,
-   "correct": 296,
-   "hit_rate": 0.4868421052631579,
-   "log_loss": 1.0133428271667086,
-   "brier": 0.6058619392273656,
+   "n": 610,
+   "correct": 297,
+   "hit_rate": 0.48688524590163934,
+   "log_loss": 1.0134912098746713,
+   "brier": 0.6059972713010442,
    "by_confidence": {
     "high": {
-     "n": 539,
-     "hit_rate": 0.5064935064935064
+     "n": 541,
+     "hit_rate": 0.5064695009242144
     },
     "medium": {
      "n": 65,
@@ -23,7 +23,7 @@
      "hit_rate": 0.25
     }
    },
-   "rps": 0.2055315105114348
+   "rps": 0.20580792901412182
   },
   "competitions": {
    "bel.1": {
@@ -237,15 +237,15 @@
     }
    },
    "ned.1": {
-    "n": 34,
-    "correct": 20,
-    "hit_rate": 0.5882352941176471,
-    "log_loss": 0.9392906859467299,
-    "brier": 0.5514335307142175,
+    "n": 36,
+    "correct": 21,
+    "hit_rate": 0.5833333333333334,
+    "log_loss": 0.9459189563438739,
+    "brier": 0.5567504579911682,
     "by_confidence": {
      "high": {
-      "n": 31,
-      "hit_rate": 0.6129032258064516
+      "n": 33,
+      "hit_rate": 0.6060606060606061
      },
      "medium": {
       "n": 3,
@@ -337,12 +337,12 @@
     "hit_rate": 0.5416666666666666
    },
    "lean": {
-    "n": 230,
-    "hit_rate": 0.3739130434782609
+    "n": 231,
+    "hit_rate": 0.3722943722943723
    },
    "toss-up": {
-    "n": 97,
-    "hit_rate": 0.41237113402061853
+    "n": 98,
+    "hit_rate": 0.41836734693877553
    }
   },
   "draw_calls": {
@@ -350,14 +350,58 @@
    "hit_rate": 0.5
   },
   "safer_call": {
-   "n": 608,
-   "hit_rate": 0.7631578947368421
+   "n": 610,
+   "hit_rate": 0.7639344262295082
   },
   "over25": {
-   "n": 608,
-   "hit_rate": 0.5888157894736842
+   "n": 610,
+   "hit_rate": 0.5901639344262295
   },
   "recent": [
+   {
+    "match_id": "ned.1/2026-27/fb-ned-cambuur~fb-ned-groningen",
+    "competition": "ned.1",
+    "kickoff": "2026-12-20T13:30:00+00:00",
+    "made_at": "2026-12-20T12:44:00+00:00",
+    "p": {
+     "home": 0.3475,
+     "draw": 0.2618,
+     "away": 0.3906
+    },
+    "home": "Cambuur",
+    "away": "Groningen",
+    "score": "1-2",
+    "pick": "away",
+    "probability": 0.3906,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "toss-up",
+    "safer_call": "home or away",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "ned.1/2026-27/fb-ned-feyenoord~fb-ned-twente",
+    "competition": "ned.1",
+    "kickoff": "2026-12-20T13:30:00+00:00",
+    "made_at": "2026-12-20T12:44:00+00:00",
+    "p": {
+     "home": 0.4343,
+     "draw": 0.2576,
+     "away": 0.3081
+    },
+    "home": "Feyenoord",
+    "away": "Twente",
+    "score": "1-4",
+    "pick": "home",
+    "probability": 0.4343,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or away",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
    {
     "match_id": "esp.1/2026-27/fb-esp-vallecano~fb-esp-malaga",
     "competition": "esp.1",
@@ -2953,60 +2997,16 @@
     "safer_call": "home or away",
     "safer_correct": 1,
     "over25_correct": 0
-   },
-   {
-    "match_id": "fra.1/2026-27/fb-fra-nice~fb-fra-lens",
-    "competition": "fra.1",
-    "kickoff": "2026-12-12T19:45:00+00:00",
-    "made_at": "2026-12-11T15:25:55+00:00",
-    "p": {
-     "home": 0.4056,
-     "draw": 0.261,
-     "away": 0.3334
-    },
-    "home": "Nice",
-    "away": "Lens",
-    "score": "1-2",
-    "pick": "home",
-    "probability": 0.4056,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or away",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "ita.1/2026-27/fb-ita-como~fb-ita-bologna",
-    "competition": "ita.1",
-    "kickoff": "2026-12-12T19:45:00+00:00",
-    "made_at": "2026-12-11T15:25:55+00:00",
-    "p": {
-     "home": 0.5919,
-     "draw": 0.2382,
-     "away": 0.1699
-    },
-    "home": "Como",
-    "away": "Bologna",
-    "score": "2-1",
-    "pick": "home",
-    "probability": 0.5919,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 78,
-    "hit_rate": 0.5769230769230769
+    "n": 77,
+    "hit_rate": 0.5584415584415584
    },
    "safer_call": {
-    "n": 78,
-    "hit_rate": 0.782051282051282
+    "n": 77,
+    "hit_rate": 0.7792207792207793
    },
    "strong": {
     "n": 14,
@@ -3015,12 +3015,12 @@
   },
   "last_30_days": {
    "matches": {
-    "n": 608,
-    "hit_rate": 0.4868421052631579
+    "n": 610,
+    "hit_rate": 0.48688524590163934
    },
    "safer_call": {
-    "n": 608,
-    "hit_rate": 0.7631578947368421
+    "n": 610,
+    "hit_rate": 0.7639344262295082
    },
    "strong": {
     "n": 89,
@@ -3029,44 +3029,44 @@
   },
   "record_check": {
    "status": "within",
-   "n": 608,
-   "live": 0.4868421052631579,
+   "n": 610,
+   "live": 0.48688524590163934,
    "expected": 0.5080773764126743,
-   "band": 0.03973906169039943,
+   "band": 0.03967386220154727,
    "min_n": 100,
-   "message": "Live hit rate 48.7% over 608 matches is within the tested range (46.8–54.8%)."
+   "message": "Live hit rate 48.7% over 610 matches is within the tested range (46.8–54.8%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
-   "matches": 26,
+   "matches": 28,
    "fresh": {
-    "hit_rate": 0.6153846153846154,
-    "rps": 0.16341206206842737
+    "hit_rate": 0.6071428571428571,
+    "rps": 0.17244256862289448
    },
    "tue_fri": {
-    "hit_rate": 0.6538461538461539,
-    "rps": 0.1667189011218611
+    "hit_rate": 0.6428571428571429,
+    "rps": 0.17475542013172604
    },
    "graded_by_odds_source": {
     "none": 249,
-    "the_odds_api": 166,
+    "the_odds_api": 168,
     "footballdata_uk": 193
    },
    "odds_api_older_left_out": 136
   },
   "bookmaker_same_matches": {
    "definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with (margin removed); matches predicted without prices are left out. RPS: lower is better",
-   "n": 576,
-   "model_hit_rate": 0.4982638888888889,
-   "bookmaker_hit_rate": 0.4930555555555556,
-   "model_rps": 0.20251254702629837,
-   "bookmaker_rps": 0.20252117842001163,
+   "n": 578,
+   "model_hit_rate": 0.4982698961937716,
+   "bookmaker_hit_rate": 0.4930795847750865,
+   "model_rps": 0.20281471521593386,
+   "bookmaker_rps": 0.20288655662256264,
    "last_30_days": {
-    "n": 576,
-    "model_hit_rate": 0.4982638888888889,
-    "bookmaker_hit_rate": 0.4930555555555556,
-    "model_rps": 0.20251254702629837,
-    "bookmaker_rps": 0.20252117842001163
+    "n": 578,
+    "model_hit_rate": 0.4982698961937716,
+    "bookmaker_hit_rate": 0.4930795847750865,
+    "model_rps": 0.20281471521593386,
+    "bookmaker_rps": 0.20288655662256264
    }
   }
  },
