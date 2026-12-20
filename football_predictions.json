@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T14:21:53+00:00",
+ "generated_at": "2026-12-20T14:42:57+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,205 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "ger.1/2026-27/fb-ger-freiburg~fb-ger-stuttgart",
-   "competition": "ger.1",
-   "kickoff": "2026-12-20T14:30:00+00:00",
-   "home_id": "fb-ger-freiburg",
-   "away_id": "fb-ger-stuttgart",
-   "p": {
-    "home": 0.4601,
-    "draw": 0.2632,
-    "away": 0.2767
-   },
-   "expected_goals": [
-    1.7247,
-    1.5752
-   ],
-   "elo": [
-    1562.6403,
-    1544.4012
-   ],
-   "components": {
-    "elo": [
-     0.4566,
-     0.2762,
-     0.2672
-    ],
-    "dc": [
-     0.4116,
-     0.2396,
-     0.3487
-    ],
-    "dcx": [
-     0.3954,
-     0.2589,
-     0.3456
-    ],
-    "gbm_nomkt": [
-     0.416,
-     0.268,
-     0.316
-    ],
-    "market": [
-     0.4683,
-     0.2619,
-     0.2698
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4601,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7368
-    }
-   },
-   "goals": {
-    "over25": 0.6231,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-20T13:44:04+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:43:49+00:00",
-    "fetched_at": "2026-12-20T13:43:49+00:00"
-   },
-   "versions": 19,
-   "previous": {
-    "p": {
-     "home": 0.4692,
-     "draw": 0.2642,
-     "away": 0.2666
-    },
-    "pick": "home",
-    "made_at": "2026-12-19T21:32:48+00:00"
-   },
-   "home": {
-    "id": "fb-ger-freiburg",
-    "name": "Freiburg",
-    "aliases": [
-     "Freiburg",
-     "SC Freiburg"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-stuttgart",
-    "name": "Stuttgart",
-    "aliases": [
-     "Stuttgart",
-     "VfB Stuttgart",
-     "VfB Stuttgart (GER)"
-    ]
-   }
-  },
-  {
-   "match_id": "sco.1/2026-27/fb-sco-rangers~fb-sco-hearts",
-   "competition": "sco.1",
-   "kickoff": "2026-12-20T14:30:00+00:00",
-   "home_id": "fb-sco-rangers",
-   "away_id": "fb-sco-hearts",
-   "p": {
-    "home": 0.6293,
-    "draw": 0.1974,
-    "away": 0.1733
-   },
-   "expected_goals": [
-    1.8064,
-    1.3783
-   ],
-   "elo": [
-    1644.7641,
-    1601.905
-   ],
-   "components": {
-    "elo": [
-     0.4904,
-     0.2681,
-     0.2415
-    ],
-    "dc": [
-     0.4789,
-     0.2242,
-     0.2969
-    ],
-    "dcx": [
-     0.4542,
-     0.2466,
-     0.2992
-    ],
-    "gbm_nomkt": [
-     0.4843,
-     0.2243,
-     0.2914
-    ],
-    "market": [
-     0.6123,
-     0.2045,
-     0.1832
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6293,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8267
-    }
-   },
-   "goals": {
-    "over25": 0.592,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-20T13:44:04+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:43:50+00:00",
-    "fetched_at": "2026-12-20T13:43:50+00:00"
-   },
-   "versions": 4,
-   "previous": {
-    "p": {
-     "home": 0.633,
-     "draw": 0.1983,
-     "away": 0.1687
-    },
-    "pick": "home",
-    "made_at": "2026-12-20T11:14:05+00:00"
-   },
-   "home": {
-    "id": "fb-sco-rangers",
-    "name": "Rangers",
-    "aliases": [
-     "Rangers"
-    ]
-   },
-   "away": {
-    "id": "fb-sco-hearts",
-    "name": "Hearts",
-    "aliases": [
-     "Hearts"
-    ]
-   }
-  },
   {
    "match_id": "bel.1/2026-27/fb-bel-saint-truiden~fb-bel-kortrijk",
    "competition": "bel.1",
@@ -737,9 +538,9 @@
    "home_id": "fb-por-nacional",
    "away_id": "fb-por-moreirense",
    "p": {
-    "home": 0.3798,
-    "draw": 0.3155,
-    "away": 0.3047
+    "home": 0.3831,
+    "draw": 0.3167,
+    "away": 0.3002
    },
    "expected_goals": [
     1.2519,
@@ -771,19 +572,19 @@
      0.3157
     ],
     "market": [
-     0.3783,
-     0.3184,
-     0.3033
+     0.3821,
+     0.3203,
+     0.2977
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3798,
+    "pick_probability": 0.3831,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.6953
+     "probability": 0.6998
     }
    },
    "goals": {
@@ -794,16 +595,16 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T01:04:26+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-19T19:43:35+00:00",
-    "fetched_at": "2026-12-19T19:43:35+00:00"
+    "quoted_at": "2026-12-20T14:42:39+00:00",
+    "fetched_at": "2026-12-20T14:42:39+00:00"
    },
-   "versions": 22,
+   "versions": 23,
    "previous": {
     "p": {
      "home": 0.3798,
@@ -811,7 +612,7 @@
      "away": 0.3047
     },
     "pick": "home",
-    "made_at": "2026-12-19T21:32:48+00:00"
+    "made_at": "2026-12-20T01:04:26+00:00"
    },
    "home": {
     "id": "fb-por-nacional",
@@ -837,9 +638,9 @@
    "home_id": "fb-ned-go-ahead-eagles",
    "away_id": "fb-ned-ajax",
    "p": {
-    "home": 0.1583,
-    "draw": 0.2014,
-    "away": 0.6404
+    "home": 0.1765,
+    "draw": 0.2097,
+    "away": 0.6139
    },
    "expected_goals": [
     1.193,
@@ -871,19 +672,19 @@
      0.6227
     ],
     "market": [
-     0.1711,
-     0.1941,
-     0.6348
+     0.1934,
+     0.2058,
+     0.6008
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6404,
+    "pick_probability": 0.6139,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8417
+     "probability": 0.8235
     }
    },
    "goals": {
@@ -896,16 +697,16 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T14:09:39+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T12:43:45+00:00",
-    "fetched_at": "2026-12-20T12:43:45+00:00"
+    "quoted_at": "2026-12-20T14:42:40+00:00",
+    "fetched_at": "2026-12-20T14:42:40+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
      "home": 0.1583,
@@ -913,7 +714,7 @@
      "away": 0.6404
     },
     "pick": "away",
-    "made_at": "2026-12-20T12:44:00+00:00"
+    "made_at": "2026-12-20T14:09:39+00:00"
    },
    "home": {
     "id": "fb-ned-go-ahead-eagles",
@@ -2149,9 +1950,9 @@
    "home_id": "fb-por-estrela",
    "away_id": "fb-por-maritimo",
    "p": {
-    "home": 0.4729,
-    "draw": 0.2745,
-    "away": 0.2527
+    "home": 0.4472,
+    "draw": 0.2931,
+    "away": 0.2597
    },
    "expected_goals": [
     1.921,
@@ -2183,19 +1984,19 @@
      0.221
     ],
     "market": [
-     0.4638,
-     0.2741,
-     0.2621
+     0.4372,
+     0.2932,
+     0.2696
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4729,
+    "pick_probability": 0.4472,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7473
+     "probability": 0.7403
     }
    },
    "goals": {
@@ -2206,24 +2007,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T01:04:26+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-19T19:43:35+00:00",
-    "fetched_at": "2026-12-19T19:43:35+00:00"
+    "quoted_at": "2026-12-20T14:42:39+00:00",
+    "fetched_at": "2026-12-20T14:42:39+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
-     "home": 0.4732,
-     "draw": 0.2743,
-     "away": 0.2525
+     "home": 0.4729,
+     "draw": 0.2745,
+     "away": 0.2527
     },
     "pick": "home",
-    "made_at": "2026-12-19T21:32:48+00:00"
+    "made_at": "2026-12-20T01:04:26+00:00"
    },
    "home": {
     "id": "fb-por-estrela",
@@ -2453,9 +2254,9 @@
    "home_id": "fb-ned-psv-eindhoven",
    "away_id": "fb-ned-zwolle",
    "p": {
-    "home": 0.8579,
-    "draw": 0.0932,
-    "away": 0.0489
+    "home": 0.8636,
+    "draw": 0.09,
+    "away": 0.0464
    },
    "expected_goals": [
     3.7369,
@@ -2487,19 +2288,19 @@
      0.0639
     ],
     "market": [
-     0.8738,
-     0.0789,
-     0.0474
+     0.881,
+     0.0751,
+     0.0439
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.8579,
+    "pick_probability": 0.8636,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9511
+     "probability": 0.9536
     }
    },
    "goals": {
@@ -2512,16 +2313,16 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T14:09:39+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T12:43:45+00:00",
-    "fetched_at": "2026-12-20T12:43:45+00:00"
+    "quoted_at": "2026-12-20T14:42:40+00:00",
+    "fetched_at": "2026-12-20T14:42:40+00:00"
    },
-   "versions": 22,
+   "versions": 23,
    "previous": {
     "p": {
      "home": 0.8579,
@@ -2529,7 +2330,7 @@
      "away": 0.0489
     },
     "pick": "home",
-    "made_at": "2026-12-20T12:44:00+00:00"
+    "made_at": "2026-12-20T14:09:39+00:00"
    },
    "home": {
     "id": "fb-ned-psv-eindhoven",
@@ -2864,9 +2665,9 @@
    "home_id": "fb-por-santa-clara",
    "away_id": "fb-por-guimaraes",
    "p": {
-    "home": 0.3779,
-    "draw": 0.3053,
-    "away": 0.3168
+    "home": 0.3563,
+    "draw": 0.3179,
+    "away": 0.3258
    },
    "expected_goals": [
     1.0965,
@@ -2898,19 +2699,19 @@
      0.2858
     ],
     "market": [
-     0.3763,
-     0.2996,
-     0.324
+     0.3539,
+     0.3128,
+     0.3332
     ]
    },
    "call": {
-    "pick": "home",
-    "pick_probability": 0.3779,
+    "pick": "draw",
+    "pick_probability": 0.3179,
     "tier": "toss-up",
-    "draw_call": false,
+    "draw_call": true,
     "double_chance": {
-     "call": "home or away",
-     "probability": 0.6947
+     "call": "home or draw",
+     "probability": 0.6742
     }
    },
    "goals": {
@@ -2921,24 +2722,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T01:04:26+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-19T19:43:35+00:00",
-    "fetched_at": "2026-12-19T19:43:35+00:00"
+    "quoted_at": "2026-12-20T14:42:39+00:00",
+    "fetched_at": "2026-12-20T14:42:39+00:00"
    },
-   "versions": 20,
+   "versions": 21,
    "previous": {
     "p": {
-     "home": 0.3788,
-     "draw": 0.3045,
-     "away": 0.3167
+     "home": 0.3779,
+     "draw": 0.3053,
+     "away": 0.3168
     },
     "pick": "home",
-    "made_at": "2026-12-19T21:32:48+00:00"
+    "made_at": "2026-12-20T01:04:26+00:00"
    },
    "home": {
     "id": "fb-por-santa-clara",
@@ -3063,9 +2864,9 @@
    "home_id": "fb-por-rio-ave",
    "away_id": "fb-por-benfica",
    "p": {
-    "home": 0.0628,
-    "draw": 0.1002,
-    "away": 0.837
+    "home": 0.0626,
+    "draw": 0.0999,
+    "away": 0.8375
    },
    "expected_goals": [
     0.7265,
@@ -3097,19 +2898,19 @@
      0.7847
     ],
     "market": [
-     0.0563,
-     0.0942,
-     0.8495
+     0.0561,
+     0.0938,
+     0.8501
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.837,
+    "pick_probability": 0.8375,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9372
+     "probability": 0.9374
     }
    },
    "goals": {
@@ -3120,24 +2921,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T01:04:26+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-19T19:43:35+00:00",
-    "fetched_at": "2026-12-19T19:43:35+00:00"
+    "quoted_at": "2026-12-20T14:42:39+00:00",
+    "fetched_at": "2026-12-20T14:42:39+00:00"
    },
-   "versions": 20,
+   "versions": 21,
    "previous": {
     "p": {
-     "home": 0.0629,
+     "home": 0.0628,
      "draw": 0.1002,
-     "away": 0.8369
+     "away": 0.837
     },
     "pick": "away",
-    "made_at": "2026-12-19T21:32:48+00:00"
+    "made_at": "2026-12-20T01:04:26+00:00"
    },
    "home": {
     "id": "fb-por-rio-ave",
@@ -3470,9 +3271,9 @@
    "home_id": "fb-por-famalicao",
    "away_id": "fb-por-porto",
    "p": {
-    "home": 0.1269,
-    "draw": 0.2172,
-    "away": 0.6559
+    "home": 0.1266,
+    "draw": 0.2162,
+    "away": 0.6571
    },
    "expected_goals": [
     0.7538,
@@ -3504,19 +3305,19 @@
      0.5751
     ],
     "market": [
-     0.132,
-     0.2055,
-     0.6625
+     0.1316,
+     0.2043,
+     0.6642
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6559,
+    "pick_probability": 0.6571,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8731
+     "probability": 0.8734
     }
    },
    "goals": {
@@ -3527,16 +3328,16 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T01:04:26+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-19T19:43:35+00:00",
-    "fetched_at": "2026-12-19T19:43:35+00:00"
+    "quoted_at": "2026-12-20T14:42:39+00:00",
+    "fetched_at": "2026-12-20T14:42:39+00:00"
    },
-   "versions": 23,
+   "versions": 24,
    "previous": {
     "p": {
      "home": 0.1269,
@@ -3544,7 +3345,7 @@
      "away": 0.6559
     },
     "pick": "away",
-    "made_at": "2026-12-19T21:32:48+00:00"
+    "made_at": "2026-12-20T01:04:26+00:00"
    },
    "home": {
     "id": "fb-por-famalicao",
@@ -3675,9 +3476,9 @@
    "home_id": "fb-por-sporting-lisbon",
    "away_id": "fb-por-estoril",
    "p": {
-    "home": 0.7987,
-    "draw": 0.1352,
-    "away": 0.0661
+    "home": 0.7991,
+    "draw": 0.135,
+    "away": 0.0659
    },
    "expected_goals": [
     3.293,
@@ -3709,19 +3510,19 @@
      0.0466
     ],
     "market": [
-     0.8038,
-     0.1199,
-     0.0762
+     0.8044,
+     0.1197,
+     0.0759
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.7987,
+    "pick_probability": 0.7991,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9339
+     "probability": 0.9341
     }
    },
    "goals": {
@@ -3732,24 +3533,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-20T01:04:26+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-19T19:43:35+00:00",
-    "fetched_at": "2026-12-19T19:43:35+00:00"
+    "quoted_at": "2026-12-20T14:42:39+00:00",
+    "fetched_at": "2026-12-20T14:42:39+00:00"
    },
-   "versions": 14,
+   "versions": 15,
    "previous": {
     "p": {
-     "home": 0.7991,
+     "home": 0.7987,
      "draw": 0.1352,
-     "away": 0.0657
+     "away": 0.0661
     },
     "pick": "home",
-    "made_at": "2026-12-19T21:32:48+00:00"
+    "made_at": "2026-12-20T01:04:26+00:00"
    },
    "home": {
     "id": "fb-por-sporting-lisbon",
@@ -19912,6 +19713,97 @@
      "Venezia FC"
     ]
    }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-werder-bremen~fb-ger-union-berlin",
+   "competition": "ger.1",
+   "kickoff": "2027-01-10T14:30:00+00:00",
+   "home_id": "fb-ger-werder-bremen",
+   "away_id": "fb-ger-union-berlin",
+   "p": {
+    "home": 0.5738,
+    "draw": 0.2176,
+    "away": 0.2086
+   },
+   "expected_goals": [
+    1.7353,
+    0.9942
+   ],
+   "elo": [
+    1451.1722,
+    1377.3078
+   ],
+   "components": {
+    "elo": [
+     0.533,
+     0.2553,
+     0.2116
+    ],
+    "dc": [
+     0.5422,
+     0.248,
+     0.2098
+    ],
+    "dcx": [
+     0.5096,
+     0.2607,
+     0.2297
+    ],
+    "gbm_nomkt": [
+     0.5282,
+     0.2578,
+     0.2139
+    ],
+    "market": [
+     0.5789,
+     0.2082,
+     0.2129
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5738,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7914
+    }
+   },
+   "goals": {
+    "over25": 0.5246,
+    "btts": null
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-20T14:42:57+00:00",
+   "last_change": "first prediction",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T13:43:49+00:00",
+    "fetched_at": "2026-12-20T13:43:49+00:00"
+   },
+   "versions": 1,
+   "home": {
+    "id": "fb-ger-werder-bremen",
+    "name": "Werder Bremen",
+    "aliases": [
+     "SV Werder Bremen",
+     "Werder Bremen"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-union-berlin",
+    "name": "Union Berlin",
+    "aliases": [
+     "1. FC Union Berlin",
+     "Union Berlin"
+    ]
+   }
   }
  ],
  "recent": [
@@ -21067,68 +20959,6 @@
     "aliases": [
      "Montpellier",
      "Montpellier HSC"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.1/2026-27/fb-ger-mainz~fb-ger-freiburg",
-   "competition": "ger.1",
-   "kickoff": "2026-12-13T14:30:00+00:00",
-   "home_id": "fb-ger-mainz",
-   "away_id": "fb-ger-freiburg",
-   "p": {
-    "home": 0.3982,
-    "draw": 0.2689,
-    "away": 0.333
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-13T04:43:31+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    1,
-    4
-   ],
-   "log_loss": 1.0996836962456022,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.3982,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7311
-    }
-   },
-   "goals": {
-    "over25": 0.5673,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T17:00:00+00:00",
-    "fetched_at": "2026-12-13T04:43:20+00:00"
-   },
-   "home": {
-    "id": "fb-ger-mainz",
-    "name": "Mainz",
-    "aliases": [
-     "1. FSV Mainz 05",
-     "FSV Mainz 05",
-     "Mainz"
-    ]
-   },
-   "away": {
-    "id": "fb-ger-freiburg",
-    "name": "Freiburg",
-    "aliases": [
-     "Freiburg",
-     "SC Freiburg"
     ]
    }
   },
@@ -29554,6 +29384,121 @@
     "aliases": [
      "AC Monza",
      "Monza"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-freiburg~fb-ger-stuttgart",
+   "competition": "ger.1",
+   "kickoff": "2026-12-20T14:30:00+00:00",
+   "home_id": "fb-ger-freiburg",
+   "away_id": "fb-ger-stuttgart",
+   "p": {
+    "home": 0.4601,
+    "draw": 0.2632,
+    "away": 0.2767
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-20T13:44:04+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4601,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7368
+    }
+   },
+   "goals": {
+    "over25": 0.6231,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T13:43:49+00:00",
+    "fetched_at": "2026-12-20T13:43:49+00:00"
+   },
+   "home": {
+    "id": "fb-ger-freiburg",
+    "name": "Freiburg",
+    "aliases": [
+     "Freiburg",
+     "SC Freiburg"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-stuttgart",
+    "name": "Stuttgart",
+    "aliases": [
+     "Stuttgart",
+     "VfB Stuttgart",
+     "VfB Stuttgart (GER)"
+    ]
+   }
+  },
+  {
+   "match_id": "sco.1/2026-27/fb-sco-rangers~fb-sco-hearts",
+   "competition": "sco.1",
+   "kickoff": "2026-12-20T14:30:00+00:00",
+   "home_id": "fb-sco-rangers",
+   "away_id": "fb-sco-hearts",
+   "p": {
+    "home": 0.6293,
+    "draw": 0.1974,
+    "away": 0.1733
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-20T13:44:04+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.6293,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8267
+    }
+   },
+   "goals": {
+    "over25": 0.592,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T13:43:50+00:00",
+    "fetched_at": "2026-12-20T13:43:50+00:00"
+   },
+   "home": {
+    "id": "fb-sco-rangers",
+    "name": "Rangers",
+    "aliases": [
+     "Rangers"
+    ]
+   },
+   "away": {
+    "id": "fb-sco-hearts",
+    "name": "Hearts",
+    "aliases": [
+     "Hearts"
     ]
    }
   }
