@@ -1,29 +1,29 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T18:45:34+00:00",
+ "generated_at": "2026-12-20T19:25:39+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 619,
-   "correct": 303,
-   "hit_rate": 0.4894991922455573,
-   "log_loss": 1.0124943708262935,
-   "brier": 0.6053610810259489,
+   "n": 620,
+   "correct": 304,
+   "hit_rate": 0.49032258064516127,
+   "log_loss": 1.0114190579585711,
+   "brier": 0.6045938621960458,
    "by_confidence": {
     "high": {
      "n": 547,
      "hit_rate": 0.506398537477148
     },
     "medium": {
-     "n": 68,
-     "hit_rate": 0.36764705882352944
+     "n": 69,
+     "hit_rate": 0.37681159420289856
     },
     "low": {
      "n": 4,
      "hit_rate": 0.25
     }
    },
-   "rps": 0.2052807741392103
+   "rps": 0.20503000465408192
   },
   "competitions": {
    "bel.1": {
@@ -40,19 +40,19 @@
     }
    },
    "eng.1": {
-    "n": 50,
-    "correct": 22,
-    "hit_rate": 0.44,
-    "log_loss": 1.0729326999218132,
-    "brier": 0.6478519294140999,
+    "n": 51,
+    "correct": 23,
+    "hit_rate": 0.45098039215686275,
+    "log_loss": 1.0586752037044913,
+    "brier": 0.6376918015135505,
     "by_confidence": {
      "high": {
       "n": 16,
       "hit_rate": 0.5625
      },
      "medium": {
-      "n": 34,
-      "hit_rate": 0.38235294117647056
+      "n": 35,
+      "hit_rate": 0.4
      }
     }
    },
@@ -329,8 +329,8 @@
   },
   "tiers": {
    "strong": {
-    "n": 90,
-    "hit_rate": 0.7444444444444445
+    "n": 91,
+    "hit_rate": 0.7472527472527473
    },
    "likely": {
     "n": 193,
@@ -350,14 +350,36 @@
    "hit_rate": 0.5714285714285714
   },
   "safer_call": {
-   "n": 619,
-   "hit_rate": 0.7673667205169629
+   "n": 620,
+   "hit_rate": 0.7677419354838709
   },
   "over25": {
-   "n": 619,
-   "hit_rate": 0.5896607431340872
+   "n": 620,
+   "hit_rate": 0.5903225806451613
   },
   "recent": [
+   {
+    "match_id": "eng.1/2026-27/fb-eng-arsenal~fb-eng-manchester-united",
+    "competition": "eng.1",
+    "kickoff": "2026-12-20T16:30:00+00:00",
+    "made_at": "2026-12-20T13:14:11+00:00",
+    "p": {
+     "home": 0.7077,
+     "draw": 0.1734,
+     "away": 0.1189
+    },
+    "home": "Arsenal",
+    "away": "Man United",
+    "score": "3-2",
+    "pick": "home",
+    "probability": 0.7077,
+    "correct": 1,
+    "confidence_label": "medium",
+    "tier": "strong",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
    {
     "match_id": "ned.1/2026-27/fb-ned-go-ahead-eagles~fb-ned-ajax",
     "competition": "ned.1",
@@ -2975,38 +2997,16 @@
     "safer_call": "home or draw",
     "safer_correct": 1,
     "over25_correct": 1
-   },
-   {
-    "match_id": "tur.1/2026-27/fb-tur-kocaelispor~fb-tur-genclerbirligi",
-    "competition": "tur.1",
-    "kickoff": "2026-12-13T10:30:00+00:00",
-    "made_at": "2026-12-11T15:25:55+00:00",
-    "p": {
-     "home": 0.529,
-     "draw": 0.255,
-     "away": 0.2161
-    },
-    "home": "Kocaelispor",
-    "away": "Genclerbirligi",
-    "score": "2-1",
-    "pick": "home",
-    "probability": 0.529,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 73,
-    "hit_rate": 0.5342465753424658
+    "n": 72,
+    "hit_rate": 0.5416666666666666
    },
    "safer_call": {
-    "n": 73,
-    "hit_rate": 0.7945205479452054
+    "n": 72,
+    "hit_rate": 0.7916666666666666
    },
    "strong": {
     "n": 13,
@@ -3015,26 +3015,26 @@
   },
   "last_30_days": {
    "matches": {
-    "n": 619,
-    "hit_rate": 0.4894991922455573
+    "n": 620,
+    "hit_rate": 0.49032258064516127
    },
    "safer_call": {
-    "n": 619,
-    "hit_rate": 0.7673667205169629
+    "n": 620,
+    "hit_rate": 0.7677419354838709
    },
    "strong": {
-    "n": 90,
-    "hit_rate": 0.7444444444444445
+    "n": 91,
+    "hit_rate": 0.7472527472527473
    }
   },
   "record_check": {
    "status": "within",
-   "n": 619,
-   "live": 0.4894991922455573,
+   "n": 620,
+   "live": 0.49032258064516127,
    "expected": 0.5080773764126743,
-   "band": 0.0393843854852677,
+   "band": 0.039352611066633916,
    "min_n": 100,
-   "message": "Live hit rate 48.9% over 619 matches is within the tested range (46.9–54.7%)."
+   "message": "Live hit rate 49.0% over 620 matches is within the tested range (46.9–54.7%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
@@ -3049,24 +3049,24 @@
    },
    "graded_by_odds_source": {
     "none": 249,
-    "the_odds_api": 177,
+    "the_odds_api": 178,
     "footballdata_uk": 193
    },
-   "odds_api_older_left_out": 136
+   "odds_api_older_left_out": 137
   },
   "bookmaker_same_matches": {
    "definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with (margin removed); matches predicted without prices are left out. RPS: lower is better",
-   "n": 587,
-   "model_hit_rate": 0.5008517887563884,
-   "bookmaker_hit_rate": 0.4940374787052811,
-   "model_rps": 0.2023047153123793,
-   "bookmaker_rps": 0.20235612718213897,
+   "n": 588,
+   "model_hit_rate": 0.5017006802721088,
+   "bookmaker_hit_rate": 0.49489795918367346,
+   "model_rps": 0.20204535983286778,
+   "bookmaker_rps": 0.20210402853249926,
    "last_30_days": {
-    "n": 587,
-    "model_hit_rate": 0.5008517887563884,
-    "bookmaker_hit_rate": 0.4940374787052811,
-    "model_rps": 0.2023047153123793,
-    "bookmaker_rps": 0.20235612718213897
+    "n": 588,
+    "model_hit_rate": 0.5017006802721088,
+    "bookmaker_hit_rate": 0.49489795918367346,
+    "model_rps": 0.20204535983286778,
+    "bookmaker_rps": 0.20210402853249926
    }
   }
  },
