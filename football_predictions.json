@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T19:36:21+00:00",
+ "generated_at": "2026-12-20T19:48:18+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,109 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "ita.1/2026-27/fb-ita-atalanta~fb-ita-napoli",
-   "competition": "ita.1",
-   "kickoff": "2026-12-20T19:45:00+00:00",
-   "home_id": "fb-ita-atalanta",
-   "away_id": "fb-ita-napoli",
-   "p": {
-    "home": 0.3787,
-    "draw": 0.2664,
-    "away": 0.3548
-   },
-   "expected_goals": [
-    1.2708,
-    1.2209
-   ],
-   "elo": [
-    1550.6977,
-    1570.4039
-   ],
-   "components": {
-    "elo": [
-     0.4054,
-     0.2845,
-     0.31
-    ],
-    "dc": [
-     0.3767,
-     0.2705,
-     0.3529
-    ],
-    "dcx": [
-     0.3237,
-     0.2472,
-     0.4291
-    ],
-    "gbm_nomkt": [
-     0.3534,
-     0.313,
-     0.3337
-    ],
-    "market": [
-     0.3797,
-     0.2616,
-     0.3587
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.3787,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7336
-    }
-   },
-   "goals": {
-    "over25": 0.5204,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-20T19:36:21+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T19:11:40+00:00",
-    "fetched_at": "2026-12-20T19:11:40+00:00"
-   },
-   "versions": 34,
-   "previous": {
-    "p": {
-     "home": 0.379,
-     "draw": 0.266,
-     "away": 0.355
-    },
-    "pick": "home",
-    "made_at": "2026-12-20T19:12:00+00:00"
-   },
-   "home": {
-    "id": "fb-ita-atalanta",
-    "name": "Atalanta",
-    "aliases": [
-     "Atalanta",
-     "Atalanta (ITA)",
-     "Atalanta BC",
-     "Atalanta BC (ITA)"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-napoli",
-    "name": "Napoli",
-    "aliases": [
-     "Napoli",
-     "SSC Napoli",
-     "SSC Napoli (ITA)"
-    ]
-   }
-  },
   {
    "match_id": "esp.1/2026-27/fb-esp-coruna~fb-esp-real-madrid",
    "competition": "esp.1",
@@ -18261,6 +18158,98 @@
      "Villarreal CF"
     ]
    }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-internazionale~fb-ita-juventus",
+   "competition": "ita.1",
+   "kickoff": "2027-01-10T19:45:00+00:00",
+   "home_id": "fb-ita-internazionale",
+   "away_id": "fb-ita-juventus",
+   "p": {
+    "home": 0.5757,
+    "draw": 0.2408,
+    "away": 0.1835
+   },
+   "expected_goals": [
+    1.9268,
+    1.289
+   ],
+   "elo": [
+    1721.174,
+    1608.1285
+   ],
+   "components": {
+    "elo": [
+     0.5861,
+     0.236,
+     0.1779
+    ],
+    "dc": [
+     0.5231,
+     0.2217,
+     0.2553
+    ],
+    "dcx": [
+     0.4108,
+     0.2553,
+     0.3339
+    ],
+    "gbm_nomkt": [
+     0.5533,
+     0.2321,
+     0.2146
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5757,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8165
+    }
+   },
+   "goals": {
+    "over25": 0.592,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-20T19:48:18+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-internazionale",
+    "name": "Inter",
+    "aliases": [
+     "FC Internazionale Milano",
+     "FC Internazionale Milano (ITA)",
+     "Inter",
+     "Inter (ITA)",
+     "Inter Milan"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-juventus",
+    "name": "Juventus",
+    "aliases": [
+     "Juventus",
+     "Juventus (ITA)",
+     "Juventus FC",
+     "Juventus FC (ITA)"
+    ]
+   }
   }
  ],
  "recent": [
@@ -18630,132 +18619,6 @@
     "aliases": [
      "Montpellier",
      "Montpellier HSC"
-    ]
-   }
-  },
-  {
-   "match_id": "fra.1/2026-27/fb-fra-lyon~fb-fra-marseille",
-   "competition": "fra.1",
-   "kickoff": "2026-12-13T19:45:00+00:00",
-   "home_id": "fb-fra-lyon",
-   "away_id": "fb-fra-marseille",
-   "p": {
-    "home": 0.4346,
-    "draw": 0.264,
-    "away": 0.3014
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-13T04:43:31+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    1,
-    2
-   ],
-   "log_loss": 1.1992315864361143,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4346,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.736
-    }
-   },
-   "goals": {
-    "over25": 0.6114,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T17:00:00+00:00",
-    "fetched_at": "2026-12-13T04:43:20+00:00"
-   },
-   "home": {
-    "id": "fb-fra-lyon",
-    "name": "Lyon",
-    "aliases": [
-     "Lyon",
-     "Olympique Lyonnais",
-     "Olympique Lyonnais (FRA)"
-    ]
-   },
-   "away": {
-    "id": "fb-fra-marseille",
-    "name": "Marseille",
-    "aliases": [
-     "Marseille",
-     "Olympique Marseille",
-     "Olympique de Marseille"
-    ]
-   }
-  },
-  {
-   "match_id": "ita.1/2026-27/fb-ita-napoli~fb-ita-milan",
-   "competition": "ita.1",
-   "kickoff": "2026-12-13T19:45:00+00:00",
-   "home_id": "fb-ita-napoli",
-   "away_id": "fb-ita-milan",
-   "p": {
-    "home": 0.4178,
-    "draw": 0.2789,
-    "away": 0.3032
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-13T04:43:31+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    1,
-    1
-   ],
-   "log_loss": 1.276723480962715,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4178,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7211
-    }
-   },
-   "goals": {
-    "over25": 0.482,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T17:00:00+00:00",
-    "fetched_at": "2026-12-13T04:43:20+00:00"
-   },
-   "home": {
-    "id": "fb-ita-napoli",
-    "name": "Napoli",
-    "aliases": [
-     "Napoli",
-     "SSC Napoli",
-     "SSC Napoli (ITA)"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-milan",
-    "name": "Milan",
-    "aliases": [
-     "AC Milan",
-     "AC Milan (ITA)",
-     "Milan"
     ]
    }
   },
@@ -26810,7 +26673,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3575611882983891,
    "call": {
     "pick": "home",
     "pick_probability": 0.4357,
@@ -27742,6 +27605,67 @@
      "FC Zwolle",
      "PEC Zwolle",
      "Zwolle"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-atalanta~fb-ita-napoli",
+   "competition": "ita.1",
+   "kickoff": "2026-12-20T19:45:00+00:00",
+   "home_id": "fb-ita-atalanta",
+   "away_id": "fb-ita-napoli",
+   "p": {
+    "home": 0.3787,
+    "draw": 0.2664,
+    "away": 0.3548
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-20T19:36:21+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.3787,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7336
+    }
+   },
+   "goals": {
+    "over25": 0.5204,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-20T19:11:40+00:00",
+    "fetched_at": "2026-12-20T19:11:40+00:00"
+   },
+   "home": {
+    "id": "fb-ita-atalanta",
+    "name": "Atalanta",
+    "aliases": [
+     "Atalanta",
+     "Atalanta (ITA)",
+     "Atalanta BC",
+     "Atalanta BC (ITA)"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-napoli",
+    "name": "Napoli",
+    "aliases": [
+     "Napoli",
+     "SSC Napoli",
+     "SSC Napoli (ITA)"
     ]
    }
   }
