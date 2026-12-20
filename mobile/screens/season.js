@@ -149,7 +149,24 @@ function summaryFor(id) {
   const e = events.find((x) => x.id === id);
   if (!e) return null;
   const c = e.competitions[0];
-  return { header: { id: e.id, competitions: [c], season: e.season, league: { slug: 'eng.1' } }, boxscore: { teams: [] }, rosters: [], keyEvents: [], commentary: shotsFor(e), gameInfo: { venue: { fullName: 'Synthetic Stadium' } }, headToHeadGames: [] };
+  return {
+    header: { id: e.id, competitions: [c], season: e.season, league: { slug: 'eng.1', name: 'English Premier League', abbreviation: 'Premier League' } },
+    boxscore: { teams: [] }, rosters: [], keyEvents: [], commentary: shotsFor(e), gameInfo: { venue: { fullName: 'Synthetic Stadium' } }, headToHeadGames: [],
+    lastFiveGames: [e._h, e._a].map((id) => ({ team: { id }, events: lastFive(id, e) })),
+  };
+}
+
+/** A team's last five played matches before `e`, as ESPN lists them in a summary (oldest first). */
+function lastFive(id, e) {
+  return events
+    .filter((x) => x._played && x._round < e._round && (x._h === id || x._a === id))
+    .slice(-5)
+    .map((x) => {
+      const home = x._h === id;
+      const [f, a] = home ? [x._hs, x._as] : [x._as, x._hs];
+      const opp = T[home ? x._a : x._h];
+      return { id: x.id, gameDate: x.date, atVs: home ? 'vs' : '@', homeTeamId: x._h, awayTeamId: x._a, homeTeamScore: String(x._hs), awayTeamScore: String(x._as), score: `${x._hs}-${x._as}`, gameResult: f > a ? 'W' : f < a ? 'L' : 'D', leagueName: 'English Premier League', leagueAbbreviation: 'Premier League', opponent: { id: opp.id, displayName: opp.displayName, abbreviation: opp.abbreviation } };
+    });
 }
 
 /** Answers every request that leaves the app's own server (`ownOrigin`) from the made-up season. */
@@ -192,4 +209,4 @@ async function install(ctx, ownOrigin) {
 
 /** The match the checks open: Nottingham Forest's in round 17, kicking off later on the checks' "today". */
 const nextMatch = () => events.find((e) => e._round === 17 && (T[e._h].abbreviation === 'NFO' || T[e._a].abbreviation === 'NFO')) ?? events.find((e) => e._round === 17);
-module.exports = { install, events, TABLE, T, nextMatch };
+module.exports = { install, events, TABLE, T, nextMatch, summaryFor };

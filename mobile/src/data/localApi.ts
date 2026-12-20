@@ -4,7 +4,7 @@
  * public data (ESPN) plus the on-device models and pick game.
  */
 import { ApiError, OfflineError } from '@/api/errors';
-import type { LeagueVsBookmakers, SportVsBookmakers } from '@/api/types';
+import type { LeagueVsBookmakers, SportVsBookmakers, TeamNews, TeamNewsSide } from '@/api/types';
 import { argmax, Outcome, Probs, SOURCE_INFO, XG_MODEL } from '@/engine';
 import { isProfilePhoto } from '@/lib/photo';
 import { nbaZone, tableFromResults, zoneOf } from './tables';
@@ -18,7 +18,8 @@ import * as pl from './pleagues';
 import * as live from '../live/sync';
 import { LiveError } from '../live/client';
 import { type Compact, ensureSport, historyError, historyVersion, ingest, loadedHistory, onHistoryChange, sportMatches, sportReady, teamInfo } from './history';
-import { SourceError } from './http';
+import { get, SourceError } from './http';
+import * as tn from './teamnews';
 import * as centreApi from './centre';
 import * as pm from './playermatch';
 import { LEAGUE_BY_SLUG, LEAGUES, LeagueDef, MATCH_LEAGUES, SportSlug, SPORTS, sportOf } from './leagues';
@@ -454,7 +455,7 @@ async function matchDetail(id: string) {
   const known = events.get(id);
   let extra: Awaited<ReturnType<typeof espn.summary>> | null = null;
   try {
-    extra = await espn.summary(id, known?.status === 'live' ? 20 : known?.status === 'scheduled' ? 300 : 900);
+    extra = await espn.summary(id, known ? tn.summaryTtl(known, 900) : 60);
   } catch (e) {
     if (!known) throw e instanceof SourceError ? new ApiError(502, 'source_unavailable', e.message) : new OfflineError();
   }
@@ -1170,7 +1171,7 @@ async function matchCentre(id: string) {
     if (!sum?.event) throw new OfflineError("Can't reach the live data source");
     ev = sum.event;
   }
-  const ttl = ev.status === 'live' ? 20 : ev.status === 'scheduled' ? 300 : 1800;
+  const ttl = tn.summaryTtl(ev, 1800);
   try {
     const c = await centreApi.centre(ids.league, ids.espnId, ttl, ev.sport, ev.home.espnId, ev.home.name);
     return { ...c, match_id: id, sport: ev.sport, status: ev.status, clock: ev.clock, home: teamMini(ev.home), away: teamMini(ev.away), home_score: ev.homeScore, away_score: ev.awayScore, xg_model: { shots: XG_MODEL.shots, matches: XG_MODEL.matches } };
@@ -1178,6 +1179,49 @@ async function matchCentre(id: string) {
     if (e instanceof SourceError) throw new ApiError(502, 'source_unavailable', e.message);
     throw new OfflineError();
   }
+}
+
+/**
+ * Football team news: when line-ups are out, each team's changes to its starting XI from its previous
+ * match (from ESPN's own match reports; ESPN publishes no injury list for football).
+ */
+async function teamNews(id: string): Promise<TeamNews> {
+  const ids = espn.splitEventId(id);
+  if (!ids || !LEAGUE_BY_SLUG[ids.league]) throw new ApiError(404, 'not_found', 'Match not found');
+  let ev = events.get(id);
+  if (!ev) {
+    const sum = await espn.summary(id, 60).catch(() => null);
+    if (!sum?.event) throw new OfflineError("Can't reach the live data source");
+    ev = sum.event;
+  }
+  let data: any;
+  try {
+    data = await get(centreApi.summaryUrl(ids.league, ids.espnId), { ttl: tn.summaryTtl(ev, 1800) });
+  } catch (e) {
+    if (e instanceof SourceError) throw new ApiError(502, 'source_unavailable', e.message);
+    throw new OfflineError();
+  }
+  const lineups = centreApi.parseLineups(data, ev.home.espnId);
+  const kickoff = Date.parse(ev.start);
+  const side = async (team: TeamInfo, mine: centreApi.Lineup | null): Promise<TeamNewsSide> => {
+    const last = tn.lastMatch(data, team.espnId, kickoff, ids.espnId);
+    let changes: TeamNewsSide['changes'] = null;
+    if (mine && last?.slug && LEAGUE_BY_SLUG[last.slug]) {
+      const prev = await get<any>(centreApi.summaryUrl(last.slug, last.id), { ttl: 6 * 3600 }).catch(() => null);
+      // only the match asked for, and only this team's side of it
+      if (prev && String(prev?.header?.id ?? '') === last.id) {
+        const both = centreApi.parseLineups(prev, last.homeTeamId);
+        const theirs = both ? (last.home ? both.home : both.away) : null;
+        if (theirs && theirs.teamId === team.espnId) changes = tn.lineupChanges(theirs, mine);
+      }
+    }
+    return {
+      last: last ? { match_id: last.slug ? `${last.slug}~${last.id}` : null, date: last.date, competition: last.competition, opponent: last.opponent, home: last.home, score: last.score, result: last.result } : null,
+      changes,
+    };
+  };
+  const [home, away] = await Promise.all([side(ev.home, lineups?.home ?? null), side(ev.away, lineups?.away ?? null)]);
+  return { lineups_out: !!lineups, kickoff: ev.start, home, away };
 }
 
 async function player(id: string, q: URLSearchParams) {
@@ -1415,6 +1459,7 @@ export async function handleLocal(method: string, fullPath: string, body: any): 
     if (seg[0] === 'leagues' && seg[2] === 'leaders') return leagueLeaders(seg[1], q.get('season') ? Number(q.get('season')) : null);
     if (seg[0] === 'matches' && seg[2] === 'centre') return matchCentre(decodeURIComponent(seg[1]));
     if (seg[0] === 'matches' && seg[2] === 'next') return nextFixtures(decodeURIComponent(seg[1]));
+    if (seg[0] === 'matches' && seg[2] === 'team-news') return teamNews(decodeURIComponent(seg[1]));
     if (seg[0] === 'players' && seg.length === 2) return player(decodeURIComponent(seg[1]), q);
     if (path === '/news') return newsFeed(q);
     if (seg[0] === 'tennis' && (seg[1] === 'atp' || seg[1] === 'wta')) return seg[2] === 'rankings' ? more.tennisRankings(seg[1]) : more.tennis(seg[1]);

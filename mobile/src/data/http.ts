@@ -45,7 +45,9 @@ async function once(url: string, kind: 'json' | 'text', timeoutMs: number): Prom
 export async function get<T>(url: string, opts: { ttl: number; kind?: 'json' | 'text'; timeoutMs?: number; retries?: number } = { ttl: 60 }): Promise<T> {
   const kind = opts.kind ?? 'json';
   const hit = mem.get(url);
-  if (hit && Date.now() - hit.at < hit.ttl * 1000) return hit.value as T;
+  // the stricter of the two lifetimes: a copy saved for a caller happy with 15 minutes mustn't hold
+  // back one that needs it fresher (a match page waiting for line-ups)
+  if (hit && Date.now() - hit.at < Math.min(hit.ttl, opts.ttl) * 1000) return hit.value as T;
   if (inflight.has(url)) return inflight.get(url) as Promise<T>;
   const p = (async () => {
     let delay = 800;

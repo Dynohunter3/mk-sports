@@ -73,6 +73,10 @@ test('before kick-off nobody shows as substituted (starters showed "off" and the
   for (const r of pre2.rosters) for (const p of r.roster) Object.assign(p, { subbedIn: true, subbedOut: true });
   const l2 = parseLineups(pre2, GAL)!;
   assert.ok([...l2.home.rows.flat(), ...l2.home.bench].every((p) => p.subbedIn === null && p.subbedOut === null));
+  // nor with a goal or a card (the finished match's numbers left in place)
+  assert.ok([...l2.home.rows.flat(), ...l2.home.bench, ...l2.away.rows.flat(), ...l2.away.bench].every((p) => !p.goals && !p.assists && !p.ownGoals && !p.yellow && !p.red));
+  // the same summary after kick-off keeps them
+  assert.ok([...parseLineups(summary, GAL)!.home.rows.flat()].some((p) => p.goals || p.yellow));
 });
 
 test('substitution flags as objects during a match: only didSub true counts', () => {

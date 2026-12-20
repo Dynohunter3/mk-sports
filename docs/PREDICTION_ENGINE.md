@@ -17,7 +17,7 @@ pred = model.predict(inp)                      # probabilities, score, confidenc
 1. **Elo**, cross-competition (Champions League games link the domestic leagues). K=20, home advantage 65, and the World Football Elo goal-difference multiplier. Ratings regress a third toward the mean after a 60-day gap (off-season).
 2. **Attack/defence strength** relative to the competition's scoring average, updated online after every match. Each observation is adjusted for the opponent's strength (an exponentially weighted Maher model, roughly an 8-game memory).
 3. **Expected goals** = competition average × attack × opponent defence. The goal *supremacy* is blended 50/50 with Elo's view (Elo gap ÷ 250 per goal), and the total is shrunk 30% toward the league average.
-4. **Team news**: unavailable forwards cut that side's attack (10% × importance); goalkeepers and defenders weaken its defence. Each effect is capped at 30%, and doubtful players count half.
+4. **Team news**: unavailable forwards cut that side's attack (10% × importance); goalkeepers and defenders weaken its defence. Each effect is capped at 30%, and doubtful players count half. This needs an injury list, which ESPN publishes for the US sports but not for football, so for football this step never applies.
 5. **Poisson score grid** with a Dixon–Coles low-score correction (ρ = −0.08) gives home/draw/away probabilities. The predicted score is the most likely scoreline *within* the most likely outcome, so the score always agrees with the pick.
 
 ## Basketball: Elo + net rating (`basketball.py`)

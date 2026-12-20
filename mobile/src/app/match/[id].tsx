@@ -5,7 +5,7 @@ import { Animated, Linking, Pressable, RefreshControl, StyleSheet, View } from '
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
-import type { Injury, LineupPlayer, MatchCentre, MatchDetail, TeamStat, TimelineItem } from '@/api/types';
+import type { Injury, LineupPlayer, MatchCentre, MatchDetail, TeamNews, TeamNewsSide, TeamStat, TimelineItem } from '@/api/types';
 import { MatchShareCard } from '@/components/cards';
 import { FormCard } from '@/components/formstrip';
 import { Glass } from '@/components/glass';
@@ -19,6 +19,7 @@ import { goalsOutlook, goalsRead } from '@/engine/scorelines';
 import { xgFor } from '@/engine/xg';
 import { chancesVerdict, Deserved, deservedLine, deservedResult } from '@/engine/xgresult';
 import { commitUrl, proofFor, RECORD_PAGE, useProof } from '@/data/published';
+import { LINEUP_WATCH_MIN, LINEUPS_BEFORE_MIN, msUntilWatch, watchingForLineups } from '@/data/teamnews';
 import { WinProbabilityCard } from '@/components/winprob';
 import { TeamCompare } from '@/components/comparecard';
 import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, IconCircle, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
@@ -47,20 +48,47 @@ function Match({ id }: { id: string }) {
   const t = useTheme();
   const { prefs } = usePrefs();
   const [poll, setPoll] = useState(0);
+  const [centrePoll, setCentrePoll] = useState(0);
   const detail = useApi<MatchDetail>(`/matches/${id}`, { maxAge: 20, poll });
   const m = detail.data;
-  const centre = useApi<MatchCentre>(m ? `/matches/${id}/centre` : null, { maxAge: 20, poll, persist: m?.status !== 'live' });
+  const centre = useApi<MatchCentre>(m ? `/matches/${id}/centre` : null, { maxAge: 20, poll: centrePoll, persist: m?.status !== 'live' });
+  const football = m?.sport === 'football';
+  const news = useApi<TeamNews>(m && football ? `/matches/${id}/team-news` : null, { maxAge: 20, poll: m?.status === 'live' ? 0 : centrePoll });
+  const hasLineups = !!centre.data?.lineups;
   const [tabRaw, setTab] = useState<Tab | null>(null);
   const insets = useSafeAreaInsets();
   const scrollY = useRef(new Animated.Value(0)).current;
   const [heroH, setHeroH] = useState(0);
-  // poll only while the match is in progress (and not in data-saver mode)
-  useEffect(() => setPoll(m?.status === 'live' && !prefs.dataSaver ? 20 : 0), [m?.status, prefs.dataSaver]);
+  // Poll while the match is in progress, and for football from 90 minutes before kick-off until the line-ups are
+  // out (they usually come about an hour before); never in data-saver mode. A page opened earlier starts on time.
+  const [watchTick, setWatchTick] = useState(0);
+  useEffect(() => {
+    if (!m || !football) return undefined;
+    const ms = msUntilWatch(m.status, m.start_time);
+    if (!ms) return undefined;
+    const timer = setTimeout(() => setWatchTick((x) => x + 1), Math.min(ms, 2 ** 31 - 1));
+    return () => clearTimeout(timer);
+  }, [m, football]);
+  const watching = !!m && football && watchingForLineups(m.status, m.start_time);
+  const lineupNote = prefs.dataSaver
+    ? 'Data saver is on, so pull down to check for them.'
+    : watching
+      ? 'This page checks for them every minute.'
+      : `This page starts checking for them ${LINEUP_WATCH_MIN} minutes before kick-off.`;
+  useEffect(() => {
+    const live = m?.status === 'live';
+    setPoll(prefs.dataSaver ? 0 : live ? 20 : watching ? 120 : 0);
+    setCentrePoll(prefs.dataSaver ? 0 : live ? 20 : watching && !hasLineups ? 60 : 0);
+  }, [m?.status, prefs.dataSaver, watching, hasLineups, watchTick]);
+  // the team news follows the line-ups as soon as they arrive
+  const newsRefresh = news.refresh;
+  useEffect(() => {
+    if (hasLineups) newsRefresh();
+  }, [hasLineups, newsRefresh]);
 
   if (detail.loading) return <MatchSkeleton />;
   if (!m) return <EmptyState icon="alert-circle-outline" title="Match unavailable" body={detail.error} action="Retry" onAction={detail.refresh} />;
   const c = centre.data;
-  const football = m.sport === 'football';
   const tabs: { value: Tab; label: string }[] = [
     { value: 'overview', label: m.status === 'scheduled' ? 'Preview' : 'Overview' },
     ...(football ? [{ value: 'lineups' as Tab, label: 'Lineups' }] : []),
@@ -73,6 +101,7 @@ function Match({ id }: { id: string }) {
   const refresh = () => {
     detail.refresh();
     centre.refresh();
+    news.refresh();
   };
   const tabsTop = scrollY.interpolate({
     inputRange: [Math.max(0, heroH - insets.top), Math.max(1, heroH)],
@@ -98,8 +127,8 @@ function Match({ id }: { id: string }) {
         </Animated.View>
         <View style={{ paddingHorizontal: space.lg }}>
           <StatusBanner error={detail.error ?? centre.error} offline={detail.offline} updatedAt={detail.updatedAt} onRetry={refresh} />
-          {tab === 'overview' ? <Overview m={m} deserved={deservedFor(m, c)} /> : null}
-          {tab === 'lineups' ? <Lineups m={m} c={c} loading={centre.loading} /> : null}
+          {tab === 'overview' ? <Overview m={m} deserved={deservedFor(m, c)} news={news.data} lineupNote={lineupNote} /> : null}
+          {tab === 'lineups' ? <Lineups m={m} c={c} loading={centre.loading} lineupNote={lineupNote} /> : null}
           {tab === 'players' ? <MatchPlayers m={m} c={c} loading={centre.loading} kits={matchKits(m, c)} /> : null}
           {tab === 'stats' ? <Stats m={m} c={c} loading={centre.loading} /> : null}
           {tab === 'timeline' ? <Timeline m={m} c={c} loading={centre.loading} /> : null}
@@ -506,7 +535,7 @@ function ProofRow({ p, kickoff }: { p: NonNullable<MatchDetail['prediction_full'
 }
 
 // ------------------------------------------------------------------ overview (prediction, form, news)
-function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; d: Deserved } | null }) {
+function Overview({ m, deserved, news, lineupNote }: { m: MatchDetail; deserved?: { line: string; d: Deserved } | null; news?: TeamNews; lineupNote: string }) {
   const t = useTheme();
   const p = m.prediction_full;
   const [shareCard, setShareCard] = useState(false);
@@ -675,7 +704,9 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
 
       <SectionHeader title="Team news" />
       <Glass>
-        {m.injuries_available === false ? (
+        {m.sport === 'football' && m.injuries_available === false ? (
+          <FootballTeamNews m={m} news={news} lineupNote={lineupNote} />
+        ) : m.injuries_available === false ? (
           <Text v="small" dim>
             Our data source hasn't published team news for this match, so the prediction doesn't include injuries or suspensions.
           </Text>
@@ -717,11 +748,15 @@ function matchKits(m: MatchDetail, c: MatchCentre | undefined): { home: [string,
   return { home: [hk, ht], away: [ak, at] };
 }
 
-function Lineups({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefined; loading: boolean }) {
+function Lineups({ m, c, loading, lineupNote }: { m: MatchDetail; c: MatchCentre | undefined; loading: boolean; lineupNote: string }) {
   const t = useTheme();
   const [showXg, setShowXg] = useState(false); // the pitch stays uncluttered unless asked
   if (!c?.lineups) {
-    return <EmptyState icon="tshirt-crew-outline" title={loading ? 'Loading line-ups…' : 'Line-ups not announced yet'} body={loading ? undefined : 'Teams usually publish them about an hour before kick-off.'} />;
+    const body =
+      m.status === 'scheduled'
+        ? `Teams usually name them about an hour before kick-off, so around ${lineupsDue(m.start_time)}. ${lineupNote}`
+        : 'ESPN has no line-ups for this match.';
+    return <EmptyState icon="tshirt-crew-outline" title={loading ? 'Loading line-ups…' : m.status === 'scheduled' ? 'Line-ups not announced yet' : 'No line-ups'} body={loading ? undefined : body} />;
   }
   const { home, away } = c.lineups;
   const hasXg = [...home.rows.flat(), ...away.rows.flat()].some((p) => p.xg !== undefined && p.xg >= 0.01);
@@ -1089,6 +1124,92 @@ function Explanation({ p }: { p: NonNullable<MatchDetail['prediction_full']> }) 
             </Text>
           </Pressable>
         </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** When line-ups are due: about an hour before kick-off, in the phone's time. */
+function lineupsDue(kickoff: string): string {
+  return kickoffTime(new Date(Date.parse(kickoff) - LINEUPS_BEFORE_MIN * 60_000).toISOString());
+}
+
+/**
+ * Football team news. ESPN publishes no injury list for football, so this says what the line-ups
+ * show: each team's changes to its starting XI from its previous match.
+ */
+function FootballTeamNews({ m, news, lineupNote }: { m: MatchDetail; news?: TeamNews; lineupNote: string }) {
+  const before = m.status === 'scheduled';
+  const out = !!news?.lineups_out;
+  return (
+    <View>
+      {!out && before ? (
+        <Text v="small" dim style={{ marginBottom: space.md }}>
+          Line-ups are usually named about an hour before kick-off, so around {lineupsDue(m.start_time)}. {lineupNote} Each team's changes from its last match will show here.
+        </Text>
+      ) : null}
+      <TeamNewsBlock name={m.home.short_name} team={m.home} side={news?.home} out={out} />
+      <View style={{ height: space.lg }} />
+      <TeamNewsBlock name={m.away.short_name} team={m.away} side={news?.away} out={out} />
+      <Text v="tiny" muted style={{ marginTop: space.lg }}>
+        Our data source doesn't publish injuries or suspensions for football, so the prediction doesn't include them.
+      </Text>
+    </View>
+  );
+}
+
+function TeamNewsBlock({ name, team, side, out }: { name: string; team: MatchDetail['home']; side?: TeamNewsSide; out: boolean }) {
+  const t = useTheme();
+  const last = side?.last ?? null;
+  const ch = side?.changes ?? null;
+  const when = last ? new Date(last.date).toLocaleDateString([], { day: 'numeric', month: 'short' }) : '';
+  const lastLine = last ? `${last.result ? `${last.result === 'W' ? 'Won' : last.result === 'L' ? 'Lost' : 'Drew'} ${last.score?.replace('-', '–') ?? ''} ` : ''}${last.home ? 'v' : 'at'} ${last.opponent}${last.competition ? ` · ${last.competition}` : ''} · ${when}` : null;
+  const count = ch ? ch.in.length : 0;
+  return (
+    <View>
+      <Row style={{ gap: space.sm, marginBottom: space.xs }}>
+        <TeamBadge team={team} size={22} />
+        <Text v="h3" style={{ flex: 1 }} numberOfLines={1}>
+          {name}
+        </Text>
+        {ch ? (
+          <Text v="small" color={count ? t.text : t.textDim} style={{ fontWeight: '600' }}>
+            {count ? `${count} change${count === 1 ? '' : 's'}` : 'Unchanged'}
+          </Text>
+        ) : null}
+      </Row>
+      {lastLine ? (
+        <Text v="small" dim>
+          Last match: {lastLine}
+        </Text>
+      ) : null}
+      {ch && count ? (
+        <View style={{ marginTop: space.sm, gap: 4 }}>
+          <Row style={{ gap: space.sm, alignItems: 'flex-start' }}>
+            <Text v="small" style={{ width: 34, fontWeight: '600', color: t.win }}>
+              In
+            </Text>
+            <Text v="small" style={{ flex: 1 }}>
+              {ch.in.join(', ')}
+            </Text>
+          </Row>
+          <Row style={{ gap: space.sm, alignItems: 'flex-start' }}>
+            <Text v="small" style={{ width: 34, fontWeight: '600', color: t.loss }}>
+              Out
+            </Text>
+            <Text v="small" style={{ flex: 1 }}>
+              {ch.out.map((o) => `${o.name} (${o.bench ? 'bench' : 'not in squad'})`).join(', ')}
+            </Text>
+          </Row>
+        </View>
+      ) : ch ? (
+        <Text v="small" dim style={{ marginTop: space.xs }}>
+          Same starting XI as last time.
+        </Text>
+      ) : out ? (
+        <Text v="small" dim style={{ marginTop: space.xs }}>
+          {last ? `No line-up from that match${last.match_id ? '' : ` (${last.competition || 'another competition'})`} to compare with. See Lineups for today's XI.` : "See Lineups for today's XI."}
+        </Text>
       ) : null}
     </View>
   );

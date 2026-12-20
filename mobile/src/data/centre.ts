@@ -136,11 +136,12 @@ function parsePlayer(p: any, started = true): LineupPlayer {
     // before kick-off nobody has come on or gone off, whatever the flags say
     subbedIn: started && wasSubbed(p?.subbedIn, subPlay) ? subPlay?.clock?.displayValue ?? '' : null,
     subbedOut: started && wasSubbed(p?.subbedOut, subPlay) ? subPlay?.clock?.displayValue ?? '' : null,
-    goals: stats.G ?? plays.filter((x) => x?.didScore && !x?.ownGoal).length,
-    assists: stats.A ?? plays.filter((x) => x?.didAssist).length,
-    ownGoals: stats.OG ?? plays.filter((x) => x?.ownGoal && x?.didScore).length,
-    yellow: (stats.YC ?? 0) > 0 || plays.some((x) => x?.yellowCard),
-    red: (stats.RC ?? 0) > 0 || plays.some((x) => x?.redCard),
+    // likewise nobody has scored or been booked yet, whatever numbers come with the line-up
+    goals: !started ? 0 : stats.G ?? plays.filter((x) => x?.didScore && !x?.ownGoal).length,
+    assists: !started ? 0 : stats.A ?? plays.filter((x) => x?.didAssist).length,
+    ownGoals: !started ? 0 : stats.OG ?? plays.filter((x) => x?.ownGoal && x?.didScore).length,
+    yellow: started && ((stats.YC ?? 0) > 0 || plays.some((x) => x?.yellowCard)),
+    red: started && ((stats.RC ?? 0) > 0 || plays.some((x) => x?.redCard)),
     stats,
   };
 }
