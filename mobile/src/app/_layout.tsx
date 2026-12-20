@@ -7,6 +7,7 @@ import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/auth/auth';
+import { DialogHost } from '@/components/dialog-host';
 import { hideSplash, IntroSplash } from '@/components/intro';
 import { setFeedback } from '@/components/motion';
 import { setCrashScreen } from '@/lib/crashReports';
@@ -95,6 +96,8 @@ function Navigator() {
           </Stack>
           {/* a newer version: offered as soon as the app opens (after the intro, and never during onboarding) */}
           <UpdatePrompt enabled={introDone && prefs.onboarded && segments[0] !== 'onboarding'} />
+          {/* messages and questions in the app's style (lib/dialogs.ts) */}
+          <DialogHost />
         </NavThemeProvider>
       ) : null}
       {introDone ? null : <IntroSplash start={prefsReady && (fontsLoaded || !!fontError)} ready={ready} animate={prefs.motion !== false} onDone={endIntro} />}

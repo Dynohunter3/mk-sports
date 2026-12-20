@@ -306,12 +306,12 @@ function FollowBell({ m }: { m: MatchDetail }) {
       return;
     }
     if (!(await requestPermission())) {
-      const again = await confirm('Notifications are off', 'Allow notifications for MK Sports in your phone settings to follow matches.', 'Open settings');
+      const again = await confirm('Notifications are off', 'Allow notifications for MK Sports in your phone settings to follow matches.', 'Open settings', false, { icon: 'bell-off-outline' });
       if (again) Linking.openSettings().catch(() => undefined);
       return;
     }
     update({ followed: [m.id, ...prefs.followed].slice(0, 50), notify: { ...prefs.notify, matchAlerts: true, reminders: prefs.notify.reminders || m.status === 'scheduled' } });
-    notify('Following this match', 'You will get kick-off, goal and full-time alerts. Turn alert types on or off in Settings.');
+    notify('Following this match', 'You will get kick-off, goal and full-time alerts. Turn alert types on or off in Settings.', { icon: 'bell-ring' });
   };
   const active = on && prefs.notify.matchAlerts;
   return (

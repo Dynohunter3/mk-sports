@@ -55,16 +55,16 @@ function TeamBell({ team }: { team: FavouriteTeam }) {
   const toggle = async () => {
     if (following) {
       update({ followedTeams: toggleTeam(prefs.followedTeams, team) });
-      notify(`Stopped following ${team.short_name}`, 'Their matches no longer send alerts, unless you follow a match with its bell.');
+      notify(`Stopped following ${team.short_name}`, 'Their matches no longer send alerts, unless you follow a match with its bell.', { crest: team });
       return;
     }
     if (!(await requestPermission())) {
-      const again = await confirm('Notifications are off', 'Allow notifications for MK Sports in your phone settings to follow teams.', 'Open settings');
+      const again = await confirm('Notifications are off', 'Allow notifications for MK Sports in your phone settings to follow teams.', 'Open settings', false, { icon: 'bell-off-outline' });
       if (again) Linking.openSettings().catch(() => undefined);
       return;
     }
     update({ followedTeams: toggleTeam(prefs.followedTeams, team), notify: { ...prefs.notify, matchAlerts: true, reminders: true } });
-    notify(`Following ${team.short_name}`, 'Every match of theirs now sends kick-off, goal and full-time alerts, and a reminder 30 minutes before. Change these in Settings.');
+    notify(`Following ${team.short_name}`, 'Kick-off, goal and full-time alerts for every match, and a reminder 30 minutes before. Change them in Settings.', { crest: team });
   };
   return (
     <Pressable

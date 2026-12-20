@@ -45,36 +45,77 @@ function UpdateRow() {
   );
 }
 
-/** Teams followed with the bell on their page: every match of theirs alerts. Unfollow here; add from a team's page. */
+/** Teams followed with the bell on their page: every match of theirs alerts. One row that opens into the list
+ * (unfollow there; add from a team's page). */
 function FollowedTeams() {
   const t = useTheme();
   const { prefs, update } = usePrefs();
+  const [open, setOpen] = useState(false);
   const teams = (prefs.followedTeams ?? []).filter((x) => x.id !== prefs.favoriteTeam?.id);
+  if (!teams.length) {
+    return <Item icon="bell-badge-outline" title="Teams you follow" sub="Tap the bell on any team's page to get alerts for all their matches, without following each one." onPress={() => router.push('/search')} />;
+  }
+  const count = `${teams.length} ${teams.length === 1 ? 'team' : 'teams'}`;
   return (
     <View>
-      <Item
-        icon="bell-badge-outline"
-        title="Teams you follow"
-        sub={teams.length ? 'Every match of these teams alerts, like your team\'s. Add more with the bell on a team\'s page.' : 'Tap the bell on any team\'s page to get alerts for all their matches, without following each one.'}
-        onPress={teams.length ? undefined : () => router.push('/search')}
-      />
-      {teams.map((tm) => (
-        <Row key={tm.id} gap={space.md} style={{ minHeight: TAP, paddingLeft: 36 }}>
-          <Crest team={tm} size={24} />
-          <Pressable style={{ flex: 1, minWidth: 0 }} onPress={() => router.push(`/team/${encodeURIComponent(tm.id)}`)} accessibilityRole="link" accessibilityLabel={`Open ${tm.name}`}>
-            <Text numberOfLines={1}>{tm.name}</Text>
-          </Pressable>
-          <Pressable
-            onPress={() => update({ followedTeams: toggleTeam(prefs.followedTeams, tm) })}
-            accessibilityRole="button"
-            accessibilityLabel={`Stop alerts for ${tm.name}`}
-            hitSlop={8}
-            style={{ width: TAP, height: TAP, alignItems: 'center', justifyContent: 'center' }}
-          >
-            <Icon name="bell-off-outline" size={20} color={t.textDim} />
-          </Pressable>
+      <Pressable
+        onPress={() => setOpen(!open)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={`Teams you follow, ${count}`}
+        accessibilityHint={open ? 'Hides the list' : 'Shows the list'}
+        style={({ pressed }) => pressed && { opacity: 0.7 }}
+      >
+        <Row style={{ minHeight: TAP + 8, paddingVertical: 6 }} gap={space.md}>
+          <Icon name="bell-badge-outline" color={t.textDim} />
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text>Teams you follow</Text>
+            <Text v="tiny" muted>
+              {count} · every match alerts
+            </Text>
+          </View>
+          {open ? null : (
+            // a peek at who's in it: the first few crests, overlapping
+            <Row gap={0} style={{ paddingLeft: 8 }}>
+              {teams.slice(0, 4).map((tm, i) => (
+                <View key={tm.id} style={{ marginLeft: i ? -8 : 0, width: 28, height: 28, borderRadius: 14, backgroundColor: t.surface, borderWidth: 1, borderColor: t.glassBorder, alignItems: 'center', justifyContent: 'center', zIndex: 4 - i }}>
+                  <Crest team={tm} size={20} />
+                </View>
+              ))}
+              {teams.length > 4 ? (
+                <Text v="tiny" muted style={{ marginLeft: 4 }}>
+                  +{teams.length - 4}
+                </Text>
+              ) : null}
+            </Row>
+          )}
+          <Icon name={open ? 'chevron-up' : 'chevron-down'} color={t.textDim} />
         </Row>
-      ))}
+      </Pressable>
+      {open ? (
+        <View>
+          {teams.map((tm) => (
+            <Row key={tm.id} gap={space.md} style={{ minHeight: TAP, paddingLeft: 36 }}>
+              <Crest team={tm} size={24} />
+              <Pressable style={{ flex: 1, minWidth: 0 }} onPress={() => router.push(`/team/${encodeURIComponent(tm.id)}`)} accessibilityRole="link" accessibilityLabel={`Open ${tm.name}`}>
+                <Text numberOfLines={1}>{tm.name}</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => update({ followedTeams: toggleTeam(prefs.followedTeams, tm) })}
+                accessibilityRole="button"
+                accessibilityLabel={`Stop alerts for ${tm.name}`}
+                hitSlop={8}
+                style={{ width: TAP, height: TAP, alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Icon name="bell-off-outline" size={20} color={t.textDim} />
+              </Pressable>
+            </Row>
+          ))}
+          <Text v="tiny" muted style={{ paddingLeft: 36, paddingBottom: space.sm }}>
+            Add more with the bell on a team's page.
+          </Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -203,7 +244,7 @@ function LiveSection() {
             This browser can't receive alerts.
           </Text>
         ) : null}
-        <Item icon="information-outline" title="What the server keeps" sub="Tap to read" onPress={() => notify('Live leagues', LIVE_EXPLAINED)} />
+        <Item icon="information-outline" title="What the server keeps" sub="Tap to read" onPress={() => notify('Live leagues', LIVE_EXPLAINED, { icon: 'information-outline' })} />
         {active ? <Item icon="delete-outline" title="Delete my data from the server" sub="Live leagues become link leagues on this phone" onPress={removeAll} danger /> : null}
       </Card>
     </>
@@ -257,7 +298,7 @@ export default function Settings() {
   const setNotify = async (patch: Partial<typeof p0.notify>) => {
     const turningOn = Object.values(patch).some(Boolean);
     if (turningOn && !(await requestPermission())) {
-      const again = await confirm('Notifications are off', 'Allow notifications for MK Sports in your phone settings, then turn this on again.', 'Open settings');
+      const again = await confirm('Notifications are off', 'Allow notifications for MK Sports in your phone settings, then turn this on again.', 'Open settings', false, { icon: 'bell-off-outline' });
       if (again) Linking.openSettings().catch(() => undefined);
       return;
     }
@@ -333,7 +374,7 @@ export default function Settings() {
       if (restored) update(restored as never);
       invalidate(() => true);
       await auth.refreshMe();
-      notify('Backup restored', `${s.picks} ${s.picks === 1 ? 'pick' : 'picks'} and ${s.leagues} ${s.leagues === 1 ? 'league' : 'leagues'} are back.`);
+      notify('Backup restored', `${s.picks} ${s.picks === 1 ? 'pick' : 'picks'} and ${s.leagues} ${s.leagues === 1 ? 'league' : 'leagues'} are back.`, { icon: 'check-circle-outline' });
     } catch (e) {
       notify('Could not restore', e instanceof BackupError ? e.message : 'That file could not be read.');
     }
@@ -410,9 +451,9 @@ export default function Settings() {
                   try {
                     const { requestPinWidget } = await import('react-native-android-widget');
                     const ok = await requestPinWidget({ widgetName: 'MyTeam' });
-                    if (!ok) notify('Add it from your home screen', 'Long-press an empty spot on your home screen, choose Widgets, then find MK Sports.');
+                    if (!ok) notify('Add it from your home screen', 'Long-press an empty spot on your home screen, choose Widgets, then find MK Sports.', { icon: 'widgets-outline' });
                   } catch {
-                    notify('Add it from your home screen', 'Long-press an empty spot on your home screen, choose Widgets, then find MK Sports.');
+                    notify('Add it from your home screen', 'Long-press an empty spot on your home screen, choose Widgets, then find MK Sports.', { icon: 'widgets-outline' });
                   }
                 }}
               />
@@ -426,7 +467,7 @@ export default function Settings() {
               sub="Sends one alert now and one in exactly a minute"
               onPress={async () => {
                 const ok = await sendTestAlerts();
-                if (!ok) notify('Notifications are off', 'Allow notifications for MK Sports in your phone settings, then try again.');
+                if (!ok) notify('Notifications are off', 'Allow notifications for MK Sports in your phone settings, then try again.', { icon: 'bell-off-outline' });
                 else if (Platform.OS === 'android' && prefs.notify.matchAlerts && prefs.notify.liveTracking !== false) startLiveTracking().catch(() => undefined); // shows the live-tracking notification for a moment
               }}
             />
@@ -440,6 +481,8 @@ export default function Settings() {
                     'Keep alerts on time',
                     "Some phones pause apps to save battery, which delays alerts. In the next screen open Battery and choose 'Unrestricted' (or turn off battery optimisation). On Tecno, Infinix and itel phones also allow Auto-start in Phone Master; on Xiaomi, allow Autostart.",
                     'Open settings',
+                    false,
+                    { icon: 'battery-heart-variant' },
                   ).then((go) => {
                     if (go) Linking.openSettings().catch(() => undefined);
                   })

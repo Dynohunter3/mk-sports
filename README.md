@@ -166,6 +166,7 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
   - Probability bars show the likeliest outcome in green and the others in grey; call strength is one grey pill with green bars; a live match is a thin red edge down its card.
   - Colours that mean something stay: red for live and losses, green for wins, the table's zone bars, result pills.
 - **Room to breathe:** section titles are plain text with an optional "See all"-style link and more space above them; cards have 16-point padding and more space between them; table rows are taller; page sections (league, team) are underlined tabs, with grey segmented switches for the choices inside them.
+- **Messages and questions** (since 20 Dec 2026: in the iPhone web app now, on Android with the next release): drawn in the app's own style instead of the phone's plain grey dialog: a card on the app's surface, the team's crest or an icon on top, centred text and the app's buttons (green, or red for deleting). Back or a tap outside cancels. Code: `mobile/src/components/dialog-host.tsx`; every message in the app goes through `mobile/src/lib/dialogs.ts`.
 - **Motion:** cards dip and spring back with a light haptic tap; lists rise into place; skeleton loaders instead of spinners; confetti for wins.
 - **League tables:** your team's row pulses in its own colours.
 - **Opening animation ("kick-off", redone in 2.18):** a 1.3-second intro picks up from the system splash screen, which shows the MK mark without its ball. A football rolls in along the swoosh, flicks up off its tip and drops onto the K to become the logo's ball; as it lands the floodlights come on, the logo flashes and sparks fly, and "MK SPORTS" comes in letter by letter. Every moving part runs off one native clock (src/lib/introTimeline.ts, with tests), so it stays in step while the app loads. It plays once per launch; with animations off or reduce motion on, the ball simply appears and the intro fades. On the web the static logo now stays up until the animation has drawn, so there is no blank moment.
@@ -328,7 +329,7 @@ live leagues in `mobile/src/live/` and `supabase/`.
 
 Switch them on in Settings, or with the bell on any match or team page. They cover:
 - **your team's** matches;
-- every match of the **teams you follow** (the bell on a team's page): no need to follow each match before it starts. Settings › Notifications › **Teams you follow** lists them, with a button to stop each (up to 20 teams);
+- every match of the **teams you follow** (the bell on a team's page): no need to follow each match before it starts. Settings › Notifications › **Teams you follow** is one row with the count and a few crests; tap it to open the list, with a button to stop each (up to 20 teams; the folding row is on Android with the next release, before that the list is always open);
 - single **matches you follow** with the bell on the match page;
 - matches you've **picked**.
 
