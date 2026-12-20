@@ -8,7 +8,7 @@ import { invalidate } from '@/api/cache';
 import { api } from '@/api/client';
 import type { GamePick, GameSummary, MatchCard, SurvivorSummary } from '@/api/types';
 import { levelChip } from '@/data/game';
-import { alpha, dark, matchColors, onColor, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
+import { alpha, dark, LIGHT_HERO, matchColors, onColor, radius, space, useDarkPalette, useTheme } from '@/theme/theme';
 
 import { TeamBadge } from './match';
 import { Float, haptic, Pop, PressableScale } from './motion';
@@ -98,33 +98,38 @@ export function ResultsCelebration({ game, onCelebrate }: { game: GameSummary | 
 
 /** The Quick Picks hero: a fanned stack of the next matches and the you-vs-AI score. */
 export function PlayHero({ game, next }: { game: GameSummary | undefined; next: MatchCard[] }) {
-  const t = useDarkPalette(); // the card is bright with dark text in both modes
+  const t = useDarkPalette();
+  const lightMode = useTheme().mode === 'light';
+  // dark mode: bright with dark text; light mode: deep green to blue with white text (the neon green looked off on white)
+  const ink = lightMode ? '#FFFFFF' : '#04120B';
+  const inkSoft = lightMode ? 'rgba(255,255,255,0.86)' : 'rgba(4,18,11,0.8)';
+  const colors = lightMode ? LIGHT_HERO : ([t.brand, t.accent2, t.violet] as const);
   const vs = game?.vs_ai;
   const fan = next.slice(0, 3);
   return (
     <PressableScale onPress={() => router.push('/play')} accessibilityLabel="Quick Picks: call the next matches" scaleTo={0.97} style={{ marginTop: space.md }}>
-      <LinearGradient colors={[t.brand, t.accent2, t.violet]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, minHeight: 168, overflow: 'hidden' }}>
-        <View style={{ position: 'absolute', left: -60, bottom: -80, width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.12)' }} />
+      <LinearGradient colors={colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, minHeight: 152, overflow: 'hidden' }}>
+        <View style={{ position: 'absolute', left: -60, bottom: -80, width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.1)' }} />
         <View style={{ flexDirection: 'row' }}>
           <View style={{ flex: 1, paddingRight: space.sm }}>
-            <Text v="label" color="rgba(4,18,11,0.75)">
+            <Text v="label" color={inkSoft}>
               Free to play · beat the AI
             </Text>
-            <Text v="hero" color="#04120B">
+            <Text v="hero" color={ink}>
               QUICK PICKS
             </Text>
-            <Text v="small" color="rgba(4,18,11,0.85)" style={{ fontWeight: '700' }}>
+            <Text v="small" color={inkSoft} style={{ fontWeight: '700' }}>
               Swipe to call the next matches.
             </Text>
             <Row style={{ marginTop: space.md }} gap={8}>
-              <View style={{ backgroundColor: '#04120B', borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 7, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                <Icon name="play" size={16} color={t.brand} />
-                <Text v="h2" color="#fff" style={{ fontSize: 17, lineHeight: 20 }}>
+              <View style={{ backgroundColor: lightMode ? '#FFFFFF' : '#04120B', borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Icon name="play" size={15} color={lightMode ? LIGHT_HERO[0] : t.brand} />
+                <Text v="h2" color={lightMode ? LIGHT_HERO[0] : '#fff'} style={{ fontSize: 16, lineHeight: 19 }}>
                   PLAY
                 </Text>
               </View>
               {vs?.matches ? (
-                <Text v="h2" color="#04120B" style={{ fontSize: 18 }}>
+                <Text v="h2" color={ink} style={{ fontSize: 17 }}>
                   YOU {vs.you}–{vs.ai} AI
                 </Text>
               ) : null}

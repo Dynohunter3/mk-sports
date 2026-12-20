@@ -4,10 +4,10 @@ import { useColorScheme, type ViewStyle } from 'react-native';
 import { LEAGUE_BY_SLUG, type LeagueTheme as LeagueColors } from '@/data/leagues';
 import { usePrefs } from '@/state/prefs';
 
-import { alpha, luminance, mix, onColor, pastel, rgb } from './color';
+import { alpha, forWhiteText, hsl, luminance, mix, onColor, pastel, rgb } from './color';
 import { dark, light, type Palette } from './palette';
 
-export { BRAND, dark, light, type Palette } from './palette';
+export { BRAND, dark, LIGHT_HERO, light, type Palette } from './palette';
 
 /** Fallback sport colours (the API sends the authoritative ones). */
 export const SPORT_COLORS: Record<string, string> = {
@@ -43,6 +43,18 @@ export const TAP = 48;
 export const TAB_BAR_SPACE = 96;
 
 // ------------------------------------------------------------------ colour helpers
+
+/**
+ * A colour as a solid fill under white text in light mode: greens become the MK green, so light mode has one green
+ * (a bright sport green next to the deep brand green looked like two apps), and other colours are deepened until white
+ * text reads on them. Dark mode keeps the colour as it is.
+ */
+export function solidAccent(color: string, t: Palette): string {
+  if (t.mode !== 'light') return color;
+  const [h, s] = hsl(color);
+  if (h >= 85 && h <= 170 && s >= 0.35) return light.brand;
+  return forWhiteText(color);
+}
 export { alpha, contrastRatio, forWhiteText, luminance, mix, onColor, pastel, relLuminance, rgb, textOn, vivid } from './color';
 
 /**

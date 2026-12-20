@@ -141,7 +141,11 @@ export type PredictionFull = {
   sources?: { source: string; label: string; description: string; probs: Partial<Record<Outcome, number>>; weight: number }[];
 };
 
-export type FormGame = { match_id: string; date: string; opponent: string; home: boolean; score: string; result: 'W' | 'D' | 'L' };
+/** A team as a form or fixture strip shows it. */
+export type StripTeam = { id: string; code: string; short_name: string; logo: string | null; color: string };
+export type FormGame = { match_id: string; date: string; opponent: string; opponent_team?: StripTeam | null; home: boolean; score: string; result: 'W' | 'D' | 'L' };
+export type NextFixture = { match_id: string; date: string; opponent: string; opponent_team: StripTeam; home: boolean; status: MatchStatus };
+export type NextFixtures = { competition: string; home: NextFixture[]; away: NextFixture[] };
 export type Injury = { player: string; position: string; status: string; detail: string | null; importance: number };
 export type StandingRow = {
   position: number;

@@ -73,15 +73,15 @@ function DateStrip({ offset, onChange }: { offset: number; onChange: (d: number)
             accessibilityLabel={`${dayLabel(date)}, ${date.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })}`}
             scaleTo={0.94}
             style={[
-              { width: 54, height: 68, borderRadius: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+              { width: 50, height: 60, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
               on ? { backgroundColor: t.brand, borderColor: t.brand } : { backgroundColor: t.glass, borderColor: d === 0 ? alpha(t.brand, 0.7) : t.glassBorder },
-              on ? { shadowColor: t.brand, shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 } : cardShadow(t),
+              on ? { shadowColor: t.brand, shadowOpacity: 0.3, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 } : cardShadow(t),
             ]}
           >
             <Text v="tiny" color={on ? fg : t.textDim} style={{ fontWeight: '800', letterSpacing: 0.6 }}>
               {d === 0 ? 'TODAY' : date.toLocaleDateString([], { weekday: 'short' }).toUpperCase().replace('.', '')}
             </Text>
-            <Text v="h2" color={fg} style={{ fontSize: 24, lineHeight: 28, textAlign: 'center' }}>
+            <Text v="h2" color={fg} style={{ fontSize: 20, lineHeight: 24, textAlign: 'center' }}>
               {date.getDate()}
             </Text>
             <View style={{ width: 5, height: 5, borderRadius: 3, marginTop: 1, backgroundColor: d === 0 ? (on ? fg : t.brand) : 'transparent' }} />

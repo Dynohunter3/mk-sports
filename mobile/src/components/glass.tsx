@@ -52,7 +52,7 @@ export function Glass({
   const base: StyleProp<ViewStyle> = [
     { borderRadius: radius, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: t.glassBorder, backgroundColor: fill, overflow: 'hidden' },
     cardShadow(t),
-    padded && { padding: 16 },
+    padded && { padding: 14 },
     style,
   ];
   if (onPress) {
@@ -84,8 +84,8 @@ type Glow = { c: string; o: number; cx: string; cy: string; rx: string; ry: stri
 
 /**
  * The colour behind the top of a screen: soft glows (an aurora) that fade into the page. Dark mode: the competition's
- * deep colour from the top left, with the brand green and violet at the edges. Light mode: faint glows of the bright
- * colours only (a see-through deep colour over the off-white turned it a dull lavender-grey).
+ * deep colour from the top left, with the brand green and violet at the edges. Light mode: none, a plain neutral page
+ * (even faint glows tinted the whites; a see-through deep colour turned it a dull lavender-grey).
  */
 export function Backdrop({ height = 420 }: { height?: number }) {
   const t = useTheme();
@@ -97,11 +97,8 @@ export function Backdrop({ height = 420 }: { height?: number }) {
           { c: t.brand, o: 0.38, cx: '100%', cy: '12%', rx: '72%', ry: '36%' },
           { c: t.violet, o: 0.32, cx: '0%', cy: '50%', rx: '66%', ry: '34%' },
         ]
-      : [
-          { c: t.brand, o: 0.13, cx: '100%', cy: '0%', rx: '75%', ry: '42%' },
-          { c: t.accent2, o: 0.1, cx: '0%', cy: '8%', rx: '65%', ry: '36%' },
-          { c: t.violet, o: 0.06, cx: '45%', cy: '58%', rx: '65%', ry: '26%' },
-        ];
+      : // light mode: a plain, neutral page so whites stay white (coloured glows tinted the top of every screen)
+        [];
   // overflow hidden: nothing may make the page wider than the screen (the web app could be dragged sideways)
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, overflow: 'hidden' }]}>

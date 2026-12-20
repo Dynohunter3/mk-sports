@@ -2,6 +2,9 @@
 /** MK Sports brand: electric green -> cyan on deep navy. */
 export const BRAND = { green: '#2CF59A', cyan: '#16C6FF', navy: '#0B1430', ink: '#060A16' };
 
+/** Light mode's deep MK green to blue, for cards with white text (Quick Picks, Call it). */
+export const LIGHT_HERO = ['#067A4E', '#0B5F8A', '#3730A3'] as const;
+
 export const dark = {
   mode: 'dark' as const,
   bg: '#060A16',
@@ -10,7 +13,7 @@ export const dark = {
   border: '#24304A',
   text: '#EEF3FA',
   textDim: '#A6B3C6',
-  textMuted: '#6E7B90',
+  textMuted: '#7F8BA1',
   brand: BRAND.green,
   brandText: '#04120B',
   accent2: BRAND.cyan,

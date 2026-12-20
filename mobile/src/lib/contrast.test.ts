@@ -28,8 +28,11 @@ test('light mode: every text colour reads on the background and on white cards (
   for (const k of ['brand', 'live', 'win', 'loss', 'draw'] as const) assert.ok(contrastRatio('#FFFFFF', light[k]) >= 4.5, `white on ${k}`);
   // deep headers keep white text readable in light mode too
   assert.ok(contrastRatio('#FFFFFF', light.heroFrom) >= 4.5 && contrastRatio('#FFFFFF', light.heroTo) >= 4.5);
-  // dark mode text, for completeness
-  for (const k of ['text', 'textDim', 'brand'] as const) assert.ok(contrastRatio(dark[k], dark.bg) >= 4.5, `dark ${k}`);
+  // the deep green-to-blue cards with white text (Quick Picks, Call it)
+  const { LIGHT_HERO } = await import('../theme/palette');
+  for (const c of LIGHT_HERO) assert.ok(contrastRatio('#FFFFFF', c) >= 4.5, `white on ${c}`);
+  // dark mode text, for completeness (muted text is small print: 4.5:1 too)
+  for (const k of ['text', 'textDim', 'textMuted', 'brand'] as const) assert.ok(contrastRatio(dark[k], dark.bg) >= 4.5, `dark ${k}`);
 });
 
 test('light mode soft fills: clean pastels of the same hue, not greyed tints; greys stay grey', async () => {

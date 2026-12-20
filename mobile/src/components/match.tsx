@@ -5,7 +5,7 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import type { CallTier, Confidence, MatchCard as MatchCardT, PredictionMini, StandingRow, TeamMini } from '@/api/types';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
-import { alpha, cardShadow, forWhiteText, leagueColors, matchColors, onColor, type Palette, pastel, radius, readable, space, SPORT_COLORS, TAP, textOn, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, forWhiteText, leagueColors, light, matchColors, onColor, type Palette, pastel, radius, readable, space, SPORT_COLORS, TAP, textOn, useTheme } from '@/theme/theme';
 
 import { Crest } from './crest';
 import { CountUp, PressableScale, PulseDot, PulseGlow, useGrow } from './motion';
@@ -146,7 +146,7 @@ export function ProbabilityBar({
                 value={Math.round(x.v * 100)}
                 delay={150}
                 render={(v) => (
-                  <Text v="score" color={x.color} style={{ fontSize: 30, lineHeight: 32 }}>
+                  <Text v="score" color={x.color} style={{ fontSize: 26, lineHeight: 29 }}>
                     {Math.round(v)}%
                   </Text>
                 )}
@@ -253,8 +253,8 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
   const awayLead = started && as > hs;
   // basketball and other high scores ("112–110") need a wider, smaller score than football's "1–0", or it wraps
   const scoreLen = String(hs).length + String(as).length;
-  const midW = !started || scoreLen <= 3 ? 80 : scoreLen <= 4 ? 92 : 112;
-  const scoreSize = scoreLen <= 3 ? 34 : scoreLen <= 4 ? 30 : 27;
+  const midW = !started || scoreLen <= 3 ? 74 : scoreLen <= 4 ? 86 : 104;
+  const scoreSize = scoreLen <= 3 ? 30 : scoreLen <= 4 ? 27 : 24;
   const p = m.prediction;
   const goals = m.goals ?? [];
   const scorers = (side: 'home' | 'away') =>
@@ -280,7 +280,7 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
       {hs}–{as}
     </Text>
   ) : (
-    <Text v="h2" style={{ fontSize: 26, lineHeight: 30, textAlign: 'center' }}>
+    <Text v="h2" style={{ fontSize: 22, lineHeight: 26, textAlign: 'center' }}>
       {kickoffTime(m.start_time)}
     </Text>
   );
@@ -323,15 +323,15 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
       </Row>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Row style={{ flex: 1, justifyContent: 'flex-end', minWidth: 0 }} gap={6}>
-          <FitText v="h2" size={m.home.short_name.length > 12 ? 17 : 20} style={{ flex: 1, textAlign: 'right', opacity: awayLead ? 0.65 : 1 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+          <FitText v="h2" size={m.home.short_name.length > 12 ? 16 : 18} color={awayLead ? t.textDim : t.text} style={{ flex: 1, textAlign: 'right' }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
             {m.home.short_name}
           </FitText>
-          <TeamBadge team={m.home} size={36} />
+          <TeamBadge team={m.home} size={32} />
         </Row>
         <View style={{ width: midW, alignItems: 'center' }}>{center}</View>
         <Row style={{ flex: 1, minWidth: 0 }} gap={6}>
-          <TeamBadge team={m.away} size={36} />
-          <FitText v="h2" size={m.away.short_name.length > 12 ? 17 : 20} style={{ flex: 1, opacity: homeLead ? 0.65 : 1 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+          <TeamBadge team={m.away} size={32} />
+          <FitText v="h2" size={m.away.short_name.length > 12 ? 16 : 18} color={homeLead ? t.textDim : t.text} style={{ flex: 1 }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
             {m.away.short_name}
           </FitText>
         </Row>
@@ -358,11 +358,11 @@ export const MatchRow = memo(function MatchRow({ m, showLeague = true }: { m: Ma
 });
 
 export function FormPills({ results }: { results: string }) {
-  const t = useTheme();
+  // deep result colours in both themes, so the white letter reads
   return (
     <Row gap={4}>
       {results.split('').map((r, i) => (
-        <View key={i} style={[s.form, { backgroundColor: r === 'W' ? t.win : r === 'L' ? t.loss : t.draw }]}>
+        <View key={i} style={[s.form, { backgroundColor: r === 'W' ? light.win : r === 'L' ? light.loss : light.draw }]}>
           <Text v="tiny" color="#fff" style={{ fontWeight: '800' }}>
             {r}
           </Text>
@@ -448,6 +448,9 @@ const FORM_OF = (r: StandingRow, form?: Record<string, string[]>): string[] => f
  * data/tables.ts), the change in position over the last week, the club, and the columns for the view. Your team's
  * row breathes in its colour.
  */
+/** Room left of the position number for the zone bar. */
+const BAR_GAP = 7;
+
 export function StandingsTable({
   rows,
   highlight = [],
@@ -487,10 +490,10 @@ export function StandingsTable({
   return (
     <View>
       <Row style={s.tableHead} gap={0}>
-        <Text v="tiny" muted style={{ width: moves ? 38 : 26, textAlign: 'center' }}>
+        <Text v="tiny" muted style={{ width: (moves ? 38 : 24) + BAR_GAP, paddingLeft: BAR_GAP, textAlign: 'center' }}>
           Pos
         </Text>
-        <Text v="tiny" muted style={{ flex: 1, paddingLeft: 32 }}>
+        <Text v="tiny" muted style={{ flex: 1, paddingLeft: 30 }}>
           Club
         </Text>
         {cols.map((c) => (
@@ -512,24 +515,19 @@ export function StandingsTable({
         const rowBody = (
           <Row style={[s.tableRow, { borderColor: t.glassBorder }, (idx === 0 || (r.group && shown[idx - 1]?.group !== r.group)) && { borderTopWidth: 0 }, on && { borderRadius: 10, overflow: 'hidden' }]} gap={0}>
             {glow ? <PulseGlow color={glow} /> : null}
-            {/* the position on a badge in the colour of its place (Champions League, promotion, relegation...) */}
-            <View
-              style={[
-                { width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-                zone ? { backgroundColor: zone.color } : { backgroundColor: alpha(t.text, t.mode === 'dark' ? 0.06 : 0.05) },
-              ]}
-            >
-              <Text v="small" color={zone ? onColor(zone.color) : t.text} style={{ fontWeight: '900', fontSize: 13 }}>
-                {r.position}
-              </Text>
-            </View>
+            {/* a thin bar down the left edge in the colour of the place (Champions League, promotion, relegation...);
+                rows in the same zone line up into one stripe */}
+            {zone ? <View style={[s.zoneBar, { backgroundColor: zone.color }]} /> : null}
+            <Text v="small" style={{ width: 24, marginLeft: BAR_GAP, textAlign: 'center', fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+              {r.position}
+            </Text>
             {moves ? (
-              <View style={{ width: 12, alignItems: 'center' }} accessibilityLabel={mv ? `${mv > 0 ? 'up' : 'down'} ${Math.abs(mv)} this week` : undefined}>
-                {mv ? <Icon name={mv > 0 ? 'chevron-up' : 'chevron-down'} size={15} color={mv > 0 ? t.win : t.loss} /> : <View style={{ width: 7, height: 2, borderRadius: 1, backgroundColor: alpha(t.text, 0.3) }} />}
+              <View style={{ width: 14, alignItems: 'center' }} accessibilityLabel={mv ? `${mv > 0 ? 'up' : 'down'} ${Math.abs(mv)} this week` : undefined}>
+                {mv ? <Icon name={mv > 0 ? 'menu-up' : 'menu-down'} size={18} color={mv > 0 ? t.win : t.loss} /> : <View style={{ width: 5, height: 1.5, borderRadius: 1, backgroundColor: alpha(t.text, 0.25) }} />}
               </View>
             ) : null}
-            <Row style={{ flex: 1, marginLeft: 8 }} gap={8}>
-              <TeamBadge team={r.team} size={24} />
+            <Row style={{ flex: 1, marginLeft: 6 }} gap={8}>
+              <TeamBadge team={r.team} size={22} />
               <Text v="small" numberOfLines={1} style={{ flexShrink: 1, fontWeight: on ? '900' : '700' }}>
                 {/* the full view's eight columns leave room for the three-letter code only */}
                 {football && v === 'full' ? r.team.code : r.team.short_name}
@@ -547,7 +545,7 @@ export function StandingsTable({
                 {FORM_OF(r, form)
                   .slice(-5)
                   .map((x, i) => (
-                    <View key={i} style={[s.formPill, { backgroundColor: x === 'W' ? t.win : x === 'L' ? t.loss : t.draw }]}>
+                    <View key={i} style={[s.formPill, { backgroundColor: x === 'W' ? light.win : x === 'L' ? light.loss : light.draw }]}>
                       <Text v="tiny" color="#FFFFFF" style={{ fontWeight: '900', fontSize: 9, lineHeight: 11 }}>
                         {x}
                       </Text>
@@ -591,7 +589,7 @@ export function TableLegend({ rows, movement }: { rows: StandingRow[]; movement?
         <Row style={{ flexWrap: 'wrap', columnGap: space.md, rowGap: 6 }} gap={0}>
           {zones.map((z) => (
             <Row key={z.label} gap={6}>
-              <View style={{ width: 12, height: 12, borderRadius: 4, backgroundColor: z.color }} />
+              <View style={{ width: 3, height: 13, borderRadius: 1.5, backgroundColor: z.color }} />
               <Text v="tiny" dim>
                 {z.label}
               </Text>
@@ -601,8 +599,8 @@ export function TableLegend({ rows, movement }: { rows: StandingRow[]; movement?
       ) : null}
       {movement ? (
         <Row gap={4}>
-          <Icon name="chevron-up" size={14} color={t.win} />
-          <Icon name="chevron-down" size={14} color={t.loss} />
+          <Icon name="menu-up" size={16} color={t.win} />
+          <Icon name="menu-down" size={16} color={t.loss} />
           <Text v="tiny" muted>
             places gained or lost in the last 7 days
           </Text>
@@ -624,7 +622,8 @@ const s = StyleSheet.create({
   pickTag: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: space.sm, paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.pill, borderWidth: 1 },
   form: { width: 20, height: 20, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
   tableHead: { paddingVertical: 8 },
-  tableRow: { paddingVertical: 9, borderTopWidth: StyleSheet.hairlineWidth, minHeight: 46 },
+  tableRow: { paddingVertical: 7, borderTopWidth: StyleSheet.hairlineWidth, minHeight: 42 },
+  zoneBar: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, borderRadius: 1.5 },
   tableCell: { width: 26, textAlign: 'center' },
   formPill: { width: 16, height: 16, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
 });

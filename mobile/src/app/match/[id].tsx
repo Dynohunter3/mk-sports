@@ -5,11 +5,12 @@ import { Animated, Linking, Pressable, RefreshControl, StyleSheet, View } from '
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useApi } from '@/api/cache';
-import type { FormGame, Injury, LineupPlayer, MatchCentre, MatchDetail, TeamStat, TimelineItem } from '@/api/types';
+import type { Injury, LineupPlayer, MatchCentre, MatchDetail, TeamStat, TimelineItem } from '@/api/types';
 import { MatchShareCard } from '@/components/cards';
+import { FormCard } from '@/components/formstrip';
 import { Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
-import { ConfidencePill, finalLabel, FormPills, ProbabilityBar, StandingsTable, StatusChip, TeamBadge, TierPill } from '@/components/match';
+import { ConfidencePill, finalLabel, ProbabilityBar, StandingsTable, StatusChip, TeamBadge, TierPill } from '@/components/match';
 import { MatchPlayers } from '@/components/matchplayers';
 import { kitColors, MatchPitch, ShotMap } from '@/components/pitch';
 import { KitShirt } from '@/components/crest';
@@ -26,7 +27,7 @@ import { dayLabel, kickoffTime, matchProgress, outcomeLabel, relative, rulesText
 import { useNow } from '@/lib/useNow';
 import { NOTIFY_SUPPORTED, requestPermission } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
-import { alpha, BRAND, DarkSurface, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, soft, softBorder, space, TAP, useDarkPalette, useTheme } from '@/theme/theme';
+import { alpha, DarkSurface, LIGHT_HERO, forWhiteText, LeagueTheme, matchColors, mix, onColor, radius, soft, softBorder, space, TAP, useDarkPalette, useTheme } from '@/theme/theme';
 
 type Tab = 'overview' | 'lineups' | 'players' | 'stats' | 'timeline' | 'table';
 
@@ -199,7 +200,7 @@ function MatchHero({ m, xg, deserved }: { m: MatchDetail; xg: MatchCentre['xg'];
                 adjustsFontSizeToFit
                 minimumFontScale={0.5}
                 maxFontSizeMultiplier={1.1}
-                style={[{ alignSelf: 'stretch', textAlign: 'center' }, started ? { fontSize: 56, lineHeight: 62 } : { fontSize: 38, lineHeight: 44, marginTop: 2 }]}
+                style={[{ alignSelf: 'stretch', textAlign: 'center' }, started ? { fontSize: 50, lineHeight: 56 } : { fontSize: 34, lineHeight: 40, marginTop: 2 }]}
                 accessibilityLabel={started ? `Score ${m.home_score} to ${m.away_score}` : undefined}
               >
                 {started ? `${m.home_score}–${m.away_score}` : kickoffTime(m.start_time)}
@@ -670,9 +671,7 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
 
       <SectionHeader title="Recent form" icon="chart-timeline-variant" />
       <Glass>
-        <FormBlock team={m.home} games={m.form.home} />
-        <View style={{ height: space.md }} />
-        <FormBlock team={m.away} games={m.form.away} />
+        <FormCard matchId={m.id} home={m.home} away={m.away} form={m.form} />
       </Glass>
 
       <SectionHeader title="Head to head" icon="sword-cross" />
@@ -1019,7 +1018,8 @@ function Timeline({ m, c, loading }: { m: MatchDetail; c: MatchCentre | undefine
 // ------------------------------------------------------------------ pieces kept from the prediction view
 function PickCta({ m }: { m: MatchDetail }) {
   const t = useTheme();
-  const dk = useDarkPalette(); // the card keeps its bright colours (with dark text) in light mode too
+  const dk = useDarkPalette();
+  const light = t.mode === 'light';
   const now = useNow(m.status === 'scheduled' ? 1000 : 0);
   const p = m.my_pick;
   const locksIn = new Date(m.start_time).getTime() - now;
@@ -1029,19 +1029,19 @@ function PickCta({ m }: { m: MatchDetail }) {
   if (!locked && !p) {
     return (
       <PressableScale onPress={() => router.push(`/pick/${m.id}`)} accessibilityLabel="Make your pick" scaleTo={0.97} feedback="thud" style={{ marginTop: space.md }}>
-        {/* light mode: MK green to cyan, like the Quick Picks card (a competition's deep colour, lightened, went grey on white) */}
-        <LinearGradient colors={t.mode === 'light' ? [BRAND.green, BRAND.cyan] : [dk.brand, dk.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md, overflow: 'hidden' }}>
-          <View style={{ position: 'absolute', right: -24, top: -30, width: 120, height: 120, borderRadius: 60, backgroundColor: 'rgba(255,255,255,0.16)' }} />
+        {/* light mode: deep MK green to blue with white text, like the Quick Picks card (the neon green looked off on white) */}
+        <LinearGradient colors={light ? [LIGHT_HERO[0], LIGHT_HERO[1]] : [dk.brand, dk.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md, overflow: 'hidden' }}>
+          <View style={{ position: 'absolute', right: -24, top: -30, width: 120, height: 120, borderRadius: 60, backgroundColor: 'rgba(255,255,255,0.12)' }} />
           <View style={{ flex: 1 }}>
-            <Text v="hero" color="#04120B" style={{ fontSize: 38, lineHeight: 40 }}>
+            <Text v="hero" color={light ? '#FFFFFF' : '#04120B'} style={{ fontSize: 32, lineHeight: 35 }}>
               CALL IT
             </Text>
-            <Text v="small" color="rgba(4,18,11,0.85)" style={{ fontWeight: '700' }}>
+            <Text v="small" color={light ? 'rgba(255,255,255,0.88)' : 'rgba(4,18,11,0.85)'} style={{ fontWeight: '700' }}>
               Pick the result before kick-off · {relative(new Date(m.start_time).getTime(), now).replace('in ', '')} left
             </Text>
           </View>
-          <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: '#04120B', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="hand-pointing-right" size={26} color={t.mode === 'light' ? BRAND.green : dk.brand} />
+          <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: light ? '#FFFFFF' : '#04120B', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="hand-pointing-right" size={23} color={light ? LIGHT_HERO[0] : dk.brand} />
           </View>
         </LinearGradient>
       </PressableScale>
@@ -1112,34 +1112,6 @@ function Explanation({ p }: { p: NonNullable<MatchDetail['prediction_full']> }) 
           </Pressable>
         </View>
       ) : null}
-    </View>
-  );
-}
-
-function FormBlock({ team, games }: { team: MatchDetail['home']; games: FormGame[] }) {
-  return (
-    <View>
-      <Row style={{ justifyContent: 'space-between', marginBottom: 6 }}>
-        <Row gap={6}>
-          <TeamBadge team={team} size={20} />
-          <Text style={{ fontWeight: '700' }}>{team.short_name}</Text>
-        </Row>
-        <FormPills results={games.map((g) => g.result).join('')} />
-      </Row>
-      {games.slice(0, 5).map((g) => (
-        <Row key={g.match_id} style={{ minHeight: 28 }}>
-          <Text v="small" muted style={{ width: 22 }}>
-            {g.home ? 'H' : 'A'}
-          </Text>
-          <Text v="small" style={{ flex: 1 }} numberOfLines={1}>
-            {g.opponent}
-          </Text>
-          <Text v="small" dim>
-            {g.score}
-          </Text>
-        </Row>
-      ))}
-      {!games.length ? <Text dim>No results yet.</Text> : null}
     </View>
   );
 }

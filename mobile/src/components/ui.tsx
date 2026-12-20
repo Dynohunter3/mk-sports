@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { displayReserve, fitFontSize, joinTextPieces, RESERVE_MAX_CHARS } from '@/lib/textfit';
 import { FONTS } from '@/theme/fonts';
-import { alpha, cardShadow, mix, onColor, radius, soft, softBorder, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, mix, onColor, radius, soft, softBorder, solidAccent, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
 
 import { Backdrop, Glass } from './glass';
 import { BouncingBall, Float, haptic, PressableScale } from './motion';
@@ -23,16 +23,16 @@ type Variant = 'hero' | 'score' | 'display' | 'title' | 'h2' | 'h3' | 'body' | '
 // any weight passed to them is dropped (the face itself is the weight)
 const DISPLAY = new Set<Variant>(['hero', 'score', 'display', 'title', 'h2', 'label']);
 const VARIANTS: Record<Variant, TextStyle> = {
-  hero: { fontFamily: FONTS.displayItalic, fontSize: 46, lineHeight: 50, letterSpacing: 0.3 },
-  score: { fontFamily: FONTS.display, fontSize: 38, lineHeight: 42, fontVariant: ['tabular-nums'] },
-  display: { fontFamily: FONTS.display, fontSize: 32, lineHeight: 36, letterSpacing: 0.2, textTransform: 'uppercase' },
-  title: { fontFamily: FONTS.display, fontSize: 30, lineHeight: 34, letterSpacing: 0.3, textTransform: 'uppercase' },
-  h2: { fontFamily: FONTS.display, fontSize: 24, lineHeight: 28, letterSpacing: 0.2 },
+  hero: { fontFamily: FONTS.displayItalic, fontSize: 40, lineHeight: 44, letterSpacing: 0.3 },
+  score: { fontFamily: FONTS.display, fontSize: 34, lineHeight: 38, fontVariant: ['tabular-nums'] },
+  display: { fontFamily: FONTS.display, fontSize: 28, lineHeight: 32, letterSpacing: 0.2, textTransform: 'uppercase' },
+  title: { fontFamily: FONTS.display, fontSize: 26, lineHeight: 30, letterSpacing: 0.3, textTransform: 'uppercase' },
+  h2: { fontFamily: FONTS.display, fontSize: 21, lineHeight: 25, letterSpacing: 0.2 },
   h3: { fontSize: 16, fontWeight: '700' },
   body: { fontSize: 15 },
   small: { fontSize: 13 },
   tiny: { fontSize: 11 },
-  label: { fontFamily: FONTS.displaySemi, fontSize: 15, letterSpacing: 1.1, textTransform: 'uppercase' },
+  label: { fontFamily: FONTS.displaySemi, fontSize: 14, letterSpacing: 1, textTransform: 'uppercase' },
   mono: { fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'] },
 };
 
@@ -197,9 +197,9 @@ export function Button({
 
 export const Chip = memo(function Chip({ label, selected, onPress, color, icon, disabled, badge, left }: { label: string; selected?: boolean; onPress?: () => void; color?: string; icon?: string; disabled?: boolean; badge?: string; left?: ReactNode }) {
   const t = useTheme();
-  const accent = color ?? t.brand;
-  // light mode: the chosen chip is filled solid (a see-through tint on white looks washed out)
+  // light mode: the chosen chip is filled solid (a see-through tint on white looks washed out), deep enough for white text
   const solid = !!selected && t.mode === 'light';
+  const accent = color ? (solid ? solidAccent(color, t) : color) : t.brand;
   const fg = solid ? onColor(accent) : selected ? t.text : t.textDim;
   return (
     <PressableScale
@@ -207,6 +207,7 @@ export const Chip = memo(function Chip({ label, selected, onPress, color, icon, 
       disabled={disabled}
       feedback="select"
       scaleTo={0.92}
+      hitSlop={{ top: 6, bottom: 6 }}
       accessibilityRole="button"
       accessibilityState={{ selected: !!selected, disabled: !!disabled }}
       style={[styles.chip, { borderColor: selected ? accent : t.glassBorder, backgroundColor: solid ? accent : selected ? alpha(accent, 0.22) : t.glass, opacity: disabled ? 0.45 : 1 }, !selected && cardShadow(t, 0.5)]}
@@ -275,10 +276,10 @@ function ScrollTabs<T extends string>({ options, value, onChange, fade }: { opti
               accessibilityState={{ selected: on }}
               style={{ minHeight: 40, justifyContent: 'center' }}
             >
-              <Text v="h2" color={on ? t.brand : t.textDim} style={{ fontSize: 21, letterSpacing: 0.4, textTransform: 'uppercase' }}>
+              <Text v="h2" color={on ? t.brand : t.textDim} style={{ fontSize: 18, lineHeight: 22, letterSpacing: 0.4, textTransform: 'uppercase' }}>
                 {o.label}
               </Text>
-              <View style={{ height: 4, borderRadius: 2, marginTop: 3, backgroundColor: on ? t.brand : 'transparent', width: on ? 28 : 0, alignSelf: 'center' }} />
+              <View style={{ height: 3, borderRadius: 1.5, marginTop: 3, backgroundColor: on ? t.brand : 'transparent', width: on ? 24 : 0, alignSelf: 'center' }} />
             </Pressable>
           );
         })}
@@ -327,14 +328,14 @@ export function SectionHeader({ title, action, onAction, icon, color }: { title:
     <View style={styles.sectionHeader}>
       {icon ? (
         // light mode: a solid tile with a white or black icon; dark mode: a glowing tint of the colour
-        <View style={{ width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: light ? c : alpha(c, 0.16), borderWidth: light ? 0 : 1, borderColor: alpha(c, 0.4) }}>
-          <Icon name={icon} size={17} color={light ? onColor(c) : c} />
+        <View style={{ width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: light ? c : alpha(c, 0.16), borderWidth: light ? 0 : 1, borderColor: alpha(c, 0.4) }}>
+          <Icon name={icon} size={15} color={light ? onColor(c) : c} />
         </View>
       ) : (
-        <View style={{ width: 4, height: 22, borderRadius: 2, backgroundColor: c }} />
+        <View style={{ width: 3, height: 18, borderRadius: 1.5, backgroundColor: c }} />
       )}
       {/* two lines: on a 360dp phone the longer headers ("Football: how good are the probabilities?") ended in "…" */}
-      <Text v="h2" numberOfLines={2} style={{ flex: 1, fontSize: 21, lineHeight: 25, textTransform: 'uppercase' }} accessibilityRole="header">
+      <Text v="h2" numberOfLines={2} style={{ flex: 1, fontSize: 18, lineHeight: 22, textTransform: 'uppercase' }} accessibilityRole="header">
         {title}
       </Text>
       {action ? (
@@ -441,7 +442,7 @@ export function StatTile({ label, value, sub, color }: { label: string; value: s
       <Text v="tiny" muted style={{ fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.6 }}>
         {label}
       </Text>
-      <Text v="display" color={color} style={{ marginTop: 2, fontSize: 32, lineHeight: 36 }}>
+      <Text v="display" color={color} style={{ marginTop: 2, fontSize: 26, lineHeight: 30 }}>
         {value}
       </Text>
       {sub ? (
@@ -455,9 +456,9 @@ export function StatTile({ label, value, sub, color }: { label: string; value: s
 
 export const styles = StyleSheet.create({
   button: { minHeight: TAP, borderRadius: radius.md, paddingHorizontal: space.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, borderWidth: 1 },
-  chip: { minHeight: 40, paddingHorizontal: space.md, borderRadius: radius.pill, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  chip: { minHeight: 36, paddingHorizontal: space.md, borderRadius: radius.pill, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
   segmented: { flexDirection: 'row', borderRadius: radius.md, padding: 3, borderWidth: StyleSheet.hairlineWidth },
-  segment: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm },
+  segment: { flex: 1, minHeight: 36, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.xl, marginBottom: space.sm },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xl },
   banner: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, borderRadius: radius.md, borderWidth: 1, marginVertical: space.sm, minHeight: TAP },

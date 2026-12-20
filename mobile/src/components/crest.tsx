@@ -8,6 +8,7 @@ import { memo, useEffect, useState } from 'react';
 import { PixelRatio, View } from 'react-native';
 import Svg, { Defs, LinearGradient as SvgGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
 
+import { pxStep, sizedImage } from '@/lib/imagesize';
 import { FONTS } from '@/theme/fonts';
 import { alpha, luminance, mix, onColor, useTheme } from '@/theme/theme';
 
@@ -15,17 +16,9 @@ import { Text } from './ui';
 
 export type CrestTeam = { code: string; color: string; logo?: string | null; name?: string };
 
-/** ESPN's resizer: `/i/...png` at w x h pixels. */
-export function sizedImage(url: string, px: number): string {
-  const m = /^https:\/\/a\.espncdn\.com(\/i\/[^?#]+\.(?:png|jpg|jpeg))/i.exec(url);
-  if (!m) return url;
-  return `https://a.espncdn.com/combiner/i?img=${m[1]}&w=${px}&h=${px}`;
-}
-
-const pxFor = (size: number) => {
-  const want = size * Math.min(3, PixelRatio.get());
-  return [40, 64, 96, 128, 200].find((p) => p >= want) ?? 200;
-};
+export { sizedImage };
+/** The pixel size to ask for a crest drawn `size` points wide on this screen (lib/imagesize). */
+export const pxFor = (size: number) => pxStep(size, PixelRatio.get());
 
 function Initials({ team, size }: { team: CrestTeam; size: number }) {
   const t = useTheme();

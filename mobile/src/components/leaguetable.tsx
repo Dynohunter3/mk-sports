@@ -6,7 +6,7 @@ import { Pressable, View } from 'react-native';
 
 import { useApi } from '@/api/cache';
 import type { League, SeasonChoice, StandingRow, TeamMini } from '@/api/types';
-import { sizedImage } from '@/components/crest';
+import { pxFor, sizedImage } from '@/components/crest';
 import { Glass } from '@/components/glass';
 import { StandingsTable, TableLegend, type TableView } from '@/components/match';
 import { Icon, Text } from '@/components/ui';
@@ -124,7 +124,8 @@ export function competitionSeason(league: string, now = Date.now()): string {
  * emblem is left out if none loads.
  */
 function Emblem({ light, dark, size }: { light: string | null | undefined; dark: string | null | undefined; size: number }) {
-  const tries = [...(dark ? [{ uri: sizedImage(dark, 200), plate: false }, { uri: dark, plate: false }] : []), ...(light ? [{ uri: sizedImage(light, 200), plate: true }, { uri: light, plate: true }] : [])];
+  const px = pxFor(size);
+  const tries = [...(dark ? [{ uri: sizedImage(dark, px), plate: false }, { uri: dark, plate: false }] : []), ...(light ? [{ uri: sizedImage(light, px), plate: true }, { uri: light, plate: true }] : [])];
   const [stage, setStage] = useState(0);
   useEffect(() => setStage(0), [light, dark]);
   const cur = tries[stage];

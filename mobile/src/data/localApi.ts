@@ -174,20 +174,58 @@ function histEvent(sport: SportSlug, m: ReturnType<typeof sportMatches>[number])
   };
 }
 
+/** A team as a form or fixture strip shows it: crest and three-letter code (null when no competition lists it). */
+function opponentMini(sport: SportSlug, teamId: string) {
+  const t = teamInfo(sport, teamId.split(':')[1] ?? teamId);
+  return t ? { id: t.id, code: t.abbr, short_name: t.short, logo: t.logo ?? null, color: t.color } : null;
+}
+
 function formGames(sport: SportSlug, teamId: string, before?: number) {
   const entry = bookFor(sport, before);
   if (!entry) return [];
   return entry.book
     .teamState(teamId)
     .recent.slice(0, 5)
-    .map((r, i) => ({
-      match_id: `${teamId}-${i}`,
-      date: r.date.toISOString(),
-      opponent: teamInfo(sport, r.opponent.split(':')[1])?.short ?? r.opponent,
-      home: r.isHome,
-      score: r.isHome ? `${r.scored}-${r.conceded}` : `${r.conceded}-${r.scored}`,
-      result: r.result,
-    }));
+    .map((r, i) => {
+      const opp = opponentMini(sport, r.opponent);
+      return {
+        match_id: `${teamId}-${i}`,
+        date: r.date.toISOString(),
+        opponent: opp?.short_name ?? r.opponent,
+        opponent_team: opp,
+        home: r.isHome,
+        score: r.isHome ? `${r.scored}-${r.conceded}` : `${r.conceded}-${r.scored}`,
+        result: r.result,
+      };
+    });
+}
+
+/**
+ * Each side's next matches in this match's competition (up to five, over the next 60 days), for the form card's
+ * Upcoming view. Cup and European ties in other competitions aren't included.
+ */
+async function nextFixtures(id: string) {
+  const ids = espn.splitEventId(id);
+  if (!ids || !LEAGUE_BY_SLUG[ids.league]) throw new ApiError(404, 'not_found', 'Match not found');
+  let ev = events.get(id);
+  if (!ev) {
+    const sum = await espn.summary(id, 300).catch(() => null);
+    if (!sum?.event) throw new OfflineError("Can't reach the live data source");
+    ev = sum.event;
+  }
+  const from = Date.parse(ev.start);
+  const evs = await fetchLeagues([ev.league], from, from + 60 * DAY);
+  const after = [...new Map(evs.map((e) => [e.id, e])).values()].filter((e) => e.id !== id && Date.parse(e.start) > from && (e.status === 'scheduled' || e.status === 'live')).sort((a, b) => a.start.localeCompare(b.start));
+  const side = (teamId: string) =>
+    after
+      .filter((e) => e.home.id === teamId || e.away.id === teamId)
+      .slice(0, 5)
+      .map((e) => {
+        const home = e.home.id === teamId;
+        const o = home ? e.away : e.home;
+        return { match_id: e.id, date: e.start, opponent: o.short, opponent_team: { id: o.id, code: o.abbr, short_name: o.short, logo: o.logo ?? teamInfo(e.sport, o.espnId)?.logo ?? null, color: o.color }, home, status: e.status };
+      });
+  return { competition: LEAGUE_BY_SLUG[ev.league].shortName, home: side(ev.home.id), away: side(ev.away.id) };
 }
 
 function parseQuery(path: string): [string, URLSearchParams] {
@@ -1376,6 +1414,7 @@ export async function handleLocal(method: string, fullPath: string, body: any): 
     if (seg[0] === 'teams' && seg.length === 2) return teamHub(decodeURIComponent(seg[1]), q);
     if (seg[0] === 'leagues' && seg[2] === 'leaders') return leagueLeaders(seg[1], q.get('season') ? Number(q.get('season')) : null);
     if (seg[0] === 'matches' && seg[2] === 'centre') return matchCentre(decodeURIComponent(seg[1]));
+    if (seg[0] === 'matches' && seg[2] === 'next') return nextFixtures(decodeURIComponent(seg[1]));
     if (seg[0] === 'players' && seg.length === 2) return player(decodeURIComponent(seg[1]), q);
     if (path === '/news') return newsFeed(q);
     if (seg[0] === 'tennis' && (seg[1] === 'atp' || seg[1] === 'wta')) return seg[2] === 'rankings' ? more.tennisRankings(seg[1]) : more.tennis(seg[1]);
