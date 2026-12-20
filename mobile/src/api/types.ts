@@ -388,15 +388,6 @@ export type MatchCentre = {
   referee: string | null;
 };
 
-/** Football team news from the line-ups (ESPN publishes no injury list for football). */
-export type TeamNewsSide = {
-  /** The team's previous match, from ESPN's list of its last five. */
-  last: { match_id: string | null; date: string; competition: string; opponent: string; home: boolean; score: string | null; result: 'W' | 'D' | 'L' | null } | null;
-  /** Changes to the starting XI from that match; null until both line-ups are known. */
-  changes: { in: string[]; out: { name: string; bench: boolean }[] } | null;
-};
-export type TeamNews = { lineups_out: boolean; kickoff: string; home: TeamNewsSide; away: TeamNewsSide };
-
 export type PlayerPage = {
   id: string;
   name: string;
