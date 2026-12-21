@@ -251,6 +251,20 @@ export default function PredictionsScreen() {
           </Text>
         </Row>
       </Glass>
+      {filter === 'all' ? (
+        <Glass style={{ marginTop: space.sm }}>
+          <Text v="label" dim>
+            Other sports
+          </Text>
+          <Text v="small" dim style={{ marginTop: 2 }}>
+            Basketball, American football, hockey and baseball: the prediction is on each match page. Formula 1 and cricket have their own chances:
+          </Text>
+          <Row gap={space.sm} style={{ flexWrap: 'wrap', marginTop: space.sm }}>
+            <Chip label="F1 chances" icon="flag-checkered" onPress={() => router.push({ pathname: '/sports', params: { sport: 'formula1' } })} />
+            <Chip label="Cricket chances" icon="cricket" onPress={() => router.push({ pathname: '/sports', params: { sport: 'cricket' } })} />
+          </Row>
+        </Glass>
+      ) : null}
       <StatusBanner error={res.error} offline={res.offline} updatedAt={res.updatedAt} onRetry={res.refresh} />
     </View>
   );
