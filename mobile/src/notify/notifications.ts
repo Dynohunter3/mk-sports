@@ -91,6 +91,15 @@ async function show(id: string, title: string, body: string, matchId: string | n
   });
 }
 
+/** An alert now that opens a screen of the app when tapped (the closed-app test). */
+export async function showNow(id: string, title: string, body: string, url: string) {
+  await Notifications.scheduleNotificationAsync({
+    identifier: id,
+    content: { title, body, data: { url }, sound: 'default' },
+    trigger: Platform.OS === 'android' ? { channelId: 'match' } : null,
+  });
+}
+
 let running: Promise<number> | null = null;
 
 /** One pass: deliver new alerts, refresh the scheduled ones. Returns how many alerts were sent.
@@ -102,20 +111,28 @@ export function runAlertCheck(fresh = false): Promise<number> {
 
 /** Keep the scheduled notifications with this prefix exactly matching `want` (exact alarms). `prune` false: when
  * some data didn't load, add and update only, so being offline doesn't cancel alerts that are still wanted. */
-async function syncScheduled(prefix: string, all: { id: string; matchId: string; at: number; title: string; body: string; url?: string }[], channel: 'match' | 'reminders', prune = true) {
+async function syncScheduled(
+  prefix: string,
+  all: { id: string; matchId: string; at: number; title: string; body: string; url?: string }[],
+  channel: 'match' | 'reminders',
+  prune = true,
+  alarmClock = false,
+) {
+  // alarm-clock delivery (Android): never held back for battery saving; the status bar may show an alarm icon
+  const delivery = Platform.OS === 'android' && alarmClock ? 'alarmClock' : undefined;
   const want = Platform.OS === 'ios' ? soonestWithin(all, IOS_SCHEDULE_BUDGET[prefix] ?? 10) : all;
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
   const have = new Map(scheduled.filter((x) => x.identifier.startsWith(prefix)).map((x) => [x.identifier, x]));
   for (const r of want) {
     const prev = have.get(r.id);
     have.delete(r.id);
-    const prevAt = (prev?.content.data as { at?: number } | undefined)?.at;
-    if (prev && prevAt === r.at && prev.content.body === r.body) continue; // already right
+    const prevData = prev?.content.data as { at?: number; delivery?: string } | undefined;
+    if (prev && prevData?.at === r.at && prev.content.body === r.body && prevData?.delivery === delivery) continue; // already right
     if (prev) await Notifications.cancelScheduledNotificationAsync(r.id);
     await Notifications.scheduleNotificationAsync({
       identifier: r.id,
-      content: { title: r.title, body: r.body, data: { matchId: r.matchId, at: r.at, ...(r.url ? { url: r.url } : {}) }, sound: 'default' },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(r.at), ...(Platform.OS === 'android' ? { channelId: channel } : {}) },
+      content: { title: r.title, body: r.body, data: { matchId: r.matchId, at: r.at, ...(r.url ? { url: r.url } : {}), ...(delivery ? { delivery } : {}) }, sound: 'default' },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(r.at), ...(Platform.OS === 'android' ? { channelId: channel } : {}), ...(delivery ? { delivery } : {}) },
     });
   }
   if (prune) for (const id of have.keys()) await Notifications.cancelScheduledNotificationAsync(id); // no longer wanted
@@ -176,11 +193,14 @@ async function check(fresh = false): Promise<number> {
           body: `${LEAGUE_BY_SLUG[ev.league]?.shortName ?? ev.league} · ${yours ? `your pick: ${yours} · ` : ''}${tracking ? 'goal and full-time alerts follow' : 'open for live tracking'}`,
         };
       });
-    await syncScheduled('ko:', kick, 'match', complete);
+    // alarm-clock delivery: some phones held back ordinary exact alarms until the app was opened
+    await syncScheduled('ko:', kick, 'match', complete, true);
     for (const k of kick) sent.add(`${k.matchId}:ko`);
     // Android: wake live tracking just before each kick-off, so goals and full time arrive within about 30 seconds
-    // even when the app hasn't been opened (modules/kickoff-wakeup)
-    if (complete) setWakeups(tracking ? wakeupTimes(events, watched, now) : []);
+    // even when the app hasn't been opened (modules/kickoff-wakeup). When a competition didn't load, keep the
+    // wake-ups already set (they may be for its matches) and add the new ones.
+    if (tracking) setWakeups(wakeupTimes(events, watched, now), !complete);
+    else setWakeups([]);
   } else {
     await syncScheduled('ko:', [], 'match');
     setWakeups([]);

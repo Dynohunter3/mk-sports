@@ -477,18 +477,8 @@ export default function Settings() {
               <Item
                 icon="battery-heart-variant"
                 title="Alerts late or missing?"
-                sub="Let MK Sports run in the background"
-                onPress={() =>
-                  confirm(
-                    'Keep alerts on time',
-                    "Some phones pause apps to save battery, which delays alerts. In the next screen open Battery and choose 'Unrestricted' (or turn off battery optimisation). On Tecno, Infinix and itel phones also allow Auto-start in Phone Master; on Xiaomi, allow Autostart.",
-                    'Open settings',
-                    false,
-                    { icon: 'battery-heart-variant' },
-                  ).then((go) => {
-                    if (go) Linking.openSettings().catch(() => undefined);
-                  })
-                }
+                sub="Test alerts with the app closed, and what to change on your phone"
+                onPress={() => router.push('/alerts-check')}
               />
             ) : null}
           </>

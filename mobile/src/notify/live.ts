@@ -11,14 +11,15 @@
  *    start from the background because it follows an exact alarm; a phone that restricts MK Sports' battery
  *    use can still refuse it, and then the kick-off alert and background checks remain.
  */
-import { NativeModules, Platform } from 'react-native';
+import { AppState, NativeModules, Platform } from 'react-native';
 import BackgroundService from 'react-native-background-actions';
 
 import { readJSON } from '@/lib/storage';
 import { PREFS_KEY } from '@/state/prefsKey';
 import type { Prefs } from '@/state/prefs';
 
-import { type LiveMatch, liveState, runAlertCheck } from './notifications';
+import { ensureChannels, type LiveMatch, liveState, runAlertCheck, showNow } from './notifications';
+import { logAlert } from './wakeup';
 
 export const LIVE_SUPPORTED = Platform.OS === 'android';
 const EVERY_MS = 30_000;
@@ -97,10 +98,31 @@ export async function startLiveTracking(): Promise<boolean> {
  * Run by the live-tracking service when a kick-off wake-up started it (index.js registers it as MKSportsKickoff).
  * When it returns, the service stops by itself. Does nothing if tracking already runs or was turned off.
  */
-export async function kickoffTask(): Promise<void> {
-  if (!LIVE_SUPPORTED || active || starting || BackgroundService.isRunning()) return;
+export async function kickoffTask(data?: { test?: boolean; why?: string } | null): Promise<void> {
+  if (!LIVE_SUPPORTED) return;
+  // the closed-app test (Settings › Alerts late or missing?): getting here means the alarm went off, Android let
+  // live tracking start and the app's code ran, which is everything a kick-off wake-up needs
+  if (data?.test) {
+    const closed = AppState.currentState !== 'active';
+    logAlert('test-pass', closed ? 'app closed' : 'app open');
+    await ensureChannels().catch(() => undefined);
+    await showNow(
+      `test-live:${Date.now()}`,
+      'Live tracking works ✅',
+      closed
+        ? 'It started by itself with MK Sports closed, so goal and full-time alerts will too.'
+        : 'It started by itself, but MK Sports was open. Close it and run the test again to be sure.',
+      '/alerts-check',
+    ).catch(() => undefined);
+    return;
+  }
+  if (active || starting || BackgroundService.isRunning()) return;
   const prefs = await readJSON<Prefs>(PREFS_KEY);
-  if (!prefs?.notify?.matchAlerts || prefs.notify.liveTracking === false) return;
+  if (!prefs?.notify?.matchAlerts || prefs.notify.liveTracking === false) {
+    logAlert('tracking', 'off in settings');
+    return;
+  }
+  logAlert('tracking', data?.why ?? 'wake-up');
   const native = NativeModules.RNBackgroundActions as { updateNotification?: (o: object) => Promise<void> } | undefined;
   await loop(async (t) => {
     // the service's notification, updated in place (the same call the library makes)

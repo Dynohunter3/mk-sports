@@ -90,6 +90,7 @@ function Navigator() {
         <Stack.Screen name="survivor" options={{ headerShown: false }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Screen name="widget-preview" options={{ title: 'Widget preview' }} />
+        <Stack.Screen name="alerts-check" options={{ title: 'Alerts with the app closed' }} />
         <Stack.Screen name="private-leagues" options={{ headerShown: false }} />
         <Stack.Screen name="pl" options={{ headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="search" options={{ headerShown: false, animation: 'fade' }} />

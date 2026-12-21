@@ -8,7 +8,9 @@ import android.content.Intent
 class KickoffReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
     if (intent.action != Wakeups.ACTION) return
-    Wakeups.timeOf(intent)?.let { Wakeups.done(context, it) }
-    Wakeups.startLive(context)
+    val test = Wakeups.isTest(intent)
+    AlertLog.add(context, "fired", if (test) "test" else "kick-off")
+    if (!test) Wakeups.timeOf(intent)?.let { Wakeups.done(context, it) }
+    Wakeups.startLive(context, if (test) "test" else "wake-up", test)
   }
 }
