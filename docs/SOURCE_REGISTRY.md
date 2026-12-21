@@ -11,6 +11,7 @@ Keys are never stored in the app, the repository or logs.
 | football-data.org API v4 (free tier) | fixtures_results, standings, schedule_context | football | free tier (12 competitions, delayed scores); paid from EUR 12/month | 10 calls/minute on the free tier | Permitted (attribution required) | 0.95 | Off until `FOOTBALL_DATA_ORG_KEY` is set |
 | The Odds API v4 (free Starter plan) | odds_current, fixtures_results | football, basketball, american-football, hockey, baseball | free Starter plan: 500 credits/month; paid from USD 30/month (historical odds are paid) | credit-based quota; we stop when the remaining-credits header falls below a reserve | Permitted | 0.90 | Off until `THE_ODDS_API_KEY` is set |
 | BALLDONTLIE NBA API (free tier) | fixtures_results, schedule_context | basketball | free: 5 requests/minute, basic data; box scores/advanced stats from USD 9.99/month | 5 requests/minute on the free tier | Permitted | 0.85 | Off until `BALLDONTLIE_API_KEY` is set |
+| Jolpica-F1 API (successor to the Ergast F1 API) | fixtures_results, schedule_context | formula1 | free, no sign-up | 4 requests/second burst, 500/hour sustained (unauthenticated); we wait 1 s and cache | Permitted (attribution required) | 0.90 | On |
 | Our own Elo ratings (computed in mkdata.ratings) | ratings | football, basketball, american-football, hockey, baseball | free (computed from permitted results) | n/a | Permitted | 0.80 | On |
 | ClubElo API | ratings | football | free, no sign-up | none published | Unverified: not used | 0.85 | Off |
 | ESPN site/core/web APIs (undocumented) | fixtures_results, standings, advanced_stats, lineups_injuries, odds_historical, odds_current | football, basketball, american-football, hockey, baseball | free, undocumented | none published | Restricted: not used | 0.80 | Off |
@@ -57,6 +58,13 @@ Keys are never stored in the app, the repository or logs.
 - **What we read:** Allows any lawful personal or commercial use, including paid apps and analytics, with no credit required. Forbids offering a substitute sports-data API, evading rate limits, and using the data to accept, grade or settle wagers without verification.
 - **Key:** server-side environment variable `BALLDONTLIE_API_KEY`
 - **Notes:** Second independent NBA results/schedule source. Needs a free sign-up (you).
+
+### Jolpica-F1 API (successor to the Ergast F1 API)
+
+- **Terms status:** Permitted (attribution required) ([source](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md))
+- **What we read:** TERMS.md (updated 5 Dec 2026): 'The data is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0' and 'The API is freely available for non-commercial use'; reselling the data needs a commercial licence; a custom User-Agent is required. robots.txt allows all agents except named AI-training crawlers (Content-Signal ai-train=no).
+- **Required attribution:** "F1 data: Jolpica-F1 (CC BY-NC-SA 4.0)"
+- **Notes:** Race, qualifying and sprint results since 1950 and the season calendar. Used for the F1 win and podium chances (mkmodel/f1.py). MK Sports is free and non-commercial; the published f1.json is shared under the same licence.
 
 ### Our own Elo ratings (computed in mkdata.ratings)
 

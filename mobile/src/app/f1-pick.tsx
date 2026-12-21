@@ -7,6 +7,7 @@ import { invalidate, useApi } from '@/api/cache';
 import { api, ApiError } from '@/api/client';
 import type { F1Board, F1Standing, GameSummary, SpecialPick } from '@/api/types';
 import { useAuth } from '@/auth/auth';
+import { aiPodium, chanceFor, type F1Model, forRace } from '@/data/f1model';
 import { Button, Card, Disclaimer, EmptyState, Icon, Loading, Row, Text } from '@/components/ui';
 import { dayLabel, kickoffTime } from '@/lib/format';
 import { radius, space, TAP, useTheme } from '@/theme/theme';
@@ -19,6 +20,7 @@ export default function F1PickScreen() {
   const board = useApi<F1Board>('/f1', { maxAge: 120 });
   const standings = useApi<{ drivers: F1Standing[]; constructors: F1Standing[] }>('/f1/standings', { maxAge: 3600 });
   const summary = useApi<GameSummary>('/me/game', { maxAge: 10 });
+  const chances = useApi<F1Model | null>('/f1/chances', { maxAge: 1800 });
   const [podium, setPodium] = useState<(string | null)[]>([null, null, null]);
   const [slot, setSlot] = useState(0);
   const [saving, setSaving] = useState(false);
@@ -41,6 +43,9 @@ export default function F1PickScreen() {
   // the weekend's entry list when the feed has it (qualifying order), otherwise the championship standings
   const entry = target.w.sessions.flatMap((s) => s.results.map((r) => r.driver)).filter(Boolean);
   const names = [...new Set(entry.length >= 10 ? entry : drivers.map((d) => d.name))];
+  // the AI's chances for this race (pipeline/mkmodel/f1.py), when they're out
+  const pred = forRace(chances.data?.prediction, target.race!.start) ? chances.data!.prediction! : null;
+  const ai = pred ? aiPodium(pred) : null;
 
   const choose = (name: string) => {
     const next = podium.map((p) => (p === name ? null : p));
@@ -95,12 +100,33 @@ export default function F1PickScreen() {
       <Text v="small" dim style={{ marginTop: space.sm }}>
         Tap a place, then a driver.
       </Text>
+      {ai ? (
+        <Card style={{ marginTop: space.md }}>
+          <Row gap={6}>
+            <Icon name="robot-outline" size={18} color={t.brand} />
+            <Text v="small" style={{ flex: 1 }}>
+              <Text v="small" style={{ fontWeight: '700' }}>
+                The AI&apos;s podium:{' '}
+              </Text>
+              {ai.map((d) => d.name.split(' ').slice(-1)[0]).join(', ')}
+            </Text>
+          </Row>
+          <Text v="tiny" muted style={{ marginTop: 4 }}>
+            {pred!.stage === 'after_qualifying' ? 'From form and today\'s grid.' : 'From recent form; it updates after qualifying.'} Each driver&apos;s chance to win is beside their name.
+          </Text>
+        </Card>
+      ) : null}
       <Card style={{ marginTop: space.md, paddingVertical: 4 }}>
         {names.map((n, i) => {
           const at = podium.indexOf(n);
           return (
             <Pressable key={n} onPress={() => choose(n)} accessibilityRole="button" accessibilityLabel={`${n}${at >= 0 ? `, picked ${PLACES[at]}` : ''}`} style={{ minHeight: TAP, flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: i ? 1 : 0, borderColor: t.glassBorder }}>
               <Text style={{ flex: 1, fontWeight: at >= 0 ? '800' : '500' }}>{n}</Text>
+              {pred && chanceFor(n, pred) ? (
+                <Text v="small" muted accessibilityLabel={`${Math.round(chanceFor(n, pred)!.win * 100)}% to win`}>
+                  {chanceFor(n, pred)!.win < 0.005 ? '<1%' : `${Math.round(chanceFor(n, pred)!.win * 100)}%`}
+                </Text>
+              ) : null}
               {at >= 0 ? (
                 <Text v="label" color={at === 0 ? t.gold : t.brand}>
                   {PLACES[at]}
@@ -117,7 +143,7 @@ export default function F1PickScreen() {
       ) : null}
       <Button title={existing ? 'Update podium' : 'Lock in podium'} icon="check" onPress={save} disabled={podium.some((p) => !p)} loading={saving} style={{ marginTop: space.lg }} />
       <Text v="tiny" muted style={{ textAlign: 'center', marginTop: space.md }}>
-        5 points for each driver in the right place, 2 for a driver on the podium in another place, 5 more for all three right (up to 20). You can change it until the race starts. There are no AI predictions for F1, so these picks don&apos;t count in you vs the AI.
+        5 points for each driver in the right place, 2 for a driver on the podium in another place, 5 more for all three right (up to 20). You can change it until the race starts. F1 picks don&apos;t count in you vs the AI yet.
       </Text>
       <Disclaimer compact />
     </ScrollView>

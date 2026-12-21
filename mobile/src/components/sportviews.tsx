@@ -4,7 +4,9 @@ import { router } from 'expo-router';
 import { Fragment, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { useApi } from '@/api/cache';
 import type { CricketMatch, F1Board, F1Standing, LeaderCategory, RankRow, TennisBoard, TennisMatch } from '@/api/types';
+import { aiPodium, type F1Model, type F1Prediction, forRace } from '@/data/f1model';
 import { dayLabel, kickoffTime } from '@/lib/format';
 import { alpha, space, useTheme } from '@/theme/theme';
 
@@ -184,11 +186,91 @@ export function RankingsView({ rows }: { rows: RankRow[] }) {
 }
 
 // ------------------------------------------------------------------ Formula 1
+const pct = (p: number) => (p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
+const surname = (name: string) => name.split(' ').slice(-1)[0];
+
+/** The AI's view of a Grand Prix (data/f1model.ts): win and podium chances, its podium, and how it tested. */
+export function F1ChancesCard({ p, model }: { p: F1Prediction; model: F1Model }) {
+  const t = useTheme();
+  const top = p.drivers.slice(0, 6);
+  const max = Math.max(...top.map((d) => d.win), 0.01);
+  const after = p.stage === 'after_qualifying';
+  const bt = model.backtest;
+  return (
+    <Glass>
+      <Row style={{ justifyContent: 'space-between' }}>
+        <Text v="label" dim>
+          The AI&apos;s view
+        </Text>
+        <Text v="tiny" muted>
+          {after ? 'After qualifying' : 'Before qualifying · updates after it'}
+        </Text>
+      </Row>
+      <Text v="h3" style={{ marginTop: 2 }}>
+        {p.race.name}
+      </Text>
+      <Row style={{ marginTop: space.md, marginBottom: 4 }}>
+        <Text v="tiny" muted style={{ flex: 1 }}>
+          Driver
+        </Text>
+        <Text v="tiny" muted style={{ width: 44, textAlign: 'right' }}>
+          Win
+        </Text>
+        <Text v="tiny" muted style={{ width: 56, textAlign: 'right' }}>
+          Podium
+        </Text>
+      </Row>
+      {top.map((d, i) => (
+        <View key={d.id} style={{ paddingVertical: 5, borderTopWidth: i ? 1 : 0, borderColor: t.glassBorder }} accessible accessibilityLabel={`${d.name}: ${pct(d.win)} to win, ${pct(d.podium)} to finish on the podium${d.grid ? `, starts ${d.grid}` : ''}`}>
+          <Row>
+            <Text v="small" style={{ flex: 1, fontWeight: i === 0 ? '700' : '500' }} numberOfLines={1}>
+              {d.grid ? `P${d.grid}  ` : ''}
+              {d.name}
+            </Text>
+            <Text v="small" style={{ width: 44, textAlign: 'right', fontWeight: '700' }} color={i === 0 ? t.brand : t.text}>
+              {pct(d.win)}
+            </Text>
+            <Text v="small" dim style={{ width: 56, textAlign: 'right' }}>
+              {pct(d.podium)}
+            </Text>
+          </Row>
+          <View style={{ height: 4, borderRadius: 2, backgroundColor: alpha(t.text, 0.08), marginTop: 4, marginRight: 100 }}>
+            <View style={{ width: `${Math.max(2, (d.win / max) * 100)}%`, height: 4, borderRadius: 2, backgroundColor: i === 0 ? t.brand : alpha(t.text, 0.35) }} />
+          </View>
+        </View>
+      ))}
+      <Text v="small" style={{ marginTop: space.md }}>
+        <Text v="small" style={{ fontWeight: '700' }}>
+          The AI&apos;s podium:{' '}
+        </Text>
+        {aiPodium(p)
+          .map((d) => surname(d.name))
+          .join(', ')}
+      </Text>
+      {bt ? (
+        <Text v="tiny" muted style={{ marginTop: space.sm }}>
+          Tested on {bt.seasons[0]}–{String(bt.seasons[1]).slice(2)} ({bt.total.after_qualifying.races} races): after qualifying its favourite won {pct(bt.total.after_qualifying.favourite_won)}, about as often as the pole-sitter ({pct(bt.baselines.pole_sitter_won)}); before qualifying {pct(bt.total.before_qualifying.favourite_won)}. F1 is hard to call: use it for fun.
+        </Text>
+      ) : null}
+      <Text v="tiny" muted style={{ marginTop: 4 }}>
+        F1 data: Jolpica-F1 (CC BY-NC-SA 4.0)
+      </Text>
+    </Glass>
+  );
+}
+
 export function F1View({ board }: { board: F1Board }) {
   const t = useTheme();
   const now = Date.now();
-  const next = board.calendar.find((c) => Date.parse(c.end ?? c.start) >= now);
+  // the race after the weekend(s) shown above, not this weekend again
+  const shownUntil = Math.max(0, ...board.current.map((w) => Date.parse(w.end ?? w.start) || 0));
+  const next = board.calendar.find((c) => Date.parse(c.end ?? c.start) >= now && Date.parse(c.start) > shownUntil);
   const upcomingRace = board.current.some((w) => w.sessions.some((s) => /race/i.test(s.name) && s.state === 'pre' && Date.parse(s.start) > now));
+  const chances = useApi<F1Model | null>('/f1/chances', { maxAge: 1800 });
+  const pred = chances.data?.prediction;
+  // shown for this weekend's race (ESPN's weekend), or a race in the next 10 days when ESPN has no weekend yet
+  const raceStarts = board.current.flatMap((w) => w.sessions.filter((s) => /race/i.test(s.name)).map((s) => s.start));
+  const showChances = !!pred && (raceStarts.some((st) => forRace(pred, st)) || (!raceStarts.length && Date.parse(`${pred.race.date}T23:59:59Z`) >= now && Date.parse(pred.race.date) - now < 10 * 86_400_000));
   return (
     <View style={{ gap: space.md }}>
       {upcomingRace ? (
@@ -207,6 +289,7 @@ export function F1View({ board }: { board: F1Board }) {
           </Glass>
         </Pressable>
       ) : null}
+      {showChances && pred && chances.data ? <F1ChancesCard p={pred} model={chances.data} /> : null}
       {board.current.map((w) => (
         <Glass key={w.id}>
           <Text v="label" dim>

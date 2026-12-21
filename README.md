@@ -392,6 +392,8 @@ Code: `mobile/src/notify/`, `mobile/src/live/push.ts`, `supabase/functions/alert
 
   The app downloads them, keeps the last good copy, and ships a built-in copy so predictions show before the first download.
 - **On the phone:** every other competition and sport gets its prediction computed on the phone, and the phone also stands in if the published file is unavailable.
+- **Formula 1 (added 21 Dec 2026, on Android with the next release):** the pipeline also publishes win and podium chances for the next Grand Prix (`f1.json`), from Jolpica-F1 race and qualifying results (CC BY-NC-SA 4.0). Before qualifying they come from form (driver and team, qualifying and race, recent races weighted more); after qualifying the grid is added. They show on the F1 page in the week of a race and on the Predict the podium screen, which also lists each driver's win chance. Nothing for F1 comes from ESPN except the race weekend's schedule and results the app already shows. Round 1 of a season is predicted only after qualifying. [How it was built and tested](docs/audit/F1_MODEL.md).
+- **Tennis and cricket:** no predictions yet. Cricket is being built from Cricsheet's open data. For tennis no free source whose terms allow this use has been found.
 
 ### What a prediction tells you
 
@@ -555,6 +557,20 @@ For the two-outcome sports a coin flip scores 50% (log loss 0.693), and always p
 - **Bookmaker lines:** when ESPN lists one, the app now puts 90% of the weight on it for these three sports instead of two-thirds. That was better on both seasons.
 - **Still behind the bookmakers:** test-season log loss NBA 0.598 against 0.577, NHL 0.686 against 0.681, NFL 0.626 against 0.609.
 
+### Formula 1 (published model)
+
+Settings chosen on 2020-21; tested on the 115 races of 2022-2026, with the model refitted before each test season on earlier seasons only ([report](docs/audit/F1_MODEL.md), [figures](audit/results/f1_backtest.json)).
+
+| 2022-2026, 115 races | Favourite won | Podium drivers named (of 3) | Win log loss |
+|---|---|---|---|
+| After qualifying | 57.4% | 1.95 | 1.25 |
+| Pole-sitter / top three in qualifying | 58.3% | 1.92 | — |
+| The grid alone, fitted | — | — | 1.39 |
+| Before qualifying | 45.2% | 1.52 | 1.71 |
+| Championship leader / last race's winner | 43.5% / 38.3% | — | — |
+
+After qualifying its favourite wins no more often than the pole-sitter (one race fewer in 115); its chances are better than the grid's alone (lower log loss is better). The grid term was changed once after a first look at the test seasons, so the after-qualifying figures are not fully untouched; the before-qualifying ones are. Seasons differ a lot: before qualifying the favourite won 82% of 2023's races and 22% of 2026's.
+
 ---
 
 ## 9. Match data, expected goals and player photos
@@ -704,16 +720,17 @@ A GitHub Actions workflow (`.github/workflows/data-pipeline.yml`) runs **every 6
 7. **Grade** finished matches.
 8. **Season simulator:** every remaining league fixture, 10,000 times, published as `simulations.json` ([Step 11](docs/audit/STEP11_SEASON_SIMULATOR.md)).
 9. **Team strength history:** each team's rating over the seasons, published as `elo/<competition>.json`.
-10. **Player photos and facts:** the incremental Wikidata and Wikimedia step ([section 9](#player-photos)), then player facts ([section 9](#player-facts-from-wikidata)). It follows Wikimedia's robot policy: a User-Agent with contact details, one request at a time, standard thumbnail sizes, and Retry-After honoured. A failure in this step never fails the job.
-11. **Publish to GitHub Pages:**
-   - `football_predictions.json`, `accuracy.json`, `simulations.json`, `elo/` and `model.json`;
+10. **Formula 1 chances:** win and podium chances for the next Grand Prix from Jolpica-F1 results, published as `f1.json` ([report](docs/audit/F1_MODEL.md)). Older seasons are cached for 30 days and requests are spaced 1 second apart, well inside Jolpica's limits. A failure here never fails the job; the app then simply shows no F1 chances.
+11. **Player photos and facts:** the incremental Wikidata and Wikimedia step ([section 9](#player-photos)), then player facts ([section 9](#player-facts-from-wikidata)). It follows Wikimedia's robot policy: a User-Agent with contact details, one request at a time, standard thumbnail sizes, and Retry-After honoured. A failure in this step never fails the job.
+12. **Publish to GitHub Pages:**
+   - `football_predictions.json`, `accuracy.json`, `simulations.json`, `elo/`, `f1.json` and `model.json`;
    - the player photos;
    - the download page (`pages/index.html`), the public track record (`pages/record.html`), the league-link page (`pages/l.html`) and the photo credits page (`pages/photo-credits.html`).
 
    The `predictions` branch keeps the same files, without photos, so the app always has a second source.
    - **One commit per run:** each run's files are added on top of the last, never force-pushed, so the branch is the public record of every prediction.
    - **The proof index:** a second commit adds `proof.json`, mapping each prediction to the commit that first published it.
-12. **Health check:** a critical problem, such as stale results or failing sources, fails the job, and GitHub emails the repository owner.
+13. **Health check:** a critical problem, such as stale results or failing sources, fails the job, and GitHub emails the repository owner.
 
 **Odds just before kick-off** (`.github/workflows/prekick-odds.yml`, [Step 13](docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md)): on since 4 Dec 2026, when the `THE_ODDS_API_KEY` secret was set.
 - **Every 30 minutes (:11 and :41), a light check** (started on time by the pipeline timer once it's set up, otherwise whenever GitHub gets to it): it reads only the published fixtures. Is a match of a covered competition kicking off 20–65 minutes later? Usually not, and the run ends there: no store, no key, no credit.
@@ -736,6 +753,7 @@ python -m pip install -r requirements-model.txt -r requirements-photos.txt pytes
 python -m mkdata sync --current && python -m mkdata upcoming && python -m mkdata link && python -m mkdata elo
 python -m mkmodel.production predict
 python -m mkmodel.simulate && python -m mkmodel.elo_history
+python -m mkmodel.f1 publish     # F1 chances (python -m mkmodel.f1 backtest re-measures them)
 python -m mkdata photos --budget 4000
 python -m pytest -q
 ```
@@ -758,6 +776,7 @@ The terms and robots.txt of every candidate source were read before use. A sourc
 | football-data.org (free tier) | Fixtures, results, standings; full-time scores for server alerts | Off until a key is added (the pipeline and the alerts server share the one key) |
 | The Odds API (free plan) | Odds just before kick-off, 15 competitions, at most 450 of the 500 monthly credits | **On** (since 4 Dec 2026) |
 | BALLDONTLIE (free tier) | NBA results | Off until a key is added |
+| Jolpica-F1 | F1 race and qualifying results, calendar (F1 chances) | **On** (CC BY-NC-SA 4.0, non-commercial; credited in the app) |
 | ESPN APIs | — | **Not used by the pipeline:** the terms forbid automated extraction. The app reads ESPN on each phone. |
 | ClubElo, API-Football | — | Not used: terms could not be confirmed |
 | NBA.com, Understat, FBref | — | Not used: terms forbid it, or excluded |
@@ -967,6 +986,7 @@ Release notes: [docs/RELEASE_2_12.md](docs/RELEASE_2_12.md), [docs/RELEASE_2_11.
 - **The in-app messages and the folding Teams you follow row (2.22.1)** were checked in the web app (by the screen checks and by screenshots of the follow message, a delete question and the row, in both themes) but not on an Android phone before release. Android's back button closing a message as Cancel is covered by the code, not by a test on a phone.
 - **The calmer design (2.21.0)** was checked in the web app (every main screen, both themes, by eye and by the screen checks) but not on an Android phone before release, where text is drawn by Android itself.
 - **The screen checks** run the web build in Chromium, so they don't see problems that only Android's own text rendering causes (such as the digit clipping fixed in 2.18.1); the Android build is still checked by eye. They check one screen width (360 points), at the default text size.
+- **F1 chances** don't know about grid penalties (they use the qualifying order), weather, safety cars or reliability, and update with the pipeline, so the after-qualifying version can arrive up to about 6 hours after qualifying. Between seasons there is nothing to show until the new calendar is published. Jolpica's data is for non-commercial use only: a paid version of MK Sports would need a commercial licence for it.
 - **F1 and tennis picks** settle from ESPN's current scoreboards. A match that drops off the scoreboard before the app sees its result is void after 10 days.
 - **The public record starts on 26 Nov 2026.** Force pushes to the `predictions` branch are not blocked by a repository rule yet (every pipeline run warns until they are).
 - **Player facts** (height, birthplace, career) exist only for players with a photo, and come from volunteer-edited Wikidata: cleaned, but a recent transfer can take a while to appear.

@@ -199,6 +199,33 @@ REGISTRY: dict[str, SourceSpec] = {
             implemented=True,
         ),
         SourceSpec(
+            name="jolpica",
+            title="Jolpica-F1 API (successor to the Ergast F1 API)",
+            homepage="https://github.com/jolpica/jolpica-f1",
+            provides=(RESULTS, SCHEDULE),
+            sports=("formula1",),
+            cost="free, no sign-up",
+            rate_limit="4 requests/second burst, 500/hour sustained (unauthenticated); we wait 1 s and cache",
+            min_interval_s=1.0,
+            terms=(
+                "TERMS.md (updated 5 Dec 2026): 'The data is licensed under Creative Commons "
+                "Attribution-NonCommercial-ShareAlike 4.0' and 'The API is freely available for non-commercial "
+                "use'; reselling the data needs a commercial licence; a custom User-Agent is required. robots.txt "
+                "allows all agents except named AI-training crawlers (Content-Signal ai-train=no)."
+            ),
+            terms_status=PERMITTED_ATTRIBUTION,
+            terms_url="https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md",
+            terms_checked="2026-12-21",
+            reliability=0.9,
+            attribution="F1 data: Jolpica-F1 (CC BY-NC-SA 4.0)",
+            notes=(
+                "Race, qualifying and sprint results since 1950 and the season calendar. Used for the F1 win and "
+                "podium chances (mkmodel/f1.py). MK Sports is free and non-commercial; the published f1.json is "
+                "shared under the same licence."
+            ),
+            implemented=True,
+        ),
+        SourceSpec(
             name="internal_elo",
             title="Our own Elo ratings (computed in mkdata.ratings)",
             homepage="",

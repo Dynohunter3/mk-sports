@@ -121,6 +121,10 @@ jobs:
       - name: Team strength history (the model's Elo, per competition)
         continue-on-error: true
         run: python -m mkmodel.elo_history
+      - name: Formula 1 chances for the next race (Jolpica-F1; the app copes without f1.json)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python -m mkmodel.f1 publish
       - name: Cross-check and snapshot
         run: |
           python -m mkdata crosscheck --out var/crosscheck.json > /dev/null
