@@ -367,7 +367,8 @@ and `mobile/src/notify/wakeup.ts`.
 - **A second way in (since 2.23):** if the background check finds one of your matches on and live tracking not
   running, it starts it. Android allows that from the background when battery optimisation is off for MK Sports.
 - **Checked on an emulator** (process killed, both test alerts on time): see "Closed-app check on an emulator"
-  below. Not yet checked on a real phone during a match.
+  below. **On a real phone:** after the 2.23.0 release the closed-app test passed on a Samsung Galaxy phone (battery
+  Unrestricted, app closed). Not yet checked during a real match.
 - Phones that limit MK Sports' battery use (Tecno, Infinix, itel and Xiaomi often do) can still refuse to start
   it. Then the kick-off alert still arrives, and goals and full time fall back to the background check (late)
   or to opening the app. Settings › **Alerts late or missing?** explains how to lift the limit.
