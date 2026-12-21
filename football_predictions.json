@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T16:14:24+00:00",
+ "generated_at": "2026-12-21T17:44:35+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -30,115 +30,15 @@
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
   {
-   "match_id": "tur.1/2026-27/fb-tur-trabzonspor~fb-tur-kocaelispor",
-   "competition": "tur.1",
-   "kickoff": "2026-12-21T17:00:00+00:00",
-   "home_id": "fb-tur-trabzonspor",
-   "away_id": "fb-tur-kocaelispor",
-   "p": {
-    "home": 0.6152,
-    "draw": 0.2207,
-    "away": 0.1641
-   },
-   "expected_goals": [
-    1.4368,
-    0.6739
-   ],
-   "elo": [
-    1606.9682,
-    1444.5096
-   ],
-   "components": {
-    "elo": [
-     0.6502,
-     0.2083,
-     0.1415
-    ],
-    "dc": [
-     0.5462,
-     0.2877,
-     0.1661
-    ],
-    "dcx": [
-     0.4654,
-     0.2846,
-     0.25
-    ],
-    "gbm_nomkt": [
-     0.5781,
-     0.2166,
-     0.2053
-    ],
-    "market": [
-     0.616,
-     0.2239,
-     0.1601
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6152,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8359
-    }
-   },
-   "goals": {
-    "over25": 0.4724,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 0.85,
-   "confidence_label": "high",
-   "confidence_reasons": [
-    "latest league results not confirmed yet"
-   ],
-   "made_at": "2026-12-21T16:14:24+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T16:14:07+00:00",
-    "fetched_at": "2026-12-21T16:14:07+00:00"
-   },
-   "versions": 5,
-   "previous": {
-    "p": {
-     "home": 0.6344,
-     "draw": 0.2016,
-     "away": 0.164
-    },
-    "pick": "home",
-    "made_at": "2026-12-20T09:44:22+00:00"
-   },
-   "home": {
-    "id": "fb-tur-trabzonspor",
-    "name": "Trabzonspor",
-    "aliases": [
-     "Trabzonspor"
-    ]
-   },
-   "away": {
-    "id": "fb-tur-kocaelispor",
-    "name": "Kocaelispor",
-    "aliases": [
-     "Kocaelispor"
-    ]
-   }
-  },
-  {
    "match_id": "por.1/2026-27/fb-por-rio-ave~fb-por-benfica",
    "competition": "por.1",
    "kickoff": "2026-12-21T18:45:00+00:00",
    "home_id": "fb-por-rio-ave",
    "away_id": "fb-por-benfica",
    "p": {
-    "home": 0.0622,
-    "draw": 0.0999,
-    "away": 0.838
+    "home": 0.0476,
+    "draw": 0.0927,
+    "away": 0.8597
    },
    "expected_goals": [
     0.7265,
@@ -170,19 +70,19 @@
      0.7848
     ],
     "market": [
-     0.0565,
-     0.0942,
-     0.8494
+     0.0388,
+     0.0846,
+     0.8765
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.838,
+    "pick_probability": 0.8597,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9378
+     "probability": 0.9524
     }
    },
    "goals": {
@@ -193,24 +93,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T17:44:35+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T17:13:38+00:00",
-    "fetched_at": "2026-12-20T17:13:38+00:00"
+    "quoted_at": "2026-12-21T17:44:19+00:00",
+    "fetched_at": "2026-12-21T17:44:19+00:00"
    },
-   "versions": 25,
+   "versions": 26,
    "previous": {
     "p": {
-     "home": 0.0625,
-     "draw": 0.1003,
-     "away": 0.8372
+     "home": 0.0622,
+     "draw": 0.0999,
+     "away": 0.838
     },
     "pick": "away",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-por-rio-ave",
@@ -547,9 +447,9 @@
    "home_id": "fb-por-famalicao",
    "away_id": "fb-por-porto",
    "p": {
-    "home": 0.1252,
-    "draw": 0.2181,
-    "away": 0.6567
+    "home": 0.1008,
+    "draw": 0.1775,
+    "away": 0.7217
    },
    "expected_goals": [
     0.7538,
@@ -581,19 +481,19 @@
      0.5792
     ],
     "market": [
-     0.1301,
-     0.2066,
-     0.6633
+     0.108,
+     0.1768,
+     0.7152
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6567,
+    "pick_probability": 0.7217,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8748
+     "probability": 0.8992
     }
    },
    "goals": {
@@ -604,24 +504,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T17:44:35+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T17:13:38+00:00",
-    "fetched_at": "2026-12-20T17:13:38+00:00"
+    "quoted_at": "2026-12-21T17:44:19+00:00",
+    "fetched_at": "2026-12-21T17:44:19+00:00"
    },
-   "versions": 28,
+   "versions": 29,
    "previous": {
     "p": {
-     "home": 0.1253,
+     "home": 0.1252,
      "draw": 0.2181,
-     "away": 0.6566
+     "away": 0.6567
     },
     "pick": "away",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-por-famalicao",
@@ -752,9 +652,9 @@
    "home_id": "fb-por-sporting-lisbon",
    "away_id": "fb-por-estoril",
    "p": {
-    "home": 0.7981,
-    "draw": 0.1362,
-    "away": 0.0657
+    "home": 0.8014,
+    "draw": 0.1341,
+    "away": 0.0645
    },
    "expected_goals": [
     3.293,
@@ -786,19 +686,19 @@
      0.0458
     ],
     "market": [
-     0.8044,
-     0.1197,
-     0.0759
+     0.8084,
+     0.1173,
+     0.0743
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.7981,
+    "pick_probability": 0.8014,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9343
+     "probability": 0.9355
     }
    },
    "goals": {
@@ -809,24 +709,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T17:44:35+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T17:13:38+00:00",
-    "fetched_at": "2026-12-20T17:13:38+00:00"
+    "quoted_at": "2026-12-21T17:44:19+00:00",
+    "fetched_at": "2026-12-21T17:44:19+00:00"
    },
-   "versions": 18,
+   "versions": 19,
    "previous": {
     "p": {
-     "home": 0.7992,
-     "draw": 0.1351,
+     "home": 0.7981,
+     "draw": 0.1362,
      "away": 0.0657
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-por-sporting-lisbon",
@@ -3347,9 +3247,9 @@
    "home_id": "fb-por-santa-clara",
    "away_id": "fb-por-estrela",
    "p": {
-    "home": 0.4796,
-    "draw": 0.2768,
-    "away": 0.2436
+    "home": 0.4732,
+    "draw": 0.2776,
+    "away": 0.2492
    },
    "expected_goals": [
     1.4798,
@@ -3381,19 +3281,19 @@
      0.2133
     ],
     "market": [
-     0.4797,
-     0.275,
-     0.2454
+     0.4702,
+     0.2767,
+     0.2532
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4796,
+    "pick_probability": 0.4732,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7564
+     "probability": 0.7508
     }
    },
    "goals": {
@@ -3404,24 +3304,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T17:44:35+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-20T17:13:38+00:00",
-    "fetched_at": "2026-12-20T17:13:38+00:00"
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T17:44:19+00:00",
+    "fetched_at": "2026-12-21T17:44:19+00:00"
    },
-   "versions": 15,
+   "versions": 16,
    "previous": {
     "p": {
-     "home": 0.4792,
-     "draw": 0.2764,
-     "away": 0.2445
+     "home": 0.4796,
+     "draw": 0.2768,
+     "away": 0.2436
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-por-santa-clara",
@@ -3755,9 +3655,9 @@
    "home_id": "fb-por-gil-vicente",
    "away_id": "fb-por-arouca",
    "p": {
-    "home": 0.4633,
-    "draw": 0.2833,
-    "away": 0.2534
+    "home": 0.4488,
+    "draw": 0.2914,
+    "away": 0.2598
    },
    "expected_goals": [
     1.2959,
@@ -3789,43 +3689,47 @@
      0.2727
     ],
     "market": [
-     null,
-     null,
-     null
+     0.4546,
+     0.2867,
+     0.2587
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4633,
+    "pick_probability": 0.4488,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7466
+     "probability": 0.7402
     }
    },
    "goals": {
     "over25": 0.4108,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 11,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T17:44:35+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T17:44:19+00:00",
+    "fetched_at": "2026-12-21T17:44:19+00:00"
+   },
+   "versions": 12,
    "previous": {
     "p": {
-     "home": 0.4628,
-     "draw": 0.2831,
-     "away": 0.2541
+     "home": 0.4633,
+     "draw": 0.2833,
+     "away": 0.2534
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-por-gil-vicente",
@@ -18287,6 +18191,94 @@
      "Vitória SC"
     ]
    }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-cagliari~fb-ita-sassuolo",
+   "competition": "ita.1",
+   "kickoff": "2027-01-11T17:30:00+00:00",
+   "home_id": "fb-ita-cagliari",
+   "away_id": "fb-ita-sassuolo",
+   "p": {
+    "home": 0.3947,
+    "draw": 0.2888,
+    "away": 0.3165
+   },
+   "expected_goals": [
+    1.2865,
+    1.2483
+   ],
+   "elo": [
+    1404.3254,
+    1421.1516
+   ],
+   "components": {
+    "elo": [
+     0.4092,
+     0.2841,
+     0.3067
+    ],
+    "dc": [
+     0.3751,
+     0.2678,
+     0.357
+    ],
+    "dcx": [
+     0.4155,
+     0.2537,
+     0.3308
+    ],
+    "gbm_nomkt": [
+     0.417,
+     0.2766,
+     0.3064
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.3947,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7112
+    }
+   },
+   "goals": {
+    "over25": 0.4942,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-21T17:44:35+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-cagliari",
+    "name": "Cagliari",
+    "aliases": [
+     "Cagliari",
+     "Cagliari Calcio"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-sassuolo",
+    "name": "Sassuolo",
+    "aliases": [
+     "Sassuolo",
+     "Sassuolo Calcio",
+     "US Sassuolo Calcio"
+    ]
+   }
   }
  ],
  "recent": [
@@ -18347,131 +18339,6 @@
      "Tottenham Hotspur",
      "Tottenham Hotspur (ENG)",
      "Tottenham Hotspur FC"
-    ]
-   }
-  },
-  {
-   "match_id": "gre.1/2026-27/fb-gre-kifisia~fb-gre-ofi-crete",
-   "competition": "gre.1",
-   "kickoff": "2026-12-14T17:00:00+00:00",
-   "home_id": "fb-gre-kifisia",
-   "away_id": "fb-gre-ofi-crete",
-   "p": {
-    "home": 0.4165,
-    "draw": 0.2829,
-    "away": 0.3006
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-11T15:25:55+00:00",
-   "last_change": "first prediction",
-   "result": [
-    2,
-    2
-   ],
-   "log_loss": 1.2628238933756348,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4165,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7171
-    }
-   },
-   "goals": {
-    "over25": 0.5672,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T15:25:42+00:00",
-    "fetched_at": "2026-12-11T15:25:42+00:00"
-   },
-   "home": {
-    "id": "fb-gre-kifisia",
-    "name": "Kifisia",
-    "aliases": [
-     "AE Kifisia FC",
-     "Kifisia"
-    ]
-   },
-   "away": {
-    "id": "fb-gre-ofi-crete",
-    "name": "OFI Crete",
-    "aliases": [
-     "OFI Crete"
-    ]
-   }
-  },
-  {
-   "match_id": "tur.1/2026-27/fb-tur-gaziantep~fb-tur-besiktas",
-   "competition": "tur.1",
-   "kickoff": "2026-12-14T17:00:00+00:00",
-   "home_id": "fb-tur-gaziantep",
-   "away_id": "fb-tur-besiktas",
-   "p": {
-    "home": 0.1678,
-    "draw": 0.2066,
-    "away": 0.6256
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-11T15:25:55+00:00",
-   "last_change": "first prediction",
-   "result": [
-    1,
-    3
-   ],
-   "log_loss": 0.469119021742219,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.6256,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.8322
-    }
-   },
-   "goals": {
-    "over25": 0.6165,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T15:25:42+00:00",
-    "fetched_at": "2026-12-11T15:25:42+00:00"
-   },
-   "home": {
-    "id": "fb-tur-gaziantep",
-    "name": "Gaziantep",
-    "aliases": [
-     "Gaziantep",
-     "Gaziantep FK",
-     "Gazişehir Gaziantep",
-     "Gazişehir Gaziantep FK"
-    ]
-   },
-   "away": {
-    "id": "fb-tur-besiktas",
-    "name": "Besiktas",
-    "aliases": [
-     "Besiktas",
-     "Besiktas JK",
-     "Beşiktaş",
-     "Beşiktaş (TUR)"
     ]
    }
   },
@@ -18653,69 +18520,6 @@
     "aliases": [
      "Willem II",
      "Willem II Tilburg"
-    ]
-   }
-  },
-  {
-   "match_id": "ita.1/2026-27/fb-ita-atalanta~fb-ita-genoa",
-   "competition": "ita.1",
-   "kickoff": "2026-12-14T17:30:00+00:00",
-   "home_id": "fb-ita-atalanta",
-   "away_id": "fb-ita-genoa",
-   "p": {
-    "home": 0.5243,
-    "draw": 0.2463,
-    "away": 0.2294
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-14T14:32:45+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    3,
-    0
-   ],
-   "log_loss": 0.6457772768114908,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5243,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7706
-    }
-   },
-   "goals": {
-    "over25": 0.5236,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T17:00:00+00:00",
-    "fetched_at": "2026-12-14T14:32:30+00:00"
-   },
-   "home": {
-    "id": "fb-ita-atalanta",
-    "name": "Atalanta",
-    "aliases": [
-     "Atalanta",
-     "Atalanta (ITA)",
-     "Atalanta BC",
-     "Atalanta BC (ITA)"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-genoa",
-    "name": "Genoa",
-    "aliases": [
-     "Genoa",
-     "Genoa CFC"
     ]
    }
   },
@@ -27720,6 +27524,64 @@
      "Napoli",
      "SSC Napoli",
      "SSC Napoli (ITA)"
+    ]
+   }
+  },
+  {
+   "match_id": "tur.1/2026-27/fb-tur-trabzonspor~fb-tur-kocaelispor",
+   "competition": "tur.1",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "home_id": "fb-tur-trabzonspor",
+   "away_id": "fb-tur-kocaelispor",
+   "p": {
+    "home": 0.6152,
+    "draw": 0.2207,
+    "away": 0.1641
+   },
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-21T16:14:24+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.6152,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8359
+    }
+   },
+   "goals": {
+    "over25": 0.4724,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T16:14:07+00:00",
+    "fetched_at": "2026-12-21T16:14:07+00:00"
+   },
+   "home": {
+    "id": "fb-tur-trabzonspor",
+    "name": "Trabzonspor",
+    "aliases": [
+     "Trabzonspor"
+    ]
+   },
+   "away": {
+    "id": "fb-tur-kocaelispor",
+    "name": "Kocaelispor",
+    "aliases": [
+     "Kocaelispor"
     ]
    }
   }
