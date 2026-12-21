@@ -226,6 +226,34 @@ REGISTRY: dict[str, SourceSpec] = {
             implemented=True,
         ),
         SourceSpec(
+            name="cricsheet",
+            title="Cricsheet (cricket match data)",
+            homepage="https://cricsheet.org",
+            provides=(RESULTS,),
+            sports=("cricket",),
+            cost="free, no sign-up",
+            rate_limit="none published; we download one zip at most every 12 hours (the full archive only once)",
+            min_interval_s=5.0,
+            terms=(
+                "Licensing page (read 21 Dec 2026): 'Most of the data is covered by the Open Data Commons Attribution "
+                "License, whereas the XML match data alone is available under the Creative Commons Attribution 4.0 "
+                "International License.' Summary: free to copy, distribute, use and adapt the data, and to produce "
+                "works from it, as long as any public use attributes it and makes the licence clear. robots.txt "
+                "allows /downloads/."
+            ),
+            terms_status=PERMITTED_ATTRIBUTION,
+            terms_url="https://cricsheet.org/licensing/",
+            terms_checked="2026-12-21",
+            reliability=0.9,
+            attribution="Cricket data: Cricsheet (cricsheet.org), Open Data Commons Attribution License",
+            notes=(
+                "Results of about 23,600 international and major league matches since 2005 (JSON). Used for the "
+                "cricket ratings and win chances (mkmodel/cricket.py); only a compact list of results is kept, "
+                "never the ball-by-ball data."
+            ),
+            implemented=True,
+        ),
+        SourceSpec(
             name="internal_elo",
             title="Our own Elo ratings (computed in mkdata.ratings)",
             homepage="",

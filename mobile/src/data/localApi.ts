@@ -24,6 +24,7 @@ import * as centreApi from './centre';
 import * as pm from './playermatch';
 import { LEAGUE_BY_SLUG, LEAGUES, LeagueDef, MATCH_LEAGUES, SportSlug, SPORTS, sportOf } from './leagues';
 import * as more from './more';
+import { cricketModel } from './cricketmodel';
 import { f1Model } from './f1model';
 import { AccAgg, ensureRemoteLoaded, onRemoteChange, refreshRemote, remoteAccuracy, remoteCovers, remoteFile, RemoteMatch, remoteSource } from './remote';
 import { DEVICE_TRACK, MODEL_DRAW_NOTE } from '../engine/calls';
@@ -1423,6 +1424,7 @@ export async function handleLocal(method: string, fullPath: string, body: any): 
     if (path === '/f1') return more.f1();
     if (path === '/f1/standings') return more.f1Standings();
     if (path === '/f1/chances') return f1Model();
+    if (path === '/cricket/ratings') return cricketModel();
     if (path === '/cricket') return more.cricket();
     if (path === '/feed') return feed(q);
     if (path === '/matches') return matches(q);

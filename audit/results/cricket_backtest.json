@@ -1,0 +1,396 @@
+{
+ "by_kind": {
+  "all": {
+   "test": {
+    "model": {
+     "brier": 0.2204,
+     "hit_rate": 0.6326,
+     "log_loss": 0.6285,
+     "matches": 9035
+    },
+    "plain_elo": {
+     "brier": 0.2288,
+     "hit_rate": 0.618,
+     "log_loss": 0.6483,
+     "matches": 9035
+    }
+   },
+   "test_both_established": {
+    "brier": 0.2182,
+    "hit_rate": 0.635,
+    "log_loss": 0.6231,
+    "matches": 7727
+   },
+   "test_by_confidence": {
+    "60-70%": {
+     "brier": 0.2354,
+     "hit_rate": 0.6211,
+     "log_loss": 0.6637,
+     "matches": 2420
+    },
+    "70% or more": {
+     "brier": 0.1662,
+     "hit_rate": 0.7786,
+     "log_loss": 0.5071,
+     "matches": 2620
+    },
+    "under 60%": {
+     "brier": 0.2468,
+     "hit_rate": 0.5438,
+     "log_loss": 0.6867,
+     "matches": 3995
+    }
+   },
+   "test_home_side_known": {
+    "home_side_won": 0.5662,
+    "matches": 5472,
+    "model": {
+     "brier": 0.221,
+     "hit_rate": 0.6352,
+     "log_loss": 0.6296,
+     "matches": 5472
+    }
+   },
+   "validation": {
+    "model": {
+     "brier": 0.2259,
+     "hit_rate": 0.6195,
+     "log_loss": 0.6425,
+     "matches": 5606
+    },
+    "plain_elo": {
+     "brier": 0.2329,
+     "hit_rate": 0.6073,
+     "log_loss": 0.6575,
+     "matches": 5606
+    }
+   }
+  },
+  "club": {
+   "test": {
+    "model": {
+     "brier": 0.2426,
+     "hit_rate": 0.5752,
+     "log_loss": 0.6787,
+     "matches": 4584
+    },
+    "plain_elo": {
+     "brier": 0.2423,
+     "hit_rate": 0.5809,
+     "log_loss": 0.6779,
+     "matches": 4584
+    }
+   },
+   "test_both_established": {
+    "brier": 0.2413,
+    "hit_rate": 0.574,
+    "log_loss": 0.6754,
+    "matches": 3756
+   },
+   "test_by_confidence": {
+    "60-70%": {
+     "brier": 0.2401,
+     "hit_rate": 0.6047,
+     "log_loss": 0.6734,
+     "matches": 1285
+    },
+    "70% or more": {
+     "brier": 0.222,
+     "hit_rate": 0.6844,
+     "log_loss": 0.6408,
+     "matches": 450
+    },
+    "under 60%": {
+     "brier": 0.247,
+     "hit_rate": 0.5446,
+     "log_loss": 0.6871,
+     "matches": 2849
+    }
+   },
+   "test_home_side_known": {
+    "home_side_won": 0.5304,
+    "matches": 2924,
+    "model": {
+     "brier": 0.2443,
+     "hit_rate": 0.5742,
+     "log_loss": 0.6822,
+     "matches": 2924
+    }
+   },
+   "validation": {
+    "model": {
+     "brier": 0.2346,
+     "hit_rate": 0.596,
+     "log_loss": 0.6614,
+     "matches": 3413
+    },
+    "plain_elo": {
+     "brier": 0.2398,
+     "hit_rate": 0.5847,
+     "log_loss": 0.6724,
+     "matches": 3413
+    }
+   }
+  },
+  "international": {
+   "test": {
+    "model": {
+     "brier": 0.1975,
+     "hit_rate": 0.6918,
+     "log_loss": 0.5767,
+     "matches": 4451
+    },
+    "plain_elo": {
+     "brier": 0.2148,
+     "hit_rate": 0.6561,
+     "log_loss": 0.6179,
+     "matches": 4451
+    }
+   },
+   "test_both_established": {
+    "brier": 0.1963,
+    "hit_rate": 0.6928,
+    "log_loss": 0.5736,
+    "matches": 3971
+   },
+   "test_by_confidence": {
+    "60-70%": {
+     "brier": 0.2301,
+     "hit_rate": 0.6396,
+     "log_loss": 0.6526,
+     "matches": 1135
+    },
+    "70% or more": {
+     "brier": 0.1546,
+     "hit_rate": 0.7982,
+     "log_loss": 0.4794,
+     "matches": 2170
+    },
+    "under 60%": {
+     "brier": 0.2462,
+     "hit_rate": 0.5419,
+     "log_loss": 0.6856,
+     "matches": 1146
+    }
+   },
+   "test_home_side_known": {
+    "home_side_won": 0.6071,
+    "matches": 2548,
+    "model": {
+     "brier": 0.1943,
+     "hit_rate": 0.7053,
+     "log_loss": 0.5693,
+     "matches": 2548
+    }
+   },
+   "validation": {
+    "model": {
+     "brier": 0.2123,
+     "hit_rate": 0.6562,
+     "log_loss": 0.6131,
+     "matches": 2193
+    },
+    "plain_elo": {
+     "brier": 0.2222,
+     "hit_rate": 0.6425,
+     "log_loss": 0.6344,
+     "matches": 2193
+    }
+   }
+  }
+ },
+ "by_pool": {
+  "female:long:international": {
+   "test": {
+    "brier": 0.1712,
+    "hit_rate": 0.6667,
+    "log_loss": 0.522,
+    "matches": 9
+   },
+   "validation": {
+    "matches": 0
+   }
+  },
+  "female:oneday:club": {
+   "test": {
+    "brier": 0.2498,
+    "hit_rate": 0.5733,
+    "log_loss": 0.6962,
+    "matches": 225
+   },
+   "validation": {
+    "brier": 0.1896,
+    "hit_rate": 0.7126,
+    "log_loss": 0.5629,
+    "matches": 87
+   }
+  },
+  "female:oneday:international": {
+   "test": {
+    "brier": 0.1749,
+    "hit_rate": 0.753,
+    "log_loss": 0.5213,
+    "matches": 251
+   },
+   "validation": {
+    "brier": 0.168,
+    "hit_rate": 0.716,
+    "log_loss": 0.4992,
+    "matches": 169
+   }
+  },
+  "female:t20:club": {
+   "test": {
+    "brier": 0.2351,
+    "hit_rate": 0.5891,
+    "log_loss": 0.6625,
+    "matches": 718
+   },
+   "validation": {
+    "brier": 0.2279,
+    "hit_rate": 0.6182,
+    "log_loss": 0.6479,
+    "matches": 495
+   }
+  },
+  "female:t20:international": {
+   "test": {
+    "brier": 0.1903,
+    "hit_rate": 0.716,
+    "log_loss": 0.5621,
+    "matches": 1449
+   },
+   "validation": {
+    "brier": 0.199,
+    "hit_rate": 0.7,
+    "log_loss": 0.5823,
+    "matches": 485
+   }
+  },
+  "male:long:club": {
+   "test": {
+    "brier": 0.2371,
+    "hit_rate": 0.5982,
+    "log_loss": 0.6669,
+    "matches": 494
+   },
+   "validation": {
+    "brier": 0.2285,
+    "hit_rate": 0.6243,
+    "log_loss": 0.6491,
+    "matches": 370
+   }
+  },
+  "male:long:international": {
+   "test": {
+    "brier": 0.2187,
+    "hit_rate": 0.6618,
+    "log_loss": 0.6323,
+    "matches": 136
+   },
+   "validation": {
+    "brier": 0.1888,
+    "hit_rate": 0.7049,
+    "log_loss": 0.5625,
+    "matches": 122
+   }
+  },
+  "male:oneday:club": {
+   "test": {
+    "brier": 0.237,
+    "hit_rate": 0.5963,
+    "log_loss": 0.6667,
+    "matches": 566
+   },
+   "validation": {
+    "brier": 0.2466,
+    "hit_rate": 0.5543,
+    "log_loss": 0.6874,
+    "matches": 276
+   }
+  },
+  "male:oneday:international": {
+   "test": {
+    "brier": 0.23,
+    "hit_rate": 0.611,
+    "log_loss": 0.6515,
+    "matches": 599
+   },
+   "validation": {
+    "brier": 0.2199,
+    "hit_rate": 0.6493,
+    "log_loss": 0.637,
+    "matches": 442
+   }
+  },
+  "male:t20:club": {
+   "test": {
+    "brier": 0.2464,
+    "hit_rate": 0.5624,
+    "log_loss": 0.6866,
+    "matches": 2581
+   },
+   "validation": {
+    "brier": 0.2375,
+    "hit_rate": 0.5867,
+    "log_loss": 0.6672,
+    "matches": 2185
+   }
+  },
+  "male:t20:international": {
+   "test": {
+    "brier": 0.1944,
+    "hit_rate": 0.6928,
+    "log_loss": 0.5682,
+    "matches": 2007
+   },
+   "validation": {
+    "brier": 0.226,
+    "hit_rate": 0.621,
+    "log_loss": 0.6436,
+    "matches": 975
+   }
+  }
+ },
+ "draws": {
+  "club": {
+   "draw_rate_only_log_loss": 1.0851,
+   "drawn": 360,
+   "log_loss": 1.0699,
+   "matches": 854
+  },
+  "international": {
+   "draw_rate_only_log_loss": 0.9913,
+   "drawn": 18,
+   "log_loss": 0.9376,
+   "matches": 154
+  }
+ },
+ "model": "cricket-elo-1",
+ "settings": {
+  "club": {
+   "home": 25,
+   "k": 12,
+   "k_new": 64,
+   "mov": 2.0,
+   "new": 5,
+   "regress": 0.3
+  },
+  "international": {
+   "home": 80,
+   "k": 28,
+   "k_new": 64,
+   "mov": 2.0,
+   "new": 5,
+   "regress": 0.0
+  }
+ },
+ "test": [
+  "2023",
+  "2026"
+ ],
+ "validation": [
+  "2019",
+  "2022"
+ ]
+}

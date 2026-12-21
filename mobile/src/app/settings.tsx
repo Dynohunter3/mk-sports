@@ -252,12 +252,13 @@ function LiveSection() {
 }
 
 /**
- * Where the data comes from: four short lines (every credit stays visible, including the wording Football-Data.org
+ * Where the data comes from: five short lines (every credit stays visible, including the wording Football-Data.org
  * asks for), and the full text under "Show details".
  */
 const SOURCES: { icon: string; title: string; sub: string }[] = [
   { icon: 'robot-outline', title: 'Football forecasts: the MK Sports model', sub: '20 competitions, published daily and graded after every match' },
   { icon: 'flag-checkered', title: 'F1 chances: the MK Sports model', sub: 'F1 data: Jolpica-F1 (CC BY-NC-SA 4.0)' },
+  { icon: 'cricket', title: 'Cricket chances: the MK Sports model', sub: 'Cricket data: Cricsheet (cricsheet.org), Open Data Commons Attribution License' },
   { icon: 'access-point', title: 'Scores, line-ups, stats, tables and news', sub: "ESPN's public sports feed, which also gives forecasts for other sports and the team crests" },
   { icon: 'database-outline', title: 'Football data', sub: 'football-data.co.uk and openfootball (public domain). Football data provided by the Football-Data.org API.' },
 ];
@@ -282,7 +283,7 @@ function DataSources() {
       ))}
       {open ? (
         <Text v="small" dim>
-          Football forecasts for 20 competitions (the Premier League, Championship, League One, League Two, LaLiga, LaLiga 2, Serie A, Serie B, Bundesliga, 2. Bundesliga, Ligue 1, Ligue 2, Eredivisie, Liga Portugal, Süper Lig, Scottish Premiership, Belgian Pro League, Greek Super League, MLS and the Champions League) come from the MK Sports model, published daily and graded after every match. F1 win and podium chances also come from the MK Sports model, built on race and qualifying results from Jolpica-F1 (CC BY-NC-SA 4.0). Football data: football-data.co.uk and openfootball (public domain); full-time results in server alerts: Football data provided by the Football-Data.org API. Fixtures, live scores, line-ups, match and player stats, tables, team news and headlines still come from ESPN's public sports feed, as do forecasts for other competitions and sports, and team crests. xG in the match centre is MK Sports' own estimate from shot positions.
+          Football forecasts for 20 competitions (the Premier League, Championship, League One, League Two, LaLiga, LaLiga 2, Serie A, Serie B, Bundesliga, 2. Bundesliga, Ligue 1, Ligue 2, Eredivisie, Liga Portugal, Süper Lig, Scottish Premiership, Belgian Pro League, Greek Super League, MLS and the Champions League) come from the MK Sports model, published daily and graded after every match. F1 win and podium chances also come from the MK Sports model, built on race and qualifying results from Jolpica-F1 (CC BY-NC-SA 4.0). Cricket chances come from MK Sports ratings built on Cricsheet's match results (cricsheet.org, Open Data Commons Attribution License). Football data: football-data.co.uk and openfootball (public domain); full-time results in server alerts: Football data provided by the Football-Data.org API. Fixtures, live scores, line-ups, match and player stats, tables, team news and headlines still come from ESPN's public sports feed, as do forecasts for other competitions and sports, and team crests. xG in the match centre is MK Sports' own estimate from shot positions.
         </Text>
       ) : null}
       <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }} hitSlop={8} style={{ minHeight: TAP, justifyContent: 'center', alignSelf: 'flex-start' }}>

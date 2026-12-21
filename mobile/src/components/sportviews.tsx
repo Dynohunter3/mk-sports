@@ -6,6 +6,7 @@ import { Pressable, View } from 'react-native';
 
 import { useApi } from '@/api/cache';
 import type { CricketMatch, F1Board, F1Standing, LeaderCategory, RankRow, TennisBoard, TennisMatch } from '@/api/types';
+import { type CricketChance, cricketChance, type CricketModel } from '@/data/cricketmodel';
 import { aiPodium, type F1Model, type F1Prediction, forRace } from '@/data/f1model';
 import { dayLabel, kickoffTime } from '@/lib/format';
 import { alpha, space, useTheme } from '@/theme/theme';
@@ -369,10 +370,40 @@ export function F1StandingsView({ rows, team }: { rows: F1Standing[]; team?: boo
 }
 
 // ------------------------------------------------------------------ cricket
+/** The AI's chances for an upcoming match: a split bar and each side's (and the draw's) chance. */
+function CricketChanceRow({ c, names }: { c: CricketChance; names: [string, string] }) {
+  const t = useTheme();
+  const parts: [string, number, string][] = [
+    [names[0], c.a, t.brand],
+    ...(c.draw != null ? ([['Draw', c.draw, t.textMuted]] as [string, number, string][]) : []),
+    [names[1], c.b, alpha(t.textDim, 0.55)],
+  ];
+  return (
+    <View style={{ gap: 4, marginTop: 2 }} accessible accessibilityLabel={`The AI's chances: ${parts.map(([n, p]) => `${n} ${pct(p)}`).join(', ')}`}>
+      <Row style={{ height: 5, borderRadius: 3, overflow: 'hidden', gap: 2 }}>
+        {parts.map(([n, p, col]) => (
+          <View key={n} style={{ flex: Math.max(p, 0.02), alignSelf: 'stretch', backgroundColor: col }} />
+        ))}
+      </Row>
+      <Text v="tiny" dim numberOfLines={2}>
+        {"The AI: "}
+        {parts.map(([n, p], i) => `${i ? ' · ' : ''}${n} ${pct(p)}`).join('')}
+        {c.home != null ? ` · ${names[c.home]} at home` : ''}
+      </Text>
+    </View>
+  );
+}
+
+const shortName = (name: string) => name.replace(/\s+women$/i, '');
+
 export function CricketView({ matches }: { matches: CricketMatch[] }) {
   const t = useTheme();
   const [state, setState] = useState<'in' | 'post' | 'pre'>(matches.some((m) => m.state === 'in') ? 'in' : 'post');
   const comps = [...new Set(matches.filter((m) => m.state === state).map((m) => m.competition))];
+  const ratings = useApi<CricketModel | null>(state === 'pre' ? '/cricket/ratings' : null, { maxAge: 6 * 3600 });
+  const chance = (m: CricketMatch) => (state === 'pre' ? cricketChance(m, ratings.data) : null);
+  const shown = state === 'pre' && matches.some((m) => m.state === 'pre' && chance(m));
+  const bt = ratings.data?.backtest;
   return (
     <View>
       <ChipRow>
@@ -408,11 +439,24 @@ export function CricketView({ matches }: { matches: CricketMatch[] }) {
                   <Text v="small" color={m.state === 'in' ? t.live : t.textDim} style={{ fontWeight: '700' }}>
                     {m.state === 'pre' ? `${dayLabel(new Date(m.start))} ${kickoffTime(m.start)}${m.status ? ` · ${m.status}` : ''}` : m.status}
                   </Text>
+                  {(() => {
+                    const c = chance(m);
+                    return c ? <CricketChanceRow c={c} names={[shortName(m.teams[0].name), shortName(m.teams[1].name)]} /> : null;
+                  })()}
                 </View>
               </Glass>
             ))}
         </View>
       ))}
+      {shown ? (
+        <Text v="tiny" muted style={{ marginTop: space.md }}>
+          {"The AI's chances come from ratings built on every match Cricsheet has since 2005."}
+          {bt?.international && bt?.club
+            ? ` Tested on 2023–26: its favourite won ${pct(bt.international.test.hit_rate)} of internationals, and ${pct(bt.club.test.hit_rate)} of club and franchise games, little better than a coin toss.`
+            : ''}
+          {' Matches without a rating for both teams have no chances. Cricket data: Cricsheet (cricsheet.org), Open Data Commons Attribution License.'}
+        </Text>
+      ) : null}
     </View>
   );
 }

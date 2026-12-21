@@ -125,6 +125,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: python -m mkmodel.f1 publish
+      - name: Cricket ratings (Cricsheet; the full archive once, then the weekly file; the app copes without cricket.json)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python -m mkmodel.cricket publish
       - name: Cross-check and snapshot
         run: |
           python -m mkdata crosscheck --out var/crosscheck.json > /dev/null

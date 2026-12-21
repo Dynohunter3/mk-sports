@@ -12,6 +12,7 @@ Keys are never stored in the app, the repository or logs.
 | The Odds API v4 (free Starter plan) | odds_current, fixtures_results | football, basketball, american-football, hockey, baseball | free Starter plan: 500 credits/month; paid from USD 30/month (historical odds are paid) | credit-based quota; we stop when the remaining-credits header falls below a reserve | Permitted | 0.90 | Off until `THE_ODDS_API_KEY` is set |
 | BALLDONTLIE NBA API (free tier) | fixtures_results, schedule_context | basketball | free: 5 requests/minute, basic data; box scores/advanced stats from USD 9.99/month | 5 requests/minute on the free tier | Permitted | 0.85 | Off until `BALLDONTLIE_API_KEY` is set |
 | Jolpica-F1 API (successor to the Ergast F1 API) | fixtures_results, schedule_context | formula1 | free, no sign-up | 4 requests/second burst, 500/hour sustained (unauthenticated); we wait 1 s and cache | Permitted (attribution required) | 0.90 | On |
+| Cricsheet (cricket match data) | fixtures_results | cricket | free, no sign-up | none published; we download one zip at most every 12 hours (the full archive only once) | Permitted (attribution required) | 0.90 | On |
 | Our own Elo ratings (computed in mkdata.ratings) | ratings | football, basketball, american-football, hockey, baseball | free (computed from permitted results) | n/a | Permitted | 0.80 | On |
 | ClubElo API | ratings | football | free, no sign-up | none published | Unverified: not used | 0.85 | Off |
 | ESPN site/core/web APIs (undocumented) | fixtures_results, standings, advanced_stats, lineups_injuries, odds_historical, odds_current | football, basketball, american-football, hockey, baseball | free, undocumented | none published | Restricted: not used | 0.80 | Off |
@@ -65,6 +66,13 @@ Keys are never stored in the app, the repository or logs.
 - **What we read:** TERMS.md (updated 5 Dec 2026): 'The data is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0' and 'The API is freely available for non-commercial use'; reselling the data needs a commercial licence; a custom User-Agent is required. robots.txt allows all agents except named AI-training crawlers (Content-Signal ai-train=no).
 - **Required attribution:** "F1 data: Jolpica-F1 (CC BY-NC-SA 4.0)"
 - **Notes:** Race, qualifying and sprint results since 1950 and the season calendar. Used for the F1 win and podium chances (mkmodel/f1.py). MK Sports is free and non-commercial; the published f1.json is shared under the same licence.
+
+### Cricsheet (cricket match data)
+
+- **Terms status:** Permitted (attribution required) ([source](https://cricsheet.org/licensing/))
+- **What we read:** Licensing page (read 21 Dec 2026): 'Most of the data is covered by the Open Data Commons Attribution License, whereas the XML match data alone is available under the Creative Commons Attribution 4.0 International License.' Summary: free to copy, distribute, use and adapt the data, and to produce works from it, as long as any public use attributes it and makes the licence clear. robots.txt allows /downloads/.
+- **Required attribution:** "Cricket data: Cricsheet (cricsheet.org), Open Data Commons Attribution License"
+- **Notes:** Results of about 23,600 international and major league matches since 2005 (JSON). Used for the cricket ratings and win chances (mkmodel/cricket.py); only a compact list of results is kept, never the ball-by-ball data.
 
 ### Our own Elo ratings (computed in mkdata.ratings)
 
