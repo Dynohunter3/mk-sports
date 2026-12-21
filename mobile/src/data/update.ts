@@ -132,8 +132,8 @@ export function updateNotice(state: UpdateState, notified: string | null): { id:
 }
 
 /**
- * The pop-up when the app opens (components/update-prompt.tsx). It shows each time the app starts while a newer
- * version is out, unless put off: "Not now" (a day), "Download" (6 hours, time to install it), "Wait for Wi-Fi"
+ * The pop-up when the app opens (components/update-prompt.tsx). It shows each time the app starts, or you come back to
+ * it after a minute or more away (added after 2.22.1), while a newer version is out, unless put off: "Not now" (a day), "Download" (6 hours, time to install it), "Wait for Wi-Fi"
  * (until the phone is on Wi-Fi) or the Home card's "Later" (that version, for good). On mobile data it says so
  * and gives the download's size.
  */
@@ -143,8 +143,17 @@ export type PromptSnooze = { version: string; until?: number; wifi?: boolean };
 export type Connection = 'wifi' | 'cellular' | 'other' | 'offline';
 export const NOT_NOW_MS = 24 * 3600 * 1000;
 export const AFTER_DOWNLOAD_MS = 6 * 3600 * 1000;
-/** A launch checks again when the last check is older than this (the copy on GitHub Pages is a small file). */
-export const PROMPT_MAX_AGE = 30 * 60 * 1000;
+/** Opening the app, or coming back to it, checks again when the last check is older than this (the copy on GitHub
+ * Pages is about 2 KB). It was 30 minutes up to 2.22.1. */
+export const PROMPT_MAX_AGE = 10 * 60 * 1000;
+/** Coming back to the app counts as opening it after at least this long away, so returning from the photo picker,
+ * the battery settings or a permission dialog doesn't bring up the pop-up in the middle of something. */
+export const RETURN_AWAY_MS = 60 * 1000;
+
+/** Coming back to the app (Android still had it open): time to check for a new version again? */
+export function returnCheckDue(leftAt: number | null, now = Date.now()): boolean {
+  return leftAt !== null && now - leftAt >= RETURN_AWAY_MS;
+}
 
 /** Whether to show the pop-up now, and in its mobile-data form. */
 export function promptFor(state: UpdateState | null, snooze: PromptSnooze | null, connection: Connection, now = Date.now()): { show: boolean; mobile: boolean } {

@@ -3,7 +3,7 @@ import { beforeEach, test } from 'node:test';
 
 import { setFetch } from './http';
 import { memoryKV, setKV } from './kv';
-import { AFTER_DOWNLOAD_MS, checkForUpdate, dismissUpdate, formatSize, isNewer, NOT_NOW_MS, parseRelease, PROMPT_MAX_AGE, promptFor, releaseHighlights, RELEASE_COPY, RELEASES_API, updateNotice, type UpdateState } from './update';
+import { AFTER_DOWNLOAD_MS, checkForUpdate, dismissUpdate, formatSize, isNewer, NOT_NOW_MS, parseRelease, PROMPT_MAX_AGE, promptFor, releaseHighlights, RELEASE_COPY, RELEASES_API, RETURN_AWAY_MS, returnCheckDue, updateNotice, type UpdateState } from './update';
 
 const release = (tag: string, extra: object = {}) => ({
   tag_name: tag,
@@ -172,10 +172,22 @@ test('the pop-up shows at each start while a newer version is out, unless put of
   assert.equal(promptFor({ ...state, latest: { ...latest, version: '2.18.0' } }, notNow, 'wifi', now).show, true);
 });
 
-test('opening the app checks again when the last check is over 30 minutes old', async () => {
+test('opening the app checks again when the last check is over 10 minutes old', async () => {
+  assert.equal(PROMPT_MAX_AGE, 10 * 60 * 1000);
   serve(null, 404, release('v2.16.0'));
   await checkForUpdate('2.16.0', false, 1_000, PROMPT_MAX_AGE);
   serve(null, 404, release('v2.17.0'));
   assert.equal((await checkForUpdate('2.16.0', false, 1_000 + PROMPT_MAX_AGE - 1, PROMPT_MAX_AGE)).available, false);
   assert.equal((await checkForUpdate('2.16.0', false, 1_000 + PROMPT_MAX_AGE + 1, PROMPT_MAX_AGE)).available, true);
+});
+
+test('coming back to the app checks again only after a minute or more away', () => {
+  const left = 5_000_000;
+  // never left (the app just started), or back from a quick trip to the photo picker or a permission dialog
+  assert.equal(returnCheckDue(null, left), false);
+  assert.equal(returnCheckDue(left, left + 2_000), false);
+  assert.equal(returnCheckDue(left, left + RETURN_AWAY_MS - 1), false);
+  // back after a minute or an hour
+  assert.equal(returnCheckDue(left, left + RETURN_AWAY_MS), true);
+  assert.equal(returnCheckDue(left, left + 3_600_000), true);
 });

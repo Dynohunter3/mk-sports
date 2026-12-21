@@ -1,11 +1,12 @@
 /**
- * The pop-up when the app opens while a newer version is out (Android; the rules are promptFor in data/update.ts).
+ * The pop-up when the app opens, or you come back to it, while a newer version is out (Android; the rules are
+ * promptFor and returnCheckDue in data/update.ts).
  * It shows the version change, what's new and the download's size. On mobile data it asks first, with "Wait for
  * Wi-Fi", and it switches to the Wi-Fi form by itself if the phone joins Wi-Fi while it's open.
  */
 import * as Network from 'expo-network';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Modal, ScrollView, View } from 'react-native';
+import { AccessibilityInfo, AppState, Modal, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -22,6 +23,7 @@ import {
   promptFor,
   readPromptSnooze,
   type Release,
+  returnCheckDue,
   snoozePrompt,
   type UpdateState,
 } from '@/data/update';
@@ -140,7 +142,8 @@ export function UpdatePromptView({
   );
 }
 
-/** Root layout: checks once the app is ready (after the intro and onboarding), and shows the pop-up when due. */
+/** Root layout: checks once the app is ready (after the intro and onboarding) and each time you come back to it after
+ * a minute or more away, and shows the pop-up when due. */
 export function UpdatePrompt({ enabled }: { enabled: boolean }) {
   const [state, setState] = useState<UpdateState | null>(null);
   const [connection, setConnection] = useState<Connection>('other');
@@ -148,6 +151,7 @@ export function UpdatePrompt({ enabled }: { enabled: boolean }) {
   const [mobile, setMobile] = useState(false);
   const checked = useRef(false);
   const shown = useRef(false);
+  const mounted = useRef(true);
 
   const decide = useCallback(async (s: UpdateState | null, c: Connection) => {
     const p = promptFor(s, await readPromptSnooze().catch(() => null), c);
@@ -158,26 +162,49 @@ export function UpdatePrompt({ enabled }: { enabled: boolean }) {
     setVisible(true);
   }, []);
 
-  // once per start: the latest release (checked again if the last check is over 30 minutes old) and the connection
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  // the latest release (checked again if the last check is over 10 minutes old) and the connection
+  const run = useCallback(async () => {
+    const [s, n] = await Promise.all([
+      checkForUpdate(currentVersion(), false, Date.now(), PROMPT_MAX_AGE),
+      Network.getNetworkStateAsync().catch(() => null),
+    ]);
+    if (!mounted.current) return;
+    const c = connectionOf(n);
+    setState(s);
+    setConnection(c);
+    await decide(s, c);
+  }, [decide]);
+
+  // once per start
   useEffect(() => {
     if (!UPDATES_SUPPORTED || !enabled || checked.current) return;
     checked.current = true;
-    let live = true;
-    (async () => {
-      const [s, n] = await Promise.all([
-        checkForUpdate(currentVersion(), false, Date.now(), PROMPT_MAX_AGE),
-        Network.getNetworkStateAsync().catch(() => null),
-      ]);
-      if (!live) return;
-      const c = connectionOf(n);
-      setState(s);
-      setConnection(c);
-      await decide(s, c);
-    })();
-    return () => {
-      live = false;
-    };
-  }, [enabled, decide]);
+    void run();
+  }, [enabled, run]);
+
+  // and on coming back to the app, which Android often keeps open in the background for hours, so a new version
+  // doesn't wait for the app to be closed and opened again
+  useEffect(() => {
+    if (!UPDATES_SUPPORTED || !enabled) return;
+    let leftAt: number | null = null;
+    const sub = AppState.addEventListener('change', (next) => {
+      if (next !== 'active') {
+        leftAt ??= Date.now();
+        return;
+      }
+      const due = returnCheckDue(leftAt);
+      leftAt = null;
+      if (due && !shown.current) void run();
+    });
+    return () => sub.remove();
+  }, [enabled, run]);
 
   // joining Wi-Fi switches the open pop-up to its Wi-Fi form, and brings it back after "Wait for Wi-Fi"
   useEffect(() => {
