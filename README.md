@@ -366,8 +366,8 @@ and `mobile/src/notify/wakeup.ts`.
   wake-up changed until every competition loaded).
 - **A second way in (since 2.23):** if the background check finds one of your matches on and live tracking not
   running, it starts it. Android allows that from the background when battery optimisation is off for MK Sports.
-- **Checked on an emulator:** see "Closed-app check on an emulator" below. Not yet checked on a real phone during a
-  match.
+- **Checked on an emulator** (process killed, both test alerts on time): see "Closed-app check on an emulator"
+  below. Not yet checked on a real phone during a match.
 - Phones that limit MK Sports' battery use (Tecno, Infinix, itel and Xiaomi often do) can still refuse to start
   it. Then the kick-off alert still arrives, and goals and full time fall back to the background check (late)
   or to opening the app. Settings › **Alerts late or missing?** explains how to lift the limit.
@@ -378,6 +378,13 @@ starts the test, kills the app's process the way Android does when it needs memo
 an app's alarms), turns the screen off and forces Doze. It passes when both test alerts arrive. It fetches no match
 data. A stock emulator can't show what phone makers' own battery managers do; the check screen tests that on a
 real phone.
+- **Result (21 Dec 2026, Android 14 emulator, two runs):** both alerts arrived on time with the app's process gone.
+  Android logged the live-tracking start as allowed because of the alarm clock (`ALARM_MANAGER_ALARM_CLOCK`), with
+  battery optimisation still on for the app. Reopened, the check screen showed "Passed: alerts work with MK Sports
+  closed".
+- **Not covered:** the emulator wouldn't enter deep Doze while the alarm-clock alarm was pending (Android keeps a
+  phone out of deep Doze shortly before an alarm clock goes off), so Doze itself wasn't part of the test; nor was a
+  real match (the test path fetches no match data).
 
 **Limits:**
 - When a wake-up can't start it (or in versions before the wake-ups), live tracking starts only when you open the
