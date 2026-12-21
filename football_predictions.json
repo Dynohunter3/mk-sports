@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T00:21:53+00:00",
+ "generated_at": "2026-12-21T06:09:21+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -293,9 +293,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-19T14:57:26+00:00",
    "last_change": "new model version (fb-2026-12-cbfa4a1f -> fb-2026-12-7e33852c)",
    "odds": {
@@ -392,9 +394,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -907,9 +911,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -1203,9 +1209,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -1303,9 +1311,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -1405,9 +1415,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -1506,9 +1518,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -2582,9 +2596,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -2684,9 +2700,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -3279,9 +3297,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -3482,9 +3502,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -3585,9 +3607,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -4172,10 +4196,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -4270,10 +4295,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -5344,10 +5370,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -5643,10 +5670,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -5740,10 +5768,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -5836,10 +5865,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -5933,10 +5963,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -6031,10 +6062,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -6129,10 +6161,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -6227,10 +6260,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -7590,10 +7624,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -7787,10 +7822,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -8192,10 +8228,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -8290,10 +8327,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -8386,10 +8424,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -8484,10 +8523,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -8581,9 +8621,11 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 1.0,
+   "confidence": 0.85,
    "confidence_label": "high",
-   "confidence_reasons": [],
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
    "odds": {
@@ -8982,10 +9024,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -10077,10 +10120,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -10868,10 +10912,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -12074,10 +12119,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -12171,10 +12217,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -12269,10 +12316,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -12366,10 +12414,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -12561,10 +12610,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -13050,10 +13100,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -13147,10 +13198,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -13245,10 +13297,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -13443,10 +13496,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -13737,10 +13791,11 @@
     "btts": null
    },
    "variant": "no odds yet",
-   "confidence": 0.8,
+   "confidence": 0.68,
    "confidence_label": "medium",
    "confidence_reasons": [
-    "no bookmaker odds yet"
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
    ],
    "made_at": "2026-12-20T19:22:59+00:00",
    "last_change": "new results updated the ratings",
@@ -27500,7 +27555,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.1563949085811593,
    "call": {
     "pick": "draw",
     "pick_probability": 0.3146,
@@ -27562,7 +27617,7 @@
     0,
     3
    ],
-   "log_loss": null,
+   "log_loss": 0.21693946937752748,
    "call": {
     "pick": "away",
     "pick_probability": 0.805,
@@ -27626,7 +27681,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.3226151487319662,
    "call": {
     "pick": "home",
     "pick_probability": 0.3787,
