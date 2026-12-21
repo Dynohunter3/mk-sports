@@ -44,16 +44,26 @@ fi
 [ -z "$pid" ] && log "process gone" || log "WARNING: process still running ($pid)"
 
 log "3. screen off, on battery, deep Doze"
+adb shell settings put global stay_on_while_plugged_in 0
+adb shell svc power stayon false
 adb shell dumpsys battery unplug
 adb shell input keyevent KEYCODE_SLEEP
-sleep 2
+sleep 4
+adb shell dumpsys power | grep -E "mWakefulness=" | head -1
 adb shell dumpsys deviceidle enable >/dev/null
-adb shell dumpsys deviceidle force-idle
-adb shell dumpsys deviceidle get deep
+doze=""
+for i in 1 2 3 4 5; do
+  adb shell dumpsys deviceidle force-idle deep
+  doze=$(adb shell dumpsys deviceidle get deep | tr -d '\r')
+  [ "$doze" = IDLE ] && break
+  adb shell input keyevent KEYCODE_SLEEP; sleep 3
+done
+log "deep Doze state: $doze"
 
 log "4. wait for the alerts (due a minute after the test was set)"
 ok=0
 for i in $(seq 1 30); do
+  [ "$i" = 6 ] && log "Doze state before the alerts were due: $(adb shell dumpsys deviceidle get deep | tr -d '\r')"
   adb shell dumpsys notification --noredact > "$OUT/notifications.txt"
   k=$(grep -c "Kick-off alerts work" "$OUT/notifications.txt"); l=$(grep -c "Live tracking works" "$OUT/notifications.txt")
   if [ "$k" -gt 0 ] && [ "$l" -gt 0 ]; then ok=1; break; fi
@@ -77,4 +87,5 @@ sleep 12
 texts | head -60
 adb exec-out screencap -p > "$OUT/2-result.png"
 
-if [ "$ok" = 1 ]; then log "PASS: both alerts arrived with the app closed and the phone in Doze"; else log "FAIL: an alert didn't arrive"; exit 1; fi
+adb logcat -d -s MKAlerts:I | sed 's/^.*MKAlerts: //' | tail -4
+if [ "$ok" = 1 ]; then log "PASS: both alerts arrived with the app's process gone (deep Doze state when forced: $doze)"; else log "FAIL: an alert didn't arrive"; exit 1; fi

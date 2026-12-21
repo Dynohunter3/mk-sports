@@ -146,6 +146,8 @@ export default function AlertsCheck() {
   useEffect(() => {
     if (process.env.EXPO_PUBLIC_E2E_ALERTS === '1' && params.start === '1' && !autoStarted.current) {
       autoStarted.current = true;
+      // Android can reopen the app with the link that started it: don't start a second test, show the first
+      if (alertLog().some((l) => l.kind === 'test-set' && Date.now() - l.at < 10 * 60_000)) return;
       runClosedAppTest().then(refresh).catch(() => undefined);
     }
   }, [params.start, refresh]);
