@@ -34,7 +34,7 @@ const lastName = (p: LineupPlayer) => {
  * One player: a shirt in the kit's colours, then "number Name" on one line. What happened to him sits
  * small around the picture: the minute he went off, a card, goals and assists. His xG shows only when asked.
  */
-const PlayerToken = memo(function PlayerToken({ p, kit, trim, size, width, team, league, showXg, onPress }: { p: LineupPlayer; kit: string; trim: string; size: number; width: number; team: string; league?: string; showXg: boolean; onPress: (p: LineupPlayer) => void }) {
+const PlayerToken = memo(function PlayerToken({ p, kit, trim, size, width, showXg, onPress }: { p: LineupPlayer; kit: string; trim: string; size: number; width: number; showXg: boolean; onPress: (p: LineupPlayer) => void }) {
   const t = useTheme();
   const label = [
     p.name,
@@ -179,7 +179,7 @@ export function MatchPitch({ home, away, onPlayer, league, showXg = false }: { h
       <View key={`${s.lineup.side}-${i}`} style={{ position: 'absolute', left: 6, right: 6, top: place(i, n, top), flexDirection: 'row', justifyContent: 'space-evenly' }}>
         {/* the home side faces the viewer, so its left is on the right */}
         {(top ? [...row].reverse() : row).map((p) => (
-          <PlayerToken key={p.id || p.name} p={p} kit={s.kit} trim={s.trim} size={size} width={width} team={s.lineup.teamId} league={league} showXg={showXg} onPress={onPlayer} />
+          <PlayerToken key={p.id || p.name} p={p} kit={s.kit} trim={s.trim} size={size} width={width} showXg={showXg} onPress={onPlayer} />
         ))}
       </View>
     ));
