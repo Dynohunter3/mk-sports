@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T18:22:26+00:00",
+ "generated_at": "2026-12-21T19:14:05+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,109 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "por.1/2026-27/fb-por-rio-ave~fb-por-benfica",
-   "competition": "por.1",
-   "kickoff": "2026-12-21T18:45:00+00:00",
-   "home_id": "fb-por-rio-ave",
-   "away_id": "fb-por-benfica",
-   "p": {
-    "home": 0.0476,
-    "draw": 0.0927,
-    "away": 0.8597
-   },
-   "expected_goals": [
-    0.7265,
-    2.8457
-   ],
-   "elo": [
-    1311.8632,
-    1676.8904
-   ],
-   "components": {
-    "elo": [
-     0.0924,
-     0.157,
-     0.7505
-    ],
-    "dc": [
-     0.0706,
-     0.1183,
-     0.8111
-    ],
-    "dcx": [
-     0.1508,
-     0.1763,
-     0.6729
-    ],
-    "gbm_nomkt": [
-     0.0891,
-     0.1261,
-     0.7848
-    ],
-    "market": [
-     0.0388,
-     0.0846,
-     0.8765
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.8597,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.9524
-    }
-   },
-   "goals": {
-    "over25": 0.688,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-21T17:44:35+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T17:44:19+00:00",
-    "fetched_at": "2026-12-21T17:44:19+00:00"
-   },
-   "versions": 26,
-   "previous": {
-    "p": {
-     "home": 0.0622,
-     "draw": 0.0999,
-     "away": 0.838
-    },
-    "pick": "away",
-    "made_at": "2026-12-21T00:21:53+00:00"
-   },
-   "home": {
-    "id": "fb-por-rio-ave",
-    "name": "Rio Ave",
-    "aliases": [
-     "Rio Ave",
-     "Rio Ave FC"
-    ]
-   },
-   "away": {
-    "id": "fb-por-benfica",
-    "name": "Benfica",
-    "aliases": [
-     "Benfica",
-     "SL Benfica",
-     "SL Benfica (POR)",
-     "Sport Lisboa e Benfica",
-     "Sport Lisboa e Benfica (POR)"
-    ]
-   }
-  },
   {
    "match_id": "esp.2/2026-27/fb-esp-celta-b~fb-esp-eldense",
    "competition": "esp.2",
@@ -240,9 +137,9 @@
    "home_id": "fb-eng-chelsea",
    "away_id": "fb-eng-aston-villa",
    "p": {
-    "home": 0.4471,
-    "draw": 0.249,
-    "away": 0.3039
+    "home": 0.4498,
+    "draw": 0.2608,
+    "away": 0.2894
    },
    "expected_goals": [
     1.9473,
@@ -274,19 +171,19 @@
      0.3462
     ],
     "market": [
-     0.462,
-     0.2501,
-     0.2879
+     0.4622,
+     0.2608,
+     0.2771
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4471,
+    "pick_probability": 0.4498,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.751
+     "probability": 0.7392
     }
    },
    "goals": {
@@ -299,24 +196,24 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
-     "home": 0.4469,
-     "draw": 0.2493,
-     "away": 0.3038
+     "home": 0.4471,
+     "draw": 0.249,
+     "away": 0.3039
     },
     "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-chelsea",
@@ -344,9 +241,9 @@
    "home_id": "fb-esp-ath-bilbao",
    "away_id": "fb-esp-betis",
    "p": {
-    "home": 0.5128,
-    "draw": 0.2418,
-    "away": 0.2453
+    "home": 0.5082,
+    "draw": 0.2524,
+    "away": 0.2394
    },
    "expected_goals": [
     1.5553,
@@ -378,19 +275,19 @@
      0.2844
     ],
     "market": [
-     0.5077,
-     0.2418,
-     0.2505
+     0.504,
+     0.2546,
+     0.2414
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5128,
+    "pick_probability": 0.5082,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
-     "call": "home or away",
-     "probability": 0.7582
+     "call": "home or draw",
+     "probability": 0.7606
     }
    },
    "goals": {
@@ -401,16 +298,16 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T19:11:41+00:00",
-    "fetched_at": "2026-12-20T19:11:41+00:00"
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
    },
-   "versions": 32,
+   "versions": 33,
    "previous": {
     "p": {
      "home": 0.5128,
@@ -418,7 +315,7 @@
      "away": 0.2453
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-ath-bilbao",
@@ -757,9 +654,9 @@
    "home_id": "fb-eng-aston-villa",
    "away_id": "fb-eng-leeds",
    "p": {
-    "home": 0.4287,
-    "draw": 0.2822,
-    "away": 0.289
+    "home": 0.427,
+    "draw": 0.2838,
+    "away": 0.2892
    },
    "expected_goals": [
     1.4279,
@@ -791,19 +688,19 @@
      0.1867
     ],
     "market": [
-     0.4135,
-     0.2753,
+     0.4114,
+     0.2774,
      0.3112
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4287,
+    "pick_probability": 0.427,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7178
+     "probability": 0.7162
     }
    },
    "goals": {
@@ -816,16 +713,16 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
      "home": 0.4287,
@@ -833,7 +730,7 @@
      "away": 0.289
     },
     "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-aston-villa",
@@ -1055,9 +952,9 @@
    "home_id": "fb-eng-everton",
    "away_id": "fb-eng-sunderland",
    "p": {
-    "home": 0.5365,
-    "draw": 0.267,
-    "away": 0.1965
+    "home": 0.5076,
+    "draw": 0.2852,
+    "away": 0.2072
    },
    "expected_goals": [
     1.199,
@@ -1089,19 +986,19 @@
      0.2466
     ],
     "market": [
-     0.5344,
-     0.2628,
-     0.2028
+     0.512,
+     0.2772,
+     0.2108
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5365,
+    "pick_probability": 0.5076,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8035
+     "probability": 0.7928
     }
    },
    "goals": {
@@ -1114,16 +1011,16 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 19,
+   "versions": 20,
    "previous": {
     "p": {
      "home": 0.5365,
@@ -1131,7 +1028,7 @@
      "away": 0.1965
     },
     "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-everton",
@@ -1157,9 +1054,9 @@
    "home_id": "fb-eng-fulham",
    "away_id": "fb-eng-brighton",
    "p": {
-    "home": 0.2486,
-    "draw": 0.2636,
-    "away": 0.4878
+    "home": 0.2372,
+    "draw": 0.2519,
+    "away": 0.5109
    },
    "expected_goals": [
     1.0263,
@@ -1191,19 +1088,19 @@
      0.4769
     ],
     "market": [
-     0.2491,
-     0.2665,
-     0.4843
+     0.2348,
+     0.256,
+     0.5092
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4878,
-    "tier": "lean",
+    "pick_probability": 0.5109,
+    "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.7514
+     "probability": 0.7628
     }
    },
    "goals": {
@@ -1216,24 +1113,24 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 18,
+   "versions": 19,
    "previous": {
     "p": {
-     "home": 0.2487,
-     "draw": 0.2638,
-     "away": 0.4875
+     "home": 0.2486,
+     "draw": 0.2636,
+     "away": 0.4878
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-fulham",
@@ -1261,9 +1158,9 @@
    "home_id": "fb-eng-ipswich",
    "away_id": "fb-eng-brentford",
    "p": {
-    "home": 0.2353,
-    "draw": 0.2263,
-    "away": 0.5385
+    "home": 0.2096,
+    "draw": 0.2223,
+    "away": 0.5681
    },
    "expected_goals": [
     1.0616,
@@ -1295,19 +1192,19 @@
      0.5766
     ],
     "market": [
-     0.2408,
-     0.2337,
-     0.5255
+     0.2173,
+     0.2291,
+     0.5537
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5385,
+    "pick_probability": 0.5681,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
-     "call": "home or away",
-     "probability": 0.7737
+     "call": "away or draw",
+     "probability": 0.7904
     }
    },
    "goals": {
@@ -1320,16 +1217,16 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 18,
+   "versions": 19,
    "previous": {
     "p": {
      "home": 0.2353,
@@ -1337,7 +1234,7 @@
      "away": 0.5385
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-ipswich",
@@ -1364,9 +1261,9 @@
    "home_id": "fb-eng-tottenham",
    "away_id": "fb-eng-bournemouth",
    "p": {
-    "home": 0.4694,
-    "draw": 0.2541,
-    "away": 0.2764
+    "home": 0.4512,
+    "draw": 0.2583,
+    "away": 0.2905
    },
    "expected_goals": [
     1.3374,
@@ -1398,19 +1295,19 @@
      0.3115
     ],
     "market": [
-     0.4568,
-     0.2616,
-     0.2816
+     0.433,
+     0.2657,
+     0.3012
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4694,
+    "pick_probability": 0.4512,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7459
+     "probability": 0.7417
     }
    },
    "goals": {
@@ -1423,16 +1320,16 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 19,
+   "versions": 20,
    "previous": {
     "p": {
      "home": 0.4694,
@@ -1440,7 +1337,7 @@
      "away": 0.2764
     },
     "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-tottenham",
@@ -2442,9 +2339,9 @@
    "home_id": "fb-eng-hull",
    "away_id": "fb-eng-liverpool",
    "p": {
-    "home": 0.1646,
-    "draw": 0.2234,
-    "away": 0.612
+    "home": 0.1533,
+    "draw": 0.2127,
+    "away": 0.634
    },
    "expected_goals": [
     1.2938,
@@ -2476,19 +2373,19 @@
      0.4799
     ],
     "market": [
-     0.1688,
-     0.2141,
-     0.6171
+     0.1584,
+     0.2047,
+     0.6369
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.612,
+    "pick_probability": 0.634,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8354
+     "probability": 0.8467
     }
    },
    "goals": {
@@ -2501,16 +2398,16 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
      "home": 0.1646,
@@ -2518,7 +2415,7 @@
      "away": 0.612
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-hull",
@@ -2546,9 +2443,9 @@
    "home_id": "fb-eng-newcastle",
    "away_id": "fb-eng-manchester-city",
    "p": {
-    "home": 0.2384,
-    "draw": 0.2379,
-    "away": 0.5237
+    "home": 0.2408,
+    "draw": 0.238,
+    "away": 0.5212
    },
    "expected_goals": [
     1.3354,
@@ -2580,19 +2477,19 @@
      0.4971
     ],
     "market": [
-     0.2453,
-     0.2316,
-     0.523
+     0.2475,
+     0.2321,
+     0.5204
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5237,
+    "pick_probability": 0.5212,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7621
+     "probability": 0.762
     }
    },
    "goals": {
@@ -2605,24 +2502,24 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 21,
+   "versions": 22,
    "previous": {
     "p": {
-     "home": 0.2382,
-     "draw": 0.2378,
-     "away": 0.524
+     "home": 0.2384,
+     "draw": 0.2379,
+     "away": 0.5237
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-newcastle",
@@ -3143,9 +3040,9 @@
    "home_id": "fb-eng-coventry",
    "away_id": "fb-eng-chelsea",
    "p": {
-    "home": 0.2257,
-    "draw": 0.2184,
-    "away": 0.5559
+    "home": 0.2081,
+    "draw": 0.208,
+    "away": 0.5839
    },
    "expected_goals": [
     1.2767,
@@ -3177,19 +3074,19 @@
      0.4608
     ],
     "market": [
-     0.2196,
-     0.2211,
-     0.5593
+     0.2037,
+     0.2136,
+     0.5828
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5559,
+    "pick_probability": 0.5839,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7816
+     "probability": 0.792
     }
    },
    "goals": {
@@ -3202,24 +3099,24 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 13,
+   "versions": 14,
    "previous": {
     "p": {
-     "home": 0.2242,
-     "draw": 0.2189,
-     "away": 0.5569
+     "home": 0.2257,
+     "draw": 0.2184,
+     "away": 0.5559
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-coventry",
@@ -3348,9 +3245,9 @@
    "home_id": "fb-eng-manchester-united",
    "away_id": "fb-eng-nottingham-forest",
    "p": {
-    "home": 0.4524,
-    "draw": 0.2547,
-    "away": 0.2928
+    "home": 0.4562,
+    "draw": 0.2418,
+    "away": 0.302
    },
    "expected_goals": [
     1.541,
@@ -3382,19 +3279,19 @@
      0.274
     ],
     "market": [
-     0.4504,
-     0.2602,
-     0.2894
+     0.4512,
+     0.2494,
+     0.2994
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4524,
+    "pick_probability": 0.4562,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7453
+     "probability": 0.7582
     }
    },
    "goals": {
@@ -3407,24 +3304,24 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 13,
+   "versions": 14,
    "previous": {
     "p": {
-     "home": 0.452,
-     "draw": 0.2557,
-     "away": 0.2923
+     "home": 0.4524,
+     "draw": 0.2547,
+     "away": 0.2928
     },
     "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-manchester-united",
@@ -3453,9 +3350,9 @@
    "home_id": "fb-eng-crystal-palace",
    "away_id": "fb-eng-arsenal",
    "p": {
-    "home": 0.1391,
-    "draw": 0.1915,
-    "away": 0.6694
+    "home": 0.1346,
+    "draw": 0.1903,
+    "away": 0.6751
    },
    "expected_goals": [
     0.8061,
@@ -3487,19 +3384,19 @@
      0.6415
     ],
     "market": [
-     0.1419,
-     0.199,
-     0.6591
+     0.1376,
+     0.1972,
+     0.6652
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6694,
+    "pick_probability": 0.6751,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8609
+     "probability": 0.8654
     }
    },
    "goals": {
@@ -3512,24 +3409,24 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 12,
+   "versions": 13,
    "previous": {
     "p": {
-     "home": 0.1382,
-     "draw": 0.191,
-     "away": 0.6708
+     "home": 0.1391,
+     "draw": 0.1915,
+     "away": 0.6694
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-crystal-palace",
@@ -4046,9 +3943,9 @@
    "home_id": "fb-eng-hull",
    "away_id": "fb-eng-leeds",
    "p": {
-    "home": 0.1626,
-    "draw": 0.2487,
-    "away": 0.5887
+    "home": 0.1782,
+    "draw": 0.2678,
+    "away": 0.554
    },
    "expected_goals": [
     1.1761,
@@ -4080,44 +3977,49 @@
      0.4172
     ],
     "market": [
-     null,
-     null,
-     null
+     0.1891,
+     0.2558,
+     0.5551
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5887,
+    "pick_probability": 0.554,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8374
+     "probability": 0.8218
     }
    },
    "goals": {
     "over25": 0.4464,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 9,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.1625,
-     "draw": 0.2485,
-     "away": 0.589
+     "home": 0.1626,
+     "draw": 0.2487,
+     "away": 0.5887
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-hull",
@@ -4145,9 +4047,9 @@
    "home_id": "fb-eng-tottenham",
    "away_id": "fb-eng-brighton",
    "p": {
-    "home": 0.3424,
-    "draw": 0.2932,
-    "away": 0.3644
+    "home": 0.3607,
+    "draw": 0.2683,
+    "away": 0.371
    },
    "expected_goals": [
     1.1241,
@@ -4179,44 +4081,49 @@
      0.4726
     ],
     "market": [
-     null,
-     null,
-     null
+     0.3776,
+     0.2646,
+     0.3578
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.3644,
+    "pick_probability": 0.371,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7068
+     "probability": 0.7317
     }
    },
    "goals": {
     "over25": 0.4953,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 9,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.3422,
+     "home": 0.3424,
      "draw": 0.2932,
-     "away": 0.3646
+     "away": 0.3644
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-tottenham",
@@ -5220,9 +5127,9 @@
    "home_id": "fb-eng-everton",
    "away_id": "fb-eng-manchester-city",
    "p": {
-    "home": 0.2139,
-    "draw": 0.2618,
-    "away": 0.5243
+    "home": 0.2064,
+    "draw": 0.2327,
+    "away": 0.561
    },
    "expected_goals": [
     0.9574,
@@ -5254,44 +5161,49 @@
      0.5648
     ],
     "market": [
-     null,
-     null,
-     null
+     0.2056,
+     0.2289,
+     0.5655
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5243,
+    "pick_probability": 0.561,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.7861
+     "probability": 0.7936
     }
    },
    "goals": {
     "over25": 0.515,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 10,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.2141,
-     "draw": 0.2616,
+     "home": 0.2139,
+     "draw": 0.2618,
      "away": 0.5243
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-everton",
@@ -5520,9 +5432,9 @@
    "home_id": "fb-eng-coventry",
    "away_id": "fb-eng-brentford",
    "p": {
-    "home": 0.2077,
-    "draw": 0.2544,
-    "away": 0.538
+    "home": 0.2491,
+    "draw": 0.2341,
+    "away": 0.5168
    },
    "expected_goals": [
     1.1359,
@@ -5554,44 +5466,49 @@
      0.4416
     ],
     "market": [
-     null,
-     null,
-     null
+     0.2487,
+     0.2335,
+     0.5178
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.538,
+    "pick_probability": 0.5168,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
-     "call": "away or draw",
-     "probability": 0.7923
+     "call": "home or away",
+     "probability": 0.7659
     }
    },
    "goals": {
     "over25": 0.5888,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 9,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.2076,
-     "draw": 0.2543,
-     "away": 0.5382
+     "home": 0.2077,
+     "draw": 0.2544,
+     "away": 0.538
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-coventry",
@@ -5618,9 +5535,9 @@
    "home_id": "fb-eng-crystal-palace",
    "away_id": "fb-eng-bournemouth",
    "p": {
-    "home": 0.2196,
-    "draw": 0.264,
-    "away": 0.5164
+    "home": 0.2508,
+    "draw": 0.2507,
+    "away": 0.4985
    },
    "expected_goals": [
     1.3487,
@@ -5652,44 +5569,49 @@
      0.5288
     ],
     "market": [
-     null,
-     null,
-     null
+     0.2597,
+     0.2463,
+     0.4939
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5164,
-    "tier": "likely",
+    "pick_probability": 0.4985,
+    "tier": "lean",
     "draw_call": false,
     "double_chance": {
-     "call": "away or draw",
-     "probability": 0.7804
+     "call": "home or away",
+     "probability": 0.7493
     }
    },
    "goals": {
     "over25": 0.571,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 9,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.2195,
+     "home": 0.2196,
      "draw": 0.264,
-     "away": 0.5166
+     "away": 0.5164
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-crystal-palace",
@@ -5715,9 +5637,9 @@
    "home_id": "fb-eng-fulham",
    "away_id": "fb-eng-arsenal",
    "p": {
-    "home": 0.1519,
-    "draw": 0.2355,
-    "away": 0.6126
+    "home": 0.1679,
+    "draw": 0.2367,
+    "away": 0.5954
    },
    "expected_goals": [
     0.7298,
@@ -5749,44 +5671,49 @@
      0.591
     ],
     "market": [
-     null,
-     null,
-     null
+     0.178,
+     0.2306,
+     0.5914
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6126,
+    "pick_probability": 0.5954,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8481
+     "probability": 0.8321
     }
    },
    "goals": {
     "over25": 0.4422,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 10,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.1548,
-     "draw": 0.2378,
-     "away": 0.6073
+     "home": 0.1519,
+     "draw": 0.2355,
+     "away": 0.6126
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-fulham",
@@ -5813,9 +5740,9 @@
    "home_id": "fb-eng-manchester-united",
    "away_id": "fb-eng-sunderland",
    "p": {
-    "home": 0.5929,
-    "draw": 0.2346,
-    "away": 0.1725
+    "home": 0.592,
+    "draw": 0.2235,
+    "away": 0.1845
    },
    "expected_goals": [
     1.6007,
@@ -5847,44 +5774,49 @@
      0.1802
     ],
     "market": [
-     null,
-     null,
-     null
+     0.5796,
+     0.233,
+     0.1875
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5929,
+    "pick_probability": 0.592,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8275
+     "probability": 0.8155
     }
    },
    "goals": {
     "over25": 0.5338,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 9,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.5997,
-     "draw": 0.2319,
-     "away": 0.1684
+     "home": 0.5929,
+     "draw": 0.2346,
+     "away": 0.1725
     },
     "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-manchester-united",
@@ -5912,9 +5844,9 @@
    "home_id": "fb-eng-newcastle",
    "away_id": "fb-eng-nottingham-forest",
    "p": {
-    "home": 0.4181,
-    "draw": 0.2919,
-    "away": 0.29
+    "home": 0.4301,
+    "draw": 0.2757,
+    "away": 0.2942
    },
    "expected_goals": [
     1.6098,
@@ -5946,44 +5878,49 @@
      0.2919
     ],
     "market": [
-     null,
-     null,
-     null
+     0.4485,
+     0.2646,
+     0.2869
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4181,
+    "pick_probability": 0.4301,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
-     "call": "home or draw",
-     "probability": 0.71
+     "call": "home or away",
+     "probability": 0.7243
     }
    },
    "goals": {
     "over25": 0.4837,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 9,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 10,
    "previous": {
     "p": {
      "home": 0.4181,
-     "draw": 0.2918,
-     "away": 0.2901
+     "draw": 0.2919,
+     "away": 0.29
     },
     "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-newcastle",
@@ -6011,9 +5948,9 @@
    "home_id": "fb-eng-aston-villa",
    "away_id": "fb-eng-liverpool",
    "p": {
-    "home": 0.3089,
-    "draw": 0.2922,
-    "away": 0.3989
+    "home": 0.3832,
+    "draw": 0.2442,
+    "away": 0.3726
    },
    "expected_goals": [
     1.5334,
@@ -6045,44 +5982,49 @@
      0.2707
     ],
     "market": [
-     null,
-     null,
-     null
+     0.3667,
+     0.236,
+     0.3973
     ]
    },
    "call": {
-    "pick": "away",
-    "pick_probability": 0.3989,
+    "pick": "home",
+    "pick_probability": 0.3832,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7078
+     "probability": 0.7558
     }
    },
    "goals": {
     "over25": 0.6028,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 10,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.3086,
-     "draw": 0.2914,
-     "away": 0.3999
+     "home": 0.3089,
+     "draw": 0.2922,
+     "away": 0.3989
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-aston-villa",
@@ -6110,9 +6052,9 @@
    "home_id": "fb-eng-ipswich",
    "away_id": "fb-eng-chelsea",
    "p": {
-    "home": 0.1788,
-    "draw": 0.2325,
-    "away": 0.5887
+    "home": 0.2111,
+    "draw": 0.2121,
+    "away": 0.5768
    },
    "expected_goals": [
     1.1931,
@@ -6144,44 +6086,49 @@
      0.6219
     ],
     "market": [
-     null,
-     null,
-     null
+     0.2196,
+     0.2211,
+     0.5593
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5887,
+    "pick_probability": 0.5768,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8212
+     "probability": 0.7889
     }
    },
    "goals": {
     "over25": 0.6397,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
    "confidence_reasons": [
-    "no bookmaker odds yet",
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 9,
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
+   },
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.1789,
-     "draw": 0.2316,
-     "away": 0.5895
+     "home": 0.1788,
+     "draw": 0.2325,
+     "away": 0.5887
     },
     "pick": "away",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-ipswich",
@@ -7773,9 +7720,9 @@
    "home_id": "fb-esp-vallecano",
    "away_id": "fb-esp-ath-madrid",
    "p": {
-    "home": 0.208,
-    "draw": 0.2476,
-    "away": 0.5444
+    "home": 0.2082,
+    "draw": 0.2535,
+    "away": 0.5383
    },
    "expected_goals": [
     0.9709,
@@ -7807,19 +7754,19 @@
      0.4694
     ],
     "market": [
-     0.2161,
-     0.2425,
-     0.5414
+     0.216,
+     0.2487,
+     0.5352
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5444,
+    "pick_probability": 0.5383,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.792
+     "probability": 0.7918
     }
    },
    "goals": {
@@ -7830,16 +7777,16 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T19:11:41+00:00",
-    "fetched_at": "2026-12-20T19:11:41+00:00"
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
    },
-   "versions": 12,
+   "versions": 13,
    "previous": {
     "p": {
      "home": 0.208,
@@ -7847,7 +7794,7 @@
      "away": 0.5444
     },
     "pick": "away",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-vallecano",
@@ -8471,9 +8418,9 @@
    "home_id": "fb-eng-sunderland",
    "away_id": "fb-eng-hull",
    "p": {
-    "home": 0.4596,
-    "draw": 0.2838,
-    "away": 0.2565
+    "home": 0.4597,
+    "draw": 0.2835,
+    "away": 0.2568
    },
    "expected_goals": [
     0.769,
@@ -8505,19 +8452,19 @@
      0.3328
     ],
     "market": [
-     0.4738,
-     0.2788,
-     0.2474
+     0.475,
+     0.2775,
+     0.2475
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4596,
+    "pick_probability": 0.4597,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7435
+     "probability": 0.7432
     }
    },
    "goals": {
@@ -8530,24 +8477,24 @@
    "confidence_reasons": [
     "latest league results not confirmed yet"
    ],
-   "made_at": "2026-12-20T19:22:59+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "market_avg",
-    "quoted_at": "2026-12-20T13:13:57+00:00",
-    "fetched_at": "2026-12-20T13:13:57+00:00"
+    "quoted_at": "2026-12-21T19:13:50+00:00",
+    "fetched_at": "2026-12-21T19:13:50+00:00"
    },
-   "versions": 9,
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.4585,
+     "home": 0.4596,
      "draw": 0.2838,
-     "away": 0.2577
+     "away": 0.2565
     },
     "pick": "home",
-    "made_at": "2026-12-20T17:20:28+00:00"
+    "made_at": "2026-12-20T19:22:59+00:00"
    },
    "home": {
     "id": "fb-eng-sunderland",
@@ -9174,9 +9121,9 @@
    "home_id": "fb-esp-espanol",
    "away_id": "fb-esp-barcelona",
    "p": {
-    "home": 0.0883,
-    "draw": 0.1341,
-    "away": 0.7776
+    "home": 0.0863,
+    "draw": 0.1353,
+    "away": 0.7784
    },
    "expected_goals": [
     0.9059,
@@ -9208,19 +9155,19 @@
      0.7949
     ],
     "market": [
-     0.0972,
-     0.143,
-     0.7598
+     0.0943,
+     0.1447,
+     0.761
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.7776,
+    "pick_probability": 0.7784,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9117
+     "probability": 0.9137
     }
    },
    "goals": {
@@ -9231,16 +9178,16 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T19:11:41+00:00",
-    "fetched_at": "2026-12-20T19:11:41+00:00"
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
      "home": 0.0883,
@@ -9248,7 +9195,7 @@
      "away": 0.7776
     },
     "pick": "away",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-espanol",
@@ -10369,9 +10316,9 @@
    "home_id": "fb-esp-real-madrid",
    "away_id": "fb-esp-getafe",
    "p": {
-    "home": 0.8889,
-    "draw": 0.0726,
-    "away": 0.0385
+    "home": 0.8824,
+    "draw": 0.0764,
+    "away": 0.0412
    },
    "expected_goals": [
     2.0797,
@@ -10403,19 +10350,19 @@
      0.031
     ],
     "market": [
-     0.8822,
-     0.0759,
-     0.042
+     0.8727,
+     0.0812,
+     0.0461
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.8889,
+    "pick_probability": 0.8824,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9615
+     "probability": 0.9588
     }
    },
    "goals": {
@@ -10426,24 +10373,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T19:11:41+00:00",
-    "fetched_at": "2026-12-20T19:11:41+00:00"
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
    },
-   "versions": 14,
+   "versions": 15,
    "previous": {
     "p": {
-     "home": 0.8897,
-     "draw": 0.0717,
-     "away": 0.0386
+     "home": 0.8889,
+     "draw": 0.0726,
+     "away": 0.0385
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-real-madrid",
@@ -11575,9 +11522,9 @@
    "home_id": "fb-esp-betis",
    "away_id": "fb-esp-alaves",
    "p": {
-    "home": 0.5965,
-    "draw": 0.2211,
-    "away": 0.1824
+    "home": 0.573,
+    "draw": 0.2289,
+    "away": 0.1981
    },
    "expected_goals": [
     1.7694,
@@ -11609,19 +11556,19 @@
      0.2205
     ],
     "market": [
-     0.5908,
-     0.2227,
-     0.1865
+     0.5631,
+     0.2304,
+     0.2064
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5965,
+    "pick_probability": 0.573,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8176
+     "probability": 0.8019
     }
    },
    "goals": {
@@ -11632,24 +11579,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T19:11:41+00:00",
-    "fetched_at": "2026-12-20T19:11:41+00:00"
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
    },
-   "versions": 9,
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.5964,
+     "home": 0.5965,
      "draw": 0.2211,
      "away": 0.1824
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-betis",
@@ -13947,9 +13894,9 @@
    "home_id": "fb-esp-elche",
    "away_id": "fb-esp-getafe",
    "p": {
-    "home": 0.4114,
-    "draw": 0.2952,
-    "away": 0.2934
+    "home": 0.393,
+    "draw": 0.3141,
+    "away": 0.2929
    },
    "expected_goals": [
     1.1192,
@@ -13981,43 +13928,47 @@
      0.2131
     ],
     "market": [
-     null,
-     null,
-     null
+     0.3881,
+     0.306,
+     0.306
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4114,
-    "tier": "lean",
+    "pick_probability": 0.393,
+    "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7066
+     "probability": 0.7071
     }
    },
    "goals": {
     "over25": 0.3305,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 8,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 9,
    "previous": {
     "p": {
-     "home": 0.4124,
-     "draw": 0.2951,
-     "away": 0.2925
+     "home": 0.4114,
+     "draw": 0.2952,
+     "away": 0.2934
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-elche",
@@ -14043,9 +13994,9 @@
    "home_id": "fb-esp-ath-madrid",
    "away_id": "fb-esp-santander",
    "p": {
-    "home": 0.8032,
-    "draw": 0.1311,
-    "away": 0.0657
+    "home": 0.7862,
+    "draw": 0.1301,
+    "away": 0.0837
    },
    "expected_goals": [
     3.4779,
@@ -14077,43 +14028,47 @@
      0.1001
     ],
     "market": [
-     null,
-     null,
-     null
+     0.7864,
+     0.1255,
+     0.0881
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.8032,
+    "pick_probability": 0.7862,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9343
+     "probability": 0.9163
     }
    },
    "goals": {
     "over25": 0.7635,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 8,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 9,
    "previous": {
     "p": {
-     "home": 0.8038,
-     "draw": 0.1308,
-     "away": 0.0655
+     "home": 0.8032,
+     "draw": 0.1311,
+     "away": 0.0657
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-ath-madrid",
@@ -14745,9 +14700,9 @@
    "home_id": "fb-esp-coruna",
    "away_id": "fb-esp-vallecano",
    "p": {
-    "home": 0.3469,
-    "draw": 0.2942,
-    "away": 0.3588
+    "home": 0.3915,
+    "draw": 0.2802,
+    "away": 0.3283
    },
    "expected_goals": [
     1.2895,
@@ -14779,43 +14734,47 @@
      0.382
     ],
     "market": [
-     null,
-     null,
-     null
+     0.398,
+     0.276,
+     0.326
     ]
    },
    "call": {
-    "pick": "away",
-    "pick_probability": 0.3588,
+    "pick": "home",
+    "pick_probability": 0.3915,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7058
+     "probability": 0.7198
     }
    },
    "goals": {
     "over25": 0.5036,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 6,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 7,
    "previous": {
     "p": {
-     "home": 0.3865,
-     "draw": 0.2891,
-     "away": 0.3244
+     "home": 0.3469,
+     "draw": 0.2942,
+     "away": 0.3588
     },
-    "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "pick": "away",
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-coruna",
@@ -15042,9 +15001,9 @@
    "home_id": "fb-esp-valencia",
    "away_id": "fb-esp-malaga",
    "p": {
-    "home": 0.5862,
-    "draw": 0.2436,
-    "away": 0.1702
+    "home": 0.5914,
+    "draw": 0.2459,
+    "away": 0.1626
    },
    "expected_goals": [
     2.2235,
@@ -15076,43 +15035,47 @@
      0.1511
     ],
     "market": [
-     null,
-     null,
-     null
+     0.5861,
+     0.241,
+     0.1729
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5862,
+    "pick_probability": 0.5914,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8298
+     "probability": 0.8374
     }
    },
    "goals": {
     "over25": 0.5306,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 6,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 7,
    "previous": {
     "p": {
-     "home": 0.587,
-     "draw": 0.2433,
-     "away": 0.1698
+     "home": 0.5862,
+     "draw": 0.2436,
+     "away": 0.1702
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-valencia",
@@ -15545,9 +15508,9 @@
    "home_id": "fb-esp-real-madrid",
    "away_id": "fb-esp-levante",
    "p": {
-    "home": 0.8983,
-    "draw": 0.0695,
-    "away": 0.0321
+    "home": 0.8941,
+    "draw": 0.0659,
+    "away": 0.0399
    },
    "expected_goals": [
     2.99,
@@ -15579,43 +15542,47 @@
      0.0325
     ],
     "market": [
-     null,
-     null,
-     null
+     0.8948,
+     0.0624,
+     0.0428
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.8983,
+    "pick_probability": 0.8941,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9679
+     "probability": 0.9601
     }
    },
    "goals": {
     "over25": 0.7339,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 6,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 7,
    "previous": {
     "p": {
-     "home": 0.887,
-     "draw": 0.0769,
-     "away": 0.0361
+     "home": 0.8983,
+     "draw": 0.0695,
+     "away": 0.0321
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-real-madrid",
@@ -16535,9 +16502,9 @@
    "home_id": "fb-esp-alaves",
    "away_id": "fb-esp-sociedad",
    "p": {
-    "home": 0.3991,
-    "draw": 0.2891,
-    "away": 0.3119
+    "home": 0.3978,
+    "draw": 0.2739,
+    "away": 0.3282
    },
    "expected_goals": [
     1.6634,
@@ -16569,43 +16536,47 @@
      0.2667
     ],
     "market": [
-     null,
-     null,
-     null
+     0.3977,
+     0.2697,
+     0.3326
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3991,
+    "pick_probability": 0.3978,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7109
+     "probability": 0.7261
     }
    },
    "goals": {
     "over25": 0.5343,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 5,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 6,
    "previous": {
     "p": {
-     "home": 0.3997,
-     "draw": 0.2898,
-     "away": 0.3105
+     "home": 0.3991,
+     "draw": 0.2891,
+     "away": 0.3119
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-alaves",
@@ -17131,9 +17102,9 @@
    "home_id": "fb-esp-espanol",
    "away_id": "fb-esp-betis",
    "p": {
-    "home": 0.2555,
-    "draw": 0.278,
-    "away": 0.4665
+    "home": 0.3097,
+    "draw": 0.2788,
+    "away": 0.4115
    },
    "expected_goals": [
     1.1827,
@@ -17165,43 +17136,47 @@
      0.4447
     ],
     "market": [
-     null,
-     null,
-     null
+     0.3143,
+     0.2738,
+     0.4119
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4665,
+    "pick_probability": 0.4115,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
-     "call": "away or draw",
-     "probability": 0.7445
+     "call": "home or away",
+     "probability": 0.7212
     }
    },
    "goals": {
     "over25": 0.5398,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 4,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 5,
    "previous": {
     "p": {
-     "home": 0.2563,
-     "draw": 0.2781,
-     "away": 0.4656
+     "home": 0.2555,
+     "draw": 0.278,
+     "away": 0.4665
     },
     "pick": "away",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-espanol",
@@ -17725,9 +17700,9 @@
    "home_id": "fb-esp-ath-bilbao",
    "away_id": "fb-esp-villarreal",
    "p": {
-    "home": 0.4576,
-    "draw": 0.2828,
-    "away": 0.2596
+    "home": 0.4974,
+    "draw": 0.2524,
+    "away": 0.2502
    },
    "expected_goals": [
     1.4623,
@@ -17759,43 +17734,47 @@
      0.2672
     ],
     "market": [
-     null,
-     null,
-     null
+     0.4938,
+     0.2407,
+     0.2655
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4576,
+    "pick_probability": 0.4974,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7404
+     "probability": 0.7498
     }
    },
    "goals": {
     "over25": 0.5354,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 4,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 5,
    "previous": {
     "p": {
-     "home": 0.4575,
-     "draw": 0.2829,
+     "home": 0.4576,
+     "draw": 0.2828,
      "away": 0.2596
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-ath-bilbao",
@@ -17924,9 +17903,9 @@
    "home_id": "fb-esp-osasuna",
    "away_id": "fb-esp-barcelona",
    "p": {
-    "home": 0.0689,
-    "draw": 0.1221,
-    "away": 0.8089
+    "home": 0.0987,
+    "draw": 0.1352,
+    "away": 0.7662
    },
    "expected_goals": [
     0.9406,
@@ -17958,43 +17937,47 @@
      0.7621
     ],
     "market": [
-     null,
-     null,
-     null
+     0.1057,
+     0.1454,
+     0.7489
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.8089,
+    "pick_probability": 0.7662,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9311
+     "probability": 0.9013
     }
    },
    "goals": {
     "over25": 0.7017,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 2,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:14:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 3,
    "previous": {
     "p": {
-     "home": 0.0691,
-     "draw": 0.1223,
-     "away": 0.8087
+     "home": 0.0689,
+     "draw": 0.1221,
+     "away": 0.8089
     },
     "pick": "away",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-esp-osasuna",
@@ -27582,6 +27565,67 @@
     "name": "Kocaelispor",
     "aliases": [
      "Kocaelispor"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-rio-ave~fb-por-benfica",
+   "competition": "por.1",
+   "kickoff": "2026-12-21T18:45:00+00:00",
+   "home_id": "fb-por-rio-ave",
+   "away_id": "fb-por-benfica",
+   "p": {
+    "home": 0.0476,
+    "draw": 0.0927,
+    "away": 0.8597
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-21T17:44:35+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.8597,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.9524
+    }
+   },
+   "goals": {
+    "over25": 0.688,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T17:44:19+00:00",
+    "fetched_at": "2026-12-21T17:44:19+00:00"
+   },
+   "home": {
+    "id": "fb-por-rio-ave",
+    "name": "Rio Ave",
+    "aliases": [
+     "Rio Ave",
+     "Rio Ave FC"
+    ]
+   },
+   "away": {
+    "id": "fb-por-benfica",
+    "name": "Benfica",
+    "aliases": [
+     "Benfica",
+     "SL Benfica",
+     "SL Benfica (POR)",
+     "Sport Lisboa e Benfica",
+     "Sport Lisboa e Benfica (POR)"
     ]
    }
   }
