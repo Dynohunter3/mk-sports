@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T19:14:05+00:00",
+ "generated_at": "2026-12-21T19:43:26+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,107 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "esp.2/2026-27/fb-esp-celta-b~fb-esp-eldense",
-   "competition": "esp.2",
-   "kickoff": "2026-12-21T19:30:00+00:00",
-   "home_id": "fb-esp-celta-b",
-   "away_id": "fb-esp-eldense",
-   "p": {
-    "home": 0.3486,
-    "draw": 0.2844,
-    "away": 0.367
-   },
-   "expected_goals": [
-    1.6875,
-    1.2784
-   ],
-   "elo": [
-    1256.0791,
-    1268.2988
-   ],
-   "components": {
-    "elo": [
-     0.4154,
-     0.2833,
-     0.3013
-    ],
-    "dc": [
-     0.4703,
-     0.2391,
-     0.2906
-    ],
-    "dcx": [
-     0.4428,
-     0.2332,
-     0.324
-    ],
-    "gbm_nomkt": [
-     0.3911,
-     0.286,
-     0.3229
-    ],
-    "market": [
-     0.3583,
-     0.282,
-     0.3597
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.367,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7156
-    }
-   },
-   "goals": {
-    "over25": 0.5789,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 0.85,
-   "confidence_label": "high",
-   "confidence_reasons": [
-    "latest league results not confirmed yet"
-   ],
-   "made_at": "2026-12-19T14:57:26+00:00",
-   "last_change": "new model version (fb-2026-12-cbfa4a1f -> fb-2026-12-7e33852c)",
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-18T17:00:00+00:00",
-    "fetched_at": "2026-12-19T12:33:44+00:00"
-   },
-   "versions": 2,
-   "previous": {
-    "p": {
-     "home": 0.3583,
-     "draw": 0.282,
-     "away": 0.3597
-    },
-    "pick": "away",
-    "made_at": "2026-12-18T22:14:20+00:00"
-   },
-   "home": {
-    "id": "fb-esp-celta-b",
-    "name": "Celta B",
-    "aliases": [
-     "Celta B"
-    ]
-   },
-   "away": {
-    "id": "fb-esp-eldense",
-    "name": "Eldense",
-    "aliases": [
-     "CD Eldense",
-     "Eldense"
-    ]
-   }
-  },
   {
    "match_id": "eng.1/2026-27/fb-eng-chelsea~fb-eng-aston-villa#2",
    "competition": "eng.1",
@@ -344,9 +243,9 @@
    "home_id": "fb-por-famalicao",
    "away_id": "fb-por-porto",
    "p": {
-    "home": 0.1008,
-    "draw": 0.1775,
-    "away": 0.7217
+    "home": 0.0996,
+    "draw": 0.1744,
+    "away": 0.726
    },
    "expected_goals": [
     0.7538,
@@ -378,19 +277,19 @@
      0.5792
     ],
     "market": [
-     0.108,
-     0.1768,
-     0.7152
+     0.1063,
+     0.1726,
+     0.7211
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.7217,
+    "pick_probability": 0.726,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8992
+     "probability": 0.9004
     }
    },
    "goals": {
@@ -401,24 +300,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T17:44:35+00:00",
+   "made_at": "2026-12-21T19:43:26+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T17:44:19+00:00",
-    "fetched_at": "2026-12-21T17:44:19+00:00"
+    "quoted_at": "2026-12-21T19:43:11+00:00",
+    "fetched_at": "2026-12-21T19:43:11+00:00"
    },
-   "versions": 29,
+   "versions": 30,
    "previous": {
     "p": {
-     "home": 0.1252,
-     "draw": 0.2181,
-     "away": 0.6567
+     "home": 0.1008,
+     "draw": 0.1775,
+     "away": 0.7217
     },
     "pick": "away",
-    "made_at": "2026-12-21T00:21:53+00:00"
+    "made_at": "2026-12-21T17:44:35+00:00"
    },
    "home": {
     "id": "fb-por-famalicao",
@@ -446,9 +345,9 @@
    "home_id": "fb-por-sporting-braga",
    "away_id": "fb-por-academico-viseu",
    "p": {
-    "home": 0.6635,
-    "draw": 0.2154,
-    "away": 0.1211
+    "home": 0.6661,
+    "draw": 0.2138,
+    "away": 0.1201
    },
    "expected_goals": [
     1.7317,
@@ -480,19 +379,19 @@
      0.1854
     ],
     "market": [
-     0.6758,
-     0.2013,
-     0.1229
+     0.6794,
+     0.1992,
+     0.1214
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.6635,
+    "pick_probability": 0.6661,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8789
+     "probability": 0.8799
     }
    },
    "goals": {
@@ -503,16 +402,16 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
+   "made_at": "2026-12-21T19:43:26+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T17:13:38+00:00",
-    "fetched_at": "2026-12-20T17:13:38+00:00"
+    "quoted_at": "2026-12-21T19:43:11+00:00",
+    "fetched_at": "2026-12-21T19:43:11+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
      "home": 0.6635,
@@ -520,7 +419,7 @@
      "away": 0.1211
     },
     "pick": "home",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-por-sporting-braga",
@@ -3453,9 +3352,9 @@
    "home_id": "fb-por-maritimo",
    "away_id": "fb-por-sporting-braga",
    "p": {
-    "home": 0.1525,
-    "draw": 0.2177,
-    "away": 0.6298
+    "home": 0.1588,
+    "draw": 0.2247,
+    "away": 0.6165
    },
    "expected_goals": [
     0.9496,
@@ -3487,43 +3386,47 @@
      0.6336
     ],
     "market": [
-     null,
-     null,
-     null
+     0.1622,
+     0.2377,
+     0.6001
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.6298,
+    "pick_probability": 0.6165,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8475
+     "probability": 0.8412
     }
    },
    "goals": {
     "over25": 0.5495,
     "btts": null
    },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-21T00:21:53+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 11,
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2026-12-21T19:43:26+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-21T19:43:11+00:00",
+    "fetched_at": "2026-12-21T19:43:11+00:00"
+   },
+   "versions": 12,
    "previous": {
     "p": {
-     "home": 0.1523,
-     "draw": 0.2178,
-     "away": 0.6299
+     "home": 0.1525,
+     "draw": 0.2177,
+     "away": 0.6298
     },
     "pick": "away",
-    "made_at": "2026-12-20T21:44:09+00:00"
+    "made_at": "2026-12-21T00:21:53+00:00"
    },
    "home": {
     "id": "fb-por-maritimo",
@@ -18326,67 +18229,6 @@
    }
   },
   {
-   "match_id": "esp.2/2026-27/fb-esp-eldense~fb-esp-andorra",
-   "competition": "esp.2",
-   "kickoff": "2026-12-14T19:30:00+00:00",
-   "home_id": "fb-esp-eldense",
-   "away_id": "fb-esp-andorra",
-   "p": {
-    "home": 0.3901,
-    "draw": 0.2862,
-    "away": 0.3237
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-11T15:25:55+00:00",
-   "last_change": "first prediction",
-   "result": [
-    1,
-    2
-   ],
-   "log_loss": 1.127892975965219,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.3901,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7138
-    }
-   },
-   "goals": {
-    "over25": 0.5447,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-11T15:25:42+00:00",
-    "fetched_at": "2026-12-11T15:25:42+00:00"
-   },
-   "home": {
-    "id": "fb-esp-eldense",
-    "name": "Eldense",
-    "aliases": [
-     "CD Eldense",
-     "Eldense"
-    ]
-   },
-   "away": {
-    "id": "fb-esp-andorra",
-    "name": "Andorra",
-    "aliases": [
-     "Andorra",
-     "FC Andorra"
-    ]
-   }
-  },
-  {
    "match_id": "fra.2/2026-27/fb-fra-sochaux~fb-fra-montpellier",
    "competition": "fra.2",
    "kickoff": "2026-12-14T19:45:00+00:00",
@@ -24198,6 +24040,63 @@
     "aliases": [
      "Granada",
      "Granada CF"
+    ]
+   }
+  },
+  {
+   "match_id": "esp.2/2026-27/fb-esp-celta-b~fb-esp-eldense",
+   "competition": "esp.2",
+   "kickoff": "2026-12-21T19:30:00+00:00",
+   "home_id": "fb-esp-celta-b",
+   "away_id": "fb-esp-eldense",
+   "p": {
+    "home": 0.3486,
+    "draw": 0.2844,
+    "away": 0.367
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-19T14:57:26+00:00",
+   "last_change": "new model version (fb-2026-12-cbfa4a1f -> fb-2026-12-7e33852c)",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.367,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7156
+    }
+   },
+   "goals": {
+    "over25": 0.5789,
+    "btts": null
+   },
+   "odds": {
+    "source": "footballdata_uk",
+    "label": "football-data.co.uk (Tuesday/Friday)",
+    "bookmaker": "market_avg",
+    "quoted_at": "2026-12-18T17:00:00+00:00",
+    "fetched_at": "2026-12-19T12:33:44+00:00"
+   },
+   "home": {
+    "id": "fb-esp-celta-b",
+    "name": "Celta B",
+    "aliases": [
+     "Celta B"
+    ]
+   },
+   "away": {
+    "id": "fb-esp-eldense",
+    "name": "Eldense",
+    "aliases": [
+     "CD Eldense",
+     "Eldense"
     ]
    }
   },
