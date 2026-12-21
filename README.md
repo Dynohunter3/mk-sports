@@ -336,14 +336,18 @@ Switch them on in Settings, or with the bell on any match or team page. They cov
 | Alert | How it's delivered |
 |---|---|
 | **Kick-off reminder** (30 minutes before) | An exact alarm scheduled on the phone, so it arrives on time even with the app closed. |
-| **Kick-off** | Scheduled for the exact kick-off time. |
+| **Kick-off** | Scheduled for the exact kick-off time. Since 2.23 as an alarm-clock alarm, which Android never holds back to save battery (see below). |
 | **Goals and full time** | **Live tracking:** while one of your matches is live or within 15 minutes of kick-off, a small live-score notification ("LIVE · ARS 1–0 CHE (63')") checks every 30 seconds, even after you close the app. It stops by itself after your last match. **On Android it starts by itself** two minutes before each kick-off (a "kick-off wake-up", below), so you don't need to open the app. |
 | **Pick results** | Won or lost, with the points earned. |
 | **New version** (Android, since 2.13.1) | One notification when a new version is published, from the phone's background check. On by default (it needs notifications allowed); turn it off in Settings. See the update notice under [Other screens](#other-screens). |
 
 **Helpers in Settings:**
 - **Test my alerts:** one alert now, and one scheduled a minute later.
-- **Alerts late or missing?** Guidance and a shortcut to the app's battery settings. Choose "Unrestricted"; on Tecno, Infinix, itel and Xiaomi phones, also allow Auto-start.
+- **Alerts late or missing?** (Android; a check screen since 2.23, `mobile/src/app/alerts-check.tsx`):
+  - **Test with the app closed:** sets a kick-off-style alert and a test wake-up a minute ahead. You close MK Sports and lock the phone; "Kick-off alerts work" and "Live tracking works" should arrive by themselves. The screen then says how far it got: passed, held back until the app was opened (with how long), live tracking refused by Android, or the alarm never went off.
+  - **This phone:** notifications allowed, battery Unrestricted, alarms on time allowed, battery saver, live tracking on, the next kick-off wake-up and the last background check.
+  - **Steps for the phone's maker** (Tecno, Infinix and itel; Xiaomi; Samsung; Huawei and Honor; OPPO, realme and OnePlus; vivo), with a button that tries the maker's auto-start screen and falls back to MK Sports' app settings. Menu names differ between phone versions, and the auto-start shortcuts haven't been tried on those phones.
+  - **What happened on this phone:** the last 15 entries of a log kept on the phone (40 kept): wake-ups set and gone off, live tracking started or refused (with Android's reason), background checks.
 
 **Kick-off wake-ups (Android, since 2.22.0):** before this, goal and full-time alerts often
 arrived only when you opened the app. Android lets an app start live tracking only while it is open, so with the app
@@ -353,11 +357,27 @@ time, up to 24 ahead, within the next 8 days). Android lets an app start a foreg
 exact alarms goes off, so the alarm starts live tracking even if the app hasn't been opened. The alarms are set
 again after the phone restarts or the app is updated. Code: `mobile/modules/kickoff-wakeup/` (native, Kotlin)
 and `mobile/src/notify/wakeup.ts`.
-- **Not yet checked on a real phone:** the build compiles and the timing rules are unit-tested, but nobody has yet
-  watched a match with the app closed. Check this before relying on it.
+- **Alarm-clock alarms (since 2.23):** the wake-ups and kick-off alerts use `setAlarmClock`, which Android never
+  delays for Doze or battery saving and which phone makers' battery managers usually leave alone. Before 2.23 they
+  were ordinary exact alarms, and alerts were reported arriving only when the app was opened, with the battery set
+  to Unrestricted. The status bar may show an alarm icon, and the lock screen the next alarm time, until the match;
+  tapping it opens MK Sports.
+- **When a competition doesn't load,** the wake-ups already set are kept and the new ones added (before 2.23 no
+  wake-up changed until every competition loaded).
+- **A second way in (since 2.23):** if the background check finds one of your matches on and live tracking not
+  running, it starts it. Android allows that from the background when battery optimisation is off for MK Sports.
+- **Checked on an emulator:** see "Closed-app check on an emulator" below. Not yet checked on a real phone during a
+  match.
 - Phones that limit MK Sports' battery use (Tecno, Infinix, itel and Xiaomi often do) can still refuse to start
   it. Then the kick-off alert still arrives, and goals and full time fall back to the background check (late)
   or to opening the app. Settings › **Alerts late or missing?** explains how to lift the limit.
+
+**Closed-app check on an emulator** (`.github/workflows/android-alerts-e2e.yml`, run by hand): builds a test APK
+(x86_64, debug key) whose check screen can start the closed-app test from a link, then on an Android 14 emulator
+starts the test, kills the app's process the way Android does when it needs memory (not a force-stop, which cancels
+an app's alarms), turns the screen off and forces Doze. It passes when both test alerts arrive. It fetches no match
+data. A stock emulator can't show what phone makers' own battery managers do; the check screen tests that on a
+real phone.
 
 **Limits:**
 - When a wake-up can't start it (or in versions before the wake-ups), live tracking starts only when you open the
