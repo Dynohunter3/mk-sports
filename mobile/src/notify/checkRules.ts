@@ -91,9 +91,10 @@ export const MAKER_STEPS: Record<Maker, { name: string; steps: string[] }> = {
   samsung: {
     name: 'Samsung phones',
     steps: [
-      'Settings › Battery › Background usage limits: take MK Sports out of Sleeping and Deep sleeping apps.',
-      'Add MK Sports to Never sleeping apps.',
+      'Settings › Battery › Background usage limits › Never auto sleeping apps (Never sleeping apps on older phones): add MK Sports.',
+      'On the same screen, check MK Sports is not under Sleeping apps or Deep sleeping apps.',
       'Settings › Apps › MK Sports › Battery: Unrestricted.',
+      'Settings › Apps › MK Sports › Notifications: allowed, with Goals & results and Kick-off reminders on.',
     ],
   },
   huawei: {
