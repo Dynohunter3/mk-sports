@@ -18,7 +18,7 @@ Every competition appears in its own colours and every team with its real crest.
 | | |
 |---|---|
 | **Download page** | https://dynohunter3.github.io/mk-sports/ |
-| **Current version** | 2.22.0 (Android 7.0 or newer; iPhone web app at dynohunter3.github.io/mk-sports/app) |
+| **Current version** | 2.22.1 (Android 7.0 or newer; iPhone web app at dynohunter3.github.io/mk-sports/app) |
 | **Privacy policy** | https://dynohunter3.github.io/mk-sports/privacy.html |
 | **Contact** | [Mksportz26@gmail.com](mailto:Mksportz26@gmail.com) · call +260 97 322 0276 · WhatsApp +260 76 050 8803 |
 
@@ -166,7 +166,7 @@ A native iPhone app is ready to build once the owner joins the Apple Developer P
   - Probability bars show the likeliest outcome in green and the others in grey; call strength is one grey pill with green bars; a live match is a thin red edge down its card.
   - Colours that mean something stay: red for live and losses, green for wins, the table's zone bars, result pills.
 - **Room to breathe:** section titles are plain text with an optional "See all"-style link and more space above them; cards have 16-point padding and more space between them; table rows are taller; page sections (league, team) are underlined tabs, with grey segmented switches for the choices inside them.
-- **Messages and questions** (since 20 Dec 2026: in the iPhone web app now, on Android with the next release): drawn in the app's own style instead of the phone's plain grey dialog: a card on the app's surface, the team's crest or an icon on top, centred text and the app's buttons (green, or red for deleting). Back or a tap outside cancels. Code: `mobile/src/components/dialog-host.tsx`; every message in the app goes through `mobile/src/lib/dialogs.ts`.
+- **Messages and questions** (since 2.22.1): drawn in the app's own style instead of the phone's plain grey dialog: a card on the app's surface, the team's crest or an icon on top, centred text and the app's buttons (green, or red for deleting). Back or a tap outside cancels. Code: `mobile/src/components/dialog-host.tsx`; every message in the app goes through `mobile/src/lib/dialogs.ts`.
 - **Motion:** cards dip and spring back with a light haptic tap; lists rise into place; skeleton loaders instead of spinners; confetti for wins.
 - **League tables:** your team's row pulses in its own colours.
 - **Opening animation ("kick-off", redone in 2.18):** a 1.3-second intro picks up from the system splash screen, which shows the MK mark without its ball. A football rolls in along the swoosh, flicks up off its tip and drops onto the K to become the logo's ball; as it lands the floodlights come on, the logo flashes and sparks fly, and "MK SPORTS" comes in letter by letter. Every moving part runs off one native clock (src/lib/introTimeline.ts, with tests), so it stays in step while the app loads. It plays once per launch; with animations off or reduce motion on, the ball simply appears and the intro fades. On the web the static logo now stays up until the animation has drawn, so there is no blank moment.
@@ -329,7 +329,7 @@ live leagues in `mobile/src/live/` and `supabase/`.
 
 Switch them on in Settings, or with the bell on any match or team page. They cover:
 - **your team's** matches;
-- every match of the **teams you follow** (the bell on a team's page): no need to follow each match before it starts. Settings › Notifications › **Teams you follow** is one row with the count and a few crests; tap it to open the list, with a button to stop each (up to 20 teams; the folding row is on Android with the next release, before that the list is always open);
+- every match of the **teams you follow** (the bell on a team's page): no need to follow each match before it starts. Settings › Notifications › **Teams you follow** is one row with the count and a few crests; tap it to open the list, with a button to stop each (up to 20 teams; before 2.22.1 the list was always open);
 - single **matches you follow** with the bell on the match page;
 - matches you've **picked**.
 
@@ -916,6 +916,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md
 | 2.18.0 | 9 Dec 2026 | New "kick-off" opening animation: a football rolls along the swoosh, flicks up and drops onto the K, the floodlights come on and the name comes in letter by letter; no blank moment on the web and no logo left over the app when it ends |
 | 2.18.1 | 19 Dec 2026 | Android: kick-off times, date-strip days, likely-score chips and other short numbers no longer lose their last digit; the Accuracy screen shows the bookmakers' favourite on the same matches next to the live record; section headers wrap instead of ending in "…" on narrow phones; scorer lines keep the minute and the own-goal or penalty mark |
 | 2.20.0 | 20 Dec 2026 | Recent form as columns (date, opponent crest and code, the score in a result-coloured pill) with an Upcoming view of the next five matches; tables mark places with a thin coloured bar beside a plain position number; light mode has one green and plain white pages; calmer sizes throughout; sharper crests and emblems on high-density phones; the AI's call in Quick Picks starts hidden on new installs |
+| 2.22.1 | 21 Dec 2026 | Messages and questions in the app's own style (a card with the team's crest or an icon, the app's green or red buttons) instead of the phone's plain grey dialog; Teams you follow in Settings folds into one row with the count and a few crests |
 | 2.22.0 | 20 Dec 2026 | Follow teams (a bell on each team page: alerts for all their matches); kick-off wake-ups start live tracking with the app closed, so goal and full-time alerts no longer wait for the app to be opened; line-ups checked every minute from 90 minutes before kick-off; no football Team news section (ESPN has no football injury data); offline checks no longer cancel scheduled alerts |
 | 2.21.0 | 20 Dec 2026 | A calmer design: one font (Figtree) in sentence case and lighter weights instead of bold capitals; the MK green as the only accent in both themes, with competition colours only in headers; more room between sections, cards and rows; underlined tabs on match, league and team pages; a team comparison card on the match page |
 | 2.19.0 | 19 Dec 2026 | Past seasons in Stats and on competition pages (table, results, player stats); the competition's emblem in its banner; a Players tab in the match centre; minutes, highlights and a shot map on the player page for a match |
@@ -963,6 +964,7 @@ Release notes: [docs/RELEASE_2_12.md](docs/RELEASE_2_12.md), [docs/RELEASE_2_11.
 - **Season forecasts** cover the 15 leagues decided by a plain table, not the Scottish Premiership, Belgium, Greece, MLS or the Champions League. They ignore point deductions and head-to-head tie-breakers.
 - **The xG table** downloads every league match report once (cached afterwards), which is a lot of data the first time. The team comparison downloads the two teams' match reports the same way, once each (32 after 16 rounds).
 - **Kick-off wake-ups (2.22.0)** were checked by building the APK (it compiles, and its contents and signature passed the release checks) and by unit tests of the timing rules, but not on a phone before release: nobody had yet watched a match with the app closed. Phones that restrict MK Sports' battery use can refuse them.
+- **The in-app messages and the folding Teams you follow row (2.22.1)** were checked in the web app (by the screen checks and by screenshots of the follow message, a delete question and the row, in both themes) but not on an Android phone before release. Android's back button closing a message as Cancel is covered by the code, not by a test on a phone.
 - **The calmer design (2.21.0)** was checked in the web app (every main screen, both themes, by eye and by the screen checks) but not on an Android phone before release, where text is drawn by Android itself.
 - **The screen checks** run the web build in Chromium, so they don't see problems that only Android's own text rendering causes (such as the digit clipping fixed in 2.18.1); the Android build is still checked by eye. They check one screen width (360 points), at the default text size.
 - **F1 and tennis picks** settle from ESPN's current scoreboards. A match that drops off the scoreboard before the app sees its result is void after 10 days.
