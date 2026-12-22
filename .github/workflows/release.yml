@@ -191,5 +191,11 @@ jobs:
           printf '\nAPK SHA-256: `%s`\n' "${{ steps.apk.outputs.sha256 }}" >> notes.md
           gh release create "v$v" MKSports.apk --title "MK Sports $v" --notes-file notes.md --target "$GITHUB_SHA"
           echo "::notice::Published v$v (${{ steps.apk.outputs.size }})"
-          # the download page and the app read the site's copy of the latest release: refresh it now, not in 6 hours
+          # the download page and the app read the site's copy of the latest release: refresh it now, not in 6 hours.
+          # GitHub can report the previous release as the latest for a little while after publishing (in 2.24.0 the
+          # site was rebuilt 2 seconds later and kept 2.23.0), so wait until it reports this one.
+          for i in $(seq 1 24); do
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null)" = "v$v" ] && break
+            sleep 5
+          done
           gh workflow run data-pipeline.yml --ref main || echo "::warning::Could not start the data pipeline; the site updates at its next run"
