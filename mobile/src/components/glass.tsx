@@ -66,13 +66,13 @@ export function Glass({
 }
 
 /** Frosted bar for floating chrome (tab bar, sticky headers). */
-export function GlassBar({ children, style, radius = R.xl }: { children: ReactNode; style?: StyleProp<ViewStyle>; radius?: number }) {
+export function GlassBar({ children, style, radius = R.xl, fill }: { children: ReactNode; style?: StyleProp<ViewStyle>; radius?: number; fill?: string }) {
   const t = useTheme();
   const shadow: ViewStyle = { shadowColor: '#000', shadowOpacity: t.mode === 'dark' ? 0.45 : 0.18, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 12 };
   return (
     <View style={[{ borderRadius: radius }, shadow, style]}>
       <View style={{ borderRadius: radius, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth * 2, borderColor: t.glassBorder }}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: t.glassStrong }, WEB_BLUR]} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: fill ?? t.glassStrong }, WEB_BLUR]} />
         <LinearGradient pointerEvents="none" colors={[t.glassHighlight, 'rgba(255,255,255,0)']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
         {children}
       </View>

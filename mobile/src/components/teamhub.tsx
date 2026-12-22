@@ -20,6 +20,7 @@ import { matchTeam, useEloHistory } from '@/data/published';
 import { EloHistoryCard } from './elochart';
 import { TeamForecastCard } from './forecast';
 import { ArticleRow } from './feed';
+import { useDockScroll } from './dock';
 import { Glass } from './glass';
 import { FormPills, MatchRow, StandingsTable, TeamBadge } from './match';
 import { LeadersView } from './sportviews';
@@ -81,6 +82,7 @@ function TeamBell({ team }: { team: FavouriteTeam }) {
 
 export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; leagues?: string[]; onBack?: () => void; tab?: boolean }) {
   const t = useTheme();
+  const dockScroll = useDockScroll();
   const { prefs, update } = usePrefs();
   const hub = useApi<TeamHub>(`/teams/${encodeURIComponent(id)}${qs({ leagues })}`, { maxAge: 120, poll: prefs.dataSaver ? 0 : 120 });
   const [section, setSection] = useState<HubTab>('overview');
@@ -281,7 +283,7 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
     );
   }
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: (tab ? TAB_BAR_SPACE : 0) + space.xxl }} refreshControl={<RefreshControl refreshing={hub.refreshing} onRefresh={hub.refresh} tintColor="#fff" />}>
+    <ScrollView {...dockScroll} contentContainerStyle={{ paddingBottom: (tab ? TAB_BAR_SPACE : 0) + space.xxl }} refreshControl={<RefreshControl refreshing={hub.refreshing} onRefresh={hub.refresh} tintColor="#fff" />}>
       {header}
       {content}
     </ScrollView>
@@ -291,6 +293,7 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
 /** Search any team (all sports) or browse a competition's clubs. */
 export function TeamPicker({ onPick, title = 'Choose your team', sub = 'Their fixtures, results, news and stats come first everywhere in the app.', header }: { onPick: (f: FavouriteTeam) => void; title?: string; sub?: string; header?: ReactNode }) {
   const t = useTheme();
+  const dockScroll = useDockScroll();
   const [search, setSearch] = useState('');
   const [league, setLeague] = useState('eng.1');
   const q = search.trim();
@@ -331,6 +334,7 @@ export function TeamPicker({ onPick, title = 'Choose your team', sub = 'Their fi
         ) : null}
       </View>
       <FlatList
+        {...dockScroll}
         data={padToColumns(teams.data ?? [], 3)}
         keyExtractor={(x, i) => x?.id ?? `gap-${i}`}
         numColumns={3}

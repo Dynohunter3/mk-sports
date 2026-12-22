@@ -1,16 +1,24 @@
 import { Redirect, Tabs } from 'expo-router';
-import { type ComponentProps, useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Crest } from '@/components/crest';
+import { DockProvider, useDock } from '@/components/dock';
 import { GlassBar } from '@/components/glass';
 import { haptic, motionEnabled } from '@/components/motion';
 import { Icon, Text } from '@/components/ui';
-import { usePrefs } from '@/state/prefs';
-import { alpha, useTheme } from '@/theme/theme';
+import { type FavouriteTeam, usePrefs } from '@/state/prefs';
+import { alpha, type Palette, useTheme } from '@/theme/theme';
 
-const ICON_SLOT = 34;
+/** The dock's height at full size; the inner padding around each tab's capsule. */
+const DOCK_H = 64;
+const PAD = 5;
+const CAPSULE_H = DOCK_H - PAD * 2;
+/** How small the dock gets while you scroll down to read. */
+const SHRINK = 0.84;
+/** How far an icon moves down to the middle when its label fades out (half the label's line plus its gap). */
+const LABEL_HALF = 8;
 
 type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
@@ -22,89 +30,152 @@ const TABS: { name: string; title: string; icon: string; iconOn: string }[] = [
   { name: 'stats', title: 'Stats', icon: 'chart-box-outline', iconOn: 'chart-box' },
 ];
 
-/** Floating glass tab bar; the middle tab is the user's team (its crest once chosen). */
-/** The icon of the active tab pops when it is chosen. */
-function TabIcon({ on, children }: { on: boolean; children: React.ReactNode }) {
-  const s = useRef(new Animated.Value(1)).current;
+const STILL = new Animated.Value(0);
+
+/** The dock's glass: nearly solid, so the page scrolling under it doesn't show through (Android has no blur). */
+const dockFill = (t: Palette) => (t.mode === 'dark' ? 'rgba(17,24,42,0.95)' : t.glassStrong);
+
+/** 0 → 1 when `on` turns true, with a little overshoot; straight back to 0 when it turns false. */
+function useOn(on: boolean) {
+  const a = useRef(new Animated.Value(on ? 1 : 0)).current;
   useEffect(() => {
-    if (!on || !motionEnabled()) return;
-    s.setValue(0.7);
-    Animated.spring(s, { toValue: 1, useNativeDriver: true, speed: 14, bounciness: 16 }).start();
-  }, [on, s]);
-  return <Animated.View style={{ transform: [{ scale: s }] }}>{children}</Animated.View>;
+    if (motionEnabled()) Animated.spring(a, { toValue: on ? 1 : 0, useNativeDriver: true, speed: 18, bounciness: on ? 10 : 0 }).start();
+    else a.setValue(on ? 1 : 0);
+  }, [on, a]);
+  return a;
 }
 
-function GlassTabBar({ state, navigateToTab }: BottomTabBarProps) {
+/** A tab's icon and label; the label fades and the icon settles in the middle while the dock is compact. */
+function TabFace({ icon, label, on, color, compact }: { icon: ReactNode; label: string; on: boolean; color: string; compact: Animated.Value }) {
+  return (
+    <Animated.View style={{ alignItems: 'center', transform: [{ translateY: compact.interpolate({ inputRange: [0, 1], outputRange: [0, LABEL_HALF] }) }] }}>
+      {icon}
+      <Animated.View style={{ opacity: compact.interpolate({ inputRange: [0, 0.6], outputRange: [1, 0], extrapolate: 'clamp' }) }}>
+        <Text v="tiny" style={{ marginTop: 2, fontWeight: on ? '700' : '500' }} color={color} numberOfLines={1}>
+          {label}
+        </Text>
+      </Animated.View>
+    </Animated.View>
+  );
+}
+
+/** A tab in the pill: the chosen one sits in a solid capsule of the brand colour that grows in when it's picked. */
+function PillTab({ title, icon, on, onPress, compact }: { title: string; icon: string; on: boolean; onPress: () => void; compact: Animated.Value }) {
+  const t = useTheme();
+  const a = useOn(on);
+  const color = on ? t.brandText : t.textMuted;
+  return (
+    <Pressable onPress={onPress} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={title} style={{ flex: 1, height: CAPSULE_H, alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          StyleSheet.absoluteFill,
+          {
+            borderRadius: CAPSULE_H / 2,
+            backgroundColor: t.brand,
+            opacity: a,
+            transform: [{ scaleX: a.interpolate({ inputRange: [0, 1], outputRange: [0.55, 1] }) }, { scaleY: a.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }) }],
+          },
+        ]}
+      />
+      <TabFace icon={<Icon name={icon} size={24} color={color} />} label={title} on={on} color={color} compact={compact} />
+    </Pressable>
+  );
+}
+
+/** My Team: its own round button beside the pill, showing the club's crest once one is chosen. */
+function TeamButton({ fav, on, onPress, compact }: { fav: FavouriteTeam | null; on: boolean; onPress: () => void; compact: Animated.Value }) {
+  const t = useTheme();
+  const a = useOn(on);
+  const color = on ? t.brand : t.textMuted;
+  const icon = fav ? <Crest team={{ code: fav.code, color: fav.color, logo: fav.logo }} size={26} /> : <Icon name={on ? 'shield-star' : 'shield-plus-outline'} size={24} color={color} />;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: on }}
+      accessibilityLabel={fav ? `My team: ${fav.name}` : 'My team: choose your team'}
+    >
+      <GlassBar radius={DOCK_H / 2} fill={dockFill(t)}>
+        <View style={{ width: DOCK_H, height: DOCK_H, alignItems: 'center', justifyContent: 'center' }}>
+          <Animated.View
+            pointerEvents="none"
+            style={{
+              position: 'absolute',
+              top: PAD - 1,
+              left: PAD - 1,
+              right: PAD - 1,
+              bottom: PAD - 1,
+              borderRadius: DOCK_H / 2,
+              borderWidth: 2,
+              borderColor: t.brand,
+              backgroundColor: alpha(t.brand, t.mode === 'dark' ? 0.16 : 0.1),
+              opacity: a,
+              transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }) }],
+            }}
+          />
+          <TabFace icon={icon} label={fav ? fav.code : 'Team'} on={on} color={color} compact={compact} />
+        </View>
+      </GlassBar>
+    </Pressable>
+  );
+}
+
+/**
+ * The floating dock: Home, Scores, News and Stats in a glass pill, and My Team as a round button beside it. It
+ * shrinks while you scroll down to read and grows back when you scroll up or reach the top (components/dock).
+ */
+function Dock({ state, navigateToTab }: BottomTabBarProps) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const { prefs } = usePrefs();
-  const fav = prefs.favoriteTeam;
-  const n = state.routes.filter((r) => TABS.some((x) => x.name === r.name)).length || 1;
-  const [w, setW] = useState(0);
-  const slot = (w - 8) / n;
-  const x = useRef(new Animated.Value(0)).current;
+  const dock = useDock();
+  const compact = dock?.compact ?? STILL;
+  // a tab switch shows another list: the dock comes back to full size
   useEffect(() => {
-    if (!w) return;
-    const to = 4 + state.index * slot;
-    if (motionEnabled()) Animated.spring(x, { toValue: to, useNativeDriver: true, speed: 16, bounciness: 9 }).start();
-    else x.setValue(to);
-  }, [state.index, slot, w, x]);
+    dock?.reset();
+  }, [state.index, dock]);
+
+  const tabs = state.routes.flatMap((route, i) => {
+    const tab = TABS.find((x) => x.name === route.name);
+    return tab ? [{ route, tab, on: state.index === i }] : [];
+  });
+  const go = (key: string, on: boolean) => () => {
+    if (on) return;
+    haptic.select();
+    navigateToTab(key);
+  };
+  const team = tabs.find((x) => x.tab.name === 'team');
+
   return (
-    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 14, paddingBottom: Math.max(insets.bottom, 10) }}>
-      <GlassBar>
-        <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ flexDirection: 'row', alignItems: 'center', height: 68, paddingHorizontal: 4 }}>
-          {w ? (
-            <Animated.View
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                left: 0,
-                top: 7,
-                width: slot,
-                height: 54,
-                borderRadius: 18,
-                transform: [{ translateX: x }],
-                // the active tab: a soft wash of the brand colour, its icon and label in the brand colour
-                backgroundColor: alpha(t.brand, t.mode === 'dark' ? 0.16 : 0.1),
-              }}
-            />
-          ) : null}
-          {state.routes.map((route, i) => {
-            const tab = TABS.find((x) => x.name === route.name);
-            if (!tab) return null;
-            const on = state.index === i;
-            const go = () => {
-              if (!on) {
-                haptic.select();
-                navigateToTab(route.key);
-              }
-            };
-            const center = tab.name === 'team';
-            const color = on ? t.brand : t.textMuted;
-            return (
-              <Pressable key={route.key} onPress={go} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={tab.title} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: 68 }}>
-                {/* same-height icon slot for every tab, so icons, crest and labels share one line */}
-                <View style={{ height: ICON_SLOT, alignItems: 'center', justifyContent: 'center' }}>
-                  <TabIcon on={on}>
-                  {center ? (
-                    fav ? (
-                      <Crest team={{ code: fav.code, color: fav.color, logo: fav.logo }} size={ICON_SLOT} />
-                    ) : (
-                      <Icon name={on ? 'shield-star' : 'shield-plus-outline'} size={28} color={color} />
-                    )
-                  ) : (
-                    <Icon name={on ? tab.iconOn : tab.icon} size={26} color={color} />
-                  )}
-                  </TabIcon>
-                </View>
-                <Text v="tiny" style={{ marginTop: 3, fontWeight: on ? '700' : '500' }} color={color} numberOfLines={1}>
-                  {center && fav ? fav.code : tab.title}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </GlassBar>
+    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingBottom: Math.max(insets.bottom, 10) }}>
+      <Animated.View
+        pointerEvents="box-none"
+        style={{
+          width: '100%',
+          maxWidth: 460,
+          paddingHorizontal: 14,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 10,
+          // shrinks towards its bottom edge, so it stays the same distance from the bottom of the screen
+          transform: [
+            { translateY: compact.interpolate({ inputRange: [0, 1], outputRange: [0, ((1 - SHRINK) * DOCK_H) / 2] }) },
+            { scale: compact.interpolate({ inputRange: [0, 1], outputRange: [1, SHRINK] }) },
+          ],
+        }}
+      >
+        <GlassBar radius={DOCK_H / 2} fill={dockFill(t)} style={{ flex: 1 }}>
+          <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignItems: 'center', height: DOCK_H, paddingHorizontal: PAD }}>
+            {tabs
+              .filter((x) => x.tab.name !== 'team')
+              .map(({ route, tab, on }) => (
+                <PillTab key={route.key} title={tab.title} icon={on ? tab.iconOn : tab.icon} on={on} onPress={go(route.key, on)} compact={compact} />
+              ))}
+          </View>
+        </GlassBar>
+        {team ? <TeamButton fav={prefs.favoriteTeam} on={team.on} onPress={go(team.route.key, team.on)} compact={compact} /> : null}
+      </Animated.View>
     </View>
   );
 }
@@ -113,11 +184,13 @@ export default function TabLayout() {
   const { prefs } = usePrefs();
   if (!prefs.onboarded) return <Redirect href="/onboarding" />;
   return (
-    <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <GlassTabBar {...props} />}>
-      {TABS.map((tab) => (
-        <Tabs.Screen key={tab.name} name={tab.name} options={{ title: tab.title }} />
-      ))}
-    </Tabs>
+    <DockProvider>
+      <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <Dock {...props} />}>
+        {TABS.map((tab) => (
+          <Tabs.Screen key={tab.name} name={tab.name} options={{ title: tab.title }} />
+        ))}
+      </Tabs>
+    </DockProvider>
   );
 }
 

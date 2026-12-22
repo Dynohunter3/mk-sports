@@ -20,6 +20,7 @@ import { MatchRow, StatusChip, TeamBadge } from '@/components/match';
 import { Chip, ChipRow, Disclaimer, EmptyState, Icon, IconCircle, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
 import { dayLabel, deviceTimeZone, kickoffTime, pct } from '@/lib/format';
+import { useDockScroll } from '@/components/dock';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
 import { alpha, cardShadow, LeagueTheme, type Palette, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
 
@@ -166,6 +167,7 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
 
 function Home() {
   const t = useTheme();
+  const dockScroll = useDockScroll();
   const { prefs } = usePrefs();
   const { me } = useAuth();
   const [poll, setPoll] = useState(120);
@@ -331,6 +333,7 @@ function Home() {
       <Backdrop />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <SectionList<MatchCard, { key: string; title: string; data: MatchCard[] }>
+          {...dockScroll}
           sections={sections}
           keyExtractor={(m) => String(m.id)}
           renderItem={({ item, index }) => (

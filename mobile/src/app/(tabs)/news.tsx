@@ -6,6 +6,7 @@ import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import type { Article, MatchCard, NewsFeed } from '@/api/types';
 import { ArticleRow, MatchStrip } from '@/components/feed';
+import { useDockScroll } from '@/components/dock';
 import { Backdrop } from '@/components/glass';
 import { EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG, LEAGUES } from '@/data/leagues';
@@ -24,6 +25,7 @@ export default function NewsScreen() {
 
 function News({ tab, setTab }: { tab: string; setTab: (t: string) => void }) {
   const t = useTheme();
+  const dockScroll = useDockScroll();
   const { prefs } = usePrefs();
   const fav = prefs.favoriteTeam;
   const myLeagues = useMemo(() => {
@@ -70,6 +72,7 @@ function News({ tab, setTab }: { tab: string; setTab: (t: string) => void }) {
       <Backdrop />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <FlatList
+          {...dockScroll}
           data={rest}
           keyExtractor={(a) => a.id}
           renderItem={({ item }) => <ArticleRow a={item} />}

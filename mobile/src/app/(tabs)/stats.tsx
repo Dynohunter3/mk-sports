@@ -7,6 +7,7 @@ import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import { usePaged } from '@/api/paged';
 import type { F1Board, F1Standing, Leaders, MatchCard, RankRow, StandingRow } from '@/api/types';
+import { useDockScroll } from '@/components/dock';
 import { Backdrop } from '@/components/glass';
 import { FixtureList } from '@/components/fixtures';
 import { CompetitionBanner, competitionSeason, LeagueTableView } from '@/components/leaguetable';
@@ -89,6 +90,10 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
   const active = table.data !== undefined ? table : leaders.data !== undefined ? leaders : f1s.data !== undefined ? f1s : ranks;
   const loading = table.loading || list.loading || leaders.loading || f1s.loading || f1b.loading || ranks.loading;
   const err = table.error ?? list.error ?? leaders.error ?? f1s.error ?? f1b.error ?? ranks.error;
+  // the dock shrinks as you scroll; near the end of fixtures or results, the next page loads
+  const dockScroll = useDockScroll(({ nativeEvent: e }) => {
+    if ((tab === 'fixtures' || tab === 'results') && e.layoutMeasurement.height + e.contentOffset.y >= e.contentSize.height - 400) list.loadMore();
+  });
 
   const body = () => {
     if (loading && !list.items.length && tab !== 'forecast') return <ActivityIndicator color={t.brand} style={{ marginTop: space.xl }} />;
@@ -124,10 +129,7 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
         <ScrollView
           contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: TAB_BAR_SPACE + space.lg }}
           refreshControl={<RefreshControl refreshing={false} onRefresh={() => (tab === 'fixtures' || tab === 'results' ? list.refresh() : active.refresh())} tintColor={t.brand} />}
-          onScroll={({ nativeEvent: e }) => {
-            if ((tab === 'fixtures' || tab === 'results') && e.layoutMeasurement.height + e.contentOffset.y >= e.contentSize.height - 400) list.loadMore();
-          }}
-          scrollEventThrottle={250}
+          {...dockScroll}
         >
           <Row style={{ justifyContent: 'space-between', paddingTop: space.md }}>
             <Text v="title">Stats</Text>

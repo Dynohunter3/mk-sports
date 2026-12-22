@@ -9,6 +9,7 @@ import { usePaged } from '@/api/paged';
 import type { CricketMatch, F1Board, League, MatchCard, Sport, Team, TennisBoard } from '@/api/types';
 import { Backdrop } from '@/components/glass';
 import { MatchRow } from '@/components/match';
+import { useDockScroll } from '@/components/dock';
 import { PressableScale } from '@/components/motion';
 import { CricketView, F1View, TennisView } from '@/components/sportviews';
 import { FeedHealthBanner } from '@/components/feedhealth';
@@ -93,6 +94,7 @@ function DateStrip({ offset, onChange }: { offset: number; onChange: (d: number)
 
 function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueId: (l: string | null) => void }) {
   const t = useTheme();
+  const dockScroll = useDockScroll();
   const { prefs } = usePrefs();
   const sports = useApi<Sport[]>('/sports?include_inactive=true', { maxAge: 3600 });
   const active = (sports.data ?? []).filter((s) => s.is_active);
@@ -218,6 +220,7 @@ function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueI
     <Backdrop />
     <SafeAreaView edges={['top']} style={{ flex: 1 }}>
       <FlatList
+        {...dockScroll}
         data={isOther ? [] : matches.items}
         keyExtractor={(m) => String(m.id)}
         renderItem={({ item }) => <MatchRow m={item} showLeague={!leagueId} />}
