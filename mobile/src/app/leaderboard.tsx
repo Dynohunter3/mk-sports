@@ -266,9 +266,6 @@ function MyGame() {
                 <IconCircle name="movie-open-star-outline" />
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700' }}>Your {d.recap.season} season so far</Text>
-                  <Text v="small" dim>
-                    Best pick, longest streak, the team you call best, and you against the AI.
-                  </Text>
                 </View>
                 <Icon name="chevron-right" size={22} color={t.textMuted} />
               </Glass>
@@ -388,14 +385,6 @@ function MyGame() {
             </>
           ) : null}
 
-          <Card style={{ marginTop: space.lg }}>
-            <Row style={{ alignItems: 'flex-start' }}>
-              <Icon name="cellphone-lock" color={t.textDim} />
-              <Text v="small" dim style={{ flex: 1 }}>
-                Your picks, points and badges are kept on this phone: back them up in Settings, under Privacy. To play friends, start a private league.
-              </Text>
-            </Row>
-          </Card>
           <Disclaimer compact />
         </ScrollView>
       {d?.week_report ? (
@@ -493,7 +482,7 @@ function OtherSportsPicks({ specials }: { specials: NonNullable<GameSummary['spe
           ))
         ) : (
           <Text v="small" dim>
-            Predict the podium during an F1 race weekend, or pick a tennis winner and the number of sets from Scores. Points count towards your level.
+            F1 podium and tennis picks count towards your level.
           </Text>
         )}
         <Row style={{ marginTop: space.sm }}>

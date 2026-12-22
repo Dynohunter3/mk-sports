@@ -267,7 +267,7 @@ export default function PlayScreen() {
           </Text>
         </Pop>
         <Text dim style={{ textAlign: 'center', marginTop: space.md }}>
-          Swipe each match towards the team you think wins. Then see if you beat the AI. Free to play: no money, no prizes, just bragging rights. Predictions are for entertainment, not betting advice.
+          Swipe towards the team you think wins and try to beat the AI. Free to play, no prizes. Not betting advice.
         </Text>
         <Button title="I agree, let's play" onPress={() => acceptConsent(false)} style={{ marginTop: space.xl }} />
       </View>

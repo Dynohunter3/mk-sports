@@ -15,7 +15,7 @@ import { MatchPlayers } from '@/components/matchplayers';
 import { kitColors, MatchPitch, ShotMap } from '@/components/pitch';
 import { KitShirt } from '@/components/crest';
 import { Float, PressableScale } from '@/components/motion';
-import { goalsOutlook, goalsRead } from '@/engine/scorelines';
+import { goalsOutlook } from '@/engine/scorelines';
 import { xgFor } from '@/engine/xg';
 import { chancesVerdict, Deserved, deservedLine, deservedResult } from '@/engine/xgresult';
 import { commitUrl, proofFor, RECORD_PAGE, useProof } from '@/data/published';
@@ -131,7 +131,7 @@ function Match({ id }: { id: string }) {
             </Glass>
           ) : null}
           <Text v="tiny" muted style={{ marginTop: space.lg }}>
-            Data: ESPN (fixtures, scores, line-ups, match stats, tables, injury reports where published, matchup predictor). xG and forecasts: MK Sports models; betting-market consensus is used inside forecasts but odds are never shown. MK Sports is not affiliated with these sources.
+            Data: ESPN. Forecasts and xG: MK Sports. Not affiliated with ESPN.
           </Text>
           <Disclaimer />
         </View>
@@ -366,10 +366,8 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
     <>
       <SectionHeader title="Goals outlook" />
       <Glass>
-        <Text v="small" dim>
-          {goalsRead(lh, la, m.home.short_name, m.away.short_name)}
-        </Text>
-        <View style={{ marginTop: space.md, gap: 8 }}>
+        <Text v="label">Expected goals</Text>
+        <View style={{ marginTop: space.sm, gap: 8 }}>
           {(
             [
               [m.home.short_name, lh, hc],
@@ -386,9 +384,6 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
               </Text>
             </Row>
           ))}
-          <Text v="tiny" muted>
-            Expected goals from the model
-          </Text>
         </View>
         <Text v="label" style={{ marginTop: space.md }}>
           Most likely scores
@@ -439,13 +434,6 @@ function GoalsOutlook({ m, p }: { m: MatchDetail; p: NonNullable<MatchDetail['pr
             </View>
           ))}
         </Row>
-        <Text v="tiny" muted style={{ marginTop: space.sm }}>
-          {p.goals
-            ? `Model estimates: scores from the expected goals, matched to the model's result and over/under chances. Low scores are each the likeliest, but 3+ goals can be likelier in total, spread over many scores. Even the most likely score usually doesn't happen${
-                p.goals.hit_rate ? `; over/under 2.5 was right ${Math.round(p.goals.hit_rate * 100)}% of the time in backtests` : ''
-              }.`
-            : "Model estimates from the expected goals. Even the most likely score usually doesn't happen."}
-        </Text>
       </Glass>
     </>
   );
@@ -568,12 +556,14 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
             </Row>
             <View style={{ padding: space.lg }}>
               <ProbabilityBar p={{ home: p.probabilities.home ?? 0, draw: p.probabilities.draw ?? null, away: p.probabilities.away ?? 0 }} home={m.home.short_name} away={m.away.short_name} height={10} />
-              <Text dim style={{ marginTop: space.lg, lineHeight: 22 }}>
-                {p.explanation.summary}
-              </Text>
+              {p.key_factors.length ? null : (
+                <Text dim style={{ marginTop: space.lg, lineHeight: 22 }}>
+                  {p.explanation.summary}
+                </Text>
+              )}
               {m.injuries_available === false ? (
-                <Text v="small" muted style={{ marginTop: space.md }}>
-                  It doesn't account for injuries or suspensions: our data source doesn't publish them{m.sport === 'football' ? ' for football' : ' for this match'}.
+                <Text v="tiny" muted style={{ marginTop: space.md }}>
+                  Injuries and suspensions not included
                 </Text>
               ) : null}
             </View>
@@ -588,7 +578,7 @@ function Overview({ m, deserved }: { m: MatchDetail; deserved?: { line: string; 
                   <CallRow
                     icon={p.call.tier === 'strong' ? 'shield-check' : p.call.tier === 'likely' ? 'thumb-up-outline' : p.call.tier === 'lean' ? 'scale-balance' : 'help-circle-outline'}
                     title={p.call.tier_label}
-                    value={p.call.tier_hit_rate !== null ? `Calls like this were ${Math.round(p.call.tier_hit_rate * 100)}% right in backtests` : ''}
+                    value={p.call.tier_hit_rate !== null ? `${Math.round(p.call.tier_hit_rate * 100)}% right in backtests` : ''}
                   />
                   <CallRow
                     icon="shield-half-full"
@@ -1043,7 +1033,7 @@ function PickCta({ m }: { m: MatchDetail }) {
               Call it
             </Text>
             <Text v="small" color="rgba(255,255,255,0.88)">
-              Pick the result before kick-off · {relative(new Date(m.start_time).getTime(), now).replace('in ', '')} left
+              Closes {relative(new Date(m.start_time).getTime(), now)}
             </Text>
           </View>
           <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
@@ -1180,9 +1170,6 @@ function Sources({ p, home, away, hasDraws }: { p: NonNullable<MatchDetail['pred
           </View>
         );
       })}
-      <Text v="tiny" muted>
-        Weights favour the sources with the better track record on the same past matches.
-      </Text>
     </View>
   );
 }
@@ -1197,7 +1184,7 @@ function ModelFooter({ p }: { p: NonNullable<MatchDetail['prediction_full']> }) 
         {p.call?.source === 'model'
           ? `MK Sports model ${p.model_version} · prediction made ${relative(new Date(p.created_at).getTime())}`
           : p.call?.source === 'device'
-            ? `On-device estimate (this match is not in the published model's file) · updated ${relative(new Date(p.created_at).getTime())}`
+            ? `On-device estimate · updated ${relative(new Date(p.created_at).getTime())}`
             : `${p.model} v${p.model_version} · updated ${relative(new Date(p.created_at).getTime())}`}
         {p.trigger === 'team_news' ? ' after team news' : ''}
       </Text>

@@ -13,7 +13,7 @@ import { invalidate } from '@/api/cache';
 import { api, API_URL } from '@/api/client';
 import type { Me } from '@/api/types';
 import { useAuth } from '@/auth/auth';
-import { Button, Card, Disclaimer, Icon, Row, SectionHeader, Segmented, Text } from '@/components/ui';
+import { Button, Card, Icon, Row, SectionHeader, Segmented, Text } from '@/components/ui';
 import { clearCrashReports, crashReportsAvailable } from '@/lib/crashReports';
 import { confirm, notify } from '@/lib/dialogs';
 import { askLiveConsent, LIVE_EXPLAINED } from '@/live/consent';
@@ -21,7 +21,6 @@ import { anyServerAlert, applyServerAlerts, NO_SERVER_ALERTS, pushSupport, type 
 import * as live from '@/live/sync';
 import { Crest } from '@/components/crest';
 import { startLiveTracking } from '@/notify/live';
-import { WAKEUPS_SUPPORTED } from '@/notify/wakeup';
 import { toggleTeam } from '@/notify/watching';
 import { notificationsAllowed, NOTIFY_SUPPORTED, requestPermission, sendTestAlerts, UPDATE_ALERTS_SUPPORTED, updatesOn } from '@/notify/notifications';
 import { usePrefs } from '@/state/prefs';
@@ -31,13 +30,7 @@ import { space, TAP, useTheme } from '@/theme/theme';
 function UpdateRow() {
   const { state, checking, check, current } = useUpdateState();
   const latest = state?.available ? state.latest : null;
-  const sub = checking
-    ? 'Checking for a new version…'
-    : latest
-      ? `${latest.version} is out: tap to download it`
-      : state?.checkedAt
-        ? `Up to date · checked ${new Date(state.checkedAt).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · tap to check again`
-        : 'Tap to check for a new version';
+  const sub = checking ? 'Checking…' : latest ? `${latest.version} is out · tap to download` : state?.checkedAt ? 'Up to date' : undefined;
   return (
     <Card style={{ marginTop: space.sm, paddingVertical: 4 }}>
       <Item icon={latest ? 'download-circle-outline' : 'update'} title={`App version ${current}`} sub={sub} onPress={() => (latest ? openUpdate(latest.apkUrl) : check(true))} />
@@ -53,7 +46,7 @@ function FollowedTeams() {
   const [open, setOpen] = useState(false);
   const teams = (prefs.followedTeams ?? []).filter((x) => x.id !== prefs.favoriteTeam?.id);
   if (!teams.length) {
-    return <Item icon="bell-badge-outline" title="Teams you follow" sub="Tap the bell on any team's page to get alerts for all their matches, without following each one." onPress={() => router.push('/search')} />;
+    return <Item icon="bell-badge-outline" title="Teams you follow" sub="Use the bell on a team's page" onPress={() => router.push('/search')} />;
   }
   const count = `${teams.length} ${teams.length === 1 ? 'team' : 'teams'}`;
   return (
@@ -71,7 +64,7 @@ function FollowedTeams() {
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text>Teams you follow</Text>
             <Text v="tiny" muted>
-              {count} · every match alerts
+              {count}
             </Text>
           </View>
           {open ? null : (
@@ -111,9 +104,6 @@ function FollowedTeams() {
               </Pressable>
             </Row>
           ))}
-          <Text v="tiny" muted style={{ paddingLeft: 36, paddingBottom: space.sm }}>
-            Add more with the bell on a team's page.
-          </Text>
         </View>
       ) : null}
     </View>
@@ -144,6 +134,10 @@ function Item({ icon, title, sub, right, onPress, danger }: { icon: string; titl
     body
   );
 }
+
+/** The full responsible-use note, behind the row in About (the short version is on the card). */
+const RESPONSIBLE_USE =
+  'MK Sports predictions come from statistical models and are for information and entertainment only. They are not betting advice and no outcome is guaranteed.\n\nThe pick game is free to play: no real-money stakes, entry fees or cash prizes. MK Sports does not show bookmaker odds; if it ever does, an 18+ age check and responsible-gambling resources will be added first.\n\nIf gambling is affecting you or someone you know, seek support from a local responsible-gambling organisation.';
 
 const NOTIFS: { key: string; title: string; sub: string }[] = [
   { key: 'match_reminders', title: 'Match reminders', sub: 'Before your favourite teams play' },
@@ -212,55 +206,45 @@ function LiveSection() {
     <>
       <SectionHeader title="Live leagues & server alerts" />
       <Card style={{ gap: space.sm }}>
-        <Text v="small" dim>
-          {active ? 'On: your live leagues update by themselves. ' : 'Off until you create or join a live league, or turn on an alert here. '}
-          These alerts come from MK Sports' server, so they arrive even when the app is closed.
-        </Text>
         {support === 'add-to-home-screen' ? (
           <Text v="small" style={{ fontWeight: '700' }}>
-            On iPhone, alerts need MK Sports on your Home Screen: tap Share, then Add to Home Screen, and open it from there (iOS 16.4 or later).
+            On iPhone, add MK Sports to your Home Screen first (Share › Add to Home Screen).
           </Text>
         ) : null}
         {support === 'ok' ? (
           <>
-            <Item icon="trophy-outline" title="Friends' league alerts" sub="When someone overtakes you, Monday's matchweek awards, and a Friday nudge if friends have picked and you haven't" right={sw('league', "Friends' league alerts")} />
+            <Item icon="trophy-outline" title="Friends' league alerts" right={sw('league', "Friends' league alerts")} />
             {Platform.OS === 'web' ? (
               <>
-                <Item icon="alarm" title="Kick-off reminders" sub="About 30 minutes before your picks and your team's matches" right={sw('kickoff', 'Server kick-off reminders')} />
-                <Item icon="whistle-outline" title="Full-time results" sub="Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Champions League and World Cup. Free data, so results can arrive some minutes after the final whistle." right={sw('results', 'Server full-time results')} />
-                <Text v="tiny" muted>
-                  Football data provided by the Football-Data.org API.
-                </Text>
+                <Item icon="alarm" title="Kick-off reminders" right={sw('kickoff', 'Server kick-off reminders')} />
+                <Item icon="whistle-outline" title="Full-time results" right={sw('results', 'Server full-time results')} />
               </>
-            ) : (
-              <Text v="tiny" muted>
-                Kick-off, goal and full-time alerts on Android come from the app itself (above), so the server only sends friends' league alerts.
-              </Text>
-            )}
-            {anyServerAlert(cur) ? <Item icon="bell-ring-outline" title="Send me a test alert" sub="From the server, within about 5 minutes, even with the app closed" onPress={busy ? undefined : sendTest} /> : null}
+            ) : null}
+            {anyServerAlert(cur) ? <Item icon="bell-ring-outline" title="Send me a test alert" onPress={busy ? undefined : sendTest} /> : null}
           </>
         ) : support === 'unsupported' ? (
           <Text v="small" dim>
             This browser can't receive alerts.
           </Text>
         ) : null}
-        <Item icon="information-outline" title="What the server keeps" sub="Tap to read" onPress={() => notify('Live leagues', LIVE_EXPLAINED, { icon: 'information-outline' })} />
-        {active ? <Item icon="delete-outline" title="Delete my data from the server" sub="Live leagues become link leagues on this phone" onPress={removeAll} danger /> : null}
+        <Item icon="information-outline" title="What the server keeps" onPress={() => notify('Live leagues', LIVE_EXPLAINED, { icon: 'information-outline' })} />
+        {active ? <Item icon="delete-outline" title="Delete my data from the server" onPress={removeAll} danger /> : null}
       </Card>
     </>
   );
 }
 
 /**
- * Where the data comes from: five short lines (every credit stays visible, including the wording Football-Data.org
- * asks for), and the full text under "Show details".
+ * Where the data comes from: one short line per source (every credit stays visible, including the wording
+ * Football-Data.org asks for and the data licences), and the full text under "Show details".
  */
-const SOURCES: { icon: string; title: string; sub: string }[] = [
-  { icon: 'robot-outline', title: 'Football forecasts: the MK Sports model', sub: '20 competitions, published daily and graded after every match' },
-  { icon: 'flag-checkered', title: 'F1 chances: the MK Sports model', sub: 'F1 data: Jolpica-F1 (CC BY-NC-SA 4.0)' },
-  { icon: 'cricket', title: 'Cricket chances: the MK Sports model', sub: 'Cricket data: Cricsheet (cricsheet.org), Open Data Commons Attribution License' },
-  { icon: 'access-point', title: 'Scores, line-ups, stats, tables and news', sub: "ESPN's public sports feed, which also gives forecasts for other sports and the team crests" },
-  { icon: 'database-outline', title: 'Football data', sub: 'football-data.co.uk and openfootball (public domain). Football data provided by the Football-Data.org API.' },
+const SOURCES: { icon: string; text: string }[] = [
+  { icon: 'robot-outline', text: 'Forecasts: the MK Sports model' },
+  { icon: 'access-point', text: 'Scores, stats, news and crests: ESPN' },
+  { icon: 'flag-checkered', text: 'F1 data: Jolpica-F1 (CC BY-NC-SA 4.0)' },
+  { icon: 'cricket', text: 'Cricket data: Cricsheet (ODC Attribution License)' },
+  { icon: 'database-outline', text: 'Football history: football-data.co.uk, openfootball' },
+  { icon: 'whistle-outline', text: 'Football data provided by the Football-Data.org API' },
 ];
 
 function DataSources() {
@@ -270,15 +254,10 @@ function DataSources() {
     <View style={{ gap: space.sm }}>
       {SOURCES.map((x) => (
         <Row key={x.icon} gap={space.md} style={{ alignItems: 'flex-start' }}>
-          <Icon name={x.icon} size={20} color={t.textDim} style={{ marginTop: 1 }} />
-          <View style={{ flex: 1 }}>
-            <Text v="small" style={{ fontWeight: '700' }}>
-              {x.title}
-            </Text>
-            <Text v="tiny" dim>
-              {x.sub}
-            </Text>
-          </View>
+          <Icon name={x.icon} size={18} color={t.textDim} style={{ marginTop: 1 }} />
+          <Text v="small" dim style={{ flex: 1 }}>
+            {x.text}
+          </Text>
         </Row>
       ))}
       {open ? (
@@ -414,22 +393,11 @@ export default function Settings() {
       <Card style={{ gap: space.sm }}>
         {NOTIFY_SUPPORTED ? (
           <>
-            <Text v="small" dim>
-              For {prefs.favoriteTeam ? prefs.favoriteTeam.name : 'your team'}, the teams you follow, matches you've picked and matches you follow with the bell. Reminders and kick-off alerts are scheduled for the exact time.{' '}
-              {Platform.OS === 'android'
-                ? 'During your matches, live tracking checks every 30 seconds for goals and full time.'
-                : 'Goals and full time are checked while MK Sports is open, and in the background when your iPhone allows it, so they can arrive late.'}
-            </Text>
             <Item icon="soccer" title="Goals, kick-off & full time" right={<Switch value={prefs.notify.matchAlerts} onValueChange={(v) => setNotify({ matchAlerts: v })} accessibilityLabel="Goal and result alerts" />} />
             {Platform.OS === 'android' ? (
               <Item
                 icon="access-point"
                 title="Live tracking during your matches"
-                sub={
-                  WAKEUPS_SUPPORTED
-                    ? 'A live-score notification while your matches are on; goal and full-time alerts within about 30 seconds. Starts by itself just before kick-off, even with the app closed.'
-                    : 'A live-score notification while your matches are on; goal and full-time alerts within about 30 seconds. Starts when you open the app during a match (the kick-off alert is a handy way in).'
-                }
                 right={<Switch value={prefs.notify.matchAlerts && prefs.notify.liveTracking !== false} disabled={!prefs.notify.matchAlerts} onValueChange={(v) => setNotify({ liveTracking: v })} accessibilityLabel="Live tracking" />}
               />
             ) : null}
@@ -440,7 +408,7 @@ export default function Settings() {
               <Item
                 icon="download-circle-outline"
                 title="New version of MK Sports"
-                sub={allowed === false && updatesOn(prefs.notify) ? 'Turn on to allow notifications: one alert when an update is out' : 'One alert when an update is out, so you never need to check here'}
+                sub={allowed === false && updatesOn(prefs.notify) ? 'Notifications are off for MK Sports' : undefined}
                 right={<Switch value={updatesOn(prefs.notify) && allowed !== false} onValueChange={(v) => setNotify({ updates: v })} accessibilityLabel="New version alerts" />}
               />
             ) : null}
@@ -448,7 +416,6 @@ export default function Settings() {
               <Item
                 icon="widgets-outline"
                 title="Add the My team widget"
-                sub="Your team's live score or next match on your home screen"
                 onPress={async () => {
                   try {
                     const { requestPinWidget } = await import('react-native-android-widget');
@@ -461,12 +428,11 @@ export default function Settings() {
               />
             ) : null}
             {Platform.OS === 'android' ? (
-              <Item icon="eye-outline" title="Preview the widget" sub="Every size and layout, with your team's matches, and the widgets on your home screen" onPress={() => router.push('/widget-preview')} />
+              <Item icon="eye-outline" title="Preview the widget" onPress={() => router.push('/widget-preview')} />
             ) : null}
             <Item
               icon="bell-ring-outline"
               title="Test my alerts"
-              sub="Sends one alert now and one in exactly a minute"
               onPress={async () => {
                 const ok = await sendTestAlerts();
                 if (!ok) notify('Notifications are off', 'Allow notifications for MK Sports in your phone settings, then try again.', { icon: 'bell-off-outline' });
@@ -477,18 +443,13 @@ export default function Settings() {
               <Item
                 icon="battery-heart-variant"
                 title="Alerts late or missing?"
-                sub="Test alerts with the app closed, and what to change on your phone"
                 onPress={() => router.push('/alerts-check')}
               />
             ) : null}
           </>
         ) : (
           <Text v="small" dim>
-            {Platform.OS === 'web'
-              ? live.liveAvailable()
-                ? "Goal alerts and live tracking need the Android app. In the web app, kick-off reminders, full-time results and friends' league alerts come from MK Sports' server: see Live leagues & server alerts below."
-                : "Match alerts need the phone app: they're in the Android app now, and will be in the iPhone app when it's out. The web app can't send them."
-              : 'Notifications are not available on this device.'}
+            {Platform.OS === 'web' ? 'Goal alerts need the Android app.' : 'Notifications are not available on this device.'}
           </Text>
         )}
       </Card>
@@ -506,11 +467,11 @@ export default function Settings() {
           value={prefs.theme}
           onChange={(v) => update({ theme: v })}
         />
-        <Item icon="signal-cellular-1" title="Data saver" sub="Pause automatic refreshing. Pull down to refresh manually." right={<Switch value={prefs.dataSaver} onValueChange={(v) => update({ dataSaver: v })} accessibilityLabel="Data saver" />} />
+        <Item icon="signal-cellular-1" title="Data saver" right={<Switch value={prefs.dataSaver} onValueChange={(v) => update({ dataSaver: v })} accessibilityLabel="Data saver" />} />
         <Item icon="robot-outline" title="Show AI prediction when picking" right={<Switch value={prefs.showAiOnPickScreen} onValueChange={(v) => update({ showAiOnPickScreen: v })} accessibilityLabel="Show AI prediction when picking" />} />
-        <Item icon="animation-play-outline" title="Animations" sub="Springy taps, confetti and moving cards. Also follows the phone's reduce-motion setting." right={<Switch value={prefs.motion !== false} onValueChange={(v) => update({ motion: v })} accessibilityLabel="Animations" />} />
+        <Item icon="animation-play-outline" title="Animations" right={<Switch value={prefs.motion !== false} onValueChange={(v) => update({ motion: v })} accessibilityLabel="Animations" />} />
         {Platform.OS !== 'web' ? (
-          <Item icon="vibrate" title="Vibration" sub="A light buzz on taps, picks and celebrations." right={<Switch value={prefs.haptics !== false} onValueChange={(v) => update({ haptics: v })} accessibilityLabel="Vibration" />} />
+          <Item icon="vibrate" title="Vibration" right={<Switch value={prefs.haptics !== false} onValueChange={(v) => update({ haptics: v })} accessibilityLabel="Vibration" />} />
         ) : null}
       </Card>
 
@@ -520,7 +481,7 @@ export default function Settings() {
         <Item
           icon="scale-balance"
           title="Include betting-market consensus"
-          sub="Usually the most accurate public signal. Prices are converted to probabilities; odds are never shown."
+          sub="Odds are never shown"
           right={
             <Switch
               value={prefs.useMarket}
@@ -553,15 +514,8 @@ export default function Settings() {
 
           <SectionHeader title={auth.mode === 'device' ? 'Profile' : 'Account'} />
           <Card style={{ gap: space.sm }}>
-            <Text v="small" dim>
-              Your name and avatar (shown in private leagues)
-            </Text>
             <ProfileEditor me={me} />
-            {auth.mode === 'device' ? (
-              <Text v="tiny" muted>
-                No account needed: your profile, picks and points are stored only on this phone.
-              </Text>
-            ) : (
+            {auth.mode === 'device' ? null : (
               <>
                 <Text v="tiny" muted>
                   Signed in with {me.auth_provider === 'dev' ? 'email' : 'Supabase'} · {me.email ?? me.phone}
@@ -573,12 +527,12 @@ export default function Settings() {
 
           <SectionHeader title="Privacy" />
           <Card style={{ paddingVertical: 4 }}>
-            <Item icon="shield-lock-outline" title="Privacy policy" sub={live.liveAvailable() ? `No accounts, no ads, no tracking. Live leagues, server alerts${crashReportsAvailable() ? ' and crash reports' : ''} are optional` : 'No accounts, no ads, no tracking: your data stays on this phone'} onPress={() => Linking.openURL(`${SITE}/privacy.html`).catch(() => undefined)} />
+            <Item icon="shield-lock-outline" title="Privacy policy" sub="No accounts, no ads, no tracking" onPress={() => Linking.openURL(`${SITE}/privacy.html`).catch(() => undefined)} />
             {crashReportsAvailable() ? (
               <Item
                 icon="bug-outline"
                 title="Send crash reports"
-                sub="When the app hits an error, it sends what broke and on which screen, with no name or ID, so it can be fixed"
+                sub="Anonymous"
                 right={
                   <Switch
                     value={prefs.crashReports !== false}
@@ -591,23 +545,14 @@ export default function Settings() {
                 }
               />
             ) : null}
-            <Item icon="download-outline" title={auth.mode === 'device' ? 'Back up my data' : 'Export my data'} sub={auth.mode === 'device' ? 'Picks, points, badges, leagues and settings, as a file you keep' : 'Everything we hold about you, as JSON'} onPress={exportData} />
-            {auth.mode === 'device' ? <Item icon="upload-outline" title="Restore from a backup" sub="On a new phone, or after reinstalling" onPress={importData} /> : null}
+            <Item icon="download-outline" title={auth.mode === 'device' ? 'Back up my data' : 'Export my data'} onPress={exportData} />
+            {auth.mode === 'device' ? <Item icon="upload-outline" title="Restore from a backup" onPress={importData} /> : null}
             {auth.mode === 'device' ? (
-              <Item icon="delete-outline" title="Delete my data" sub="Removes your picks, points, badges and saved forecasts from this phone" onPress={deleteAccount} danger />
+              <Item icon="delete-outline" title="Delete my data" onPress={deleteAccount} danger />
             ) : (
-              <Item icon="delete-outline" title="Delete my account" sub="Removes your account and all associated data" onPress={deleteAccount} danger />
+              <Item icon="delete-outline" title="Delete my account" onPress={deleteAccount} danger />
             )}
           </Card>
-          {auth.mode === 'device' ? (
-            <Text v="tiny" muted style={{ marginTop: space.sm, marginHorizontal: space.xs }}>
-              {Platform.OS === 'android'
-                ? "Android also backs up MK Sports to your Google account when backup is on in your phone's settings, and restores it when you reinstall or set up a new phone. A backup file is the sure way to move your picks and leagues yourself."
-                : Platform.OS === 'ios'
-                  ? 'Your iPhone also backs up MK Sports with iCloud Backup when it is on. A backup file is the sure way to move your picks and leagues yourself.'
-                  : 'In the web app your picks and leagues are kept in this browser (on iPhone, in the home-screen app), so a backup file now and then keeps them safe.'}
-            </Text>
-          ) : null}
         </>
       ) : (
         <>
@@ -617,10 +562,11 @@ export default function Settings() {
       )}
 
       <SectionHeader title="About & responsible use" />
-      <Card style={{ gap: space.sm }}>
-        <Text v="small">MK Sports predictions are produced by statistical models and are for information and entertainment only. They are not betting advice and no outcome is guaranteed.</Text>
-        <Text v="small">The pick game is free to play: there are no real-money stakes, entry fees or cash prizes. MK Sports does not show bookmaker odds; if it ever does, an 18+ age check and responsible-gambling resources will be added first.</Text>
-        <Text v="small">If gambling is affecting you or someone you know, seek support from a local responsible-gambling organisation.</Text>
+      <Card style={{ paddingVertical: 4 }}>
+        <Text v="small" dim style={{ paddingTop: space.sm }}>
+          Predictions are for entertainment only, not betting advice. The pick game is free: no stakes, no prizes.
+        </Text>
+        <Item icon="hand-heart-outline" title="Responsible use" onPress={() => notify('Responsible use', RESPONSIBLE_USE, { icon: 'hand-heart-outline' })} />
         <Item icon="chart-bell-curve" title="How accurate is the model?" onPress={() => router.push('/accuracy')} />
       </Card>
 
@@ -632,17 +578,17 @@ export default function Settings() {
         <Item
           icon="share-variant"
           title="Share MK Sports"
-          sub="Send friends the link (Android and iPhone)"
           onPress={() => Share.share({ message: `Join me on MK Sports: live scores, AI predictions and a free game where you try to beat the AI. Free for Android and iPhone: ${SITE}/` }).catch(() => undefined)}
         />
       </Card>
-      {UPDATES_SUPPORTED ? <UpdateRow /> : null}
-      <Card style={{ marginTop: space.sm }}>
-        <Text v="tiny" muted>
-          MK Sports {Constants.expoConfig?.version ?? ''} · {auth.mode === 'device' ? 'on-device data mode' : `API ${API_URL}`}
+      {UPDATES_SUPPORTED ? (
+        <UpdateRow />
+      ) : (
+        <Text v="tiny" muted style={{ marginTop: space.md, textAlign: 'center' }}>
+          MK Sports {Constants.expoConfig?.version ?? ''}
+          {auth.mode === 'device' ? '' : ` · API ${API_URL}`}
         </Text>
-      </Card>
-      <Disclaimer />
+      )}
     </ScrollView>
   );
 }

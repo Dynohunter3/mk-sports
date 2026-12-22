@@ -428,15 +428,13 @@ export function StatusBanner({ error, offline, updatedAt, onRetry }: { error?: s
   );
 }
 
-export function Disclaimer({ compact }: { compact?: boolean }) {
+export function Disclaimer(_: { compact?: boolean }) {
   const t = useTheme();
   return (
     <View style={[styles.disclaimer, { borderColor: t.border }]}>
       <Icon name="information-outline" size={16} color={t.textMuted} />
       <Text v="tiny" muted style={{ flex: 1 }}>
-        {compact
-          ? 'For information & entertainment only. Not betting advice. Free to play, no real money.'
-          : 'Predictions are for information and entertainment only and are not betting advice. The pick game is free to play: no real-money stakes or prizes.'}
+        For entertainment only. Not betting advice. Free to play.
       </Text>
     </View>
   );

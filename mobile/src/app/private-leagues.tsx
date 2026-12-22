@@ -303,7 +303,7 @@ export default function PrivateLeaguesScreen() {
                 {params.live_offer === '1' && !offerTaken ? (
                   <View style={{ marginTop: space.sm }}>
                     <Text v="small" dim>
-                      This is a live league: turn on live tables and everyone's points update by themselves, no more sharing links.
+                      A live league: everyone's points update by themselves.
                     </Text>
                     <Button title="Turn on live table" icon="access-point" onPress={takeLiveOffer} style={{ marginTop: space.sm }} />
                   </View>
@@ -391,7 +391,7 @@ export default function PrivateLeaguesScreen() {
                     Live table
                   </Text>
                   <Text v="tiny" muted>
-                    Points update by themselves (uses MK Sports' server). Off: the table updates when members share the link.
+                    Points update by themselves
                   </Text>
                 </View>
                 <Switch value={liveTable} onValueChange={setLiveTable} accessibilityLabel="Live table" />
@@ -411,7 +411,7 @@ export default function PrivateLeaguesScreen() {
               <Button title="Join" kind="secondary" onPress={joinByCode} loading={busy} disabled={code.replace(/[^A-Z0-9]/g, '').length !== 6 || needsProfile} style={{ minWidth: 96 }} />
             </Row>
             <Text v="tiny" muted style={{ marginTop: 6 }}>
-              Got a link instead? Just tap it: it opens MK Sports and joins for you, with the latest table.
+              Got a link? Just tap it.
             </Text>
           </Glass>
 

@@ -66,7 +66,7 @@ export function PhotoControls({ me, onChanged }: { me: Me | null; onChanged?: ()
           {me?.photo ? <Button title="Remove" kind="ghost" onPress={() => run(true)} disabled={busy} /> : null}
         </Row>
         <Text v="tiny" muted>
-          Your photo stays on this phone. In league tables your friends see your emoji.
+          Stays on this phone
         </Text>
       </View>
     </Row>

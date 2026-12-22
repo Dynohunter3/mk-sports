@@ -8,6 +8,7 @@ import { invalidate } from '@/api/cache';
 import { api } from '@/api/client';
 import type { GamePick, GameSummary, MatchCard, SurvivorSummary } from '@/api/types';
 import { levelChip } from '@/data/game';
+import { notify } from '@/lib/dialogs';
 import { alpha, cardShadow, HERO, radius, space, useTheme } from '@/theme/theme';
 
 import { TeamBadge } from './match';
@@ -112,9 +113,6 @@ export function PlayHero({ game, next }: { game: GameSummary | undefined; next: 
             <Text v="hero" color={ink}>
               Quick Picks
             </Text>
-            <Text v="small" color={inkSoft}>
-              Swipe to call the next matches.
-            </Text>
             <Row style={{ marginTop: space.md }} gap={8}>
               <View style={{ backgroundColor: '#FFFFFF', borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <Icon name="play" size={15} color={HERO[0]} />
@@ -212,13 +210,13 @@ export function GameHub({ game, survivor }: { game: GameSummary | undefined; sur
   const needsPick = !!survivor?.alive && !survivor.this_week;
   const tiles = [
     { key: 'game', href: '/leaderboard', icon: 'trophy-outline', title: 'My game', stat: game ? `${game.level.points} pts · Level ${game.level.level}` : 'Points & badges', dot: false },
-    { key: 'leagues', href: '/private-leagues', icon: 'account-group-outline', title: 'Leagues', stat: 'With friends', dot: false },
+    { key: 'leagues', href: '/private-leagues', icon: 'account-group-outline', title: 'Leagues', stat: '', dot: false },
     {
       key: 'survivor',
       href: '/survivor',
       icon: survivor?.alive ? 'shield-check-outline' : 'shield-outline',
       title: 'Survivor',
-      stat: !run ? 'Beat the AI' : !survivor?.alive ? 'Out · go again' : needsPick ? 'Pick this week' : `${run.weeks} week${run.weeks === 1 ? '' : 's'} · in`,
+      stat: !run ? '' : !survivor?.alive ? 'Out · go again' : needsPick ? 'Pick this week' : `${run.weeks} week${run.weeks === 1 ? '' : 's'} · in`,
       dot: needsPick,
     },
   ] as const;
@@ -229,7 +227,7 @@ export function GameHub({ game, survivor }: { game: GameSummary | undefined; sur
           key={x.key}
           onPress={() => router.push(x.href)}
           accessibilityRole="button"
-          accessibilityLabel={`${x.title.toLowerCase()}: ${x.stat}${x.dot ? ', needs this week’s team' : ''}`}
+          accessibilityLabel={`${x.title}${x.stat ? `: ${x.stat}` : ''}${x.dot ? ', needs this week’s team' : ''}`}
           scaleTo={0.96}
           style={[{ flex: 1, borderRadius: radius.lg, padding: space.md, minHeight: 112, justifyContent: 'space-between', backgroundColor: t.glass, borderWidth: 1, borderColor: t.glassBorder }, cardShadow(t)]}
         >
@@ -238,9 +236,11 @@ export function GameHub({ game, survivor }: { game: GameSummary | undefined; sur
             <Text v="body" numberOfLines={1} style={{ fontWeight: '700' }}>
               {x.title}
             </Text>
-            <Text v="tiny" muted numberOfLines={1}>
-              {x.stat}
-            </Text>
+            {x.stat ? (
+              <Text v="tiny" muted numberOfLines={1}>
+                {x.stat}
+              </Text>
+            ) : null}
           </View>
           {x.dot ? <View style={{ position: 'absolute', top: 12, right: 12, width: 10, height: 10, borderRadius: 5, backgroundColor: t.live }} /> : null}
         </PressableScale>
@@ -263,10 +263,12 @@ export function BadgeMedal({ b, style }: { b: { name: string; description: strin
   const t = useTheme();
   const on = !!b.awarded_at;
   return (
-    <View
-      accessible
+    <PressableScale
+      onPress={() => notify(b.name, `${b.description}.${on ? ' Earned.' : ''}`, { icon: on ? b.icon : 'lock-outline' })}
+      accessibilityRole="button"
       accessibilityLabel={`${b.name}: ${b.description}${on ? ', earned' : ', not earned yet'}`}
-      style={[{ alignItems: 'center', paddingVertical: space.md, paddingHorizontal: 6, borderRadius: radius.lg, borderWidth: 1, borderColor: on ? alpha(t.gold, 0.55) : t.glassBorder, backgroundColor: on ? alpha(t.gold, t.mode === 'dark' ? 0.1 : 0.08) : t.glass, minHeight: 132 }, style]}
+      scaleTo={0.96}
+      style={[{ alignItems: 'center', paddingVertical: space.md, paddingHorizontal: 6, borderRadius: radius.lg, borderWidth: 1, borderColor: on ? alpha(t.gold, 0.55) : t.glassBorder, backgroundColor: on ? alpha(t.gold, t.mode === 'dark' ? 0.1 : 0.08) : t.glass, minHeight: 112 }, style]}
     >
       {on ? (
         <View style={{ shadowColor: '#FFB300', shadowOpacity: 0.55, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 5, borderRadius: 30 }}>
@@ -282,10 +284,7 @@ export function BadgeMedal({ b, style }: { b: { name: string; description: strin
       <Text v="small" style={{ fontWeight: '800', textAlign: 'center', marginTop: 8 }} color={on ? t.text : t.textDim} numberOfLines={2}>
         {b.name}
       </Text>
-      <Text v="tiny" muted style={{ textAlign: 'center', marginTop: 2 }} numberOfLines={3}>
-        {b.description}
-      </Text>
-    </View>
+    </PressableScale>
   );
 }
 

@@ -74,9 +74,6 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
           <IconCircle name="shield-plus-outline" size={44} />
           <View style={{ flex: 1 }}>
             <Text v="h3">Choose your team</Text>
-            <Text v="small" dim>
-              Get their fixtures, results, news and stats first.
-            </Text>
           </View>
           <Icon name="chevron-right" />
         </Row>
@@ -274,7 +271,7 @@ function Home() {
       ) : null}
       {liveItems.length ? (
         <>
-          <SectionHeader title={prefs.dataSaver ? 'Live now' : 'Live now · auto-updating'} />
+          <SectionHeader title="Live now" />
           <MatchStrip items={liveItems} />
         </>
       ) : null}
@@ -284,9 +281,6 @@ function Home() {
           <View style={{ flex: 1 }}>
             <Text v="body" style={{ fontWeight: '700' }}>
               AI predictions
-            </Text>
-            <Text v="small" dim>
-              Every football call this week: wins, draws and safer calls
             </Text>
           </View>
           <Icon name="chevron-right" size={22} color={t.textMuted} />
@@ -298,7 +292,7 @@ function Home() {
               Last 30 days: {Math.round((rec30.hit_rate ?? 0) * 100)}% right
             </Text>
             <Text v="small" muted>
-              · {rec30.n} matches graded
+              · {rec30.n} graded
             </Text>
           </Row>
         ) : null}

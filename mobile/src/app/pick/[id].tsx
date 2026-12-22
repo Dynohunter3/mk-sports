@@ -281,7 +281,7 @@ export default function PickScreen() {
             <View style={{ flex: 1 }}>
               <Text style={{ fontWeight: '700' }}>⭐ Make this my banker</Text>
               <Text v="small" dim>
-                Double points if you're right. One banker a week (by kick-off date): choosing this moves it here, until your current banker's match kicks off.
+                Double points. One a week.
               </Text>
             </View>
             <Switch value={banker} onValueChange={setBanker} disabled={locked} accessibilityLabel="Make this my banker: double points" />

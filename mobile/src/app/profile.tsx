@@ -61,7 +61,7 @@ export default function ProfileScreen() {
             Play the free prediction game
           </Text>
           <Text dim style={{ textAlign: 'center' }}>
-            Make picks before kick-off, earn points, build streaks and badges, and see how you rank against everyone.
+            Pick results, earn points and badges.
           </Text>
           <Button title="Sign in or create account" icon="login" onPress={() => router.push('/sign-in')} style={{ alignSelf: 'stretch' }} />
         </Card>

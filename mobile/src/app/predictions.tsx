@@ -183,28 +183,26 @@ export default function PredictionsScreen() {
       ? [windowText('Last 7 days', rec?.last_7_days), (rec?.last_30_days?.matches.n ?? 0) > (rec?.last_7_days?.matches.n ?? 0) ? windowText('Last 30 days', rec?.last_30_days) : null]
           .filter(Boolean)
           .join('\n') ||
-        'Results appear here as matches finish. Each match is graded on the last prediction made before kick-off, wins and misses alike.'
+        'Results appear as matches finish.'
       : filter === 'draws'
       ? tr
-        ? `Draw calls were right ${pct(tr.draw_calls)} of the time in backtests; draws happen in ${pct(tr.draw_base_rate)} of matches. Where the draw is close but not called, ${pct(tr.draw_note)} of matches ended level. Draws are the hardest result to call: no model gets most of them.`
+        ? `Draw calls: right ${pct(tr.draw_calls)} in backtests. Draws happen in ${pct(tr.draw_base_rate)} of matches.`
         : 'Draw calls come from the published model.'
       : filter === 'strong'
-        ? `The model's strongest band (65%+ for the pick): right ${pct(tr?.tiers.strong ?? d?.track.device.tiers.strong)} of the time in backtests.`
+        ? `65%+ calls: right ${pct(tr?.tiers.strong ?? d?.track.device.tiers.strong)} in backtests.`
         : filter === 'safer'
-          ? `Safer calls (two of the three results) rated 85% or more were right ${pct(tr?.safer_strong ?? 0.9)} of the time in backtests.`
-          : `Each call is a win or a draw. Strength shows how often calls like it were right in backtests: Strong ${pct(tr?.tiers.strong ?? d?.track.device.tiers.strong)}, Likely ${pct(tr?.tiers.likely ?? d?.track.device.tiers.likely)}, Lean ${pct(tr?.tiers.lean ?? d?.track.device.tiers.lean)}.`;
+          ? `Safer calls of 85%+: right ${pct(tr?.safer_strong ?? 0.9)} in backtests.`
+          : null;
 
   const header = (
     <View>
-      <Text dim>Every football match in the next 7 days with the model&apos;s call: home win, draw or away win.</Text>
       {d?.model ? (
-        <Text v="tiny" muted style={{ marginTop: 4 }}>
-          MK Sports model {d.model.version} · predictions published {relative(Date.parse(d.model.generated_at))}
-          {d.model.source === 'bundled' ? ' (built into the app; newer ones download when published)' : ''}
+        <Text v="tiny" muted>
+          Next 7 days · updated {relative(Date.parse(d.model.generated_at))}
         </Text>
       ) : d ? (
-        <Text v="tiny" muted style={{ marginTop: 4 }}>
-          On-device estimates (the published predictions have not reached this device yet)
+        <Text v="tiny" muted>
+          Next 7 days · on-device estimates
         </Text>
       ) : null}
       {d?.offline ? (
@@ -212,9 +210,7 @@ export default function PredictionsScreen() {
           <Row gap={space.sm}>
             <Icon name="wifi-off" size={18} color={t.pending} />
             <Text v="small" dim style={{ flex: 1 }}>
-              {d.slow
-                ? 'Live fixtures are slow to load, so these are the published predictions. Pull down to refresh in a moment; match pages open once fixtures load.'
-                : "Can't load live fixtures, so these are the saved predictions. Kick-off times may have changed; match pages open when you're back online."}
+              {d.slow ? 'Fixtures are slow to load: showing published predictions.' : 'Offline: showing saved predictions.'}
             </Text>
           </Row>
         </Glass>
@@ -243,27 +239,21 @@ export default function PredictionsScreen() {
           </ChipRow>
         </View>
       ) : null}
-      <Glass style={{ marginTop: space.sm }}>
-        <Row style={{ alignItems: 'flex-start' }} gap={space.sm}>
-          <Icon name={filter === 'draws' ? 'equal' : filter === 'results' ? 'history' : 'information-outline'} size={18} color={filter === 'draws' ? t.accent2 : filter === 'results' ? t.brand : t.textMuted} style={{ marginTop: 1 }} />
-          <Text v="small" dim style={{ flex: 1 }}>
-            {explainer}
-          </Text>
-        </Row>
-      </Glass>
-      {filter === 'all' ? (
+      {explainer ? (
         <Glass style={{ marginTop: space.sm }}>
-          <Text v="label" dim>
-            Other sports
-          </Text>
-          <Text v="small" dim style={{ marginTop: 2 }}>
-            Basketball, American football, hockey and baseball: the prediction is on each match page. Formula 1 and cricket have their own chances:
-          </Text>
-          <Row gap={space.sm} style={{ flexWrap: 'wrap', marginTop: space.sm }}>
-            <Chip label="F1 chances" icon="flag-checkered" onPress={() => router.push({ pathname: '/sports', params: { sport: 'formula1' } })} />
-            <Chip label="Cricket chances" icon="cricket" onPress={() => router.push({ pathname: '/sports', params: { sport: 'cricket' } })} />
+          <Row style={{ alignItems: 'flex-start' }} gap={space.sm}>
+            <Icon name={filter === 'draws' ? 'equal' : filter === 'results' ? 'history' : 'information-outline'} size={18} color={filter === 'draws' ? t.accent2 : filter === 'results' ? t.brand : t.textMuted} style={{ marginTop: 1 }} />
+            <Text v="small" dim style={{ flex: 1 }}>
+              {explainer}
+            </Text>
           </Row>
         </Glass>
+      ) : null}
+      {filter === 'all' ? (
+        <Row gap={space.sm} style={{ flexWrap: 'wrap', marginTop: space.sm }}>
+          <Chip label="F1 chances" icon="flag-checkered" onPress={() => router.push({ pathname: '/sports', params: { sport: 'formula1' } })} />
+          <Chip label="Cricket chances" icon="cricket" onPress={() => router.push({ pathname: '/sports', params: { sport: 'cricket' } })} />
+        </Row>
       ) : null}
       <StatusBanner error={res.error} offline={res.offline} updatedAt={res.updatedAt} onRetry={res.refresh} />
     </View>

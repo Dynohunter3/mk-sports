@@ -101,10 +101,11 @@ export function TeamCompare({ m }: { m: MatchDetail }) {
             </Text>
           </View>
         ) : null}
-        <Text v="tiny" muted>
-          League matches this season before kick-off: {m.home.short_name} {c.counted.home}, {m.away.short_name} {c.counted.away}.
-          {c.xg ? ` xG is MK Sports’ estimate from where each shot was taken${partial ? `, from ${c.xg.home.matches} and ${c.xg.away.matches} of those matches (shot positions missing in the rest)` : ''}.` : ''}
-        </Text>
+        {c.xg && partial ? (
+          <Text v="tiny" muted>
+            xG from {c.xg.home.matches} and {c.xg.away.matches} matches (shot data missing in the rest)
+          </Text>
+        ) : null}
       </Glass>
     </>
   );

@@ -169,7 +169,7 @@ export default function AlertsCheck() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl, gap: space.md }}>
       <Text dim>
-        Goal and full-time alerts come from live tracking, which starts by itself two minutes before each of your matches. Some phones pause apps that are closed, even with the battery set to Unrestricted. Test yours here.
+        Some phones pause closed apps, even with the battery on Unrestricted. Test yours.
       </Text>
 
       <SectionHeader title="Test with the app closed" />
@@ -191,8 +191,8 @@ export default function AlertsCheck() {
         <Check ok={status ? status.exactAlarms : null} title="Alarms on time allowed" sub={status && !status.exactAlarms ? 'App settings › Alarms & reminders: allow.' : undefined} />
         {status?.powerSaver ? <Check ok={false} warn title="Battery saver is on" sub="It can delay alerts while it's on." /> : null}
         <Check ok={tracking} title="Live tracking on" sub={tracking ? undefined : 'Settings › Notifications › Live tracking.'} />
-        <Check ok={next !== null ? true : null} title={next !== null ? `Next kick-off wake-up: ${when(next)}` : 'No kick-off wake-up set'} sub={next !== null ? 'An alarm icon may show in the status bar until then.' : 'Set when one of your teams has a match in the next 8 days.'} />
-        <Check ok={lastCheck ? true : null} title={lastCheck ? `Last background check: ${when(lastCheck.at)}` : 'No background check yet'} sub="Android runs it about every 15 minutes, less often in battery saver." warn />
+        <Check ok={next !== null ? true : null} title={next !== null ? `Next kick-off wake-up: ${when(next)}` : 'No kick-off wake-up set'} sub={next !== null ? 'An alarm icon may show until then.' : 'Set when one of your teams has a match in the next 8 days.'} />
+        <Check ok={lastCheck ? true : null} title={lastCheck ? `Last background check: ${when(lastCheck.at)}` : 'No background check yet'} warn />
       </Card>
 
       <SectionHeader title={`On ${steps.name}`} />
@@ -239,7 +239,7 @@ export default function AlertsCheck() {
                 </Row>
               ))}
             <Text v="tiny" muted style={{ marginTop: space.xs }}>
-              Kept on this phone only. A screenshot of this screen helps if you contact us.
+              Kept on this phone only
             </Text>
           </Card>
         </>
