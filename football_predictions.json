@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T17:45:01+00:00",
+ "generated_at": "2026-12-22T18:21:59+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -14742,108 +14742,6 @@
    }
   },
   {
-   "match_id": "esp.1/2026-27/fb-esp-valencia~fb-esp-malaga",
-   "competition": "esp.1",
-   "kickoff": "2027-01-09T17:30:00+00:00",
-   "home_id": "fb-esp-valencia",
-   "away_id": "fb-esp-malaga",
-   "p": {
-    "home": 0.5901,
-    "draw": 0.2471,
-    "away": 0.1628
-   },
-   "expected_goals": [
-    2.2241,
-    0.8023
-   ],
-   "elo": [
-    1496.0401,
-    1357.2245
-   ],
-   "components": {
-    "elo": [
-     0.6201,
-     0.2219,
-     0.1581
-    ],
-    "dc": [
-     0.6929,
-     0.1908,
-     0.1163
-    ],
-    "dcx": [
-     0.5336,
-     0.2624,
-     0.2041
-    ],
-    "gbm_nomkt": [
-     0.586,
-     0.2649,
-     0.1491
-    ],
-    "market": [
-     0.5861,
-     0.241,
-     0.1729
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5901,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8372
-    }
-   },
-   "goals": {
-    "over25": 0.5293,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-22T00:34:03+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
-   },
-   "versions": 9,
-   "previous": {
-    "p": {
-     "home": 0.5914,
-     "draw": 0.2459,
-     "away": 0.1626
-    },
-    "pick": "home",
-    "made_at": "2026-12-22T00:08:59+00:00"
-   },
-   "home": {
-    "id": "fb-esp-valencia",
-    "name": "Valencia",
-    "aliases": [
-     "Valencia",
-     "Valencia CF",
-     "Valencia CF (ESP)"
-    ]
-   },
-   "away": {
-    "id": "fb-esp-malaga",
-    "name": "Malaga",
-    "aliases": [
-     "Malaga",
-     "Málaga",
-     "Málaga CF"
-    ]
-   }
-  },
-  {
    "match_id": "ger.1/2026-27/fb-ger-monchengladbach~fb-ger-bayern-munchen",
    "competition": "ger.1",
    "kickoff": "2027-01-09T17:30:00+00:00",
@@ -16947,6 +16845,110 @@
      "Betis",
      "Real Betis",
      "Real Betis Balompié"
+    ]
+   }
+  },
+  {
+   "match_id": "esp.1/2026-27/fb-esp-valencia~fb-esp-malaga",
+   "competition": "esp.1",
+   "kickoff": "2027-01-10T15:15:00+00:00",
+   "home_id": "fb-esp-valencia",
+   "away_id": "fb-esp-malaga",
+   "p": {
+    "home": 0.5894,
+    "draw": 0.2472,
+    "away": 0.1634
+   },
+   "expected_goals": [
+    2.2241,
+    0.8023
+   ],
+   "elo": [
+    1496.0401,
+    1357.2245
+   ],
+   "components": {
+    "elo": [
+     0.6201,
+     0.2219,
+     0.1581
+    ],
+    "dc": [
+     0.6929,
+     0.1908,
+     0.1163
+    ],
+    "dcx": [
+     0.5336,
+     0.2624,
+     0.2041
+    ],
+    "gbm_nomkt": [
+     0.5827,
+     0.2708,
+     0.1465
+    ],
+    "market": [
+     0.5861,
+     0.241,
+     0.1729
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5894,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8366
+    }
+   },
+   "goals": {
+    "over25": 0.5269,
+    "btts": null
+   },
+   "variant": "with odds",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "sources disagree on this fixture"
+   ],
+   "made_at": "2026-12-22T18:21:59+00:00",
+   "last_change": "kick-off time changed; new results updated the ratings; schedule changed (rest days / congestion)",
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-21T19:13:51+00:00",
+    "fetched_at": "2026-12-21T19:13:51+00:00"
+   },
+   "versions": 10,
+   "previous": {
+    "p": {
+     "home": 0.5901,
+     "draw": 0.2471,
+     "away": 0.1628
+    },
+    "pick": "home",
+    "made_at": "2026-12-22T00:34:03+00:00"
+   },
+   "home": {
+    "id": "fb-esp-valencia",
+    "name": "Valencia",
+    "aliases": [
+     "Valencia",
+     "Valencia CF",
+     "Valencia CF (ESP)"
+    ]
+   },
+   "away": {
+    "id": "fb-esp-malaga",
+    "name": "Malaga",
+    "aliases": [
+     "Malaga",
+     "Málaga",
+     "Málaga CF"
     ]
    }
   },
