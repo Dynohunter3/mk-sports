@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T18:21:59+00:00",
+ "generated_at": "2026-12-22T18:57:39+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -30,120 +30,15 @@
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
   {
-   "match_id": "por.1/2026-27/fb-por-sporting-braga~fb-por-academico-viseu#2",
-   "competition": "por.1",
-   "kickoff": "2026-12-22T18:45:00+00:00",
-   "home_id": "fb-por-sporting-braga",
-   "away_id": "fb-por-academico-viseu",
-   "p": {
-    "home": 0.6575,
-    "draw": 0.2125,
-    "away": 0.13
-   },
-   "expected_goals": [
-    1.7317,
-    0.9998
-   ],
-   "elo": [
-    1499.0475,
-    1371.8794
-   ],
-   "components": {
-    "elo": [
-     0.6049,
-     0.2284,
-     0.1668
-    ],
-    "dc": [
-     0.5512,
-     0.2259,
-     0.2229
-    ],
-    "dcx": [
-     0.6134,
-     0.2019,
-     0.1847
-    ],
-    "gbm_nomkt": [
-     0.505,
-     0.3105,
-     0.1845
-    ],
-    "market": [
-     0.6698,
-     0.1977,
-     0.1325
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6575,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.87
-    }
-   },
-   "goals": {
-    "over25": 0.555,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 0.85,
-   "confidence_label": "high",
-   "confidence_reasons": [
-    "latest league results not confirmed yet"
-   ],
-   "made_at": "2026-12-22T17:45:01+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-22T17:44:39+00:00",
-    "fetched_at": "2026-12-22T17:44:39+00:00"
-   },
-   "versions": 21,
-   "previous": {
-    "p": {
-     "home": 0.6318,
-     "draw": 0.2197,
-     "away": 0.1485
-    },
-    "pick": "home",
-    "made_at": "2026-12-22T12:22:23+00:00"
-   },
-   "home": {
-    "id": "fb-por-sporting-braga",
-    "name": "Sp Braga",
-    "aliases": [
-     "Braga",
-     "Sp Braga",
-     "Sporting Braga",
-     "Sporting Clube de Braga"
-    ]
-   },
-   "away": {
-    "id": "fb-por-academico-viseu",
-    "name": "Academico Viseu",
-    "aliases": [
-     "Academico Viseu",
-     "Académico de Viseu",
-     "Académico de Viseu FC"
-    ]
-   }
-  },
-  {
    "match_id": "eng.3/2026-27/fb-eng-mansfield~fb-eng-leyton-orient",
    "competition": "eng.3",
    "kickoff": "2026-12-22T19:45:00+00:00",
    "home_id": "fb-eng-mansfield",
    "away_id": "fb-eng-leyton-orient",
    "p": {
-    "home": 0.4579,
-    "draw": 0.2696,
-    "away": 0.2725
+    "home": 0.4582,
+    "draw": 0.2805,
+    "away": 0.2613
    },
    "expected_goals": [
     1.3652,
@@ -175,19 +70,19 @@
      0.2714
     ],
     "market": [
-     0.458,
-     0.2619,
-     0.2801
+     0.4638,
+     0.2725,
+     0.2636
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4579,
+    "pick_probability": 0.4582,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
-     "call": "home or away",
-     "probability": 0.7304
+     "call": "home or draw",
+     "probability": 0.7387
     }
    },
    "goals": {
@@ -198,16 +93,25 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-22T12:22:23+00:00",
-   "last_change": "first prediction",
+   "made_at": "2026-12-22T18:57:39+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-22T12:22:14+00:00",
-    "fetched_at": "2026-12-22T12:22:14+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-22T18:57:17+00:00",
+    "fetched_at": "2026-12-22T18:57:17+00:00"
    },
-   "versions": 1,
+   "versions": 2,
+   "previous": {
+    "p": {
+     "home": 0.4579,
+     "draw": 0.2696,
+     "away": 0.2725
+    },
+    "pick": "home",
+    "made_at": "2026-12-22T12:22:23+00:00"
+   },
    "home": {
     "id": "fb-eng-mansfield",
     "name": "Mansfield",
@@ -27748,6 +27652,69 @@
      "FC Porto",
      "FC Porto (POR)",
      "Porto"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-sporting-braga~fb-por-academico-viseu#2",
+   "competition": "por.1",
+   "kickoff": "2026-12-22T18:45:00+00:00",
+   "home_id": "fb-por-sporting-braga",
+   "away_id": "fb-por-academico-viseu",
+   "p": {
+    "home": 0.6575,
+    "draw": 0.2125,
+    "away": 0.13
+   },
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-22T17:45:01+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.6575,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.87
+    }
+   },
+   "goals": {
+    "over25": 0.555,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-22T17:44:39+00:00",
+    "fetched_at": "2026-12-22T17:44:39+00:00"
+   },
+   "home": {
+    "id": "fb-por-sporting-braga",
+    "name": "Sp Braga",
+    "aliases": [
+     "Braga",
+     "Sp Braga",
+     "Sporting Braga",
+     "Sporting Clube de Braga"
+    ]
+   },
+   "away": {
+    "id": "fb-por-academico-viseu",
+    "name": "Academico Viseu",
+    "aliases": [
+     "Academico Viseu",
+     "Académico de Viseu",
+     "Académico de Viseu FC"
     ]
    }
   }
