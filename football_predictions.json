@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T17:15:40+00:00",
+ "generated_at": "2026-12-23T18:22:27+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,106 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "gre.1/2026-27/fb-gre-olympiakos~fb-gre-aek",
-   "competition": "gre.1",
-   "kickoff": "2026-12-23T18:00:00+00:00",
-   "home_id": "fb-gre-olympiakos",
-   "away_id": "fb-gre-aek",
-   "p": {
-    "home": 0.5295,
-    "draw": 0.2729,
-    "away": 0.1976
-   },
-   "expected_goals": [
-    1.0832,
-    0.8254
-   ],
-   "elo": [
-    1743.5954,
-    1724.159
-   ],
-   "components": {
-    "elo": [
-     0.4582,
-     0.2758,
-     0.2659
-    ],
-    "dc": [
-     0.3886,
-     0.36,
-     0.2514
-    ],
-    "dcx": [
-     0.4509,
-     0.3095,
-     0.2396
-    ],
-    "gbm_nomkt": [
-     0.4609,
-     0.342,
-     0.1971
-    ],
-    "market": [
-     0.5324,
-     0.2577,
-     0.2099
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5295,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8024
-    }
-   },
-   "goals": {
-    "over25": 0.452,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-23T17:15:40+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-23T17:15:15+00:00",
-    "fetched_at": "2026-12-23T17:15:15+00:00"
-   },
-   "versions": 2,
-   "previous": {
-    "p": {
-     "home": 0.4841,
-     "draw": 0.2848,
-     "away": 0.2311
-    },
-    "pick": "home",
-    "made_at": "2026-12-22T12:22:23+00:00"
-   },
-   "home": {
-    "id": "fb-gre-olympiakos",
-    "name": "Olympiakos",
-    "aliases": [
-     "Olympiakos",
-     "Olympiakos Piraeus"
-    ]
-   },
-   "away": {
-    "id": "fb-gre-aek",
-    "name": "AEK",
-    "aliases": [
-     "AEK",
-     "AEK Athens"
-    ]
-   }
-  },
   {
    "match_id": "eng.1/2026-27/fb-eng-aston-villa~fb-eng-leeds",
    "competition": "eng.1",
@@ -18281,6 +18181,93 @@
      "TSG Hoffenheim"
     ]
    }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-elversberg~fb-ger-eintracht-frankfurt",
+   "competition": "ger.1",
+   "kickoff": "2027-01-13T17:30:00+00:00",
+   "home_id": "fb-ger-elversberg",
+   "away_id": "fb-ger-eintracht-frankfurt",
+   "p": {
+    "home": 0.3991,
+    "draw": 0.2877,
+    "away": 0.3132
+   },
+   "expected_goals": [
+    2.4993,
+    1.9086
+   ],
+   "elo": [
+    1443.4467,
+    1487.9659
+   ],
+   "components": {
+    "elo": [
+     0.373,
+     0.287,
+     0.34
+    ],
+    "dc": [
+     0.51,
+     0.1955,
+     0.2945
+    ],
+    "dcx": [
+     0.5326,
+     0.2303,
+     0.237
+    ],
+    "gbm_nomkt": [
+     0.445,
+     0.2524,
+     0.3026
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.3991,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7123
+    }
+   },
+   "goals": {
+    "over25": 0.7417,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-23T18:22:27+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ger-elversberg",
+    "name": "Elversberg",
+    "aliases": [
+     "Elversberg",
+     "SV 07 Elversberg"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-eintracht-frankfurt",
+    "name": "Ein Frankfurt",
+    "aliases": [
+     "Ein Frankfurt",
+     "Eintracht Frankfurt"
+    ]
+   }
   }
  ],
  "recent": [
@@ -27451,6 +27438,64 @@
     "name": "Leyton Orient",
     "aliases": [
      "Leyton Orient"
+    ]
+   }
+  },
+  {
+   "match_id": "gre.1/2026-27/fb-gre-olympiakos~fb-gre-aek",
+   "competition": "gre.1",
+   "kickoff": "2026-12-23T18:00:00+00:00",
+   "home_id": "fb-gre-olympiakos",
+   "away_id": "fb-gre-aek",
+   "p": {
+    "home": 0.5295,
+    "draw": 0.2729,
+    "away": 0.1976
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-23T17:15:40+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5295,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8024
+    }
+   },
+   "goals": {
+    "over25": 0.452,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-23T17:15:15+00:00",
+    "fetched_at": "2026-12-23T17:15:15+00:00"
+   },
+   "home": {
+    "id": "fb-gre-olympiakos",
+    "name": "Olympiakos",
+    "aliases": [
+     "Olympiakos",
+     "Olympiakos Piraeus"
+    ]
+   },
+   "away": {
+    "id": "fb-gre-aek",
+    "name": "AEK",
+    "aliases": [
+     "AEK",
+     "AEK Athens"
     ]
    }
   }
