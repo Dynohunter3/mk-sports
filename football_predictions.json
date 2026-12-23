@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T19:44:32+00:00",
+ "generated_at": "2026-12-23T00:22:08+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,212 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "eng.3/2026-27/fb-eng-mansfield~fb-eng-leyton-orient",
-   "competition": "eng.3",
-   "kickoff": "2026-12-22T19:45:00+00:00",
-   "home_id": "fb-eng-mansfield",
-   "away_id": "fb-eng-leyton-orient",
-   "p": {
-    "home": 0.4582,
-    "draw": 0.2805,
-    "away": 0.2613
-   },
-   "expected_goals": [
-    1.3652,
-    1.2542
-   ],
-   "elo": [
-    1363.4335,
-    1361.2858
-   ],
-   "components": {
-    "elo": [
-     0.4347,
-     0.2804,
-     0.2849
-    ],
-    "dc": [
-     0.3916,
-     0.2685,
-     0.3398
-    ],
-    "dcx": [
-     0.4456,
-     0.27,
-     0.2843
-    ],
-    "gbm_nomkt": [
-     0.4304,
-     0.2982,
-     0.2714
-    ],
-    "market": [
-     0.4638,
-     0.2725,
-     0.2636
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4582,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7387
-    }
-   },
-   "goals": {
-    "over25": 0.4941,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-22T18:57:39+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-22T18:57:17+00:00",
-    "fetched_at": "2026-12-22T18:57:17+00:00"
-   },
-   "versions": 2,
-   "previous": {
-    "p": {
-     "home": 0.4579,
-     "draw": 0.2696,
-     "away": 0.2725
-    },
-    "pick": "home",
-    "made_at": "2026-12-22T12:22:23+00:00"
-   },
-   "home": {
-    "id": "fb-eng-mansfield",
-    "name": "Mansfield",
-    "aliases": [
-     "Mansfield",
-     "Mansfield Town"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-leyton-orient",
-    "name": "Leyton Orient",
-    "aliases": [
-     "Leyton Orient"
-    ]
-   }
-  },
-  {
-   "match_id": "por.1/2026-27/fb-por-sporting-lisbon~fb-por-estoril#2",
-   "competition": "por.1",
-   "kickoff": "2026-12-22T20:45:00+00:00",
-   "home_id": "fb-por-sporting-lisbon",
-   "away_id": "fb-por-estoril",
-   "p": {
-    "home": 0.8163,
-    "draw": 0.1251,
-    "away": 0.0586
-   },
-   "expected_goals": [
-    3.293,
-    0.8022
-   ],
-   "elo": [
-    1673.3936,
-    1313.6676
-   ],
-   "components": {
-    "elo": [
-     0.8464,
-     0.101,
-     0.0527
-    ],
-    "dc": [
-     0.8464,
-     0.0954,
-     0.0581
-    ],
-    "dcx": [
-     0.7232,
-     0.1609,
-     0.1159
-    ],
-    "gbm_nomkt": [
-     0.7525,
-     0.2011,
-     0.0464
-    ],
-    "market": [
-     0.823,
-     0.1111,
-     0.066
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.8163,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.9414
-    }
-   },
-   "goals": {
-    "over25": 0.7156,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 0.85,
-   "confidence_label": "high",
-   "confidence_reasons": [
-    "latest league results not confirmed yet"
-   ],
-   "made_at": "2026-12-22T19:44:32+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-22T19:44:16+00:00",
-    "fetched_at": "2026-12-22T19:44:16+00:00"
-   },
-   "versions": 24,
-   "previous": {
-    "p": {
-     "home": 0.8038,
-     "draw": 0.1331,
-     "away": 0.0631
-    },
-    "pick": "home",
-    "made_at": "2026-12-22T17:45:01+00:00"
-   },
-   "home": {
-    "id": "fb-por-sporting-lisbon",
-    "name": "Sp Lisbon",
-    "aliases": [
-     "Sp Lisbon",
-     "Sporting CP",
-     "Sporting CP (POR)",
-     "Sporting Clube de Portugal",
-     "Sporting Clube de Portugal (POR)",
-     "Sporting Lisbon"
-    ]
-   },
-   "away": {
-    "id": "fb-por-estoril",
-    "name": "Estoril",
-    "aliases": [
-     "Estoril",
-     "GD Estoril",
-     "GD Estoril Praia"
-    ]
-   }
-  },
   {
    "match_id": "gre.1/2026-27/fb-gre-olympiakos~fb-gre-aek",
    "competition": "gre.1",
@@ -18571,251 +18365,6 @@
    }
   },
   {
-   "match_id": "eng.3/2026-27/fb-eng-barnsley~fb-eng-milton-keynes-dons",
-   "competition": "eng.3",
-   "kickoff": "2026-12-15T19:45:00+00:00",
-   "home_id": "fb-eng-barnsley",
-   "away_id": "fb-eng-milton-keynes-dons",
-   "p": {
-    "home": 0.2939,
-    "draw": 0.2426,
-    "away": 0.4635
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "first prediction",
-   "result": [
-    1,
-    1
-   ],
-   "log_loss": 1.4162909869374132,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4635,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7574
-    }
-   },
-   "goals": {
-    "over25": 0.6066,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T14:11:59+00:00",
-    "fetched_at": "2026-12-15T14:11:59+00:00"
-   },
-   "home": {
-    "id": "fb-eng-barnsley",
-    "name": "Barnsley",
-    "aliases": [
-     "Barnsley",
-     "Barnsley FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-milton-keynes-dons",
-    "name": "Milton Keynes Dons",
-    "aliases": [
-     "Milton Keynes Dons"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.3/2026-27/fb-eng-doncaster~fb-eng-oxford",
-   "competition": "eng.3",
-   "kickoff": "2026-12-15T19:45:00+00:00",
-   "home_id": "fb-eng-doncaster",
-   "away_id": "fb-eng-oxford",
-   "p": {
-    "home": 0.3141,
-    "draw": 0.2575,
-    "away": 0.4284
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "first prediction",
-   "result": [
-    1,
-    0
-   ],
-   "log_loss": 1.1581382359083676,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4284,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7425
-    }
-   },
-   "goals": {
-    "over25": 0.5776,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T14:11:59+00:00",
-    "fetched_at": "2026-12-15T14:11:59+00:00"
-   },
-   "home": {
-    "id": "fb-eng-doncaster",
-    "name": "Doncaster",
-    "aliases": [
-     "Doncaster",
-     "Doncaster Rovers"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-oxford",
-    "name": "Oxford",
-    "aliases": [
-     "Oxford",
-     "Oxford United",
-     "Oxford United FC",
-     "Oxford Utd"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.3/2026-27/fb-eng-peterboro~fb-eng-notts-county",
-   "competition": "eng.3",
-   "kickoff": "2026-12-15T19:45:00+00:00",
-   "home_id": "fb-eng-peterboro",
-   "away_id": "fb-eng-notts-county",
-   "p": {
-    "home": 0.4051,
-    "draw": 0.2725,
-    "away": 0.3224
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "first prediction",
-   "result": [
-    1,
-    4
-   ],
-   "log_loss": 1.1319023021479642,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4051,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7275
-    }
-   },
-   "goals": {
-    "over25": 0.4336,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T14:11:59+00:00",
-    "fetched_at": "2026-12-15T14:11:59+00:00"
-   },
-   "home": {
-    "id": "fb-eng-peterboro",
-    "name": "Peterboro",
-    "aliases": [
-     "Peterboro",
-     "Peterborough United",
-     "Peterborough United FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-notts-county",
-    "name": "Notts County",
-    "aliases": [
-     "Notts County"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.4/2026-27/fb-eng-colchester~fb-eng-port-vale",
-   "competition": "eng.4",
-   "kickoff": "2026-12-15T19:45:00+00:00",
-   "home_id": "fb-eng-colchester",
-   "away_id": "fb-eng-port-vale",
-   "p": {
-    "home": 0.2869,
-    "draw": 0.2774,
-    "away": 0.4357
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "first prediction",
-   "result": [
-    2,
-    1
-   ],
-   "log_loss": 1.2487075826644107,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4357,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7226
-    }
-   },
-   "goals": {
-    "over25": 0.4384,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T14:11:59+00:00",
-    "fetched_at": "2026-12-15T14:11:59+00:00"
-   },
-   "home": {
-    "id": "fb-eng-colchester",
-    "name": "Colchester",
-    "aliases": [
-     "Colchester",
-     "Colchester United"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-port-vale",
-    "name": "Port Vale",
-    "aliases": [
-     "Port Vale",
-     "Port Vale FC"
-    ]
-   }
-  },
-  {
    "match_id": "gre.1/2026-27/fb-gre-atromitos~fb-gre-aek",
    "competition": "gre.1",
    "kickoff": "2026-12-16T17:00:00+00:00",
@@ -27984,6 +27533,128 @@
      "Academico Viseu",
      "Académico de Viseu",
      "Académico de Viseu FC"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.3/2026-27/fb-eng-mansfield~fb-eng-leyton-orient",
+   "competition": "eng.3",
+   "kickoff": "2026-12-22T19:45:00+00:00",
+   "home_id": "fb-eng-mansfield",
+   "away_id": "fb-eng-leyton-orient",
+   "p": {
+    "home": 0.4582,
+    "draw": 0.2805,
+    "away": 0.2613
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-22T18:57:39+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4582,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7387
+    }
+   },
+   "goals": {
+    "over25": 0.4941,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-22T18:57:17+00:00",
+    "fetched_at": "2026-12-22T18:57:17+00:00"
+   },
+   "home": {
+    "id": "fb-eng-mansfield",
+    "name": "Mansfield",
+    "aliases": [
+     "Mansfield",
+     "Mansfield Town"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-leyton-orient",
+    "name": "Leyton Orient",
+    "aliases": [
+     "Leyton Orient"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-sporting-lisbon~fb-por-estoril#2",
+   "competition": "por.1",
+   "kickoff": "2026-12-22T20:45:00+00:00",
+   "home_id": "fb-por-sporting-lisbon",
+   "away_id": "fb-por-estoril",
+   "p": {
+    "home": 0.8163,
+    "draw": 0.1251,
+    "away": 0.0586
+   },
+   "variant": "with odds",
+   "confidence": 0.85,
+   "confidence_label": "high",
+   "confidence_reasons": [
+    "latest league results not confirmed yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-22T19:44:32+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.8163,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.9414
+    }
+   },
+   "goals": {
+    "over25": 0.7156,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-22T19:44:16+00:00",
+    "fetched_at": "2026-12-22T19:44:16+00:00"
+   },
+   "home": {
+    "id": "fb-por-sporting-lisbon",
+    "name": "Sp Lisbon",
+    "aliases": [
+     "Sp Lisbon",
+     "Sporting CP",
+     "Sporting CP (POR)",
+     "Sporting Clube de Portugal",
+     "Sporting Clube de Portugal (POR)",
+     "Sporting Lisbon"
+    ]
+   },
+   "away": {
+    "id": "fb-por-estoril",
+    "name": "Estoril",
+    "aliases": [
+     "Estoril",
+     "GD Estoril",
+     "GD Estoril Praia"
     ]
    }
   }
