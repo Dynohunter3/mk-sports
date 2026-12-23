@@ -1,29 +1,29 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T00:24:16+00:00",
+ "generated_at": "2026-12-23T06:25:22+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 712,
-   "correct": 351,
-   "hit_rate": 0.49297752808988765,
-   "log_loss": 1.0054711477101679,
-   "brier": 0.6005657393685961,
+   "n": 714,
+   "correct": 353,
+   "hit_rate": 0.4943977591036415,
+   "log_loss": 1.0034800969990696,
+   "brier": 0.5991754015397841,
    "by_confidence": {
     "high": {
      "n": 638,
      "hit_rate": 0.5078369905956113
     },
     "medium": {
-     "n": 70,
-     "hit_rate": 0.37142857142857144
+     "n": 72,
+     "hit_rate": 0.3888888888888889
     },
     "low": {
      "n": 4,
      "hit_rate": 0.25
     }
    },
-   "rps": 0.2021593419537186
+   "rps": 0.20169987967599648
   },
   "competitions": {
    "bel.1": {
@@ -254,19 +254,19 @@
     }
    },
    "por.1": {
-    "n": 34,
-    "correct": 16,
-    "hit_rate": 0.47058823529411764,
-    "log_loss": 0.9194691148008972,
-    "brier": 0.5502787158417849,
+    "n": 36,
+    "correct": 18,
+    "hit_rate": 0.5,
+    "log_loss": 0.8847578330812969,
+    "brier": 0.5254974057662783,
     "by_confidence": {
      "high": {
       "n": 33,
       "hit_rate": 0.48484848484848486
      },
      "medium": {
-      "n": 1,
-      "hit_rate": 0.0
+      "n": 3,
+      "hit_rate": 0.6666666666666666
      }
     }
    },
@@ -329,8 +329,8 @@
   },
   "tiers": {
    "strong": {
-    "n": 105,
-    "hit_rate": 0.7714285714285715
+    "n": 107,
+    "hit_rate": 0.7757009345794392
    },
    "likely": {
     "n": 215,
@@ -350,14 +350,58 @@
    "hit_rate": 0.5555555555555556
   },
   "safer_call": {
-   "n": 712,
-   "hit_rate": 0.7654494382022472
+   "n": 714,
+   "hit_rate": 0.7661064425770309
   },
   "over25": {
-   "n": 712,
-   "hit_rate": 0.5941011235955056
+   "n": 714,
+   "hit_rate": 0.5952380952380952
   },
   "recent": [
+   {
+    "match_id": "por.1/2026-27/fb-por-sporting-lisbon~fb-por-estoril",
+    "competition": "por.1",
+    "kickoff": "2026-12-22T20:45:00+00:00",
+    "made_at": "2026-12-20T01:04:26+00:00",
+    "p": {
+     "home": 0.8077,
+     "draw": 0.1339,
+     "away": 0.0584
+    },
+    "home": "Sp Lisbon",
+    "away": "Estoril",
+    "score": "3-1",
+    "pick": "home",
+    "probability": 0.8077,
+    "correct": 1,
+    "confidence_label": "medium",
+    "tier": "strong",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "por.1/2026-27/fb-por-sporting-braga~fb-por-academico-viseu",
+    "competition": "por.1",
+    "kickoff": "2026-12-22T18:45:00+00:00",
+    "made_at": "2026-12-20T01:04:26+00:00",
+    "p": {
+     "home": 0.6867,
+     "draw": 0.1949,
+     "away": 0.1184
+    },
+    "home": "Sp Braga",
+    "away": "Academico Viseu",
+    "score": "3-2",
+    "pick": "home",
+    "probability": 0.6867,
+    "correct": 1,
+    "confidence_label": "medium",
+    "tier": "strong",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
    {
     "match_id": "por.1/2026-27/fb-por-famalicao~fb-por-porto",
     "competition": "por.1",
@@ -2953,88 +2997,44 @@
     "safer_call": "home or away",
     "safer_correct": 1,
     "over25_correct": 1
-   },
-   {
-    "match_id": "ita.2/2026-27/fb-ita-carrarese~fb-ita-avellino",
-    "competition": "ita.2",
-    "kickoff": "2026-12-19T14:00:00+00:00",
-    "made_at": "2026-12-18T22:14:20+00:00",
-    "p": {
-     "home": 0.4176,
-     "draw": 0.2903,
-     "away": 0.2922
-    },
-    "home": "Carrarese",
-    "away": "Avellino",
-    "score": "1-1",
-    "pick": "home",
-    "probability": 0.4176,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or away",
-    "safer_correct": 0,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "ita.2/2026-27/fb-ita-juve-stabia~fb-ita-mantova",
-    "competition": "ita.2",
-    "kickoff": "2026-12-19T14:00:00+00:00",
-    "made_at": "2026-12-18T22:14:20+00:00",
-    "p": {
-     "home": 0.318,
-     "draw": 0.2694,
-     "away": 0.4126
-    },
-    "home": "Juve Stabia",
-    "away": "Mantova",
-    "score": "1-2",
-    "pick": "away",
-    "probability": 0.4126,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or away",
-    "safer_correct": 1,
-    "over25_correct": 0
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 146,
-    "hit_rate": 0.547945205479452
+    "n": 148,
+    "hit_rate": 0.5540540540540541
    },
    "safer_call": {
-    "n": 146,
-    "hit_rate": 0.7808219178082192
+    "n": 148,
+    "hit_rate": 0.7837837837837838
    },
    "strong": {
-    "n": 23,
-    "hit_rate": 0.9130434782608695
+    "n": 25,
+    "hit_rate": 0.92
    }
   },
   "last_30_days": {
    "matches": {
-    "n": 687,
-    "hit_rate": 0.487627365356623
+    "n": 689,
+    "hit_rate": 0.48911465892597966
    },
    "safer_call": {
-    "n": 687,
-    "hit_rate": 0.7627365356622998
+    "n": 689,
+    "hit_rate": 0.7634252539912917
    },
    "strong": {
-    "n": 99,
-    "hit_rate": 0.7575757575757576
+    "n": 101,
+    "hit_rate": 0.7623762376237624
    }
   },
   "record_check": {
    "status": "within",
-   "n": 712,
-   "live": 0.49297752808988765,
+   "n": 714,
+   "live": 0.4943977591036415,
    "expected": 0.5080773764126743,
-   "band": 0.03672226000770434,
+   "band": 0.036670792203844595,
    "min_n": 100,
-   "message": "Live hit rate 49.3% over 712 matches is within the tested range (47.1–54.5%)."
+   "message": "Live hit rate 49.4% over 714 matches is within the tested range (47.1–54.5%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
@@ -3048,7 +3048,7 @@
     "rps": 0.16096227659941093
    },
    "graded_by_odds_source": {
-    "none": 250,
+    "none": 252,
     "the_odds_api": 232,
     "footballdata_uk": 230
    },
