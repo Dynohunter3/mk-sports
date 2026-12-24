@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T18:22:27+00:00",
+ "generated_at": "2026-12-24T00:22:14+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -18266,6 +18266,274 @@
     "aliases": [
      "Ein Frankfurt",
      "Eintracht Frankfurt"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-bayern-munchen~fb-ger-leverkusen",
+   "competition": "ger.1",
+   "kickoff": "2027-01-13T19:30:00+00:00",
+   "home_id": "fb-ger-bayern-munchen",
+   "away_id": "fb-ger-leverkusen",
+   "p": {
+    "home": 0.5337,
+    "draw": 0.2577,
+    "away": 0.2087
+   },
+   "expected_goals": [
+    2.6729,
+    1.3213
+   ],
+   "elo": [
+    1751.2472,
+    1642.0768
+   ],
+   "components": {
+    "elo": [
+     0.581,
+     0.238,
+     0.181
+    ],
+    "dc": [
+     0.6583,
+     0.1757,
+     0.1659
+    ],
+    "dcx": [
+     0.6488,
+     0.1907,
+     0.1605
+    ],
+    "gbm_nomkt": [
+     0.5265,
+     0.2734,
+     0.2001
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5337,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7913
+    }
+   },
+   "goals": {
+    "over25": 0.7143,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-24T00:22:14+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ger-bayern-munchen",
+    "name": "Bayern Munich",
+    "aliases": [
+     "Bayern Munich",
+     "Bayern München",
+     "Bayern München (GER)",
+     "FC Bayern München",
+     "FC Bayern München (GER)"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-leverkusen",
+    "name": "Leverkusen",
+    "aliases": [
+     "Bayer 04 Leverkusen",
+     "Bayer 04 Leverkusen (GER)",
+     "Bayer Leverkusen",
+     "Bayer Leverkusen (GER)",
+     "Leverkusen"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-freiburg~fb-ger-hamburg",
+   "competition": "ger.1",
+   "kickoff": "2027-01-13T19:30:00+00:00",
+   "home_id": "fb-ger-freiburg",
+   "away_id": "fb-ger-hamburg",
+   "p": {
+    "home": 0.6627,
+    "draw": 0.2042,
+    "away": 0.133
+   },
+   "expected_goals": [
+    1.9311,
+    0.9162
+   ],
+   "elo": [
+    1570.4257,
+    1416.9898
+   ],
+   "components": {
+    "elo": [
+     0.6389,
+     0.2135,
+     0.1476
+    ],
+    "dc": [
+     0.6061,
+     0.2263,
+     0.1676
+    ],
+    "dcx": [
+     0.503,
+     0.2608,
+     0.2363
+    ],
+    "gbm_nomkt": [
+     0.6594,
+     0.1899,
+     0.1507
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.6627,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.867
+    }
+   },
+   "goals": {
+    "over25": 0.5566,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-24T00:22:14+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ger-freiburg",
+    "name": "Freiburg",
+    "aliases": [
+     "Freiburg",
+     "SC Freiburg"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-hamburg",
+    "name": "Hamburg",
+    "aliases": [
+     "Hamburg",
+     "Hamburger SV"
+    ]
+   }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-union-berlin~fb-ger-paderborn",
+   "competition": "ger.1",
+   "kickoff": "2027-01-13T19:30:00+00:00",
+   "home_id": "fb-ger-union-berlin",
+   "away_id": "fb-ger-paderborn",
+   "p": {
+    "home": 0.4108,
+    "draw": 0.2915,
+    "away": 0.2977
+   },
+   "expected_goals": [
+    1.2302,
+    1.4413
+   ],
+   "elo": [
+    1362.0724,
+    1390.4875
+   ],
+   "components": {
+    "elo": [
+     0.3939,
+     0.2857,
+     0.3204
+    ],
+    "dc": [
+     0.316,
+     0.2703,
+     0.4136
+    ],
+    "dcx": [
+     0.4234,
+     0.2672,
+     0.3094
+    ],
+    "gbm_nomkt": [
+     0.3319,
+     0.3289,
+     0.3392
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4108,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7085
+    }
+   },
+   "goals": {
+    "over25": 0.4792,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-24T00:22:14+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ger-union-berlin",
+    "name": "Union Berlin",
+    "aliases": [
+     "1. FC Union Berlin",
+     "Union Berlin"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-paderborn",
+    "name": "Paderborn",
+    "aliases": [
+     "Paderborn",
+     "SC Paderborn",
+     "SC Paderborn 07"
     ]
    }
   }
