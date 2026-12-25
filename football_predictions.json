@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T18:22:23+00:00",
+ "generated_at": "2026-12-25T00:21:13+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -23038,6 +23038,94 @@
      "SC Paderborn 07"
     ]
    }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-schalke~fb-ger-werder-bremen",
+   "competition": "ger.1",
+   "kickoff": "2027-01-14T19:30:00+00:00",
+   "home_id": "fb-ger-schalke",
+   "away_id": "fb-ger-werder-bremen",
+   "p": {
+    "home": 0.3436,
+    "draw": 0.2925,
+    "away": 0.3639
+   },
+   "expected_goals": [
+    0.9226,
+    1.1974
+   ],
+   "elo": [
+    1388.7599,
+    1451.1722
+   ],
+   "components": {
+    "elo": [
+     0.3502,
+     0.2873,
+     0.3624
+    ],
+    "dc": [
+     0.2763,
+     0.3073,
+     0.4163
+    ],
+    "dcx": [
+     0.2824,
+     0.2575,
+     0.4601
+    ],
+    "gbm_nomkt": [
+     0.2781,
+     0.2937,
+     0.4282
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.3639,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7075
+    }
+   },
+   "goals": {
+    "over25": 0.5012,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-25T00:21:13+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ger-schalke",
+    "name": "Schalke 04",
+    "aliases": [
+     "FC Schalke 04",
+     "FC Schalke 04 (GER)",
+     "Schalke 04"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-werder-bremen",
+    "name": "Werder Bremen",
+    "aliases": [
+     "SV Werder Bremen",
+     "Werder Bremen"
+    ]
+   }
   }
  ],
  "recent": [
@@ -23220,67 +23308,6 @@
      "Sheffield United",
      "Sheffield United FC",
      "Sheffield Utd"
-    ]
-   }
-  },
-  {
-   "match_id": "eng.4/2026-27/fb-eng-crewe~fb-eng-salford",
-   "competition": "eng.4",
-   "kickoff": "2026-12-17T20:00:00+00:00",
-   "home_id": "fb-eng-crewe",
-   "away_id": "fb-eng-salford",
-   "p": {
-    "home": 0.3139,
-    "draw": 0.2594,
-    "away": 0.4267
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-16T21:16:40+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    1,
-    1
-   ],
-   "log_loss": 1.3494568092610242,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4267,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7406
-    }
-   },
-   "goals": {
-    "over25": 0.4921,
-    "btts": null
-   },
-   "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-15T17:00:00+00:00",
-    "fetched_at": "2026-12-16T21:16:26+00:00"
-   },
-   "home": {
-    "id": "fb-eng-crewe",
-    "name": "Crewe",
-    "aliases": [
-     "Crewe",
-     "Crewe Alexandra"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-salford",
-    "name": "Salford",
-    "aliases": [
-     "Salford",
-     "Salford City"
     ]
    }
   },
@@ -32176,7 +32203,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.271009487004339,
    "call": {
     "pick": "home",
     "pick_probability": 0.4582,
@@ -32236,7 +32263,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.2987369575873602,
    "call": {
     "pick": "home",
     "pick_probability": 0.5295,
