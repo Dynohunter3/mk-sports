@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T12:22:40+00:00",
+ "generated_at": "2026-12-25T18:21:35+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -23126,6 +23126,97 @@
      "Werder Bremen"
     ]
    }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-parma~fb-ita-internazionale",
+   "competition": "ita.1",
+   "kickoff": "2027-01-15T17:30:00+00:00",
+   "home_id": "fb-ita-parma",
+   "away_id": "fb-ita-internazionale",
+   "p": {
+    "home": 0.0599,
+    "draw": 0.1134,
+    "away": 0.8267
+   },
+   "expected_goals": [
+    0.7765,
+    2.4731
+   ],
+   "elo": [
+    1386.1171,
+    1721.174
+   ],
+   "components": {
+    "elo": [
+     0.1072,
+     0.1744,
+     0.7184
+    ],
+    "dc": [
+     0.097,
+     0.1577,
+     0.7454
+    ],
+    "dcx": [
+     0.1714,
+     0.2108,
+     0.6179
+    ],
+    "gbm_nomkt": [
+     0.0947,
+     0.1547,
+     0.7505
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.8267,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.9401
+    }
+   },
+   "goals": {
+    "over25": 0.6108,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-25T18:21:35+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-parma",
+    "name": "Parma",
+    "aliases": [
+     "Parma",
+     "Parma Calcio 1913",
+     "Parma FC"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-internazionale",
+    "name": "Inter",
+    "aliases": [
+     "FC Internazionale Milano",
+     "FC Internazionale Milano (ITA)",
+     "Inter",
+     "Inter (ITA)",
+     "Inter Milan"
+    ]
+   }
   }
  ],
  "recent": [
@@ -23308,68 +23399,6 @@
      "Sheffield United",
      "Sheffield United FC",
      "Sheffield Utd"
-    ]
-   }
-  },
-  {
-   "match_id": "ita.1/2026-27/fb-ita-frosinone~fb-ita-lazio",
-   "competition": "ita.1",
-   "kickoff": "2026-12-18T17:30:00+00:00",
-   "home_id": "fb-ita-frosinone",
-   "away_id": "fb-ita-lazio",
-   "p": {
-    "home": 0.336,
-    "draw": 0.2432,
-    "away": 0.4208
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-18T16:57:09+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "result": [
-    2,
-    6
-   ],
-   "log_loss": 0.8656290520171097,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.4208,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7568
-    }
-   },
-   "goals": {
-    "over25": 0.6965,
-    "btts": null
-   },
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-18T16:56:53+00:00",
-    "fetched_at": "2026-12-18T16:56:53+00:00"
-   },
-   "home": {
-    "id": "fb-ita-frosinone",
-    "name": "Frosinone",
-    "aliases": [
-     "Frosinone",
-     "Frosinone Calcio"
-    ]
-   },
-   "away": {
-    "id": "fb-ita-lazio",
-    "name": "Lazio",
-    "aliases": [
-     "Lazio",
-     "Lazio Roma",
-     "SS Lazio"
     ]
    }
   },
