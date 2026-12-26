@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T18:21:35+00:00",
+ "generated_at": "2026-12-26T00:22:58+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -23217,78 +23217,66 @@
      "Inter Milan"
     ]
    }
-  }
- ],
- "recent": [
+  },
   {
-   "match_id": "ned.1/2026-27/fb-ned-telstar~fb-ned-willem-ii",
-   "competition": "ned.1",
-   "kickoff": "2026-12-18T19:00:00+00:00",
-   "home_id": "fb-ned-telstar",
-   "away_id": "fb-ned-willem-ii",
+   "match_id": "ger.1/2026-27/fb-ger-stuttgart~fb-ger-mainz",
+   "competition": "ger.1",
+   "kickoff": "2027-01-15T19:30:00+00:00",
+   "home_id": "fb-ger-stuttgart",
+   "away_id": "fb-ger-mainz",
    "p": {
-    "home": 0.5893,
-    "draw": 0.2392,
-    "away": 0.1714
+    "home": 0.5143,
+    "draw": 0.2686,
+    "away": 0.2171
    },
-   "variant": "no odds yet",
-   "confidence": 0.68,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet",
-    "latest league results not confirmed yet"
+   "expected_goals": [
+    2.1863,
+    1.3142
    ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-13T21:59:26+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    2,
-    0
+   "elo": [
+    1536.6158,
+    1465.3474
    ],
-   "log_loss": 0.5287359958894781,
+   "components": {
+    "elo": [
+     0.5295,
+     0.2565,
+     0.214
+    ],
+    "dc": [
+     0.5683,
+     0.2118,
+     0.2199
+    ],
+    "dcx": [
+     0.5641,
+     0.2165,
+     0.2194
+    ],
+    "gbm_nomkt": [
+     0.567,
+     0.2718,
+     0.1612
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5893,
+    "pick_probability": 0.5143,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8286
+     "probability": 0.7829
     }
    },
    "goals": {
-    "over25": 0.6135,
+    "over25": 0.6886,
     "btts": null
-   },
-   "odds": null,
-   "home": {
-    "id": "fb-ned-telstar",
-    "name": "Telstar",
-    "aliases": [
-     "SC Telstar",
-     "Telstar",
-     "Telstar 1963"
-    ]
-   },
-   "away": {
-    "id": "fb-ned-willem-ii",
-    "name": "Willem II",
-    "aliases": [
-     "Willem II",
-     "Willem II Tilburg"
-    ]
-   }
-  },
-  {
-   "match_id": "ger.1/2026-27/fb-ger-bayern-munchen~fb-ger-werder-bremen",
-   "competition": "ger.1",
-   "kickoff": "2026-12-18T19:30:00+00:00",
-   "home_id": "fb-ger-bayern-munchen",
-   "away_id": "fb-ger-werder-bremen",
-   "p": {
-    "home": 0.7647,
-    "draw": 0.1531,
-    "away": 0.0822
    },
    "variant": "no odds yet",
    "confidence": 0.8,
@@ -23296,176 +23284,476 @@
    "confidence_reasons": [
     "no bookmaker odds yet"
    ],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    2,
-    0
-   ],
-   "log_loss": 0.2682774297082653,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.7647,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.9178
-    }
-   },
-   "goals": {
-    "over25": 0.7747,
-    "btts": null
-   },
+   "made_at": "2026-12-26T00:22:58+00:00",
+   "last_change": "first prediction",
    "odds": null,
+   "versions": 1,
    "home": {
-    "id": "fb-ger-bayern-munchen",
-    "name": "Bayern Munich",
+    "id": "fb-ger-stuttgart",
+    "name": "Stuttgart",
     "aliases": [
-     "Bayern Munich",
-     "Bayern München",
-     "Bayern München (GER)",
-     "FC Bayern München",
-     "FC Bayern München (GER)"
+     "Stuttgart",
+     "VfB Stuttgart",
+     "VfB Stuttgart (GER)"
     ]
    },
    "away": {
-    "id": "fb-ger-werder-bremen",
-    "name": "Werder Bremen",
+    "id": "fb-ger-mainz",
+    "name": "Mainz",
     "aliases": [
-     "SV Werder Bremen",
-     "Werder Bremen"
+     "1. FSV Mainz 05",
+     "FSV Mainz 05",
+     "Mainz"
     ]
    }
   },
   {
-   "match_id": "eng.2/2026-27/fb-eng-west-brom~fb-eng-sheffield-united",
-   "competition": "eng.2",
-   "kickoff": "2026-12-18T20:00:00+00:00",
-   "home_id": "fb-eng-west-brom",
-   "away_id": "fb-eng-sheffield-united",
+   "match_id": "fra.1/2026-27/fb-fra-marseille~fb-fra-lille",
+   "competition": "fra.1",
+   "kickoff": "2027-01-15T19:45:00+00:00",
+   "home_id": "fb-fra-marseille",
+   "away_id": "fb-fra-lille",
    "p": {
-    "home": 0.4787,
-    "draw": 0.2654,
-    "away": 0.2559
+    "home": 0.4099,
+    "draw": 0.2843,
+    "away": 0.3058
    },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-15T14:12:14+00:00",
-   "last_change": "new results updated the ratings",
-   "result": [
-    2,
-    0
+   "expected_goals": [
+    1.5169,
+    1.1737
    ],
-   "log_loss": 0.7366950776150468,
+   "elo": [
+    1624.9968,
+    1598.5698
+   ],
+   "components": {
+    "elo": [
+     0.4678,
+     0.2737,
+     0.2585
+    ],
+    "dc": [
+     0.4517,
+     0.2543,
+     0.294
+    ],
+    "dcx": [
+     0.4339,
+     0.2461,
+     0.32
+    ],
+    "gbm_nomkt": [
+     0.4601,
+     0.2494,
+     0.2905
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4787,
+    "pick_probability": 0.4099,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7441
+     "call": "home or away",
+     "probability": 0.7157
     }
    },
    "goals": {
-    "over25": 0.4732,
+    "over25": 0.5121,
     "btts": null
    },
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2026-12-12T11:51:46+00:00",
-    "fetched_at": "2026-12-12T11:51:46+00:00"
-   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-26T00:22:58+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
    "home": {
-    "id": "fb-eng-west-brom",
-    "name": "West Brom",
+    "id": "fb-fra-marseille",
+    "name": "Marseille",
     "aliases": [
-     "West Brom",
-     "West Bromwich Albion",
-     "West Bromwich Albion FC"
+     "Marseille",
+     "Olympique Marseille",
+     "Olympique de Marseille"
     ]
    },
    "away": {
-    "id": "fb-eng-sheffield-united",
-    "name": "Sheffield United",
+    "id": "fb-fra-lille",
+    "name": "Lille",
     "aliases": [
-     "Sheffield United",
-     "Sheffield United FC",
-     "Sheffield Utd"
+     "Lille",
+     "Lille OSC",
+     "Lille OSC (FRA)"
     ]
    }
   },
   {
-   "match_id": "ita.1/2026-27/fb-ita-lecce~fb-ita-internazionale",
+   "match_id": "ita.1/2026-27/fb-ita-atalanta~fb-ita-roma",
    "competition": "ita.1",
-   "kickoff": "2026-12-18T19:45:00+00:00",
-   "home_id": "fb-ita-lecce",
-   "away_id": "fb-ita-internazionale",
+   "kickoff": "2027-01-15T19:45:00+00:00",
+   "home_id": "fb-ita-atalanta",
+   "away_id": "fb-ita-roma",
    "p": {
-    "home": 0.0879,
-    "draw": 0.1542,
-    "away": 0.7579
+    "home": 0.2724,
+    "draw": 0.2781,
+    "away": 0.4494
    },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-cbfa4a1f",
-   "made_at": "2026-12-18T16:57:09+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "result": [
-    1,
-    5
+   "expected_goals": [
+    1.3135,
+    1.6321
    ],
-   "log_loss": 0.2772071345341167,
+   "elo": [
+    1549.5431,
+    1638.1973
+   ],
+   "components": {
+    "elo": [
+     0.3181,
+     0.2855,
+     0.3965
+    ],
+    "dc": [
+     0.3086,
+     0.2422,
+     0.4493
+    ],
+    "dcx": [
+     0.4116,
+     0.2246,
+     0.3637
+    ],
+    "gbm_nomkt": [
+     0.3758,
+     0.2731,
+     0.351
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
    "call": {
     "pick": "away",
-    "pick_probability": 0.7579,
+    "pick_probability": 0.4494,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.7276
+    }
+   },
+   "goals": {
+    "over25": 0.6075,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-26T00:22:58+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-atalanta",
+    "name": "Atalanta",
+    "aliases": [
+     "Atalanta",
+     "Atalanta (ITA)",
+     "Atalanta BC",
+     "Atalanta BC (ITA)"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-roma",
+    "name": "Roma",
+    "aliases": [
+     "AS Roma",
+     "AS Roma (ITA)",
+     "Roma"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.2/2026-27/fb-eng-west-ham~fb-eng-swansea",
+   "competition": "eng.2",
+   "kickoff": "2027-01-15T20:00:00+00:00",
+   "home_id": "fb-eng-west-ham",
+   "away_id": "fb-eng-swansea",
+   "p": {
+    "home": 0.5823,
+    "draw": 0.2396,
+    "away": 0.1781
+   },
+   "expected_goals": [
+    2.107,
+    1.1398
+   ],
+   "elo": [
+    1553.1329,
+    1481.3278
+   ],
+   "components": {
+    "elo": [
+     0.5302,
+     0.2563,
+     0.2135
+    ],
+    "dc": [
+     0.593,
+     0.2105,
+     0.1964
+    ],
+    "dcx": [
+     0.6327,
+     0.2044,
+     0.163
+    ],
+    "gbm_nomkt": [
+     0.644,
+     0.2018,
+     0.1542
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5823,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8219
+    }
+   },
+   "goals": {
+    "over25": 0.6284,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-26T00:22:58+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-eng-west-ham",
+    "name": "West Ham",
+    "aliases": [
+     "West Ham",
+     "West Ham United",
+     "West Ham United FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-swansea",
+    "name": "Swansea",
+    "aliases": [
+     "Swansea",
+     "Swansea City",
+     "Swansea City AFC"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-alverca~fb-por-porto",
+   "competition": "por.1",
+   "kickoff": "2027-01-15T20:15:00+00:00",
+   "home_id": "fb-por-alverca",
+   "away_id": "fb-por-porto",
+   "p": {
+    "home": 0.1104,
+    "draw": 0.1795,
+    "away": 0.7101
+   },
+   "expected_goals": [
+    0.7526,
+    2.0112
+   ],
+   "elo": [
+    1378.2541,
+    1698.9601
+   ],
+   "components": {
+    "elo": [
+     0.115,
+     0.1828,
+     0.7021
+    ],
+    "dc": [
+     0.1326,
+     0.1965,
+     0.6709
+    ],
+    "dcx": [
+     0.1897,
+     0.2336,
+     0.5767
+    ],
+    "gbm_nomkt": [
+     0.1156,
+     0.155,
+     0.7294
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.7101,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9121
+     "probability": 0.8896
     }
    },
    "goals": {
-    "over25": 0.5916,
+    "over25": 0.5473,
     "btts": null
    },
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-18T16:56:53+00:00",
-    "fetched_at": "2026-12-18T16:56:53+00:00"
-   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-26T00:22:58+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
    "home": {
-    "id": "fb-ita-lecce",
-    "name": "Lecce",
+    "id": "fb-por-alverca",
+    "name": "Alverca",
     "aliases": [
-     "Lecce",
-     "US Lecce"
+     "Alverca",
+     "FC Alverca"
     ]
    },
    "away": {
-    "id": "fb-ita-internazionale",
-    "name": "Inter",
+    "id": "fb-por-porto",
+    "name": "Porto",
     "aliases": [
-     "FC Internazionale Milano",
-     "FC Internazionale Milano (ITA)",
-     "Inter",
-     "Inter (ITA)",
-     "Inter Milan"
+     "FC Porto",
+     "FC Porto (POR)",
+     "Porto"
     ]
    }
   },
+  {
+   "match_id": "por.1/2026-27/fb-por-sporting-braga~fb-por-moreirense",
+   "competition": "por.1",
+   "kickoff": "2027-01-16T00:00:00+00:00",
+   "home_id": "fb-por-sporting-braga",
+   "away_id": "fb-por-moreirense",
+   "p": {
+    "home": 0.7331,
+    "draw": 0.1693,
+    "away": 0.0976
+   },
+   "expected_goals": [
+    2.0276,
+    0.8908
+   ],
+   "elo": [
+    1504.1273,
+    1351.329
+   ],
+   "components": {
+    "elo": [
+     0.6381,
+     0.2139,
+     0.1481
+    ],
+    "dc": [
+     0.6402,
+     0.2007,
+     0.1591
+    ],
+    "dcx": [
+     0.5739,
+     0.238,
+     0.1881
+    ],
+    "gbm_nomkt": [
+     0.6551,
+     0.2074,
+     0.1375
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.7331,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.9024
+    }
+   },
+   "goals": {
+    "over25": 0.5397,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-26T00:22:58+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-por-sporting-braga",
+    "name": "Sp Braga",
+    "aliases": [
+     "Braga",
+     "Sp Braga",
+     "Sporting Braga",
+     "Sporting Clube de Braga"
+    ]
+   },
+   "away": {
+    "id": "fb-por-moreirense",
+    "name": "Moreirense",
+    "aliases": [
+     "Moreirense",
+     "Moreirense FC"
+    ]
+   }
+  }
+ ],
+ "recent": [
   {
    "match_id": "tur.1/2026-27/fb-tur-konyaspor~fb-tur-eyupspor",
    "competition": "tur.1",
