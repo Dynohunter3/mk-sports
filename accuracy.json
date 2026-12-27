@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T18:27:04+00:00",
+ "generated_at": "2026-12-27T00:25:53+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 733,
-   "correct": 358,
-   "hit_rate": 0.48840381991814463,
-   "log_loss": 1.0089989719019126,
-   "brier": 0.603327693881102,
+   "n": 735,
+   "correct": 359,
+   "hit_rate": 0.4884353741496599,
+   "log_loss": 1.0091859653708006,
+   "brier": 0.6035258018357851,
    "by_confidence": {
     "high": {
-     "n": 657,
-     "hit_rate": 0.5007610350076104
+     "n": 659,
+     "hit_rate": 0.5007587253414264
     },
     "medium": {
      "n": 72,
@@ -23,7 +23,7 @@
      "hit_rate": 0.25
     }
    },
-   "rps": 0.20244743378969898
+   "rps": 0.2023699090591228
   },
   "competitions": {
    "bel.1": {
@@ -40,15 +40,15 @@
     }
    },
    "eng.1": {
-    "n": 57,
-    "correct": 26,
-    "hit_rate": 0.45614035087719296,
-    "log_loss": 1.0630620123499217,
-    "brier": 0.6406198145967513,
+    "n": 59,
+    "correct": 27,
+    "hit_rate": 0.4576271186440678,
+    "log_loss": 1.063558861820037,
+    "brier": 0.6418236299401542,
     "by_confidence": {
      "high": {
-      "n": 21,
-      "hit_rate": 0.5714285714285714
+      "n": 23,
+      "hit_rate": 0.5652173913043478
      },
      "medium": {
       "n": 36,
@@ -333,8 +333,8 @@
     "hit_rate": 0.7757009345794392
    },
    "likely": {
-    "n": 224,
-    "hit_rate": 0.5267857142857143
+    "n": 226,
+    "hit_rate": 0.5265486725663717
    },
    "lean": {
     "n": 286,
@@ -350,14 +350,58 @@
    "hit_rate": 0.5555555555555556
   },
   "safer_call": {
-   "n": 733,
-   "hit_rate": 0.7667121418826739
+   "n": 735,
+   "hit_rate": 0.7673469387755102
   },
   "over25": {
-   "n": 733,
-   "hit_rate": 0.5934515688949522
+   "n": 735,
+   "hit_rate": 0.5931972789115646
   },
   "recent": [
+   {
+    "match_id": "eng.1/2026-27/fb-eng-newcastle~fb-eng-manchester-city",
+    "competition": "eng.1",
+    "kickoff": "2026-12-26T20:00:00+00:00",
+    "made_at": "2026-12-26T19:03:45+00:00",
+    "p": {
+     "home": 0.2435,
+     "draw": 0.2545,
+     "away": 0.5019
+    },
+    "home": "Newcastle",
+    "away": "Man City",
+    "score": "1-2",
+    "pick": "away",
+    "probability": 0.5019,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "eng.1/2026-27/fb-eng-hull~fb-eng-liverpool",
+    "competition": "eng.1",
+    "kickoff": "2026-12-26T17:30:00+00:00",
+    "made_at": "2026-12-26T16:45:02+00:00",
+    "p": {
+     "home": 0.1694,
+     "draw": 0.2308,
+     "away": 0.5998
+    },
+    "home": "Hull",
+    "away": "Liverpool",
+    "score": "1-1",
+    "pick": "away",
+    "probability": 0.5998,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
    {
     "match_id": "eng.1/2026-27/fb-eng-everton~fb-eng-sunderland",
     "competition": "eng.1",
@@ -2953,74 +2997,30 @@
     "safer_call": "home or away",
     "safer_correct": 0,
     "over25_correct": 1
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-wimbledon~fb-eng-oxford",
-    "competition": "eng.3",
-    "kickoff": "2026-12-19T15:00:00+00:00",
-    "made_at": "2026-12-19T14:57:26+00:00",
-    "p": {
-     "home": 0.252,
-     "draw": 0.2638,
-     "away": 0.4842
-    },
-    "home": "AFC Wimbledon",
-    "away": "Oxford",
-    "score": "0-1",
-    "pick": "away",
-    "probability": 0.4842,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "away or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-wycombe~fb-eng-doncaster",
-    "competition": "eng.3",
-    "kickoff": "2026-12-19T15:00:00+00:00",
-    "made_at": "2026-12-19T14:57:26+00:00",
-    "p": {
-     "home": 0.5061,
-     "draw": 0.2514,
-     "away": 0.2425
-    },
-    "home": "Wycombe",
-    "away": "Doncaster",
-    "score": "0-1",
-    "pick": "home",
-    "probability": 0.5061,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 0,
-    "over25_correct": 0
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 85,
-    "hit_rate": 0.5411764705882353
+    "n": 78,
+    "hit_rate": 0.5769230769230769
    },
    "safer_call": {
-    "n": 85,
-    "hit_rate": 0.8235294117647058
+    "n": 78,
+    "hit_rate": 0.8589743589743589
    },
    "strong": {
-    "n": 16,
+    "n": 15,
     "hit_rate": 1.0
    }
   },
   "last_30_days": {
    "matches": {
-    "n": 689,
-    "hit_rate": 0.4847605224963715
+    "n": 690,
+    "hit_rate": 0.48405797101449277
    },
    "safer_call": {
-    "n": 689,
-    "hit_rate": 0.7692307692307693
+    "n": 690,
+    "hit_rate": 0.7695652173913043
    },
    "strong": {
     "n": 100,
@@ -3029,44 +3029,44 @@
   },
   "record_check": {
    "status": "within",
-   "n": 733,
-   "live": 0.48840381991814463,
+   "n": 735,
+   "live": 0.4884353741496599,
    "expected": 0.5080773764126743,
-   "band": 0.03619240230302823,
+   "band": 0.03614312739617181,
    "min_n": 100,
-   "message": "Live hit rate 48.8% over 733 matches is within the tested range (47.2–54.4%)."
+   "message": "Live hit rate 48.8% over 735 matches is within the tested range (47.2–54.4%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
-   "matches": 83,
+   "matches": 85,
    "fresh": {
-    "hit_rate": 0.5421686746987951,
-    "rps": 0.17432008175782646
+    "hit_rate": 0.5411764705882353,
+    "rps": 0.1743115409000648
    },
    "tue_fri": {
-    "hit_rate": 0.5542168674698795,
-    "rps": 0.17582536147578035
+    "hit_rate": 0.5529411764705883,
+    "rps": 0.17580447146855302
    },
    "graded_by_odds_source": {
     "none": 252,
-    "the_odds_api": 251,
+    "the_odds_api": 253,
     "footballdata_uk": 230
    },
    "odds_api_older_left_out": 161
   },
   "bookmaker_same_matches": {
    "definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with (margin removed); matches predicted without prices are left out. RPS: lower is better",
-   "n": 698,
-   "model_hit_rate": 0.497134670487106,
-   "bookmaker_hit_rate": 0.4899713467048711,
-   "model_rps": 0.20005803884909373,
-   "bookmaker_rps": 0.20014649184763258,
+   "n": 700,
+   "model_hit_rate": 0.49714285714285716,
+   "bookmaker_hit_rate": 0.49,
+   "model_rps": 0.19998346472467624,
+   "bookmaker_rps": 0.20007666345669864,
    "last_30_days": {
-    "n": 654,
-    "model_hit_rate": 0.4938837920489297,
-    "bookmaker_hit_rate": 0.48623853211009177,
-    "model_rps": 0.20001257466504274,
-    "bookmaker_rps": 0.20007455494645784
+    "n": 655,
+    "model_hit_rate": 0.49312977099236643,
+    "bookmaker_hit_rate": 0.4854961832061069,
+    "model_rps": 0.20003393121411325,
+    "bookmaker_rps": 0.20010473942114504
    }
   }
  },
