@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-27T12:25:54+00:00",
+ "generated_at": "2026-12-27T18:29:57+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 735,
-   "correct": 359,
-   "hit_rate": 0.4884353741496599,
-   "log_loss": 1.0091859653708006,
-   "brier": 0.6035258018357851,
+   "n": 737,
+   "correct": 361,
+   "hit_rate": 0.4898236092265943,
+   "log_loss": 1.0081422294600348,
+   "brier": 0.6027710577861056,
    "by_confidence": {
     "high": {
-     "n": 659,
-     "hit_rate": 0.5007587253414264
+     "n": 661,
+     "hit_rate": 0.5022692889561271
     },
     "medium": {
      "n": 72,
@@ -23,7 +23,7 @@
      "hit_rate": 0.25
     }
    },
-   "rps": 0.2023699090591228
+   "rps": 0.202173845869562
   },
   "competitions": {
    "bel.1": {
@@ -40,15 +40,15 @@
     }
    },
    "eng.1": {
-    "n": 59,
-    "correct": 27,
-    "hit_rate": 0.4576271186440678,
-    "log_loss": 1.063558861820037,
-    "brier": 0.6418236299401542,
+    "n": 60,
+    "correct": 28,
+    "hit_rate": 0.4666666666666667,
+    "log_loss": 1.0544550695764339,
+    "brier": 0.6352243567081965,
     "by_confidence": {
      "high": {
-      "n": 23,
-      "hit_rate": 0.5652173913043478
+      "n": 24,
+      "hit_rate": 0.5833333333333334
      },
      "medium": {
       "n": 36,
@@ -254,15 +254,15 @@
     }
    },
    "por.1": {
-    "n": 36,
-    "correct": 18,
-    "hit_rate": 0.5,
-    "log_loss": 0.8847578330812969,
-    "brier": 0.5254974057662783,
+    "n": 37,
+    "correct": 19,
+    "hit_rate": 0.5135135135135135,
+    "log_loss": 0.880624033195406,
+    "brier": 0.5222390435303012,
     "by_confidence": {
      "high": {
-      "n": 33,
-      "hit_rate": 0.48484848484848486
+      "n": 34,
+      "hit_rate": 0.5
      },
      "medium": {
       "n": 3,
@@ -333,12 +333,12 @@
     "hit_rate": 0.7757009345794392
    },
    "likely": {
-    "n": 226,
-    "hit_rate": 0.5265486725663717
+    "n": 227,
+    "hit_rate": 0.5286343612334802
    },
    "lean": {
-    "n": 286,
-    "hit_rate": 0.3811188811188811
+    "n": 287,
+    "hit_rate": 0.3832752613240418
    },
    "toss-up": {
     "n": 116,
@@ -350,14 +350,58 @@
    "hit_rate": 0.5555555555555556
   },
   "safer_call": {
-   "n": 735,
-   "hit_rate": 0.7673469387755102
+   "n": 737,
+   "hit_rate": 0.76797829036635
   },
   "over25": {
-   "n": 735,
-   "hit_rate": 0.5931972789115646
+   "n": 737,
+   "hit_rate": 0.592944369063772
   },
   "recent": [
+   {
+    "match_id": "por.1/2026-27/fb-por-santa-clara~fb-por-estrela",
+    "competition": "por.1",
+    "kickoff": "2026-12-27T15:30:00+00:00",
+    "made_at": "2026-12-27T14:43:31+00:00",
+    "p": {
+     "home": 0.481,
+     "draw": 0.2814,
+     "away": 0.2376
+    },
+    "home": "Santa Clara",
+    "away": "Estrela",
+    "score": "4-0",
+    "pick": "home",
+    "probability": 0.481,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.1/2026-27/fb-eng-coventry~fb-eng-chelsea",
+    "competition": "eng.1",
+    "kickoff": "2026-12-27T14:00:00+00:00",
+    "made_at": "2026-12-27T13:14:59+00:00",
+    "p": {
+     "home": 0.1777,
+     "draw": 0.2262,
+     "away": 0.5961
+    },
+    "home": "Coventry",
+    "away": "Chelsea",
+    "score": "1-3",
+    "pick": "away",
+    "probability": 0.5961,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
    {
     "match_id": "eng.1/2026-27/fb-eng-newcastle~fb-eng-manchester-city",
     "competition": "eng.1",
@@ -2953,74 +2997,30 @@
     "safer_call": "home or away",
     "safer_correct": 1,
     "over25_correct": 1
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-stockport~fb-eng-milton-keynes-dons",
-    "competition": "eng.3",
-    "kickoff": "2026-12-19T15:00:00+00:00",
-    "made_at": "2026-12-19T14:57:26+00:00",
-    "p": {
-     "home": 0.5851,
-     "draw": 0.2311,
-     "away": 0.1838
-    },
-    "home": "Stockport",
-    "away": "Milton Keynes Dons",
-    "score": "2-0",
-    "pick": "home",
-    "probability": 0.5851,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
-   },
-   {
-    "match_id": "eng.3/2026-27/fb-eng-wigan~fb-eng-peterboro",
-    "competition": "eng.3",
-    "kickoff": "2026-12-19T15:00:00+00:00",
-    "made_at": "2026-12-19T14:57:26+00:00",
-    "p": {
-     "home": 0.4298,
-     "draw": 0.2657,
-     "away": 0.3046
-    },
-    "home": "Wigan",
-    "away": "Peterboro",
-    "score": "1-1",
-    "pick": "home",
-    "probability": 0.4298,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or away",
-    "safer_correct": 0,
-    "over25_correct": 1
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 74,
-    "hit_rate": 0.581081081081081
+    "n": 37,
+    "hit_rate": 0.5135135135135135
    },
    "safer_call": {
-    "n": 74,
-    "hit_rate": 0.8783783783783784
+    "n": 37,
+    "hit_rate": 0.8378378378378378
    },
    "strong": {
-    "n": 14,
+    "n": 7,
     "hit_rate": 1.0
    }
   },
   "last_30_days": {
    "matches": {
-    "n": 690,
-    "hit_rate": 0.48405797101449277
+    "n": 692,
+    "hit_rate": 0.48554913294797686
    },
    "safer_call": {
-    "n": 690,
-    "hit_rate": 0.7695652173913043
+    "n": 692,
+    "hit_rate": 0.7702312138728323
    },
    "strong": {
     "n": 100,
@@ -3029,44 +3029,44 @@
   },
   "record_check": {
    "status": "within",
-   "n": 735,
-   "live": 0.4884353741496599,
+   "n": 737,
+   "live": 0.4898236092265943,
    "expected": 0.5080773764126743,
-   "band": 0.03614312739617181,
+   "band": 0.036094053201921425,
    "min_n": 100,
-   "message": "Live hit rate 48.8% over 735 matches is within the tested range (47.2–54.4%)."
+   "message": "Live hit rate 49.0% over 737 matches is within the tested range (47.2–54.4%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
-   "matches": 85,
+   "matches": 87,
    "fresh": {
-    "hit_rate": 0.5411764705882353,
-    "rps": 0.1743115409000648
+    "hit_rate": 0.5517241379310345,
+    "rps": 0.17329565774617725
    },
    "tue_fri": {
-    "hit_rate": 0.5529411764705883,
-    "rps": 0.17580447146855302
+    "hit_rate": 0.5632183908045977,
+    "rps": 0.17492844687932846
    },
    "graded_by_odds_source": {
     "none": 252,
-    "the_odds_api": 253,
+    "the_odds_api": 255,
     "footballdata_uk": 230
    },
    "odds_api_older_left_out": 161
   },
   "bookmaker_same_matches": {
    "definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with (margin removed); matches predicted without prices are left out. RPS: lower is better",
-   "n": 700,
-   "model_hit_rate": 0.49714285714285716,
-   "bookmaker_hit_rate": 0.49,
-   "model_rps": 0.19998346472467624,
-   "bookmaker_rps": 0.20007666345669864,
+   "n": 702,
+   "model_hit_rate": 0.4985754985754986,
+   "bookmaker_hit_rate": 0.49145299145299143,
+   "model_rps": 0.19978442529157445,
+   "bookmaker_rps": 0.19988298519232414,
    "last_30_days": {
-    "n": 655,
-    "model_hit_rate": 0.49312977099236643,
-    "bookmaker_hit_rate": 0.4854961832061069,
-    "model_rps": 0.20003393121411325,
-    "bookmaker_rps": 0.20010473942114504
+    "n": 657,
+    "model_hit_rate": 0.4946727549467275,
+    "bookmaker_hit_rate": 0.487062404870624,
+    "model_rps": 0.19982110531606712,
+    "bookmaker_rps": 0.1998977100550571
    }
   }
  },
