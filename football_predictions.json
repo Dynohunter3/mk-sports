@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-27T06:23:04+00:00",
+ "generated_at": "2026-12-27T11:15:05+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -619,9 +619,9 @@
    "home_id": "fb-sco-hearts",
    "away_id": "fb-sco-hibernian",
    "p": {
-    "home": 0.6161,
-    "draw": 0.212,
-    "away": 0.1719
+    "home": 0.6396,
+    "draw": 0.2013,
+    "away": 0.159
    },
    "expected_goals": [
     2.051,
@@ -653,19 +653,19 @@
      0.1223
     ],
     "market": [
-     0.5969,
-     0.2225,
-     0.1806
+     0.6199,
+     0.2154,
+     0.1647
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.6161,
+    "pick_probability": 0.6396,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8281
+     "probability": 0.841
     }
    },
    "goals": {
@@ -676,24 +676,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2026-12-26T16:45:02+00:00",
+   "made_at": "2026-12-27T11:15:05+00:00",
    "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-26T16:44:47+00:00",
-    "fetched_at": "2026-12-26T16:44:47+00:00"
+    "quoted_at": "2026-12-27T11:14:45+00:00",
+    "fetched_at": "2026-12-27T11:14:45+00:00"
    },
-   "versions": 3,
+   "versions": 4,
    "previous": {
     "p": {
-     "home": 0.6136,
-     "draw": 0.2133,
-     "away": 0.173
+     "home": 0.6161,
+     "draw": 0.212,
+     "away": 0.1719
     },
     "pick": "home",
-    "made_at": "2026-12-26T14:13:43+00:00"
+    "made_at": "2026-12-26T16:45:02+00:00"
    },
    "home": {
     "id": "fb-sco-hearts",
@@ -23302,6 +23302,96 @@
      "Deportivo Alavés"
     ]
    }
+  },
+  {
+   "match_id": "ned.1/2026-27/fb-ned-utrecht~fb-ned-twente",
+   "competition": "ned.1",
+   "kickoff": "2027-01-17T11:15:00+00:00",
+   "home_id": "fb-ned-utrecht",
+   "away_id": "fb-ned-twente",
+   "p": {
+    "home": 0.1675,
+    "draw": 0.2323,
+    "away": 0.6002
+   },
+   "expected_goals": [
+    1.3111,
+    1.9236
+   ],
+   "elo": [
+    1423.4402,
+    1570.2736
+   ],
+   "components": {
+    "elo": [
+     0.253,
+     0.272,
+     0.475
+    ],
+    "dc": [
+     0.2532,
+     0.2368,
+     0.51
+    ],
+    "dcx": [
+     0.2287,
+     0.233,
+     0.5383
+    ],
+    "gbm_nomkt": [
+     0.1212,
+     0.194,
+     0.6848
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.6002,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.8325
+    }
+   },
+   "goals": {
+    "over25": 0.6483,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.68,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet",
+    "latest league results not confirmed yet"
+   ],
+   "made_at": "2026-12-27T11:15:05+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ned-utrecht",
+    "name": "Utrecht",
+    "aliases": [
+     "FC Utrecht",
+     "Utrecht"
+    ]
+   },
+   "away": {
+    "id": "fb-ned-twente",
+    "name": "Twente",
+    "aliases": [
+     "FC Twente",
+     "FC Twente '65",
+     "FC Twente Enschede",
+     "Twente"
+    ]
+   }
   }
  ],
  "recent": [
@@ -24212,132 +24302,6 @@
      "Estoril",
      "GD Estoril",
      "GD Estoril Praia"
-    ]
-   }
-  },
-  {
-   "match_id": "tur.1/2026-27/fb-tur-genclerbirligi~fb-tur-corum",
-   "competition": "tur.1",
-   "kickoff": "2026-12-20T10:30:00+00:00",
-   "home_id": "fb-tur-genclerbirligi",
-   "away_id": "fb-tur-corum",
-   "p": {
-    "home": 0.337,
-    "draw": 0.3067,
-    "away": 0.3564
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-7e33852c",
-   "made_at": "2026-12-20T09:44:22+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "result": [
-    2,
-    1
-   ],
-   "log_loss": 1.0877696387658036,
-   "call": {
-    "pick": "draw",
-    "pick_probability": 0.3067,
-    "tier": "toss-up",
-    "draw_call": true,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.663
-    }
-   },
-   "goals": {
-    "over25": 0.5665,
-    "btts": null
-   },
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T09:43:55+00:00",
-    "fetched_at": "2026-12-20T09:43:55+00:00"
-   },
-   "home": {
-    "id": "fb-tur-genclerbirligi",
-    "name": "Genclerbirligi",
-    "aliases": [
-     "Genclerbirligi",
-     "Genclerbirligi SK",
-     "Gençlerbirliği"
-    ]
-   },
-   "away": {
-    "id": "fb-tur-corum",
-    "name": "Corum",
-    "aliases": [
-     "Corum",
-     "Çorum FK"
-    ]
-   }
-  },
-  {
-   "match_id": "ned.1/2026-27/fb-ned-nec~fb-ned-den-haag",
-   "competition": "ned.1",
-   "kickoff": "2026-12-20T11:15:00+00:00",
-   "home_id": "fb-ned-nec",
-   "away_id": "fb-ned-den-haag",
-   "p": {
-    "home": 0.6317,
-    "draw": 0.2064,
-    "away": 0.1619
-   },
-   "variant": "with odds",
-   "confidence": 0.85,
-   "confidence_label": "high",
-   "confidence_reasons": [
-    "latest league results not confirmed yet"
-   ],
-   "model_version": "fb-2026-12-7e33852c",
-   "made_at": "2026-12-20T10:13:44+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "result": [
-    3,
-    0
-   ],
-   "log_loss": 0.45932145526179785,
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6317,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8381
-    }
-   },
-   "goals": {
-    "over25": 0.6904,
-    "btts": null
-   },
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T10:13:30+00:00",
-    "fetched_at": "2026-12-20T10:13:30+00:00"
-   },
-   "home": {
-    "id": "fb-ned-nec",
-    "name": "Nijmegen",
-    "aliases": [
-     "NEC",
-     "NEC Nijmegen",
-     "Nijmegen"
-    ]
-   },
-   "away": {
-    "id": "fb-ned-den-haag",
-    "name": "Den Haag",
-    "aliases": [
-     "ADO Den Haag",
-     "Den Haag"
     ]
    }
   },
