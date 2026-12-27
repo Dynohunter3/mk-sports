@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-27T11:44:57+00:00",
+ "generated_at": "2026-12-27T12:21:06+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,595 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "por.1/2026-27/fb-por-benfica~fb-por-sporting-lisbon",
-   "competition": "por.1",
-   "kickoff": "2026-12-27T12:00:00+00:00",
-   "home_id": "fb-por-benfica",
-   "away_id": "fb-por-sporting-lisbon",
-   "p": {
-    "home": 0.5751,
-    "draw": 0.2441,
-    "away": 0.1808
-   },
-   "expected_goals": [
-    1.7985,
-    1.5137
-   ],
-   "elo": [
-    1682.0462,
-    1675.8521
-   ],
-   "components": {
-    "elo": [
-     0.4402,
-     0.2794,
-     0.2804
-    ],
-    "dc": [
-     0.4485,
-     0.2225,
-     0.329
-    ],
-    "dcx": [
-     0.3923,
-     0.2385,
-     0.3692
-    ],
-    "gbm_nomkt": [
-     0.4599,
-     0.2635,
-     0.2767
-    ],
-    "market": [
-     null,
-     null,
-     null
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.5751,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8192
-    }
-   },
-   "goals": {
-    "over25": 0.6483,
-    "btts": null
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-24T18:22:23+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 20,
-   "previous": {
-    "p": {
-     "home": 0.5598,
-     "draw": 0.2503,
-     "away": 0.1899
-    },
-    "pick": "home",
-    "made_at": "2026-12-23T06:20:46+00:00"
-   },
-   "home": {
-    "id": "fb-por-benfica",
-    "name": "Benfica",
-    "aliases": [
-     "Benfica",
-     "SL Benfica",
-     "SL Benfica (POR)",
-     "Sport Lisboa e Benfica",
-     "Sport Lisboa e Benfica (POR)"
-    ]
-   },
-   "away": {
-    "id": "fb-por-sporting-lisbon",
-    "name": "Sp Lisbon",
-    "aliases": [
-     "Sp Lisbon",
-     "Sporting CP",
-     "Sporting CP (POR)",
-     "Sporting Clube de Portugal",
-     "Sporting Clube de Portugal (POR)",
-     "Sporting Lisbon"
-    ]
-   }
-  },
-  {
-   "match_id": "por.1/2026-27/fb-por-casa-pia~fb-por-famalicao",
-   "competition": "por.1",
-   "kickoff": "2026-12-27T12:00:00+00:00",
-   "home_id": "fb-por-casa-pia",
-   "away_id": "fb-por-famalicao",
-   "p": {
-    "home": 0.3471,
-    "draw": 0.2893,
-    "away": 0.3636
-   },
-   "expected_goals": [
-    0.877,
-    1.4355
-   ],
-   "elo": [
-    1304.7053,
-    1443.1434
-   ],
-   "components": {
-    "elo": [
-     0.2618,
-     0.2747,
-     0.4635
-    ],
-    "dc": [
-     0.233,
-     0.2626,
-     0.5044
-    ],
-    "dcx": [
-     0.2816,
-     0.2698,
-     0.4486
-    ],
-    "gbm_nomkt": [
-     0.2528,
-     0.2646,
-     0.4826
-    ],
-    "market": [
-     null,
-     null,
-     null
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.3636,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7107
-    }
-   },
-   "goals": {
-    "over25": 0.4436,
-    "btts": null
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-24T18:22:23+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 19,
-   "previous": {
-    "p": {
-     "home": 0.3482,
-     "draw": 0.289,
-     "away": 0.3628
-    },
-    "pick": "away",
-    "made_at": "2026-12-23T06:20:46+00:00"
-   },
-   "home": {
-    "id": "fb-por-casa-pia",
-    "name": "Casa Pia",
-    "aliases": [
-     "Casa Pia",
-     "Casa Pia AC"
-    ]
-   },
-   "away": {
-    "id": "fb-por-famalicao",
-    "name": "Famalicao",
-    "aliases": [
-     "FC Famalicão",
-     "Famalicao",
-     "Famalicão"
-    ]
-   }
-  },
-  {
-   "match_id": "por.1/2026-27/fb-por-estoril~fb-por-alverca",
-   "competition": "por.1",
-   "kickoff": "2026-12-27T12:00:00+00:00",
-   "home_id": "fb-por-estoril",
-   "away_id": "fb-por-alverca",
-   "p": {
-    "home": 0.3308,
-    "draw": 0.2846,
-    "away": 0.3846
-   },
-   "expected_goals": [
-    1.4581,
-    1.3948
-   ],
-   "elo": [
-    1311.2091,
-    1378.2541
-   ],
-   "components": {
-    "elo": [
-     0.3444,
-     0.2872,
-     0.3684
-    ],
-    "dc": [
-     0.3922,
-     0.2441,
-     0.3637
-    ],
-    "dcx": [
-     0.4248,
-     0.2522,
-     0.323
-    ],
-    "gbm_nomkt": [
-     0.3574,
-     0.2806,
-     0.362
-    ],
-    "market": [
-     null,
-     null,
-     null
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.3846,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7154
-    }
-   },
-   "goals": {
-    "over25": 0.5328,
-    "btts": null
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-24T18:22:23+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 19,
-   "previous": {
-    "p": {
-     "home": 0.3149,
-     "draw": 0.2835,
-     "away": 0.4017
-    },
-    "pick": "away",
-    "made_at": "2026-12-23T06:20:46+00:00"
-   },
-   "home": {
-    "id": "fb-por-estoril",
-    "name": "Estoril",
-    "aliases": [
-     "Estoril",
-     "GD Estoril",
-     "GD Estoril Praia"
-    ]
-   },
-   "away": {
-    "id": "fb-por-alverca",
-    "name": "Alverca",
-    "aliases": [
-     "Alverca",
-     "FC Alverca"
-    ]
-   }
-  },
-  {
-   "match_id": "por.1/2026-27/fb-por-guimaraes~fb-por-rio-ave",
-   "competition": "por.1",
-   "kickoff": "2026-12-27T12:00:00+00:00",
-   "home_id": "fb-por-guimaraes",
-   "away_id": "fb-por-rio-ave",
-   "p": {
-    "home": 0.6267,
-    "draw": 0.2223,
-    "away": 0.151
-   },
-   "expected_goals": [
-    1.6154,
-    0.9009
-   ],
-   "elo": [
-    1375.7735,
-    1306.7075
-   ],
-   "components": {
-    "elo": [
-     0.5264,
-     0.2575,
-     0.2161
-    ],
-    "dc": [
-     0.5447,
-     0.2427,
-     0.2125
-    ],
-    "dcx": [
-     0.5511,
-     0.2342,
-     0.2147
-    ],
-    "gbm_nomkt": [
-     0.5726,
-     0.2581,
-     0.1694
-    ],
-    "market": [
-     null,
-     null,
-     null
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6267,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.849
-    }
-   },
-   "goals": {
-    "over25": 0.513,
-    "btts": null
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-24T18:22:23+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 19,
-   "previous": {
-    "p": {
-     "home": 0.6273,
-     "draw": 0.2221,
-     "away": 0.1506
-    },
-    "pick": "home",
-    "made_at": "2026-12-23T06:20:46+00:00"
-   },
-   "home": {
-    "id": "fb-por-guimaraes",
-    "name": "Guimaraes",
-    "aliases": [
-     "Guimaraes",
-     "Vitória Guimarães",
-     "Vitória SC"
-    ]
-   },
-   "away": {
-    "id": "fb-por-rio-ave",
-    "name": "Rio Ave",
-    "aliases": [
-     "Rio Ave",
-     "Rio Ave FC"
-    ]
-   }
-  },
-  {
-   "match_id": "por.1/2026-27/fb-por-moreirense~fb-por-academico-viseu",
-   "competition": "por.1",
-   "kickoff": "2026-12-27T12:00:00+00:00",
-   "home_id": "fb-por-moreirense",
-   "away_id": "fb-por-academico-viseu",
-   "p": {
-    "home": 0.3444,
-    "draw": 0.2916,
-    "away": 0.364
-   },
-   "expected_goals": [
-    1.2506,
-    1.4374
-   ],
-   "elo": [
-    1351.329,
-    1366.7995
-   ],
-   "components": {
-    "elo": [
-     0.4111,
-     0.2839,
-     0.3051
-    ],
-    "dc": [
-     0.3312,
-     0.2514,
-     0.4174
-    ],
-    "dcx": [
-     0.4281,
-     0.2519,
-     0.32
-    ],
-    "gbm_nomkt": [
-     0.3907,
-     0.2883,
-     0.321
-    ],
-    "market": [
-     null,
-     null,
-     null
-    ]
-   },
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.364,
-    "tier": "toss-up",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or away",
-     "probability": 0.7084
-    }
-   },
-   "goals": {
-    "over25": 0.4987,
-    "btts": null
-   },
-   "variant": "no odds yet",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "no bookmaker odds yet"
-   ],
-   "made_at": "2026-12-24T18:22:23+00:00",
-   "last_change": "new results updated the ratings",
-   "odds": null,
-   "versions": 20,
-   "previous": {
-    "p": {
-     "home": 0.3558,
-     "draw": 0.2933,
-     "away": 0.3509
-    },
-    "pick": "home",
-    "made_at": "2026-12-23T06:20:46+00:00"
-   },
-   "home": {
-    "id": "fb-por-moreirense",
-    "name": "Moreirense",
-    "aliases": [
-     "Moreirense",
-     "Moreirense FC"
-    ]
-   },
-   "away": {
-    "id": "fb-por-academico-viseu",
-    "name": "Academico Viseu",
-    "aliases": [
-     "Academico Viseu",
-     "Académico de Viseu",
-     "Académico de Viseu FC"
-    ]
-   }
-  },
-  {
-   "match_id": "sco.1/2026-27/fb-sco-hearts~fb-sco-hibernian",
-   "competition": "sco.1",
-   "kickoff": "2026-12-27T12:00:00+00:00",
-   "home_id": "fb-sco-hearts",
-   "away_id": "fb-sco-hibernian",
-   "p": {
-    "home": 0.6396,
-    "draw": 0.2013,
-    "away": 0.159
-   },
-   "expected_goals": [
-    2.051,
-    1.0892
-   ],
-   "elo": [
-    1589.4397,
-    1416.5818
-   ],
-   "components": {
-    "elo": [
-     0.6632,
-     0.2022,
-     0.1347
-    ],
-    "dc": [
-     0.5978,
-     0.2046,
-     0.1976
-    ],
-    "dcx": [
-     0.5672,
-     0.2397,
-     0.1931
-    ],
-    "gbm_nomkt": [
-     0.7432,
-     0.1345,
-     0.1223
-    ],
-    "market": [
-     0.6199,
-     0.2154,
-     0.1647
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.6396,
-    "tier": "likely",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.841
-    }
-   },
-   "goals": {
-    "over25": 0.5619,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2026-12-27T11:15:05+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-27T11:14:45+00:00",
-    "fetched_at": "2026-12-27T11:14:45+00:00"
-   },
-   "versions": 4,
-   "previous": {
-    "p": {
-     "home": 0.6161,
-     "draw": 0.212,
-     "away": 0.1719
-    },
-    "pick": "home",
-    "made_at": "2026-12-26T16:45:02+00:00"
-   },
-   "home": {
-    "id": "fb-sco-hearts",
-    "name": "Hearts",
-    "aliases": [
-     "Hearts"
-    ]
-   },
-   "away": {
-    "id": "fb-sco-hibernian",
-    "name": "Hibernian",
-    "aliases": [
-     "Hibernian"
-    ]
-   }
-  },
   {
    "match_id": "bel.1/2026-27/fb-bel-anderlecht~fb-bel-saint-truiden",
    "competition": "bel.1",
@@ -23387,6 +22798,363 @@
      "Udinese Calcio"
     ]
    }
+  },
+  {
+   "match_id": "eng.2/2026-27/fb-eng-charlton~fb-eng-watford",
+   "competition": "eng.2",
+   "kickoff": "2027-01-17T12:00:00+00:00",
+   "home_id": "fb-eng-charlton",
+   "away_id": "fb-eng-watford",
+   "p": {
+    "home": 0.4472,
+    "draw": 0.2775,
+    "away": 0.2753
+   },
+   "expected_goals": [
+    1.3048,
+    0.9965
+   ],
+   "elo": [
+    1396.7069,
+    1349.5923
+   ],
+   "components": {
+    "elo": [
+     0.4962,
+     0.2665,
+     0.2372
+    ],
+    "dc": [
+     0.4329,
+     0.2858,
+     0.2813
+    ],
+    "dcx": [
+     0.3657,
+     0.2637,
+     0.3706
+    ],
+    "gbm_nomkt": [
+     0.3803,
+     0.2657,
+     0.354
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4472,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7247
+    }
+   },
+   "goals": {
+    "over25": 0.4809,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-27T12:21:06+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-eng-charlton",
+    "name": "Charlton",
+    "aliases": [
+     "Charlton",
+     "Charlton Athletic",
+     "Charlton Athletic FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-watford",
+    "name": "Watford",
+    "aliases": [
+     "Watford",
+     "Watford FC"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-atalanta~fb-ita-roma#2",
+   "competition": "ita.1",
+   "kickoff": "2027-01-17T12:00:00+00:00",
+   "home_id": "fb-ita-atalanta",
+   "away_id": "fb-ita-roma",
+   "p": {
+    "home": 0.2708,
+    "draw": 0.2906,
+    "away": 0.4386
+   },
+   "expected_goals": [
+    1.302,
+    1.6408
+   ],
+   "elo": [
+    1549.5431,
+    1638.1973
+   ],
+   "components": {
+    "elo": [
+     0.3181,
+     0.2855,
+     0.3965
+    ],
+    "dc": [
+     0.3043,
+     0.2418,
+     0.4539
+    ],
+    "dcx": [
+     0.4112,
+     0.2247,
+     0.3641
+    ],
+    "gbm_nomkt": [
+     0.3747,
+     0.3155,
+     0.3098
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4386,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.7292
+    }
+   },
+   "goals": {
+    "over25": 0.6058,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-27T12:21:06+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-atalanta",
+    "name": "Atalanta",
+    "aliases": [
+     "Atalanta",
+     "Atalanta (ITA)",
+     "Atalanta BC",
+     "Atalanta BC (ITA)"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-roma",
+    "name": "Roma",
+    "aliases": [
+     "AS Roma",
+     "AS Roma (ITA)",
+     "Roma"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-parma~fb-ita-internazionale#2",
+   "competition": "ita.1",
+   "kickoff": "2027-01-17T12:00:00+00:00",
+   "home_id": "fb-ita-parma",
+   "away_id": "fb-ita-internazionale",
+   "p": {
+    "home": 0.0603,
+    "draw": 0.1172,
+    "away": 0.8225
+   },
+   "expected_goals": [
+    0.7765,
+    2.4708
+   ],
+   "elo": [
+    1386.1171,
+    1721.174
+   ],
+   "components": {
+    "elo": [
+     0.1072,
+     0.1744,
+     0.7184
+    ],
+    "dc": [
+     0.0971,
+     0.1579,
+     0.745
+    ],
+    "dcx": [
+     0.1717,
+     0.2109,
+     0.6174
+    ],
+    "gbm_nomkt": [
+     0.1025,
+     0.1837,
+     0.7138
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.8225,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.9397
+    }
+   },
+   "goals": {
+    "over25": 0.6107,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-27T12:21:06+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-parma",
+    "name": "Parma",
+    "aliases": [
+     "Parma",
+     "Parma Calcio 1913",
+     "Parma FC"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-internazionale",
+    "name": "Inter",
+    "aliases": [
+     "FC Internazionale Milano",
+     "FC Internazionale Milano (ITA)",
+     "Inter",
+     "Inter (ITA)",
+     "Inter Milan"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-alverca~fb-por-porto#2",
+   "competition": "por.1",
+   "kickoff": "2027-01-17T12:00:00+00:00",
+   "home_id": "fb-por-alverca",
+   "away_id": "fb-por-porto",
+   "p": {
+    "home": 0.1109,
+    "draw": 0.1852,
+    "away": 0.7039
+   },
+   "expected_goals": [
+    0.7526,
+    2.0112
+   ],
+   "elo": [
+    1378.2541,
+    1698.9601
+   ],
+   "components": {
+    "elo": [
+     0.115,
+     0.1828,
+     0.7021
+    ],
+    "dc": [
+     0.1326,
+     0.1965,
+     0.6709
+    ],
+    "dcx": [
+     0.1897,
+     0.2336,
+     0.5767
+    ],
+    "gbm_nomkt": [
+     0.1094,
+     0.1802,
+     0.7105
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.7039,
+    "tier": "strong",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.8891
+    }
+   },
+   "goals": {
+    "over25": 0.5485,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2026-12-27T12:21:06+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-por-alverca",
+    "name": "Alverca",
+    "aliases": [
+     "Alverca",
+     "FC Alverca"
+    ]
+   },
+   "away": {
+    "id": "fb-por-porto",
+    "name": "Porto",
+    "aliases": [
+     "FC Porto",
+     "FC Porto (POR)",
+     "Porto"
+    ]
+   }
   }
  ],
  "recent": [
@@ -24297,65 +24065,6 @@
      "Estoril",
      "GD Estoril",
      "GD Estoril Praia"
-    ]
-   }
-  },
-  {
-   "match_id": "sco.1/2026-27/fb-sco-aberdeen~fb-sco-celtic-2",
-   "competition": "sco.1",
-   "kickoff": "2026-12-20T12:00:00+00:00",
-   "home_id": "fb-sco-aberdeen",
-   "away_id": "fb-sco-celtic-2",
-   "p": {
-    "home": 0.1339,
-    "draw": 0.1778,
-    "away": 0.6883
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-7e33852c",
-   "made_at": "2026-12-20T11:14:05+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "result": [
-    0,
-    3
-   ],
-   "log_loss": 0.37358454908987393,
-   "call": {
-    "pick": "away",
-    "pick_probability": 0.6883,
-    "tier": "strong",
-    "draw_call": false,
-    "double_chance": {
-     "call": "away or draw",
-     "probability": 0.8661
-    }
-   },
-   "goals": {
-    "over25": 0.6198,
-    "btts": null
-   },
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-20T11:13:50+00:00",
-    "fetched_at": "2026-12-20T11:13:50+00:00"
-   },
-   "home": {
-    "id": "fb-sco-aberdeen",
-    "name": "Aberdeen",
-    "aliases": [
-     "Aberdeen"
-    ]
-   },
-   "away": {
-    "id": "fb-sco-celtic-2",
-    "name": "Celtic",
-    "aliases": [
-     "Celtic"
     ]
    }
   },
@@ -26973,6 +26682,287 @@
      "Palermo",
      "Palermo FC",
      "US Palermo"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-benfica~fb-por-sporting-lisbon",
+   "competition": "por.1",
+   "kickoff": "2026-12-27T12:00:00+00:00",
+   "home_id": "fb-por-benfica",
+   "away_id": "fb-por-sporting-lisbon",
+   "p": {
+    "home": 0.5751,
+    "draw": 0.2441,
+    "away": 0.1808
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-24T18:22:23+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5751,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.8192
+    }
+   },
+   "goals": {
+    "over25": 0.6483,
+    "btts": null
+   },
+   "odds": null,
+   "home": {
+    "id": "fb-por-benfica",
+    "name": "Benfica",
+    "aliases": [
+     "Benfica",
+     "SL Benfica",
+     "SL Benfica (POR)",
+     "Sport Lisboa e Benfica",
+     "Sport Lisboa e Benfica (POR)"
+    ]
+   },
+   "away": {
+    "id": "fb-por-sporting-lisbon",
+    "name": "Sp Lisbon",
+    "aliases": [
+     "Sp Lisbon",
+     "Sporting CP",
+     "Sporting CP (POR)",
+     "Sporting Clube de Portugal",
+     "Sporting Clube de Portugal (POR)",
+     "Sporting Lisbon"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-casa-pia~fb-por-famalicao",
+   "competition": "por.1",
+   "kickoff": "2026-12-27T12:00:00+00:00",
+   "home_id": "fb-por-casa-pia",
+   "away_id": "fb-por-famalicao",
+   "p": {
+    "home": 0.3471,
+    "draw": 0.2893,
+    "away": 0.3636
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-24T18:22:23+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.3636,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7107
+    }
+   },
+   "goals": {
+    "over25": 0.4436,
+    "btts": null
+   },
+   "odds": null,
+   "home": {
+    "id": "fb-por-casa-pia",
+    "name": "Casa Pia",
+    "aliases": [
+     "Casa Pia",
+     "Casa Pia AC"
+    ]
+   },
+   "away": {
+    "id": "fb-por-famalicao",
+    "name": "Famalicao",
+    "aliases": [
+     "FC Famalicão",
+     "Famalicao",
+     "Famalicão"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-estoril~fb-por-alverca",
+   "competition": "por.1",
+   "kickoff": "2026-12-27T12:00:00+00:00",
+   "home_id": "fb-por-estoril",
+   "away_id": "fb-por-alverca",
+   "p": {
+    "home": 0.3308,
+    "draw": 0.2846,
+    "away": 0.3846
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-24T18:22:23+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.3846,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7154
+    }
+   },
+   "goals": {
+    "over25": 0.5328,
+    "btts": null
+   },
+   "odds": null,
+   "home": {
+    "id": "fb-por-estoril",
+    "name": "Estoril",
+    "aliases": [
+     "Estoril",
+     "GD Estoril",
+     "GD Estoril Praia"
+    ]
+   },
+   "away": {
+    "id": "fb-por-alverca",
+    "name": "Alverca",
+    "aliases": [
+     "Alverca",
+     "FC Alverca"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-guimaraes~fb-por-rio-ave",
+   "competition": "por.1",
+   "kickoff": "2026-12-27T12:00:00+00:00",
+   "home_id": "fb-por-guimaraes",
+   "away_id": "fb-por-rio-ave",
+   "p": {
+    "home": 0.6267,
+    "draw": 0.2223,
+    "away": 0.151
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-24T18:22:23+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.6267,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.849
+    }
+   },
+   "goals": {
+    "over25": 0.513,
+    "btts": null
+   },
+   "odds": null,
+   "home": {
+    "id": "fb-por-guimaraes",
+    "name": "Guimaraes",
+    "aliases": [
+     "Guimaraes",
+     "Vitória Guimarães",
+     "Vitória SC"
+    ]
+   },
+   "away": {
+    "id": "fb-por-rio-ave",
+    "name": "Rio Ave",
+    "aliases": [
+     "Rio Ave",
+     "Rio Ave FC"
+    ]
+   }
+  },
+  {
+   "match_id": "por.1/2026-27/fb-por-moreirense~fb-por-academico-viseu",
+   "competition": "por.1",
+   "kickoff": "2026-12-27T12:00:00+00:00",
+   "home_id": "fb-por-moreirense",
+   "away_id": "fb-por-academico-viseu",
+   "p": {
+    "home": 0.3444,
+    "draw": 0.2916,
+    "away": 0.364
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-24T18:22:23+00:00",
+   "last_change": "new results updated the ratings",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.364,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7084
+    }
+   },
+   "goals": {
+    "over25": 0.4987,
+    "btts": null
+   },
+   "odds": null,
+   "home": {
+    "id": "fb-por-moreirense",
+    "name": "Moreirense",
+    "aliases": [
+     "Moreirense",
+     "Moreirense FC"
+    ]
+   },
+   "away": {
+    "id": "fb-por-academico-viseu",
+    "name": "Academico Viseu",
+    "aliases": [
+     "Academico Viseu",
+     "Académico de Viseu",
+     "Académico de Viseu FC"
     ]
    }
   },
@@ -30129,6 +30119,62 @@
      "Manchester City (ENG)",
      "Manchester City FC",
      "Manchester City FC (ENG)"
+    ]
+   }
+  },
+  {
+   "match_id": "sco.1/2026-27/fb-sco-hearts~fb-sco-hibernian",
+   "competition": "sco.1",
+   "kickoff": "2026-12-27T12:00:00+00:00",
+   "home_id": "fb-sco-hearts",
+   "away_id": "fb-sco-hibernian",
+   "p": {
+    "home": 0.6396,
+    "draw": 0.2013,
+    "away": 0.159
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2026-12-7e33852c",
+   "made_at": "2026-12-27T11:15:05+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.6396,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.841
+    }
+   },
+   "goals": {
+    "over25": 0.5619,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2026-12-27T11:14:45+00:00",
+    "fetched_at": "2026-12-27T11:14:45+00:00"
+   },
+   "home": {
+    "id": "fb-sco-hearts",
+    "name": "Hearts",
+    "aliases": [
+     "Hearts"
+    ]
+   },
+   "away": {
+    "id": "fb-sco-hibernian",
+    "name": "Hibernian",
+    "aliases": [
+     "Hibernian"
     ]
    }
   }
