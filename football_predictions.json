@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T00:22:36+00:00",
+ "generated_at": "2026-12-28T06:23:13+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -28197,7 +28197,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.706942435542731,
    "call": {
     "pick": "home",
     "pick_probability": 0.4931,
@@ -28318,7 +28318,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.641674620018963,
    "call": {
     "pick": "away",
     "pick_probability": 0.6876,
