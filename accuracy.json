@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T06:26:34+00:00",
+ "generated_at": "2026-12-28T12:26:02+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
@@ -3015,16 +3015,16 @@
   },
   "last_30_days": {
    "matches": {
-    "n": 686,
-    "hit_rate": 0.4912536443148688
+    "n": 683,
+    "hit_rate": 0.4904831625183016
    },
    "safer_call": {
-    "n": 686,
-    "hit_rate": 0.7740524781341108
+    "n": 683,
+    "hit_rate": 0.7730600292825769
    },
    "strong": {
-    "n": 100,
-    "hit_rate": 0.76
+    "n": 99,
+    "hit_rate": 0.7575757575757576
    }
   },
   "record_check": {
@@ -3062,11 +3062,11 @@
    "model_rps": 0.19979339828052095,
    "bookmaker_rps": 0.1998873222048495,
    "last_30_days": {
-    "n": 659,
-    "model_hit_rate": 0.4946889226100152,
-    "bookmaker_hit_rate": 0.48710166919575115,
-    "model_rps": 0.1998305797078264,
-    "bookmaker_rps": 0.19990229853319424
+    "n": 656,
+    "model_hit_rate": 0.49390243902439024,
+    "bookmaker_hit_rate": 0.48628048780487804,
+    "model_rps": 0.19984253180201844,
+    "bookmaker_rps": 0.19991060351189713
    }
   }
  },
