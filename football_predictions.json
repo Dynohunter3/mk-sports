@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-30T12:23:59+00:00",
+ "generated_at": "2026-12-30T18:23:16+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -23107,70 +23107,186 @@
      "SK Slavia Praha"
     ]
    }
-  }
- ],
- "recent": [
+  },
   {
-   "match_id": "gre.1/2026-27/fb-gre-olympiakos~fb-gre-aek",
-   "competition": "gre.1",
-   "kickoff": "2026-12-23T18:00:00+00:00",
-   "home_id": "fb-gre-olympiakos",
-   "away_id": "fb-gre-aek",
+   "match_id": "uefa.champions/2026-27/fb-int-sabah~fb-ita-napoli",
+   "competition": "uefa.champions",
+   "kickoff": "2027-01-20T17:45:00+00:00",
+   "home_id": "fb-int-sabah",
+   "away_id": "fb-ita-napoli",
    "p": {
-    "home": 0.5295,
-    "draw": 0.2729,
-    "away": 0.1976
+    "home": 0.2907,
+    "draw": 0.2177,
+    "away": 0.4915
    },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "model_version": "fb-2026-12-7e33852c",
-   "made_at": "2026-12-23T17:15:40+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "result": [
-    1,
-    1
+   "expected_goals": [
+    1.5334,
+    1.963
    ],
-   "log_loss": 1.2987369575873602,
+   "elo": [
+    1468.4595,
+    1571.5584
+   ],
+   "components": {
+    "elo": [
+     0.3011,
+     0.2833,
+     0.4156
+    ],
+    "dc": [
+     0.3103,
+     0.2043,
+     0.4854
+    ],
+    "dcx": [
+     null,
+     null,
+     null
+    ],
+    "gbm_nomkt": [
+     0.2733,
+     0.1527,
+     0.5741
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
    "call": {
-    "pick": "home",
-    "pick_probability": 0.5295,
-    "tier": "likely",
+    "pick": "away",
+    "pick_probability": 0.4915,
+    "tier": "lean",
     "draw_call": false,
     "double_chance": {
-     "call": "home or draw",
-     "probability": 0.8024
+     "call": "home or away",
+     "probability": 0.7823
     }
    },
    "goals": {
-    "over25": 0.452,
+    "over25": 0.6558,
     "btts": null
    },
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-23T17:15:15+00:00",
-    "fetched_at": "2026-12-23T17:15:15+00:00"
-   },
+   "variant": "no odds yet",
+   "confidence": 0.72,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet",
+    "no shot data for this league"
+   ],
+   "made_at": "2026-12-30T18:23:16+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
    "home": {
-    "id": "fb-gre-olympiakos",
-    "name": "Olympiakos",
+    "id": "fb-int-sabah",
+    "name": "Sabah FK",
     "aliases": [
-     "Olympiakos",
-     "Olympiakos Piraeus"
+     "Sabah FK"
     ]
    },
    "away": {
-    "id": "fb-gre-aek",
-    "name": "AEK",
+    "id": "fb-ita-napoli",
+    "name": "Napoli",
     "aliases": [
-     "AEK",
-     "AEK Athens"
+     "Napoli",
+     "SSC Napoli",
+     "SSC Napoli (ITA)"
     ]
    }
   },
+  {
+   "match_id": "uefa.champions/2026-27/fb-tur-fenerbahce~fb-esp-villarreal",
+   "competition": "uefa.champions",
+   "kickoff": "2027-01-20T17:45:00+00:00",
+   "home_id": "fb-tur-fenerbahce",
+   "away_id": "fb-esp-villarreal",
+   "p": {
+    "home": 0.5751,
+    "draw": 0.2072,
+    "away": 0.2177
+   },
+   "expected_goals": [
+    2.6671,
+    1.6073
+   ],
+   "elo": [
+    1643.3426,
+    1612.8184
+   ],
+   "components": {
+    "elo": [
+     0.4734,
+     0.2724,
+     0.2542
+    ],
+    "dc": [
+     0.6071,
+     0.1688,
+     0.224
+    ],
+    "dcx": [
+     null,
+     null,
+     null
+    ],
+    "gbm_nomkt": [
+     0.6496,
+     0.1659,
+     0.1845
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.5751,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7928
+    }
+   },
+   "goals": {
+    "over25": 0.7716,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.72,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet",
+    "no shot data for this league"
+   ],
+   "made_at": "2026-12-30T18:23:16+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-tur-fenerbahce",
+    "name": "Fenerbahce",
+    "aliases": [
+     "Fenerbahce",
+     "Fenerbahçe",
+     "Fenerbahçe SK"
+    ]
+   },
+   "away": {
+    "id": "fb-esp-villarreal",
+    "name": "Villarreal",
+    "aliases": [
+     "Villarreal",
+     "Villarreal CF"
+    ]
+   }
+  }
+ ],
+ "recent": [
   {
    "match_id": "ita.2/2026-27/fb-ita-avellino~fb-ita-juve-stabia",
    "competition": "ita.2",
