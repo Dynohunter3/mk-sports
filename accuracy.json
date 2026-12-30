@@ -1,29 +1,29 @@
 {
  "schema": 1,
- "generated_at": "2026-12-29T18:24:34+00:00",
+ "generated_at": "2026-12-30T00:25:57+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "live": {
   "overall": {
-   "n": 791,
-   "correct": 386,
-   "hit_rate": 0.4879898862199747,
-   "log_loss": 1.0104542444367337,
-   "brier": 0.6047890949351423,
+   "n": 808,
+   "correct": 394,
+   "hit_rate": 0.4876237623762376,
+   "log_loss": 1.0118312940761416,
+   "brier": 0.60572815677662,
    "by_confidence": {
     "high": {
-     "n": 715,
-     "hit_rate": 0.4993006993006993
+     "n": 730,
+     "hit_rate": 0.4986301369863014
     },
     "medium": {
-     "n": 72,
-     "hit_rate": 0.3888888888888889
+     "n": 74,
+     "hit_rate": 0.3918918918918919
     },
     "low": {
      "n": 4,
      "hit_rate": 0.25
     }
    },
-   "rps": 0.2025877110515839
+   "rps": 0.20270477939170126
   },
   "competitions": {
    "bel.1": {
@@ -40,15 +40,15 @@
     }
    },
    "eng.1": {
-    "n": 62,
-    "correct": 29,
-    "hit_rate": 0.46774193548387094,
-    "log_loss": 1.0583213101636728,
-    "brier": 0.6392901464933433,
+    "n": 65,
+    "correct": 30,
+    "hit_rate": 0.46153846153846156,
+    "log_loss": 1.0612909043916603,
+    "brier": 0.6422213154269916,
     "by_confidence": {
      "high": {
-      "n": 26,
-      "hit_rate": 0.5769230769230769
+      "n": 29,
+      "hit_rate": 0.5517241379310345
      },
      "medium": {
       "n": 36,
@@ -57,15 +57,15 @@
     }
    },
    "eng.2": {
-    "n": 85,
-    "correct": 33,
-    "hit_rate": 0.38823529411764707,
-    "log_loss": 1.1094706295675512,
-    "brier": 0.6796529367507549,
+    "n": 97,
+    "correct": 39,
+    "hit_rate": 0.4020618556701031,
+    "log_loss": 1.1075651376963316,
+    "brier": 0.677027307952898,
     "by_confidence": {
      "high": {
-      "n": 81,
-      "hit_rate": 0.3950617283950617
+      "n": 93,
+      "hit_rate": 0.40860215053763443
      },
      "medium": {
       "n": 4,
@@ -254,19 +254,19 @@
     }
    },
    "por.1": {
-    "n": 40,
-    "correct": 21,
-    "hit_rate": 0.525,
-    "log_loss": 0.8596236836103204,
-    "brier": 0.5077355807800191,
+    "n": 42,
+    "correct": 22,
+    "hit_rate": 0.5238095238095238,
+    "log_loss": 0.8613934097587228,
+    "brier": 0.5080965272673339,
     "by_confidence": {
      "high": {
       "n": 37,
       "hit_rate": 0.5135135135135135
      },
      "medium": {
-      "n": 3,
-      "hit_rate": 0.6666666666666666
+      "n": 5,
+      "hit_rate": 0.6
      }
     }
    },
@@ -329,20 +329,20 @@
   },
   "tiers": {
    "strong": {
-    "n": 117,
-    "hit_rate": 0.7521367521367521
+    "n": 118,
+    "hit_rate": 0.7542372881355932
    },
    "likely": {
-    "n": 239,
-    "hit_rate": 0.5313807531380753
+    "n": 247,
+    "hit_rate": 0.5303643724696356
    },
    "lean": {
-    "n": 309,
-    "hit_rate": 0.3786407766990291
+    "n": 315,
+    "hit_rate": 0.37777777777777777
    },
    "toss-up": {
-    "n": 126,
-    "hit_rate": 0.42857142857142855
+    "n": 128,
+    "hit_rate": 0.4296875
    }
   },
   "draw_calls": {
@@ -350,14 +350,388 @@
    "hit_rate": 0.45454545454545453
   },
   "safer_call": {
-   "n": 791,
-   "hit_rate": 0.7686472819216182
+   "n": 808,
+   "hit_rate": 0.7698019801980198
   },
   "over25": {
-   "n": 791,
-   "hit_rate": 0.5828065739570164
+   "n": 808,
+   "hit_rate": 0.5779702970297029
   },
   "recent": [
+   {
+    "match_id": "por.1/2026-27/fb-por-benfica~fb-por-sporting-lisbon",
+    "competition": "por.1",
+    "kickoff": "2026-12-29T20:45:00+00:00",
+    "made_at": "2026-12-24T18:22:23+00:00",
+    "p": {
+     "home": 0.5751,
+     "draw": 0.2441,
+     "away": 0.1808
+    },
+    "home": "Benfica",
+    "away": "Sp Lisbon",
+    "score": "3-1",
+    "pick": "home",
+    "probability": 0.5751,
+    "correct": 1,
+    "confidence_label": "medium",
+    "tier": "likely",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-southampton~fb-eng-west-ham",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T20:15:00+00:00",
+    "made_at": "2026-12-29T17:15:03+00:00",
+    "p": {
+     "home": 0.3535,
+     "draw": 0.2752,
+     "away": 0.3714
+    },
+    "home": "Southampton",
+    "away": "West Ham",
+    "score": "0-3",
+    "pick": "away",
+    "probability": 0.3714,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "toss-up",
+    "safer_call": "home or away",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "eng.1/2026-27/fb-eng-everton~fb-eng-manchester-city",
+    "competition": "eng.1",
+    "kickoff": "2026-12-29T20:15:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.1671,
+     "draw": 0.2258,
+     "away": 0.6071
+    },
+    "home": "Everton",
+    "away": "Man City",
+    "score": "0-0",
+    "pick": "away",
+    "probability": 0.6071,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-birmingham~fb-eng-cardiff",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T20:00:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.4683,
+     "draw": 0.2414,
+     "away": 0.2903
+    },
+    "home": "Birmingham",
+    "away": "Cardiff",
+    "score": "3-4",
+    "pick": "home",
+    "probability": 0.4683,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or away",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-bristol-city~fb-eng-stoke",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.312,
+     "draw": 0.2726,
+     "away": 0.4154
+    },
+    "home": "Bristol City",
+    "away": "Stoke",
+    "score": "0-3",
+    "pick": "away",
+    "probability": 0.4154,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or away",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-burnley~fb-eng-lincoln",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.4045,
+     "draw": 0.3026,
+     "away": 0.2929
+    },
+    "home": "Burnley",
+    "away": "Lincoln",
+    "score": "1-0",
+    "pick": "home",
+    "probability": 0.4045,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-derby~fb-eng-sheffield-united",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.2657,
+     "draw": 0.2939,
+     "away": 0.4404
+    },
+    "home": "Derby",
+    "away": "Sheffield United",
+    "score": "2-2",
+    "pick": "away",
+    "probability": 0.4404,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-middlesbrough~fb-eng-bolton",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.6917,
+     "draw": 0.1909,
+     "away": 0.1174
+    },
+    "home": "Middlesbrough",
+    "away": "Bolton",
+    "score": "3-2",
+    "pick": "home",
+    "probability": 0.6917,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "strong",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-millwall~fb-eng-portsmouth",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.5114,
+     "draw": 0.2756,
+     "away": 0.213
+    },
+    "home": "Millwall",
+    "away": "Portsmouth",
+    "score": "4-2",
+    "pick": "home",
+    "probability": 0.5114,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-norwich~fb-eng-charlton",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.6129,
+     "draw": 0.2159,
+     "away": 0.1713
+    },
+    "home": "Norwich",
+    "away": "Charlton",
+    "score": "1-0",
+    "pick": "home",
+    "probability": 0.6129,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-swansea~fb-eng-queens",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.4976,
+     "draw": 0.2552,
+     "away": 0.2472
+    },
+    "home": "Swansea",
+    "away": "QPR",
+    "score": "2-2",
+    "pick": "home",
+    "probability": 0.4976,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "home or draw",
+    "safer_correct": 1,
+    "over25_correct": 1
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-watford~fb-eng-wolverhampton",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.1954,
+     "draw": 0.247,
+     "away": 0.5576
+    },
+    "home": "Watford",
+    "away": "Wolves",
+    "score": "0-0",
+    "pick": "away",
+    "probability": 0.5576,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-west-brom~fb-eng-preston",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T19:45:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.643,
+     "draw": 0.2161,
+     "away": 0.1409
+    },
+    "home": "West Brom",
+    "away": "Preston",
+    "score": "0-6",
+    "pick": "home",
+    "probability": 0.643,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "home or draw",
+    "safer_correct": 0,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.1/2026-27/fb-eng-hull~fb-eng-leeds",
+    "competition": "eng.1",
+    "kickoff": "2026-12-29T19:30:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.1756,
+     "draw": 0.28,
+     "away": 0.5444
+    },
+    "home": "Hull",
+    "away": "Leeds",
+    "score": "0-5",
+    "pick": "away",
+    "probability": 0.5444,
+    "correct": 1,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.1/2026-27/fb-eng-tottenham~fb-eng-brighton",
+    "competition": "eng.1",
+    "kickoff": "2026-12-29T19:30:00+00:00",
+    "made_at": "2026-12-29T18:45:30+00:00",
+    "p": {
+     "home": 0.2628,
+     "draw": 0.2803,
+     "away": 0.4569
+    },
+    "home": "Tottenham",
+    "away": "Brighton",
+    "score": "1-1",
+    "pick": "away",
+    "probability": 0.4569,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "lean",
+    "safer_call": "away or draw",
+    "safer_correct": 1,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "por.1/2026-27/fb-por-casa-pia~fb-por-famalicao",
+    "competition": "por.1",
+    "kickoff": "2026-12-29T18:45:00+00:00",
+    "made_at": "2026-12-24T18:22:23+00:00",
+    "p": {
+     "home": 0.3471,
+     "draw": 0.2893,
+     "away": 0.3636
+    },
+    "home": "Casa Pia",
+    "away": "Famalicao",
+    "score": "2-2",
+    "pick": "away",
+    "probability": 0.3636,
+    "correct": 0,
+    "confidence_label": "medium",
+    "tier": "toss-up",
+    "safer_call": "home or away",
+    "safer_correct": 0,
+    "over25_correct": 0
+   },
+   {
+    "match_id": "eng.2/2026-27/fb-eng-wrexham~fb-eng-blackburn",
+    "competition": "eng.2",
+    "kickoff": "2026-12-29T18:00:00+00:00",
+    "made_at": "2026-12-29T17:15:03+00:00",
+    "p": {
+     "home": 0.5293,
+     "draw": 0.2769,
+     "away": 0.1939
+    },
+    "home": "Wrexham",
+    "away": "Blackburn",
+    "score": "0-1",
+    "pick": "home",
+    "probability": 0.5293,
+    "correct": 0,
+    "confidence_label": "high",
+    "tier": "likely",
+    "safer_call": "home or draw",
+    "safer_correct": 0,
+    "over25_correct": 1
+   },
    {
     "match_id": "por.1/2026-27/fb-por-porto~fb-por-nacional",
     "competition": "por.1",
@@ -2623,450 +2997,76 @@
     "safer_call": "home or draw",
     "safer_correct": 1,
     "over25_correct": 0
-   },
-   {
-    "match_id": "ita.2/2026-27/fb-ita-palermo~fb-ita-virtus-entella",
-    "competition": "ita.2",
-    "kickoff": "2026-12-20T16:15:00+00:00",
-    "made_at": "2026-12-19T14:57:26+00:00",
-    "p": {
-     "home": 0.6507,
-     "draw": 0.2031,
-     "away": 0.1462
-    },
-    "home": "Palermo",
-    "away": "Virtus Entella",
-    "score": "5-0",
-    "pick": "home",
-    "probability": 0.6507,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "strong",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "tur.1/2026-27/fb-tur-besiktas~fb-tur-rizespor",
-    "competition": "tur.1",
-    "kickoff": "2026-12-20T16:00:00+00:00",
-    "made_at": "2026-12-20T15:13:55+00:00",
-    "p": {
-     "home": 0.7227,
-     "draw": 0.1616,
-     "away": 0.1157
-    },
-    "home": "Besiktas",
-    "away": "Rizespor",
-    "score": "3-0",
-    "pick": "home",
-    "probability": 0.7227,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "strong",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "ned.1/2026-27/fb-ned-go-ahead-eagles~fb-ned-ajax",
-    "competition": "ned.1",
-    "kickoff": "2026-12-20T15:45:00+00:00",
-    "made_at": "2026-12-20T14:42:57+00:00",
-    "p": {
-     "home": 0.1765,
-     "draw": 0.2097,
-     "away": 0.6139
-    },
-    "home": "Go Ahead Eagles",
-    "away": "Ajax",
-    "score": "0-0",
-    "pick": "away",
-    "probability": 0.6139,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "away or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
-   },
-   {
-    "match_id": "gre.1/2026-27/fb-gre-panathinaikos~fb-gre-iraklis",
-    "competition": "gre.1",
-    "kickoff": "2026-12-20T15:30:00+00:00",
-    "made_at": "2026-12-20T14:21:53+00:00",
-    "p": {
-     "home": 0.846,
-     "draw": 0.1019,
-     "away": 0.0521
-    },
-    "home": "Panathinaikos",
-    "away": "Iraklis",
-    "score": "3-1",
-    "pick": "home",
-    "probability": 0.846,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "strong",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "por.1/2026-27/fb-por-nacional~fb-por-moreirense",
-    "competition": "por.1",
-    "kickoff": "2026-12-20T15:30:00+00:00",
-    "made_at": "2026-12-20T14:42:57+00:00",
-    "p": {
-     "home": 0.3831,
-     "draw": 0.3167,
-     "away": 0.3002
-    },
-    "home": "Nacional",
-    "away": "Moreirense",
-    "score": "1-1",
-    "pick": "home",
-    "probability": 0.3831,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "toss-up",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "esp.2/2026-27/fb-esp-tenerife~fb-esp-oviedo",
-    "competition": "esp.2",
-    "kickoff": "2026-12-20T15:15:00+00:00",
-    "made_at": "2026-12-19T14:57:26+00:00",
-    "p": {
-     "home": 0.4193,
-     "draw": 0.3015,
-     "away": 0.2792
-    },
-    "home": "Tenerife",
-    "away": "Oviedo",
-    "score": "0-0",
-    "pick": "home",
-    "probability": 0.4193,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "esp.1/2026-27/fb-esp-celta~fb-esp-ath-madrid",
-    "competition": "esp.1",
-    "kickoff": "2026-12-20T15:15:00+00:00",
-    "made_at": "2026-12-20T14:21:53+00:00",
-    "p": {
-     "home": 0.2363,
-     "draw": 0.272,
-     "away": 0.4918
-    },
-    "home": "Celta",
-    "away": "Ath Madrid",
-    "score": "0-2",
-    "pick": "away",
-    "probability": 0.4918,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "away or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
-   },
-   {
-    "match_id": "gre.1/2026-27/fb-gre-olympiakos~fb-gre-panetolikos",
-    "competition": "gre.1",
-    "kickoff": "2026-12-20T15:00:00+00:00",
-    "made_at": "2026-12-19T14:57:26+00:00",
-    "p": {
-     "home": 0.8654,
-     "draw": 0.0934,
-     "away": 0.0412
-    },
-    "home": "Olympiakos",
-    "away": "Panetolikos",
-    "score": "4-0",
-    "pick": "home",
-    "probability": 0.8654,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "strong",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "bel.1/2026-27/fb-bel-saint-truiden~fb-bel-kortrijk",
-    "competition": "bel.1",
-    "kickoff": "2026-12-20T15:00:00+00:00",
-    "made_at": "2026-12-20T14:21:53+00:00",
-    "p": {
-     "home": 0.7059,
-     "draw": 0.1722,
-     "away": 0.1219
-    },
-    "home": "St Truiden",
-    "away": "Kortrijk",
-    "score": "5-1",
-    "pick": "home",
-    "probability": 0.7059,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "strong",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "ger.1/2026-27/fb-ger-freiburg~fb-ger-stuttgart",
-    "competition": "ger.1",
-    "kickoff": "2026-12-20T14:30:00+00:00",
-    "made_at": "2026-12-20T13:44:04+00:00",
-    "p": {
-     "home": 0.4601,
-     "draw": 0.2632,
-     "away": 0.2767
-    },
-    "home": "Freiburg",
-    "away": "Stuttgart",
-    "score": "2-1",
-    "pick": "home",
-    "probability": 0.4601,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or away",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "sco.1/2026-27/fb-sco-rangers~fb-sco-hearts",
-    "competition": "sco.1",
-    "kickoff": "2026-12-20T14:30:00+00:00",
-    "made_at": "2026-12-20T13:44:04+00:00",
-    "p": {
-     "home": 0.6293,
-     "draw": 0.1974,
-     "away": 0.1733
-    },
-    "home": "Rangers",
-    "away": "Hearts",
-    "score": "4-1",
-    "pick": "home",
-    "probability": 0.6293,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "ita.2/2026-27/fb-ita-catanzaro~fb-ita-arezzo",
-    "competition": "ita.2",
-    "kickoff": "2026-12-20T14:00:00+00:00",
-    "made_at": "2026-12-19T14:57:26+00:00",
-    "p": {
-     "home": 0.5306,
-     "draw": 0.2655,
-     "away": 0.2039
-    },
-    "home": "Catanzaro",
-    "away": "Arezzo",
-    "score": "1-1",
-    "pick": "home",
-    "probability": 0.5306,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "likely",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
-   },
-   {
-    "match_id": "eng.1/2026-27/fb-eng-brighton~fb-eng-ipswich",
-    "competition": "eng.1",
-    "kickoff": "2026-12-20T14:00:00+00:00",
-    "made_at": "2026-12-20T13:14:11+00:00",
-    "p": {
-     "home": 0.7629,
-     "draw": 0.1536,
-     "away": 0.0835
-    },
-    "home": "Brighton",
-    "away": "Ipswich",
-    "score": "4-0",
-    "pick": "home",
-    "probability": 0.7629,
-    "correct": 1,
-    "confidence_label": "medium",
-    "tier": "strong",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "eng.1/2026-27/fb-eng-nottingham-forest~fb-eng-everton",
-    "competition": "eng.1",
-    "kickoff": "2026-12-20T14:00:00+00:00",
-    "made_at": "2026-12-20T13:14:11+00:00",
-    "p": {
-     "home": 0.4056,
-     "draw": 0.3034,
-     "away": 0.291
-    },
-    "home": "Nott'm Forest",
-    "away": "Everton",
-    "score": "2-1",
-    "pick": "home",
-    "probability": 0.4056,
-    "correct": 1,
-    "confidence_label": "medium",
-    "tier": "lean",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
-   },
-   {
-    "match_id": "eng.1/2026-27/fb-eng-sunderland~fb-eng-crystal-palace",
-    "competition": "eng.1",
-    "kickoff": "2026-12-20T14:00:00+00:00",
-    "made_at": "2026-12-20T13:14:11+00:00",
-    "p": {
-     "home": 0.3521,
-     "draw": 0.3083,
-     "away": 0.3396
-    },
-    "home": "Sunderland",
-    "away": "Crystal Palace",
-    "score": "2-2",
-    "pick": "draw",
-    "probability": 0.3083,
-    "correct": 1,
-    "confidence_label": "medium",
-    "tier": "toss-up",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 0
-   },
-   {
-    "match_id": "ita.1/2026-27/fb-ita-torino~fb-ita-cagliari",
-    "competition": "ita.1",
-    "kickoff": "2026-12-20T14:00:00+00:00",
-    "made_at": "2026-12-20T13:14:11+00:00",
-    "p": {
-     "home": 0.4537,
-     "draw": 0.2986,
-     "away": 0.2478
-    },
-    "home": "Torino",
-    "away": "Cagliari",
-    "score": "1-0",
-    "pick": "home",
-    "probability": 0.4537,
-    "correct": 1,
-    "confidence_label": "high",
-    "tier": "lean",
-    "safer_call": "home or draw",
-    "safer_correct": 1,
-    "over25_correct": 1
-   },
-   {
-    "match_id": "ita.1/2026-27/fb-ita-venezia~fb-ita-monza",
-    "competition": "ita.1",
-    "kickoff": "2026-12-20T14:00:00+00:00",
-    "made_at": "2026-12-20T13:14:11+00:00",
-    "p": {
-     "home": 0.388,
-     "draw": 0.3005,
-     "away": 0.3115
-    },
-    "home": "Venezia",
-    "away": "Monza",
-    "score": "1-2",
-    "pick": "home",
-    "probability": 0.388,
-    "correct": 0,
-    "confidence_label": "high",
-    "tier": "toss-up",
-    "safer_call": "home or away",
-    "safer_correct": 1,
-    "over25_correct": 1
    }
   ],
   "last_7_days": {
    "matches": {
-    "n": 79,
-    "hit_rate": 0.4430379746835443
+    "n": 93,
+    "hit_rate": 0.44086021505376344
    },
    "safer_call": {
-    "n": 79,
-    "hit_rate": 0.7974683544303798
+    "n": 93,
+    "hit_rate": 0.7956989247311828
    },
    "strong": {
-    "n": 12,
-    "hit_rate": 0.5833333333333334
+    "n": 11,
+    "hit_rate": 0.5454545454545454
    }
   },
   "last_30_days": {
    "matches": {
-    "n": 608,
-    "hit_rate": 0.4868421052631579
+    "n": 616,
+    "hit_rate": 0.48538961038961037
    },
    "safer_call": {
-    "n": 608,
-    "hit_rate": 0.7730263157894737
+    "n": 616,
+    "hit_rate": 0.7727272727272727
    },
    "strong": {
-    "n": 95,
-    "hit_rate": 0.7368421052631579
+    "n": 96,
+    "hit_rate": 0.7395833333333334
    }
   },
   "record_check": {
    "status": "within",
-   "n": 791,
-   "live": 0.4879898862199747,
+   "n": 808,
+   "live": 0.4876237623762376,
    "expected": 0.5080773764126743,
-   "band": 0.0348402414680615,
+   "band": 0.034471780656775974,
    "min_n": 100,
-   "message": "Live hit rate 48.8% over 791 matches is within the tested range (47.3–54.3%)."
+   "message": "Live hit rate 48.8% over 808 matches is within the tested range (47.4–54.3%)."
   },
   "odds_split": {
    "definition": "same matches: the last prediction before kick-off made with The Odds API's prices fetched at most 90 minutes before kick-off vs the last earlier one made with football-data.co.uk's Tuesday/Friday prices; hit rate of the call shown, and RPS (lower is better)",
-   "matches": 130,
+   "matches": 144,
    "fresh": {
-    "hit_rate": 0.5384615384615384,
-    "rps": 0.18441842941357692
+    "hit_rate": 0.5277777777777778,
+    "rps": 0.18763863342037645
    },
    "tue_fri": {
-    "hit_rate": 0.5230769230769231,
-    "rps": 0.18506247347737076
+    "hit_rate": 0.5138888888888888,
+    "rps": 0.1885927827338472
    },
    "graded_by_odds_source": {
-    "none": 252,
-    "the_odds_api": 298,
+    "none": 254,
+    "the_odds_api": 313,
     "footballdata_uk": 241
    },
-   "odds_api_older_left_out": 161
+   "odds_api_older_left_out": 162
   },
   "bookmaker_same_matches": {
    "definition": "same graded matches: the call shown against the bookmakers' favourite in the prices the prediction was made with (margin removed); matches predicted without prices are left out. RPS: lower is better",
-   "n": 756,
-   "model_hit_rate": 0.49603174603174605,
-   "bookmaker_hit_rate": 0.4880952380952381,
-   "model_rps": 0.20038812379711762,
-   "bookmaker_rps": 0.20050303995967886,
+   "n": 771,
+   "model_hit_rate": 0.49546044098573283,
+   "bookmaker_hit_rate": 0.48638132295719844,
+   "model_rps": 0.20077697751627205,
+   "bookmaker_rps": 0.2009339167434871,
    "last_30_days": {
-    "n": 581,
-    "model_hit_rate": 0.4905335628227194,
-    "bookmaker_hit_rate": 0.4802065404475043,
-    "model_rps": 0.19752748295833558,
-    "bookmaker_rps": 0.19774351685667602
+    "n": 587,
+    "model_hit_rate": 0.4889267461669506,
+    "bookmaker_hit_rate": 0.47700170357751276,
+    "model_rps": 0.19755443826241906,
+    "bookmaker_rps": 0.19778152735985743
    }
   }
  },
