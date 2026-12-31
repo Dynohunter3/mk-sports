@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-31T00:23:24+00:00",
+ "generated_at": "2026-12-31T06:23:42+00:00",
  "model_version": "fb-2026-12-7e33852c",
  "data_version": "b625f23c2e09",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -22866,7 +22866,7 @@
     1,
     1
    ],
-   "log_loss": null,
+   "log_loss": 1.2567781244639373,
    "call": {
     "pick": "away",
     "pick_probability": 0.3846,
@@ -30196,7 +30196,7 @@
     1,
     3
    ],
-   "log_loss": null,
+   "log_loss": 0.6184063551455596,
    "call": {
     "pick": "away",
     "pick_probability": 0.5388,
@@ -30258,7 +30258,7 @@
     0,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.7692188077673742,
    "call": {
     "pick": "away",
     "pick_probability": 0.4634,
@@ -30319,7 +30319,7 @@
     1,
     2
    ],
-   "log_loss": null,
+   "log_loss": 0.4522327725458466,
    "call": {
     "pick": "away",
     "pick_probability": 0.6362,
@@ -30381,7 +30381,7 @@
     2,
     0
    ],
-   "log_loss": null,
+   "log_loss": 0.44088632660294286,
    "call": {
     "pick": "home",
     "pick_probability": 0.6435,
@@ -30444,7 +30444,7 @@
     2,
     2
    ],
-   "log_loss": null,
+   "log_loss": 1.319045254907437,
    "call": {
     "pick": "home",
     "pick_probability": 0.4917,
@@ -30507,7 +30507,7 @@
     2,
     5
    ],
-   "log_loss": null,
+   "log_loss": 0.9951226204285755,
    "call": {
     "pick": "away",
     "pick_probability": 0.3697,
@@ -30570,7 +30570,7 @@
     0,
     4
    ],
-   "log_loss": null,
+   "log_loss": 0.5516740380750942,
    "call": {
     "pick": "away",
     "pick_probability": 0.576,
