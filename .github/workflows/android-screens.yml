@@ -7,8 +7,6 @@ name: android-screens
 
 on:
   workflow_dispatch:
-  push: # TEMPORARY while this workflow isn't on main yet
-    branches: [claude/project-thread-x6dzbo]
 
 permissions:
   contents: read
@@ -115,35 +113,3 @@ jobs:
           name: android-screens-${{ matrix.part }}
           path: screens-android
           retention-days: 14
-
-  # TEMPORARY: small copies for the pull request, on this branch only
-  commit:
-    name: Commit the screenshots to the pull request's branch
-    needs: screens
-    if: always() && github.ref == 'refs/heads/claude/project-thread-x6dzbo'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: android-screens-*
-          path: shots
-          merge-multiple: true
-      - run: |
-          python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet pillow
-          /tmp/v/bin/python - <<'PY'
-          from pathlib import Path
-          from PIL import Image
-          out = Path("docs/android-screens"); out.mkdir(parents=True, exist_ok=True)
-          for old in out.glob("*"): old.unlink()
-          for f in Path("shots").glob("*.png"):
-              im = Image.open(f).convert("RGB"); im.resize((540, im.height * 540 // im.width), Image.LANCZOS).save(out / f"{f.stem}.webp", quality=72, method=6)
-          for f in [*Path("shots").glob("*.md"), *Path("shots").glob("*.txt")]: (out / f.name).write_text(f.read_text())
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add docs/android-screens
-          git commit -qm "Android screenshots of ${GITHUB_SHA::7}"
-          git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push --quiet origin "HEAD:$GITHUB_REF_NAME"
