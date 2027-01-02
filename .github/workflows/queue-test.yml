@@ -1,0 +1,17 @@
+# Temporary: does `queue: max` keep every waiting job, in order, across workflow- and job-level groups?
+name: queue-test
+on:
+  push:
+    branches: [claude/odds-hold-up]
+permissions: {}
+jobs:
+  max:
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4] } }
+    runs-on: ubuntu-latest
+    concurrency: { group: queue-test-max, queue: max }
+    steps: [{ run: "date -u; sleep 12; date -u" }]
+  default:
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4] } }
+    runs-on: ubuntu-latest
+    concurrency: { group: queue-test-default, cancel-in-progress: false }
+    steps: [{ run: "date -u; sleep 12; date -u" }]
