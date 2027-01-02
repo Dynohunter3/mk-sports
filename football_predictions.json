@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-02T11:45:15+00:00",
+ "generated_at": "2027-01-02T12:16:00+00:00",
  "model_version": "fb-2027-01-c7ff0f53",
  "data_version": "4e393c41021e",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -239,9 +239,9 @@
    "home_id": "fb-esp-vallecano",
    "away_id": "fb-esp-ath-madrid",
    "p": {
-    "home": 0.1924,
-    "draw": 0.2394,
-    "away": 0.5681
+    "home": 0.1782,
+    "draw": 0.2395,
+    "away": 0.5823
    },
    "expected_goals": [
     0.9711,
@@ -273,19 +273,19 @@
      0.4876
     ],
     "market": [
-     0.1996,
-     0.2387,
-     0.5617
+     0.1856,
+     0.2377,
+     0.5767
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5681,
+    "pick_probability": 0.5823,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.8076
+     "probability": 0.8218
     }
    },
    "goals": {
@@ -296,24 +296,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
-     "home": 0.2106,
-     "draw": 0.2485,
-     "away": 0.5409
+     "home": 0.1924,
+     "draw": 0.2394,
+     "away": 0.5681
     },
     "pick": "away",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-vallecano",
@@ -1939,9 +1939,9 @@
    "home_id": "fb-esp-levante",
    "away_id": "fb-esp-valencia",
    "p": {
-    "home": 0.3572,
-    "draw": 0.292,
-    "away": 0.3509
+    "home": 0.348,
+    "draw": 0.305,
+    "away": 0.347
    },
    "expected_goals": [
     1.418,
@@ -1973,19 +1973,19 @@
      0.2987
     ],
     "market": [
-     0.3651,
-     0.2861,
-     0.3488
+     0.3511,
+     0.3003,
+     0.3486
     ]
    },
    "call": {
-    "pick": "home",
-    "pick_probability": 0.3572,
+    "pick": "draw",
+    "pick_probability": 0.305,
     "tier": "toss-up",
-    "draw_call": false,
+    "draw_call": true,
     "double_chance": {
-     "call": "home or away",
-     "probability": 0.708
+     "call": "home or draw",
+     "probability": 0.653
     }
    },
    "goals": {
@@ -1996,24 +1996,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
-     "home": 0.3705,
-     "draw": 0.2867,
-     "away": 0.3428
+     "home": 0.3572,
+     "draw": 0.292,
+     "away": 0.3509
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-levante",
@@ -2436,9 +2436,9 @@
    "home_id": "fb-esp-sociedad",
    "away_id": "fb-esp-osasuna",
    "p": {
-    "home": 0.5765,
-    "draw": 0.2339,
-    "away": 0.1896
+    "home": 0.5768,
+    "draw": 0.2356,
+    "away": 0.1876
    },
    "expected_goals": [
     1.7566,
@@ -2470,19 +2470,19 @@
      0.2748
     ],
     "market": [
-     0.5797,
-     0.2274,
-     0.1929
+     0.581,
+     0.2283,
+     0.1906
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5765,
+    "pick_probability": 0.5768,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8104
+     "probability": 0.8124
     }
    },
    "goals": {
@@ -2493,24 +2493,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
-     "home": 0.5644,
-     "draw": 0.2393,
-     "away": 0.1963
+     "home": 0.5765,
+     "draw": 0.2339,
+     "away": 0.1896
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-sociedad",
@@ -3275,9 +3275,9 @@
    "home_id": "fb-esp-espanol",
    "away_id": "fb-esp-barcelona",
    "p": {
-    "home": 0.0715,
-    "draw": 0.1137,
-    "away": 0.8147
+    "home": 0.0711,
+    "draw": 0.1154,
+    "away": 0.8135
    },
    "expected_goals": [
     0.9063,
@@ -3309,19 +3309,19 @@
      0.7966
     ],
     "market": [
-     0.0742,
-     0.1181,
-     0.8077
+     0.0736,
+     0.1205,
+     0.8059
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.8147,
+    "pick_probability": 0.8135,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9285
+     "probability": 0.9289
     }
    },
    "goals": {
@@ -3332,24 +3332,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 20,
+   "versions": 21,
    "previous": {
     "p": {
-     "home": 0.0867,
-     "draw": 0.1351,
-     "away": 0.7782
+     "home": 0.0715,
+     "draw": 0.1137,
+     "away": 0.8147
     },
     "pick": "away",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-espanol",
@@ -4179,9 +4179,9 @@
    "home_id": "fb-esp-villarreal",
    "away_id": "fb-esp-sevilla",
    "p": {
-    "home": 0.5117,
-    "draw": 0.2376,
-    "away": 0.2508
+    "home": 0.5241,
+    "draw": 0.2312,
+    "away": 0.2447
    },
    "expected_goals": [
     2.1658,
@@ -4213,19 +4213,19 @@
      0.1975
     ],
     "market": [
-     0.4936,
-     0.2481,
-     0.2583
+     0.5073,
+     0.2404,
+     0.2523
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5117,
+    "pick_probability": 0.5241,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7624
+     "probability": 0.7688
     }
    },
    "goals": {
@@ -4236,24 +4236,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
-     "home": 0.5067,
-     "draw": 0.2412,
-     "away": 0.2521
+     "home": 0.5117,
+     "draw": 0.2376,
+     "away": 0.2508
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-villarreal",
@@ -4875,9 +4875,9 @@
    "home_id": "fb-esp-real-madrid",
    "away_id": "fb-esp-getafe",
    "p": {
-    "home": 0.8786,
-    "draw": 0.0797,
-    "away": 0.0416
+    "home": 0.8954,
+    "draw": 0.0701,
+    "away": 0.0345
    },
    "expected_goals": [
     2.0803,
@@ -4909,19 +4909,19 @@
      0.0362
     ],
     "market": [
-     0.8704,
-     0.0836,
-     0.046
+     0.8938,
+     0.0704,
+     0.0358
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.8786,
+    "pick_probability": 0.8954,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9584
+     "probability": 0.9655
     }
    },
    "goals": {
@@ -4932,24 +4932,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 18,
+   "versions": 19,
    "previous": {
     "p": {
-     "home": 0.8813,
-     "draw": 0.077,
-     "away": 0.0417
+     "home": 0.8786,
+     "draw": 0.0797,
+     "away": 0.0416
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-real-madrid",
@@ -5577,9 +5577,9 @@
    "home_id": "fb-esp-malaga",
    "away_id": "fb-esp-elche",
    "p": {
-    "home": 0.3675,
-    "draw": 0.272,
-    "away": 0.3605
+    "home": 0.3748,
+    "draw": 0.2717,
+    "away": 0.3536
    },
    "expected_goals": [
     1.1027,
@@ -5611,19 +5611,19 @@
      0.4435
     ],
     "market": [
-     0.3771,
-     0.2687,
-     0.3542
+     0.3837,
+     0.2659,
+     0.3504
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3675,
+    "pick_probability": 0.3748,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.728
+     "probability": 0.7283
     }
    },
    "goals": {
@@ -5634,24 +5634,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
-     "home": 0.3588,
-     "draw": 0.2771,
-     "away": 0.364
+     "home": 0.3675,
+     "draw": 0.272,
+     "away": 0.3605
     },
-    "pick": "away",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "pick": "home",
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-malaga",
@@ -5678,9 +5678,9 @@
    "home_id": "fb-esp-santander",
    "away_id": "fb-esp-ath-bilbao",
    "p": {
-    "home": 0.2074,
-    "draw": 0.2325,
-    "away": 0.5601
+    "home": 0.213,
+    "draw": 0.2162,
+    "away": 0.5708
    },
    "expected_goals": [
     1.3578,
@@ -5712,19 +5712,19 @@
      0.4877
     ],
     "market": [
-     0.2218,
-     0.2229,
-     0.5553
+     0.2283,
+     0.2104,
+     0.5614
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.5601,
+    "pick_probability": 0.5708,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.7926
+     "probability": 0.787
     }
    },
    "goals": {
@@ -5735,24 +5735,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 16,
+   "versions": 17,
    "previous": {
     "p": {
-     "home": 0.2085,
-     "draw": 0.239,
-     "away": 0.5525
+     "home": 0.2074,
+     "draw": 0.2325,
+     "away": 0.5601
     },
     "pick": "away",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-santander",
@@ -6172,9 +6172,9 @@
    "home_id": "fb-esp-celta",
    "away_id": "fb-esp-coruna",
    "p": {
-    "home": 0.4885,
-    "draw": 0.2752,
-    "away": 0.2363
+    "home": 0.5003,
+    "draw": 0.2726,
+    "away": 0.2271
    },
    "expected_goals": [
     1.5597,
@@ -6206,19 +6206,19 @@
      0.2046
     ],
     "market": [
-     0.4921,
-     0.2718,
-     0.2361
+     0.5053,
+     0.268,
+     0.2267
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4885,
-    "tier": "lean",
+    "pick_probability": 0.5003,
+    "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7637
+     "probability": 0.7729
     }
    },
    "goals": {
@@ -6229,24 +6229,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 14,
+   "versions": 15,
    "previous": {
     "p": {
-     "home": 0.5158,
-     "draw": 0.2686,
-     "away": 0.2155
+     "home": 0.4885,
+     "draw": 0.2752,
+     "away": 0.2363
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-celta",
@@ -6830,9 +6830,9 @@
    "home_id": "fb-esp-betis",
    "away_id": "fb-esp-alaves",
    "p": {
-    "home": 0.5763,
-    "draw": 0.2301,
-    "away": 0.1936
+    "home": 0.5827,
+    "draw": 0.2234,
+    "away": 0.1939
    },
    "expected_goals": [
     1.7654,
@@ -6864,19 +6864,19 @@
      0.2105
     ],
     "market": [
-     0.562,
-     0.2335,
-     0.2045
+     0.5685,
+     0.2263,
+     0.2052
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5763,
+    "pick_probability": 0.5827,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8064
+     "probability": 0.8061
     }
    },
    "goals": {
@@ -6887,24 +6887,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53); bookmaker odds changed",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
-    "source": "footballdata_uk",
-    "label": "football-data.co.uk (Tuesday/Friday)",
-    "bookmaker": "market_avg",
-    "quoted_at": "2027-01-01T00:22:32+00:00",
-    "fetched_at": "2027-01-01T00:22:32+00:00"
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 13,
+   "versions": 14,
    "previous": {
     "p": {
-     "home": 0.5721,
-     "draw": 0.2312,
-     "away": 0.1967
+     "home": 0.5763,
+     "draw": 0.2301,
+     "away": 0.1936
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-betis",
@@ -9356,9 +9356,9 @@
    "home_id": "fb-esp-elche",
    "away_id": "fb-esp-getafe",
    "p": {
-    "home": 0.3893,
-    "draw": 0.3127,
-    "away": 0.298
+    "home": 0.3592,
+    "draw": 0.3307,
+    "away": 0.31
    },
    "expected_goals": [
     1.1193,
@@ -9390,19 +9390,19 @@
      0.2362
     ],
     "market": [
-     0.3881,
-     0.306,
-     0.306
+     0.3619,
+     0.3196,
+     0.3185
     ]
    },
    "call": {
-    "pick": "home",
-    "pick_probability": 0.3893,
+    "pick": "draw",
+    "pick_probability": 0.3307,
     "tier": "toss-up",
-    "draw_call": false,
+    "draw_call": true,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.702
+     "probability": 0.69
     }
    },
    "goals": {
@@ -9413,24 +9413,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53)",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 12,
+   "versions": 13,
    "previous": {
     "p": {
-     "home": 0.3888,
-     "draw": 0.317,
-     "away": 0.2942
+     "home": 0.3893,
+     "draw": 0.3127,
+     "away": 0.298
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-elche",
@@ -10162,9 +10162,9 @@
    "home_id": "fb-esp-coruna",
    "away_id": "fb-esp-vallecano",
    "p": {
-    "home": 0.3892,
-    "draw": 0.2787,
-    "away": 0.3321
+    "home": 0.393,
+    "draw": 0.2794,
+    "away": 0.3276
    },
    "expected_goals": [
     1.2895,
@@ -10196,19 +10196,19 @@
      0.3892
     ],
     "market": [
-     0.398,
+     0.4013,
      0.276,
-     0.326
+     0.3227
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3892,
+    "pick_probability": 0.393,
     "tier": "toss-up",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7213
+     "probability": 0.7206
     }
    },
    "goals": {
@@ -10219,24 +10219,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53)",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.3923,
-     "draw": 0.2791,
-     "away": 0.3286
+     "home": 0.3892,
+     "draw": 0.2787,
+     "away": 0.3321
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-coruna",
@@ -10863,9 +10863,9 @@
    "home_id": "fb-esp-real-madrid",
    "away_id": "fb-esp-levante",
    "p": {
-    "home": 0.8906,
-    "draw": 0.0671,
-    "away": 0.0422
+    "home": 0.896,
+    "draw": 0.0645,
+    "away": 0.0395
    },
    "expected_goals": [
     2.9909,
@@ -10897,19 +10897,19 @@
      0.0385
     ],
     "market": [
-     0.8948,
-     0.0624,
-     0.0428
+     0.9018,
+     0.0591,
+     0.0391
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.8906,
+    "pick_probability": 0.896,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.9578
+     "probability": 0.9605
     }
    },
    "goals": {
@@ -10920,24 +10920,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53)",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 10,
+   "versions": 11,
    "previous": {
     "p": {
-     "home": 0.8917,
-     "draw": 0.0675,
-     "away": 0.0407
+     "home": 0.8906,
+     "draw": 0.0671,
+     "away": 0.0422
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-real-madrid",
@@ -11266,9 +11266,9 @@
    "home_id": "fb-esp-alaves",
    "away_id": "fb-esp-sociedad",
    "p": {
-    "home": 0.3968,
-    "draw": 0.2721,
-    "away": 0.3311
+    "home": 0.4019,
+    "draw": 0.2645,
+    "away": 0.3336
    },
    "expected_goals": [
     1.6638,
@@ -11300,19 +11300,19 @@
      0.2363
     ],
     "market": [
-     0.3977,
-     0.2697,
-     0.3326
+     0.4044,
+     0.2608,
+     0.3349
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.3968,
-    "tier": "toss-up",
+    "pick_probability": 0.4019,
+    "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7279
+     "probability": 0.7355
     }
    },
    "goals": {
@@ -11323,24 +11323,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53)",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 9,
+   "versions": 10,
    "previous": {
     "p": {
-     "home": 0.3971,
-     "draw": 0.272,
-     "away": 0.3309
+     "home": 0.3968,
+     "draw": 0.2721,
+     "away": 0.3311
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-alaves",
@@ -11863,9 +11863,9 @@
    "home_id": "fb-esp-espanol",
    "away_id": "fb-esp-betis",
    "p": {
-    "home": 0.3087,
-    "draw": 0.2794,
-    "away": 0.4119
+    "home": 0.3116,
+    "draw": 0.2793,
+    "away": 0.4091
    },
    "expected_goals": [
     1.191,
@@ -11897,19 +11897,19 @@
      0.4092
     ],
     "market": [
-     0.3143,
-     0.2738,
-     0.4119
+     0.3183,
+     0.2736,
+     0.4081
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.4119,
+    "pick_probability": 0.4091,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or away",
-     "probability": 0.7206
+     "probability": 0.7207
     }
    },
    "goals": {
@@ -11920,24 +11920,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53)",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 8,
+   "versions": 9,
    "previous": {
     "p": {
-     "home": 0.3116,
-     "draw": 0.2812,
-     "away": 0.4072
+     "home": 0.3087,
+     "draw": 0.2794,
+     "away": 0.4119
     },
     "pick": "away",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-espanol",
@@ -11966,9 +11966,9 @@
    "home_id": "fb-esp-valencia",
    "away_id": "fb-esp-malaga",
    "p": {
-    "home": 0.5845,
-    "draw": 0.2534,
-    "away": 0.1621
+    "home": 0.5724,
+    "draw": 0.2582,
+    "away": 0.1694
    },
    "expected_goals": [
     2.2241,
@@ -12000,19 +12000,19 @@
      0.1304
     ],
     "market": [
-     0.5861,
-     0.241,
-     0.1729
+     0.5732,
+     0.2459,
+     0.1809
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.5845,
+    "pick_probability": 0.5724,
     "tier": "likely",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.8379
+     "probability": 0.8306
     }
    },
    "goals": {
@@ -12020,29 +12020,27 @@
     "btts": null
    },
    "variant": "with odds",
-   "confidence": 0.8,
-   "confidence_label": "medium",
-   "confidence_reasons": [
-    "sources disagree on this fixture"
-   ],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53)",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 11,
+   "versions": 12,
    "previous": {
     "p": {
-     "home": 0.5894,
-     "draw": 0.2472,
-     "away": 0.1634
+     "home": 0.5845,
+     "draw": 0.2534,
+     "away": 0.1621
     },
     "pick": "home",
-    "made_at": "2026-12-22T18:21:59+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-valencia",
@@ -13058,9 +13056,9 @@
    "home_id": "fb-esp-osasuna",
    "away_id": "fb-esp-barcelona",
    "p": {
-    "home": 0.0942,
-    "draw": 0.1309,
-    "away": 0.7749
+    "home": 0.0862,
+    "draw": 0.1302,
+    "away": 0.7836
    },
    "expected_goals": [
     0.9408,
@@ -13092,19 +13090,19 @@
      0.7823
     ],
     "market": [
-     0.1057,
-     0.1454,
-     0.7489
+     0.0943,
+     0.1451,
+     0.7606
     ]
    },
    "call": {
     "pick": "away",
-    "pick_probability": 0.7749,
+    "pick_probability": 0.7836,
     "tier": "strong",
     "draw_call": false,
     "double_chance": {
      "call": "away or draw",
-     "probability": 0.9058
+     "probability": 0.9138
     }
    },
    "goals": {
@@ -13115,24 +13113,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53)",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 6,
+   "versions": 7,
    "previous": {
     "p": {
-     "home": 0.0983,
-     "draw": 0.1347,
-     "away": 0.767
+     "home": 0.0942,
+     "draw": 0.1309,
+     "away": 0.7749
     },
     "pick": "away",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-osasuna",
@@ -13550,9 +13548,9 @@
    "home_id": "fb-esp-sevilla",
    "away_id": "fb-esp-celta",
    "p": {
-    "home": 0.4851,
-    "draw": 0.2796,
-    "away": 0.2353
+    "home": 0.4984,
+    "draw": 0.274,
+    "away": 0.2276
    },
    "expected_goals": [
     1.4538,
@@ -13584,19 +13582,19 @@
      0.2381
     ],
     "market": [
-     0.4941,
-     0.2733,
-     0.2326
+     0.5087,
+     0.2664,
+     0.2249
     ]
    },
    "call": {
     "pick": "home",
-    "pick_probability": 0.4851,
+    "pick_probability": 0.4984,
     "tier": "lean",
     "draw_call": false,
     "double_chance": {
      "call": "home or draw",
-     "probability": 0.7647
+     "probability": 0.7724
     }
    },
    "goals": {
@@ -13607,24 +13605,24 @@
    "confidence": 1.0,
    "confidence_label": "high",
    "confidence_reasons": [],
-   "made_at": "2027-01-01T00:27:21+00:00",
-   "last_change": "new model version (fb-2026-12-7e33852c -> fb-2027-01-c7ff0f53)",
+   "made_at": "2027-01-02T12:16:00+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
    "odds": {
     "source": "the_odds_api",
     "label": "The Odds API (just before kick-off)",
     "bookmaker": "pinnacle",
-    "quoted_at": "2026-12-21T19:13:51+00:00",
-    "fetched_at": "2026-12-21T19:13:51+00:00"
+    "quoted_at": "2027-01-02T12:15:41+00:00",
+    "fetched_at": "2027-01-02T12:15:41+00:00"
    },
-   "versions": 4,
+   "versions": 5,
    "previous": {
     "p": {
-     "home": 0.4863,
-     "draw": 0.2748,
-     "away": 0.2389
+     "home": 0.4851,
+     "draw": 0.2796,
+     "away": 0.2353
     },
     "pick": "home",
-    "made_at": "2026-12-22T00:34:03+00:00"
+    "made_at": "2027-01-01T00:27:21+00:00"
    },
    "home": {
     "id": "fb-esp-sevilla",
