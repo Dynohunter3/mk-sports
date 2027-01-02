@@ -19,9 +19,13 @@ concurrency:
 
 jobs:
   screens:
-    name: Android screens on an emulator
+    name: Android screens on an emulator (${{ matrix.gpu }})
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy: # TEMPORARY: the emulator itself stopped twice on Home; which renderer survives?
+      fail-fast: false
+      matrix:
+        gpu: ["swiftshader_indirect", "swiftshader_indirect -feature -Vulkan", "swangle_indirect", "lavapipe"]
     env:
       APK: mobile/android/app/build/outputs/apk/release/app-release.apk
     steps:
@@ -84,14 +88,24 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 4
+          ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot
           script: $RUNNER_TEMP/u2/bin/python .github/scripts/android_screens.py "$APK" screens-android
+
+      - name: Why the emulator stopped # TEMPORARY
+        if: failure()
+        run: |
+          sudo dmesg | grep -iE "oom|killed|segfault|qemu|trap" | tail -20
+          "$ANDROID_HOME/emulator/emulator" -version | head -2
+          "$ANDROID_HOME/emulator/emulator" -help-gpu | head -60
+          find /tmp "$HOME/.android" -iname "*crash*" -o -iname "*.dmp" 2>/dev/null | head; free -m
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: android-screens
+          name: android-screens-${{ strategy.job-index }}
           path: screens-android
           retention-days: 14
 
@@ -108,6 +122,10 @@ jobs:
               im = Image.open(f).convert("RGB"); im.resize((540, im.height * 540 // im.width), Image.LANCZOS).save(out / f"{f.stem}.webp", quality=72, method=6)
           for f in ("report.md", "logcat.txt"): (out / f).write_text((Path("screens-android") / f).read_text())
           PY
+          git fetch -q origin "$GITHUB_REF_NAME"
+          [ "$(git show FETCH_HEAD:docs/android-screens/from.txt 2>/dev/null)" = "$GITHUB_SHA" ] && exit 0
+          [ "$(ls docs/android-screens | wc -l)" -gt 40 ] || exit 0
+          echo "$GITHUB_SHA" > docs/android-screens/from.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add docs/android-screens

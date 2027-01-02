@@ -37,6 +37,8 @@ report, failures = [], []
 
 def adb(*args, check=False, binary=False):
     r = subprocess.run(["adb", *args], capture_output=True, timeout=180)
+    if re.search(rb"device '.*' not found|no devices/emulators found|device offline", r.stderr):
+        raise SystemExit("the emulator stopped")
     if check and r.returncode:
         raise SystemExit(f"adb {' '.join(args)} failed: {r.stdout.decode()} {r.stderr.decode()}")
     return r.stdout if binary else r.stdout.decode(errors="replace").strip()
@@ -323,7 +325,7 @@ def main():
 try:
     main()
 finally:
-    (OUT / "logcat.txt").write_text(sh("logcat -d | grep -E 'ReactNativeJS|AndroidRuntime|FATAL' | tail -200"))
     title = f"# Android screens\n\n{len(failures)} problem(s)\n"
     (OUT / "report.md").write_text(title + "\n".join(report) + "\n")
+    (OUT / "logcat.txt").write_text(sh("logcat -d | grep -E 'ReactNativeJS|AndroidRuntime|FATAL' | tail -200"))
 sys.exit(1 if failures else 0)
