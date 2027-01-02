@@ -1,32 +1,20 @@
-01-02 02:26:56.430   359   359 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
-01-02 02:26:56.441   359   359 I AndroidRuntime: Using default boot image
-01-02 02:26:56.441   359   359 I AndroidRuntime: Leaving lock profiling enabled
-01-02 02:27:09.180  1040  1040 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-01-02 02:27:31.486  4239  4239 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-01-02 02:27:31.493  4239  4239 I AndroidRuntime: Using default boot image
-01-02 02:27:31.493  4239  4239 I AndroidRuntime: Leaving lock profiling enabled
-01-02 02:27:31.638  4239  4239 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
-01-02 02:27:32.170  4239  4239 I AndroidRuntime: VM exiting with result code 0.
-01-02 02:27:34.407  4280  4380 I ReactNativeJS: Running "main"
-01-02 02:27:58.714  5371  5371 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-01-02 02:27:58.721  5371  5371 I AndroidRuntime: Using default boot image
-01-02 02:27:58.726  5371  5371 I AndroidRuntime: Leaving lock profiling enabled
-01-02 02:27:59.007  5371  5371 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
-01-02 02:27:59.044  5371  5371 I AndroidRuntime: VM exiting with result code 0.
-01-02 02:28:00.108  5389  5418 I ReactNativeJS: Running "main"
-01-02 02:28:59.715  6009  6009 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-01-02 02:28:59.722  6009  6009 I AndroidRuntime: Using default boot image
-01-02 02:28:59.723  6009  6009 I AndroidRuntime: Leaving lock profiling enabled
-01-02 02:29:00.060  6009  6009 D AndroidRuntime: Calling main entry com.github.uiautomator2.Console
-01-02 02:29:51.092  6265  6265 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-01-02 02:29:51.097  6265  6265 I AndroidRuntime: Using default boot image
-01-02 02:29:51.097  6265  6265 I AndroidRuntime: Leaving lock profiling enabled
-01-02 02:29:51.257  6265  6265 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
-01-02 02:29:51.351  6265  6265 I AndroidRuntime: VM exiting with result code 0.
-01-02 02:29:53.006  6283  6316 I ReactNativeJS: Running "main"
-01-02 02:30:44.108  6476  6476 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-01-02 02:30:44.129  6476  6476 I AndroidRuntime: Using default boot image
-01-02 02:30:44.129  6476  6476 I AndroidRuntime: Leaving lock profiling enabled
-01-02 02:30:44.368  6476  6476 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
-01-02 02:30:44.537  6476  6476 I AndroidRuntime: VM exiting with result code 0.
-01-02 02:30:45.920  6494  6529 I ReactNativeJS: Running "main"
+01-02 02:59:52.288   358   358 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-02 02:59:52.300   358   358 I AndroidRuntime: Using default boot image
+01-02 02:59:52.300   358   358 I AndroidRuntime: Leaving lock profiling enabled
+01-02 03:00:07.451  1042  1042 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 03:00:37.302  4074  4074 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 03:00:37.313  4074  4074 I AndroidRuntime: Using default boot image
+01-02 03:00:37.313  4074  4074 I AndroidRuntime: Leaving lock profiling enabled
+01-02 03:00:37.654  4074  4074 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 03:00:37.883  4074  4074 I AndroidRuntime: VM exiting with result code 0.
+01-02 03:00:41.000  4118  4170 I ReactNativeJS: Running "main"
+01-02 03:01:04.365  4750  4750 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 03:01:04.371  4750  4750 I AndroidRuntime: Using default boot image
+01-02 03:01:04.371  4750  4750 I AndroidRuntime: Leaving lock profiling enabled
+01-02 03:01:04.643  4750  4750 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 03:01:04.911  4750  4750 I AndroidRuntime: VM exiting with result code 0.
+01-02 03:01:07.015  4777  4820 I ReactNativeJS: Running "main"
+01-02 03:02:05.583  6133  6133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 03:02:05.594  6133  6133 I AndroidRuntime: Using default boot image
+01-02 03:02:05.594  6133  6133 I AndroidRuntime: Leaving lock profiling enabled
+01-02 03:02:06.138  6133  6133 D AndroidRuntime: Calling main entry com.github.uiautomator2.Console
