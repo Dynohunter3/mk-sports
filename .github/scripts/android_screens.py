@@ -9,15 +9,19 @@ part of Settings, including the rows only Android has. Then larger text on a nar
 
 The settings (team, competitions, theme) are written straight into the app's storage, so onboarding isn't shown.
 Positions are read from Android's accessibility tree, in points (dp). Exits 1 when a check fails; report.md lists
-every check.
+every check. Needs uiautomator2 (pip).
 """
+import functools
 import json
 import re
 import subprocess
 import sys
 import time
+import traceback
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+import uiautomator2
 
 PKG = "app.predictpro.mobile"
 APK, OUT = sys.argv[1], Path(sys.argv[2])
@@ -56,19 +60,25 @@ def shot(name):
 
 def nodes():
     """(label, left, top, right, bottom) in pixels for everything on screen with text or a label."""
-    for _ in range(6):
-        sh("rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml")
-        xml = adb("exec-out", "cat", "/sdcard/ui.xml")
-        if "<hierarchy" in xml:
-            out = []
-            for n in ET.fromstring(xml).iter("node"):
-                label = n.get("text") or n.get("content-desc")
-                b = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", ""))]
-                if label and len(b) == 4 and b[3] > b[1] and n.get("package") == PKG:
-                    out.append((label, *b))
-            return out
-        time.sleep(2)
-    raise SystemExit("could not read the screen")
+    out = []
+    for n in ET.fromstring(screen().dump_hierarchy(max_depth=200).encode()).iter("node"):
+        label = n.get("text") or n.get("content-desc") or ""
+        b = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", ""))]
+        # icons are text in a font of their own: no letter or digit in them
+        if any(c.isalnum() for c in label) and len(b) == 4 and b[3] > b[1] and n.get("package") == PKG:
+            out.append((label, *b))
+    return out
+
+
+@functools.cache
+def screen():
+    """Reads the screen. Not `uiautomator dump`: that waits for a still screen, and some of Home never stops moving."""
+    d = uiautomator2.connect()
+    try:
+        d.jsonrpc.setConfigurator({"waitForIdleTimeout": 0, "waitForSelectorTimeout": 0})
+    except Exception as e:  # noqa: BLE001 - reading works without it, only slower
+        print("uiautomator2 kept its own waiting times:", e, flush=True)
+    return d
 
 
 def dp(px):
@@ -151,12 +161,22 @@ def start(wait=25):
             return
         time.sleep(3)
     shot("no-dock")
-    raise SystemExit("the app never showed the dock")
+    raise RuntimeError("the app never showed the dock")
 
 
 def nav_mode(mode):
     sh(f"cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.{mode}")
     time.sleep(4)
+
+
+def part(name, run, *args):
+    """One part of the run; a part that breaks doesn't stop the others."""
+    try:
+        run(*args)
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        check(False, f"{name}: stopped by {type(e).__name__}: {e}")
+        shot(f"{name}-stopped")
 
 
 def check_dock(where, full=None):
@@ -250,6 +270,30 @@ def android_rows():
         time.sleep(2)
 
 
+def large_text():
+    """A narrow screen (360 dp)."""
+    set_prefs(theme="dark")
+    sh("wm density 480; settings put system font_scale 1.3")
+    start()
+    check_dock("360 dp wide, text 1.3x")
+    shot("large-text-home")
+    sh("wm density reset; settings put system font_scale 1.0")
+
+
+def reduced_motion():
+    """The dock keeps its size."""
+    for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        sh(f"settings put global {k} 0")
+    sh(f"am force-stop {PKG}")
+    start()
+    full = check_dock("Reduced motion, top of Home")
+    scroll(1700, 700)
+    scroll(1700, 700)
+    ratio = check_dock("Reduced motion, scrolled down", full)
+    check(ratio is not None and ratio > 0.98, "Reduced motion: the dock keeps its size")
+    shot("reduced-motion-scrolled")
+
+
 def main():
     print("Android", sh("getprop ro.build.version.release"), sh("wm size"), sh("wm density"), flush=True)
     adb("root")
@@ -268,28 +312,12 @@ def main():
             start(60 if (mode, theme) == ("gestural", "dark") else 25)
             name = f"{'gesture' if mode == 'gestural' else 'buttons'}-{theme}"
             report.append(f"\n## {name} (system bar {dp(H - nav_top())} high)\n")
-            tabs(name)
-            settings(name)
+            part(f"{name}-tabs", tabs, name)
+            part(f"{name}-settings", settings, name)
     report.append("\n## Other\n")
-    android_rows()
-    # a narrow screen (360 dp) with large text
-    set_prefs(theme="dark")
-    sh("wm density 480; settings put system font_scale 1.3")
-    start()
-    check_dock("360 dp wide, text 1.3x")
-    shot("large-text-home")
-    sh("wm density reset; settings put system font_scale 1.0")
-    # reduced motion: the dock keeps its size
-    for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
-        sh(f"settings put global {k} 0")
-    sh(f"am force-stop {PKG}")
-    start()
-    full = check_dock("Reduced motion, top of Home")
-    scroll(1700, 700)
-    scroll(1700, 700)
-    ratio = check_dock("Reduced motion, scrolled down", full)
-    check(ratio is not None and ratio > 0.98, "Reduced motion: the dock keeps its size")
-    shot("reduced-motion-scrolled")
+    part("rows", android_rows)
+    part("large-text", large_text)
+    part("reduced-motion", reduced_motion)
 
 
 try:
