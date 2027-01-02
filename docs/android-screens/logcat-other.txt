@@ -1,0 +1,48 @@
+01-02 04:30:37.154  1045  1045 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:30:59.722  4459  4459 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:30:59.727  4459  4459 I AndroidRuntime: Using default boot image
+01-02 04:30:59.727  4459  4459 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:30:59.862  4459  4459 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:31:00.201  4459  4459 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:31:02.045  4486  4540 I ReactNativeJS: Running "main"
+01-02 04:31:26.162  5392  5392 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:31:26.178  5392  5392 I AndroidRuntime: Using default boot image
+01-02 04:31:26.178  5392  5392 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:31:26.382  5392  5392 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:31:26.615  5392  5392 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:31:27.840  5416  5445 I ReactNativeJS: Running "main"
+01-02 04:32:27.203  5898  5898 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:32:27.213  5898  5898 I AndroidRuntime: Using default boot image
+01-02 04:32:27.214  5898  5898 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:32:27.518  5898  5898 D AndroidRuntime: Calling main entry com.github.uiautomator2.Console
+01-02 04:33:54.339  6144  6144 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:33:54.348  6144  6144 I AndroidRuntime: Using default boot image
+01-02 04:33:54.348  6144  6144 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:33:54.484  6144  6144 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:33:54.570  6144  6144 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:33:55.634  6160  6188 I ReactNativeJS: Running "main"
+01-02 04:35:00.489  6400  6400 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:35:00.500  6400  6400 I AndroidRuntime: Using default boot image
+01-02 04:35:00.500  6400  6400 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:35:00.675  6400  6400 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:35:00.756  6400  6400 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:35:01.720  6415  6443 I ReactNativeJS: Running "main"
+01-02 04:37:55.723  7082  7082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:37:55.731  7082  7082 I AndroidRuntime: Using default boot image
+01-02 04:37:55.731  7082  7082 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:37:55.901  7082  7082 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:37:55.990  7082  7082 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:37:56.938  7101  7131 I ReactNativeJS: Running "main"
+01-02 04:39:19.980  7404  7404 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:39:19.984  7404  7404 I AndroidRuntime: Using default boot image
+01-02 04:39:19.984  7404  7404 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:39:20.159  7404  7404 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:39:20.265  7404  7404 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:39:21.849  7424  7457 I ReactNativeJS: Running "main"
+01-02 04:40:05.260  7424  7457 I ReactNativeJS: Running "main"
+01-02 04:40:09.475  7635  7635 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:40:09.480  7635  7635 I AndroidRuntime: Using default boot image
+01-02 04:40:09.480  7635  7635 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:40:09.659  7635  7635 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:40:09.927  7635  7635 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:40:10.932  7653  7681 I ReactNativeJS: Running "main"

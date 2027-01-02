@@ -1,0 +1,26 @@
+01-02 04:30:20.122  1044  1044 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:30:40.321  3461  3461 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:30:40.328  3461  3461 I AndroidRuntime: Using default boot image
+01-02 04:30:40.329  3461  3461 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:30:40.611  3461  3461 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:30:41.049  3461  3461 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:30:45.871  3562  3690 I ReactNativeJS: Running "main"
+01-02 04:31:12.335  5072  5072 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:31:12.351  5072  5072 I AndroidRuntime: Using default boot image
+01-02 04:31:12.351  5072  5072 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:31:12.937  5072  5072 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:31:13.132  5072  5072 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:31:15.154  5093  5130 I ReactNativeJS: Running "main"
+01-02 04:32:14.142  5826  5826 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:32:14.174  5826  5826 I AndroidRuntime: Using default boot image
+01-02 04:32:14.174  5826  5826 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:32:15.007  5826  5826 D AndroidRuntime: Calling main entry com.github.uiautomator2.Console
+01-02 04:36:41.731  5093  5130 I ReactNativeJS: 'VirtualizedList: You have a large list that is slow to update - make sure your renderItem function renders components that follow React performance best practices like PureComponent, shouldComponentUpdate, etc.', { dt: 1076, prevDt: 1114, contentLength: 5288 }
+01-02 04:38:05.356  5093  5130 I ReactNativeJS: 'VirtualizedList: You have a large list that is slow to update - make sure your renderItem function renders components that follow React performance best practices like PureComponent, shouldComponentUpdate, etc.', { dt: 1094, prevDt: 101743, contentLength: 4480 }
+01-02 04:40:13.656  5093  5130 I ReactNativeJS: 'VirtualizedList: You have a large list that is slow to update - make sure your renderItem function renders components that follow React performance best practices like PureComponent, shouldComponentUpdate, etc.', { dt: 915, prevDt: 1205, contentLength: 4983.619140625 }
+01-02 04:45:20.737  8108  8108 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 04:45:20.745  8108  8108 I AndroidRuntime: Using default boot image
+01-02 04:45:20.747  8108  8108 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:20.995  8108  8108 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 04:45:21.231  8108  8108 I AndroidRuntime: VM exiting with result code 0.
+01-02 04:45:23.253  8127  8160 I ReactNativeJS: Running "main"
