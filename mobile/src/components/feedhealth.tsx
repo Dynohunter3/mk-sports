@@ -22,7 +22,7 @@ export function FeedHealthBanner() {
       <View style={{ flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' }}>
         <Icon name="database-alert-outline" color={t.pending} />
         <Text v="small" style={{ flex: 1 }}>
-          Some live data arrived in a form MK Sports doesn't recognise, so scores or tables may be missing. ESPN may have changed its feed.
+          {found.every((p) => p.feed === 'teams') ? 'Some teams' : 'Some scores or tables'} may be missing. ESPN sent data MK Sports can't read.
         </Text>
       </View>
       {/* what failed, so a screenshot or the report says where to look */}

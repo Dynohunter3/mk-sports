@@ -15,21 +15,26 @@ export type FeedProblem = { feed: Feed; where: string; detail: string; at: numbe
 /** Sports whose responses go through the shared parsers (espn.ts). */
 export const CHECKED_SPORTS = new Set(['soccer', 'basketball', 'football', 'hockey', 'baseball']);
 const SHOW_FOR_MS = 60 * 60 * 1000;
+/** A team list changes a few times a year and no score depends on it: shown only if it still fails this much later. */
+const TEAMS_CONFIRM_MS = 10 * 60 * 1000;
 
-const problems = new Map<string, FeedProblem>();
+const problems = new Map<string, FeedProblem & { since: number }>();
 const listeners = new Set<() => void>();
 
 /** Record the outcome of one check (null = fine, which clears an earlier problem for the same feed). */
 export function reportFeed(feed: Feed, where: string, problem: string | null, now = Date.now()) {
   const k = `${feed}|${where}`;
-  const had = problems.has(k);
-  if (problem) problems.set(k, { feed, where, detail: problem, at: now });
+  const had = problems.get(k);
+  if (problem) problems.set(k, { feed, where, detail: problem, at: now, since: had?.since ?? now });
   else problems.delete(k);
   if (had || problem) listeners.forEach((f) => f());
 }
 
 export function feedProblems(now = Date.now()): FeedProblem[] {
-  return [...problems.values()].filter((p) => now - p.at < SHOW_FOR_MS).sort((a, b) => b.at - a.at);
+  return [...problems.values()]
+    .filter((p) => now - p.at < SHOW_FOR_MS && (p.feed !== 'teams' || p.at - p.since >= TEAMS_CONFIRM_MS))
+    .sort((a, b) => b.at - a.at)
+    .map(({ since: _since, ...p }) => p);
 }
 
 export function onFeedHealth(fn: () => void): () => void {

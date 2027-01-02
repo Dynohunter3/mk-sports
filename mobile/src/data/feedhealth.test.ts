@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, test } from 'node:test';
 
-import { scoreboardCurrent, standings, summary, teams } from './espn';
-import { checkStandings, feedProblems, problemLine, reportEmail, resetFeedHealth } from './feedhealth';
+import { scoreboardCurrent, scoreboardYear, standings, standingsFor, standingsYear, summary, teams } from './espn';
+import { checkStandings, feedProblems, problemLine, reportEmail, reportFeed, resetFeedHealth } from './feedhealth';
 import { setFetch } from './http';
 
 // real ESPN responses saved once from a developer machine (29 Nov 2026), trimmed: the app's parsers must keep
@@ -63,10 +63,60 @@ test('tables, team lists and match summaries are checked too', async () => {
 
   serve({ 'soccer/eng.1/standings': { children: [{ standings: {} }] }, 'soccer/eng.1/teams': { sports: [] }, 'summary?event=': { header: { competitions: [{}] } } });
   await standings('eng.1');
+  reportFeed('teams', 'eng.1', 'no teams list', Date.now() - 11 * 60_000); // it already failed 11 minutes ago
   await teams('eng.1');
   await summary('uefa.champions~1', 0);
   const found = feedProblems().map((p) => `${p.feed}: ${p.detail}`).sort();
   assert.deepEqual(found, ['standings: no table entries', 'summary: the match header has no teams', 'teams: no teams list']);
+});
+
+/** Serve these replies in turn (the last one again and again) and count the requests. */
+const serveInTurn = (...replies: unknown[]) => {
+  const asked = { n: 0 };
+  setFetch((async () => new Response(JSON.stringify(replies[Math.min(asked.n++, replies.length - 1)]), { status: 200 })) as typeof fetch);
+  return asked;
+};
+
+test('one empty team list is asked for again, not kept for a week or warned about (FA Cup, 2 Jan 2027)', async () => {
+  const asked = serveInTurn({ sports: [] }, fx('espn/teams-soccer-eng.1.json'));
+  assert.ok((await teams('eng.fa')).length >= 18);
+  assert.equal(asked.n, 2);
+  await teams('eng.fa');
+  assert.equal(asked.n, 2, 'the good list is kept');
+  assert.deepEqual(feedProblems(), []);
+});
+
+test('a team list that stays empty is asked for again after a minute, and shown once it has failed for 10', async (t) => {
+  const asked = serveInTurn({ sports: [] });
+  const start = Date.now();
+  let now = start;
+  t.mock.method(Date, 'now', () => now);
+  assert.deepEqual(await teams('eng.fa'), []);
+  await teams('eng.fa');
+  assert.equal(asked.n, 2, 'within the minute the same reply is used');
+  assert.deepEqual(feedProblems(), []);
+  now = start + 61_000;
+  await teams('eng.fa');
+  assert.equal(asked.n, 4);
+  assert.deepEqual(feedProblems(), []);
+  now = start + 11 * 60_000;
+  await teams('eng.fa');
+  assert.deepEqual(feedProblems().map(problemLine), ['FA Cup team list: no teams list']);
+});
+
+test('an odd reply for past results or an old table is not kept for a week either', async () => {
+  const board = fx('espn/scoreboard-soccer-eng.1.json');
+  let asked = serveInTurn({}, board);
+  assert.equal((await scoreboardYear('eng.1', 2025, 7 * 86400)).events.length, board.events.length);
+  assert.equal(asked.n, 2);
+  const table = fx('espn/standings-soccer-eng.1.json');
+  asked = serveInTurn({}, table);
+  assert.ok((await standingsFor('eng.1', standingsYear(table)))!.rows.length >= 18);
+  assert.equal(asked.n, 2);
+  // live scores never wait for a second try: the next poll is seconds away
+  asked = serveInTurn({}, board);
+  assert.deepEqual((await scoreboardCurrent('eng.1', 30)).events, []);
+  assert.equal(asked.n, 1);
 });
 
 test('a cup with no table is not a feed problem; a league with none still is (FA Cup, 5 Dec 2026)', async () => {

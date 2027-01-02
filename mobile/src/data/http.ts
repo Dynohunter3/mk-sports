@@ -17,6 +17,8 @@ type Entry = { at: number; ttl: number; value: unknown };
 const mem = new Map<string, Entry>();
 const inflight = new Map<string, Promise<unknown>>();
 const MAX_ENTRIES = 300;
+/** How long a reply that failed its `usable` check is kept, in seconds (never its full lifetime). */
+const BAD_TTL = 60;
 
 let fetchImpl: typeof fetch = (...a) => fetch(...a);
 /** Tests inject a fake fetch. */
@@ -42,7 +44,13 @@ async function once(url: string, kind: 'json' | 'text', timeoutMs: number): Prom
   }
 }
 
-export async function get<T>(url: string, opts: { ttl: number; kind?: 'json' | 'text'; timeoutMs?: number; retries?: number } = { ttl: 60 }): Promise<T> {
+/**
+ * `usable`: for replies kept for days. One that fails it is asked for once more, and if it still fails it is kept for
+ * a minute only. One empty FA Cup team list was kept for a week before this (2 Jan 2027).
+ */
+type GetOptions = { ttl: number; kind?: 'json' | 'text'; timeoutMs?: number; retries?: number; usable?: (value: any) => boolean };
+
+export async function get<T>(url: string, opts: GetOptions = { ttl: 60 }): Promise<T> {
   const kind = opts.kind ?? 'json';
   const hit = mem.get(url);
   // the stricter of the two lifetimes: a copy saved for a caller happy with 15 minutes mustn't hold
@@ -52,11 +60,18 @@ export async function get<T>(url: string, opts: { ttl: number; kind?: 'json' | '
   const p = (async () => {
     let delay = 800;
     const retries = opts.retries ?? 2;
+    let askedAgain = false;
     for (let attempt = 0; ; attempt++) {
       try {
         const value = await once(url, kind, opts.timeoutMs ?? 15000);
+        const bad = !!opts.usable && !opts.usable(value);
+        if (bad && !askedAgain) {
+          askedAgain = true;
+          await new Promise((r) => setTimeout(r, delay));
+          continue;
+        }
         if (mem.size >= MAX_ENTRIES) mem.delete(mem.keys().next().value as string);
-        mem.set(url, { at: Date.now(), ttl: opts.ttl, value });
+        mem.set(url, { at: Date.now(), ttl: bad ? Math.min(BAD_TTL, opts.ttl) : opts.ttl, value });
         return value;
       } catch (e) {
         const status = e instanceof SourceError ? e.status : 0;

@@ -297,7 +297,8 @@ export type Scoreboard = { events: SEvent[]; season: string | null };
 async function scoreboardQuery(slug: string, dates: string | null, ttl: number): Promise<Scoreboard> {
   const lg = LEAGUE_BY_SLUG[slug];
   const q = dates ? `?dates=${dates}&limit=1000` : '';
-  const data: any = await get(`${BASE}/${lg.espnSport}/${slug}/scoreboard${q}`, { ttl });
+  // past months are kept for days, so an odd reply mustn't be
+  const data: any = await get(`${BASE}/${lg.espnSport}/${slug}/scoreboard${q}`, { ttl, usable: ttl >= 86400 ? (d) => Array.isArray(d?.events) : undefined });
   const events = (data?.events ?? []).map((e: any) => parseEvent(e, lg)).filter(Boolean) as SEvent[];
   if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('scoreboard', slug, checkScoreboard(data, events.length));
   const logo = parseLeagueLogos(data?.leagues?.[0]?.logos);
@@ -533,7 +534,9 @@ export type StandingsResult = { rows: StandingRowRaw[]; year: number | null; sea
 export async function standingsFor(slug: string, season: number | null): Promise<StandingsResult | null> {
   const lg = LEAGUE_BY_SLUG[slug];
   const sport = lg.sport as SportSlug;
-  const data: any = await get(`${BASE_V2}/${lg.espnSport}/${slug}/standings${season === null ? '' : `?season=${season}`}`, { ttl: season === null ? 600 : 7 * 86400 });
+  // (a cup may have no table at all, so only a league's old table is checked before it is kept)
+  const usable = season !== null && lg.kind === 'league' ? (d: any) => Array.isArray(d?.children) || !!d?.standings : undefined;
+  const data: any = await get(`${BASE_V2}/${lg.espnSport}/${slug}/standings${season === null ? '' : `?season=${season}`}`, { ttl: season === null ? 600 : 7 * 86400, usable });
   const year = standingsYear(data);
   if (season !== null && year !== season) return null;
   const out = parseStandingRows(data, sport);
@@ -568,8 +571,9 @@ export async function seasonEvents(slug: string, start: string, end: string, now
 
 export async function teams(slug: string): Promise<TeamInfo[]> {
   const lg = LEAGUE_BY_SLUG[slug];
-  const data: any = await get(`${BASE}/${lg.espnSport}/${slug}/teams`, { ttl: 7 * 86400 });
-  const list: any[] = data?.sports?.[0]?.leagues?.[0]?.teams ?? [];
+  const listOf = (d: any): any[] => d?.sports?.[0]?.leagues?.[0]?.teams ?? [];
+  const data: any = await get(`${BASE}/${lg.espnSport}/${slug}/teams`, { ttl: 7 * 86400, usable: (d) => listOf(d).length > 0 });
+  const list = listOf(data);
   const out = list.map((t) => team(lg.sport as SportSlug, t?.team ?? t));
   if (CHECKED_SPORTS.has(lg.espnSport)) reportFeed('teams', slug, checkTeams(data, out));
   return out;
