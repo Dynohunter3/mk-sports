@@ -152,12 +152,17 @@ def to_end():
     last = None
     for _ in range(12):
         for _ in range(5):
-            scroll(1800, 500, 250, 0.4)
+            scroll(1800, 500, 400, 0.4)
         time.sleep(2)
         ns = nodes()
-        if not dock(ns):
-            shot("left-the-tab")
-            raise RuntimeError("scrolling left the tab")
+        if not dock(ns):  # the slow emulator took a swipe for a tap on a row: go back to the list
+            print("a swipe opened another screen", flush=True)
+            sh("input keyevent KEYCODE_BACK")
+            time.sleep(3)
+            ns = nodes()
+            if not dock(ns):
+                shot("left-the-tab")
+                raise RuntimeError("scrolling left the tab")
         if ns == last:
             return
         last = ns
@@ -240,13 +245,18 @@ def percent(ratio):
 ENDINGS = {"Home": "For entertainment only", "News": "Headlines from ESPN", "Stats": "places gained or lost"}
 
 
+def match_cards(ns):
+    """Crests of matches in the list (not the dock's My Team button)."""
+    return [n for n in ns if n[0].endswith("crest") and not n[0].startswith("My team")]
+
+
 def at_end(screen):
-    """Scores adds matches as you scroll, so it can grow while the tabs are switched: then it isn't at its end yet."""
+    """A list can grow while the tabs are switched (Scores adds matches, Home's arrive late): then there is more to scroll."""
     ns = nodes()
-    if screen in ENDINGS:
-        return any(ENDINGS[screen] in n[0] for n in ns)
     box = dock_box(ns)
-    return not any(n[4] > box[1] and n[1] > box[0] and n[0].endswith("crest") and not n[0].startswith("My team") for n in ns)
+    if screen in ENDINGS:
+        return any(ENDINGS[screen] in n[0] and n[4] <= box[1] for n in ns)
+    return not any(n[4] > box[1] and n[1] > box[0] for n in match_cards(ns))
 
 
 def check_bar(where, theme, name):
@@ -295,6 +305,10 @@ def check_end(where):
 def tabs(name):
     for screen in ("Home", "Scores"):
         tab(screen)
+        for _ in range(20):  # until the matches are there: an empty list has nothing to scroll
+            if screen != "Scores" or match_cards(nodes()):
+                break
+            time.sleep(2)
         full = check_dock(f"{name} {screen}, full size")
         shot(f"{name}-{screen.lower()}-1-full")
         scroll(1700, 700)
