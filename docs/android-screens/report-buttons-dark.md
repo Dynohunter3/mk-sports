@@ -13,7 +13,8 @@ System bar 48.0 high
 - ok: buttons-dark Home: end of the list clear of the dock
 - ok: buttons-dark Home: 37.7 between the last line and the dock
 - ok: buttons-dark Scores: end of the list clear of the dock
-- ok: buttons-dark Scores: 35.0 between the last line and the dock
+- ok: buttons-dark Scores: 34.3 between the last line and the dock
+- ok: buttons-dark Scores: the last match (Sporting CP crest) is still on screen after an update
 - ok: buttons-dark News: end of the list clear of the dock
 - ok: buttons-dark News: 22.5 between the last line and the dock
 - ok: buttons-dark Stats: end of the list clear of the dock

@@ -13,7 +13,8 @@ System bar 24.0 high
 - ok: gesture-light Home: end of the list clear of the dock
 - ok: gesture-light Home: 37.7 between the last line and the dock
 - ok: gesture-light Scores: end of the list clear of the dock
-- ok: gesture-light Scores: 34.7 between the last line and the dock
+- ok: gesture-light Scores: 35.0 between the last line and the dock
+- ok: gesture-light Scores: the last match (Sporting CP crest) is still on screen after an update
 - ok: gesture-light News: end of the list clear of the dock
 - ok: gesture-light News: 22.5 between the last line and the dock
 - ok: gesture-light Stats: end of the list clear of the dock
