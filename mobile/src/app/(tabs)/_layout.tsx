@@ -1,6 +1,6 @@
 import { Redirect, Tabs } from 'expo-router';
 import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Crest } from '@/components/crest';
@@ -8,11 +8,11 @@ import { DockProvider, useDock } from '@/components/dock';
 import { GlassBar } from '@/components/glass';
 import { haptic, motionEnabled } from '@/components/motion';
 import { Icon, Text } from '@/components/ui';
+import { DOCK_H, dockBottom } from '@/lib/dock';
 import { type FavouriteTeam, usePrefs } from '@/state/prefs';
 import { alpha, type Palette, useTheme } from '@/theme/theme';
 
-/** The dock's height at full size; the inner padding around each tab's capsule. */
-const DOCK_H = 64;
+/** The inner padding around each tab's capsule. */
 const PAD = 5;
 const CAPSULE_H = DOCK_H - PAD * 2;
 /** How small the dock gets while you scroll down to read. */
@@ -32,8 +32,12 @@ const TABS: { name: string; title: string; icon: string; iconOn: string }[] = [
 
 const STILL = new Animated.Value(0);
 
-/** The dock's glass: nearly solid, so the page scrolling under it doesn't show through (Android has no blur). */
-const dockFill = (t: Palette) => (t.mode === 'dark' ? 'rgba(17,24,42,0.95)' : t.glassStrong);
+/** The dock's glass: nearly solid over the browser's blur, and solid on Android, which has no blur to hide the text
+ * scrolling under it. */
+const dockFill = (t: Palette) => {
+  if (Platform.OS === 'android') return t.mode === 'dark' ? '#11182A' : t.surface;
+  return t.mode === 'dark' ? 'rgba(17,24,42,0.95)' : t.glassStrong;
+};
 
 /** 0 → 1 when `on` turns true, with a little overshoot; straight back to 0 when it turns false. */
 function useOn(on: boolean) {
@@ -148,7 +152,7 @@ function Dock({ state, navigateToTab }: BottomTabBarProps) {
   const team = tabs.find((x) => x.tab.name === 'team');
 
   return (
-    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingBottom: Math.max(insets.bottom, 10) }}>
+    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingBottom: dockBottom(insets.bottom) }}>
       <Animated.View
         pointerEvents="box-none"
         style={{

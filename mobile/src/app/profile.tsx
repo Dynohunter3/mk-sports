@@ -10,7 +10,7 @@ import { useAuth } from '@/auth/auth';
 import { BadgeMedal } from '@/components/game';
 import { MatchRow } from '@/components/match';
 import { Avatar, choosePhoto } from '@/components/profile';
-import { Button, Card, Disclaimer, EmptyState, Icon, Row, SectionHeader, Segmented, StatTile, Text } from '@/components/ui';
+import { Button, Card, Disclaimer, EmptyState, Icon, Row, SectionHeader, Segmented, StatTile, Text, useEndSpace } from '@/components/ui';
 import { flag, initials, pct } from '@/lib/format';
 import { space, TAP, useTheme } from '@/theme/theme';
 
@@ -39,6 +39,7 @@ function Links() {
 
 export default function ProfileScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace(space.xl);
   const { me, signedIn, refreshMe } = useAuth();
   const [filter, setFilter] = useState<Filter>('all');
   const history = usePaged<HistoryItem>(signedIn ? `/me/picks?status=${filter}&limit=20` : null, { maxAge: 60 });
@@ -164,7 +165,7 @@ export default function ProfileScreen() {
         }
         onEndReached={history.loadMore}
         onEndReachedThreshold={0.4}
-        contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xl }}
+        contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: endSpace }}
         initialNumToRender={6}
         windowSize={7}
       />

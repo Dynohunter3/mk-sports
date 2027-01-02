@@ -12,7 +12,7 @@ import type { GradedCall, MatchCard, PredictionsList, RecordWindow } from '@/api
 import { Glass } from '@/components/glass';
 import { PressableScale } from '@/components/motion';
 import { CallBadge, ProbabilityBar, TeamBadge, TierPill } from '@/components/match';
-import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { Chip, ChipRow, Disclaimer, EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text, useEndSpace } from '@/components/ui';
 import { ListSkeleton } from '@/components/skeletons';
 import { dayLabel, kickoffTime, pct, relative } from '@/lib/format';
 import { alpha, soft, space, useTheme } from '@/theme/theme';
@@ -135,6 +135,7 @@ function windowText(label: string, w: RecordWindow | null | undefined) {
 
 export default function PredictionsScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const [filter, setFilter] = useState<Filter>('all');
   const [league, setLeague] = useState<string | null>(null);
   const res = useApi<PredictionsList>('/predictions?days=7', { maxAge: 120 });
@@ -268,7 +269,7 @@ export default function PredictionsScreen() {
   return (
     <SectionList<Item, { key: string; title: string; data: Item[] }>
       style={{ backgroundColor: t.bg }}
-      contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }}
+      contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }}
       sections={sections}
       keyExtractor={(m) => (isResult(m) ? `r:${m.match_id}` : m.id)}
       renderItem={({ item }) => (isResult(item) ? <ResultRow r={item} /> : <PredictionRow m={item} showLeague={!league} />)}

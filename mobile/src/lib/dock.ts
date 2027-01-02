@@ -9,6 +9,26 @@ export const DOCK_TOP = 48;
 /** Points scrolled steadily one way before the dock changes size. */
 export const DOCK_TRAVEL = 14;
 
+/** The dock's height at full size. */
+export const DOCK_H = 64;
+/** Space between the end of a tab's list and the dock. */
+const DOCK_CLEAR = 24;
+/** From this much on, the phone's own bar at the bottom is Android's three buttons, not a thin gesture handle. */
+const BUTTON_BAR = 40;
+
+/**
+ * How far the dock sits from the bottom of the screen, given the height of the phone's own bar there. It rests on a
+ * gesture handle's strip, which is see-through, and keeps a gap to the three-button bar, which has an edge.
+ */
+export function dockBottom(inset: number): number {
+  return inset >= BUTTON_BAR ? inset + 8 : Math.max(inset, 10);
+}
+
+/** The room a tab's list leaves at its end, so its last line can scroll clear of the full-size dock. */
+export function dockSpaceFor(inset: number): number {
+  return dockBottom(inset) + DOCK_H + DOCK_CLEAR;
+}
+
 export type DockScroll = {
   /** The last scroll position seen, or null after a tab switch (the next list starts somewhere else). */
   last: number | null;

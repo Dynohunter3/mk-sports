@@ -6,7 +6,7 @@ import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Platform, ScrollView, View } from 'react-native';
 
-import { Button, Card, Icon, Row, SectionHeader, Text } from '@/components/ui';
+import { Button, Card, Icon, Row, SectionHeader, Text, useEndSpace } from '@/components/ui';
 import { notify } from '@/lib/dialogs';
 import { evaluateTest, fmtDelay, MAKER_STEPS, makerOf, runClosedAppTest, type TestResult } from '@/notify/check';
 import { notificationsAllowed } from '@/notify/notifications';
@@ -93,6 +93,7 @@ function resultText(r: TestResult): { ok: boolean | null; title: string; body: s
 
 export default function AlertsCheck() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { prefs } = usePrefs();
   const params = useLocalSearchParams<{ start?: string }>();
   const [log, setLog] = useState<LogLine[]>([]);
@@ -167,7 +168,7 @@ export default function AlertsCheck() {
   const lastCheck = [...log].reverse().find((l) => l.kind === 'check');
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl, gap: space.md }}>
+    <ScrollView style={{ flex: 1, backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace, gap: space.md }}>
       <Text dim>
         Some phones pause closed apps, even with the battery on Unrestricted. Test yours.
       </Text>

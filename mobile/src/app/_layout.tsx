@@ -1,4 +1,5 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavThemeProvider, useSegments } from 'expo-router';
+import { NavigationBar } from 'expo-navigation-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
@@ -60,6 +61,8 @@ function Navigator() {
       {ready ? (
         <NavThemeProvider value={navTheme}>
           <StatusBar style={!introDone || t.mode === 'dark' ? 'light' : 'dark'} />
+          {/* Android's three-button bar: it followed the phone's theme, a white bar under the dark app */}
+          <NavigationBar style={!introDone || t.mode === 'dark' ? 'light' : 'dark'} />
           <Stack
         screenOptions={{
           headerStyle: { backgroundColor: t.bg },

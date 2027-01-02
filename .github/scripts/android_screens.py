@@ -10,7 +10,7 @@ narrow screen, and reduced motion.
 
 The settings (team, competitions, theme) are written straight into the app's storage, so onboarding isn't shown.
 Positions are read from Android's accessibility tree, in points (dp). Exits 1 when a check fails; report.md lists
-every check. Needs uiautomator2 (pip).
+every check. Needs uiautomator2 (pip), which brings Pillow.
 """
 import functools
 import json
@@ -23,12 +23,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import uiautomator2
+from PIL import Image
 
 PKG = "app.predictpro.mobile"
 APK, OUT, PART = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 OUT.mkdir(parents=True, exist_ok=True)
 DB = f"/data/data/{PKG}/databases/RKStorage"
-TEAM = {"id": "359", "name": "Arsenal", "short_name": "Arsenal", "code": "ARS", "color": "#e20520",
+TEAM = {"id": "football:359", "name": "Arsenal", "short_name": "Arsenal", "code": "ARS", "color": "#e20520",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png", "sport": "football", "leagues": ["eng.1"]}
 ANDROID_ROWS = ["Live tracking during your matches", "New version of MK Sports", "Add the My team widget",
                 "Preview the widget", "Alerts late or missing?", "Vibration", "App version"]
@@ -155,7 +156,7 @@ def to_end():
 
 def set_prefs(**over):
     prefs = {"onboarded": True, "favoriteTeam": TEAM, "sports": ["football"], "leagues": ["eng.1", "esp.1", "ita.1"],
-             "teams": ["359"], "theme": "dark", **over}
+             "teams": ["football:359"], "theme": "dark", **over}
     sh(f"am force-stop {PKG}")
     sql = OUT / "prefs.sql"
     value = json.dumps(prefs).replace("'", "''")
@@ -226,6 +227,49 @@ def percent(ratio):
     return "nothing" if ratio is None else f"{round(ratio * 100)}%"
 
 
+# what each tab's list ends with; Scores has no last line of its own
+ENDINGS = {"Home": "For entertainment only", "News": "Headlines from ESPN", "Stats": "places gained or lost"}
+
+
+def at_end(screen):
+    """Scores adds matches as you scroll, so it can grow while the tabs are switched: then it isn't at its end yet."""
+    ns = nodes()
+    if screen in ENDINGS:
+        return any(ENDINGS[screen] in n[0] for n in ns)
+    box = dock_box(ns)
+    return not any(n[4] > box[1] and n[1] > box[0] and n[0].endswith("crest") and not n[0].startswith("My team") for n in ns)
+
+
+def check_bar(where, theme, name):
+    """The three-button bar has the app's colour, not the phone's (the emulator is in light mode)."""
+    im = Image.open(OUT / f"{name}.png").convert("L").crop((0, nav_top(), W // 8, H))
+    light = sum(im.getdata()) / (im.width * im.height) / 255
+    check(light < 0.35 if theme == "dark" else light > 0.65, f"{where}: system bar brightness {light:.2f} under the {theme} app")
+
+
+def page(path):
+    """Opens a page from its link, over Home."""
+    sh(f"am force-stop {PKG}")
+    start()
+    sh(f'am start -a android.intent.action.VIEW -d "mksports://{path}" {PKG}')
+    time.sleep(6)
+
+
+def check_page_end(where):
+    """Scrolls a page without a dock to its end: its last line must be above the phone's own bar."""
+    last = None
+    for _ in range(25):
+        ns = nodes()
+        if ns == last:
+            break
+        last = ns
+        for _ in range(3):
+            scroll(1800, 500, 250, 0.4)
+        time.sleep(1.5)
+    bar, low = nav_top(), max(n[4] for n in last if dp(n[4] - n[2]) < 300)
+    check(low <= bar - 8, f"{where}: last line {dp(bar - low)} above the system bar")
+
+
 def check_end(where):
     """Nothing at the end of a list may stay behind the full-size dock."""
     ns = nodes()
@@ -255,19 +299,19 @@ def tabs(name):
         shot(f"{name}-{screen.lower()}-3-back")
     for screen in ("Home", "Scores", "News", "Stats"):
         tab(screen)
-        to_end()
-        # switching away and back brings the dock to full size over the same place in the list
-        tab("My Team")
-        tab(screen)
+        for _ in range(4):
+            to_end()
+            # switching away and back brings the dock to full size over the same place in the list
+            tab("My Team")
+            tab(screen)
+            if at_end(screen):
+                break
         check_end(f"{name} {screen}")
         shot(f"{name}-{screen.lower()}-4-end")
 
 
 def settings(name):
-    sh(f"am force-stop {PKG}")
-    start()
-    sh(f'am start -a android.intent.action.VIEW -d "mksports://settings" {PKG}')
-    time.sleep(4)
+    page("settings")
     seen, last = set(), None
     for i in range(1, 12):
         ns = nodes()
@@ -280,10 +324,10 @@ def settings(name):
         scroll(1900, 700, 900, 2)
     missing = [r for r in ANDROID_ROWS if not any(s.startswith(r) for s in seen)]
     check(not missing, f"{name} Settings: every Android-only row is there" + (f", missing {missing}" if missing else ""))
-    bar, low = nav_top(), max(n[4] for n in last if dp(n[4] - n[2]) < 300)
-    check(low <= bar, f"{name} Settings: end of the page is {dp(bar - low)} above the system bar")
-    sh("input keyevent KEYCODE_BACK")
-    time.sleep(2)
+    check_page_end(f"{name} Settings")
+    shot(f"{name}-settings-end")
+    if name.startswith("buttons"):
+        check_bar(f"{name} Settings", name.split("-")[1], f"{name}-settings-end")
 
 
 def android_rows():
@@ -300,6 +344,34 @@ def android_rows():
         shot(file)
         sh("input keyevent KEYCODE_BACK")
         time.sleep(2)
+
+
+def themes():
+    """The theme changed while Settings is open, and the phone in dark mode under the light app."""
+    nav_mode("threebutton")
+    page("settings")
+    for _ in range(6):
+        if any(n[0] == "Light" and n[4] < H * 0.7 for n in nodes()):
+            break
+        scroll(1700, 1200, 800)
+    tap("Light")
+    shot("theme-changed-to-light")
+    check_bar("Theme changed in Settings", "light", "theme-changed-to-light")
+    sh("cmd uimode night yes")
+    time.sleep(4)
+    shot("dark-phone-light-app")
+    check_bar("Phone in dark mode", "light", "dark-phone-light-app")
+    sh("cmd uimode night no")
+
+
+def pages():
+    """Other long pages, above the three-button bar."""
+    nav_mode("threebutton")
+    set_prefs(theme="dark")
+    for path in ("predictions", "accuracy"):
+        page(path)
+        check_page_end(path)
+        shot(f"page-{path}-end")
 
 
 def large_text():
@@ -340,10 +412,14 @@ def main():
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")  # makes the app's storage
     time.sleep(25)
     shot("first-start")
+    sh("settings put global hide_error_dialogs 1")  # the slow emulator's own "Pixel Launcher isn't responding"
     if PART == "other":
         set_prefs(theme="dark")
         start(60)
         part("rows", android_rows)
+        part("themes", themes)
+        part("pages", pages)
+        nav_mode("gestural")
         part("large-text", large_text)
         part("reduced-motion", reduced_motion)
         return
