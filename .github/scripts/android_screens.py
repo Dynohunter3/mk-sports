@@ -182,13 +182,26 @@ def set_prefs(**over):
         print("sqlite:", err, flush=True)
 
 
-def start(wait=25):
+def window_top():
+    """Where the app's window starts on the screen, in pixels: 0, unless the emulator left it part of the way down."""
+    tree = ET.fromstring(screen().dump_hierarchy(max_depth=200).encode())
+    tops = [int(re.findall(r"-?\d+", n.get("bounds"))[1]) for n in tree.iter("node") if n.get("package") == PKG]
+    return min(tops, default=0)
+
+
+def start(wait=25, again=2):
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
     time.sleep(wait)
     for _ in range(40):
         ns = nodes()
         # the first start downloads a year of results for the predictions, which keeps the app busy for a while
         if dock_box(ns) and not any(n[0].startswith("Building predictions") for n in ns):
+            if again and window_top() > 0:
+                # seen once in ten starts, right after changing the navigation mode: the opening animation never ended
+                print(f"the emulator left the app's window {window_top()} px down: starting it again", flush=True)
+                sh(f"am force-stop {PKG}")
+                time.sleep(3)
+                start(wait, again - 1)
             return
         time.sleep(3)
     if dock_box(ns):
@@ -329,6 +342,12 @@ def tabs(name):
                 break
         check_end(f"{name} {screen}")
         shot(f"{name}-{screen.lower()}-4-end")
+        if screen == "Scores":
+            # the list updates every minute, and its later pages must survive that
+            crests = [n for n in nodes() if n[0].endswith("crest") and not n[0].startswith("My team")]
+            last = max(crests, key=lambda n: n[4])[0] if crests else None
+            time.sleep(75)
+            check(last is None or any(n[0] == last for n in nodes()), f"{name} Scores: the last match ({last}) is still on screen after an update")
 
 
 def settings(name):
