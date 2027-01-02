@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Screenshots and layout checks of the real app on an Android emulator (.github/workflows/android-screens.yml).
 
-Usage: android_screens.py APK OUT_DIR    (an emulator with root, such as a google_apis image, must be running)
+Usage: android_screens.py APK OUT_DIR PART   (an emulator with root, such as a google_apis image, must be running)
 
-For gesture and three-button navigation, in dark and light mode: Home and Scores with the dock at full size, shrunk
+PART is gesture-dark, gesture-light, buttons-dark or buttons-light (the navigation mode and the theme): Home and Scores with the dock at full size, shrunk
 after scrolling down and back after scrolling up; the end of each tab's list with the dock at full size; and every
-part of Settings, including the rows only Android has. Then larger text on a narrow screen, and reduced motion.
+part of Settings, including the rows only Android has. Or "other": what the Android-only rows open, larger text on a
+narrow screen, and reduced motion.
 
 The settings (team, competitions, theme) are written straight into the app's storage, so onboarding isn't shown.
 Positions are read from Android's accessibility tree, in points (dp). Exits 1 when a check fails; report.md lists
@@ -24,7 +25,7 @@ from pathlib import Path
 import uiautomator2
 
 PKG = "app.predictpro.mobile"
-APK, OUT = sys.argv[1], Path(sys.argv[2])
+APK, OUT, PART = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 OUT.mkdir(parents=True, exist_ok=True)
 DB = f"/data/data/{PKG}/databases/RKStorage"
 TEAM = {"id": "359", "name": "Arsenal", "short_name": "Arsenal", "code": "ARS", "color": "#e20520",
@@ -87,10 +88,12 @@ def dp(px):
     return round(px * 160 / density(), 1)
 
 
+@functools.cache
 def density():
     return int(re.findall(r"\d+", sh("wm density"))[-1])
 
 
+@functools.cache
 def nav_top():
     """The top of the system navigation bar in pixels."""
     m = re.findall(r"type=navigationBars frame=\[\d+,(\d+)\]\[\d+,\d+\]", sh("dumpsys window"))
@@ -135,10 +138,19 @@ def scroll(frm, to, ms=500, wait=1.5):
 
 
 def to_end():
-    for _ in range(3):
-        for _ in range(12):
-            scroll(1700, 300, 120, 0.3)
+    """Scrolls until nothing changes any more."""
+    last = None
+    for _ in range(12):
+        for _ in range(5):
+            scroll(1800, 500, 250, 0.4)
         time.sleep(2)
+        ns = nodes()
+        if not dock(ns):
+            shot("left-the-tab")
+            raise RuntimeError("scrolling left the tab")
+        if ns == last:
+            return
+        last = ns
 
 
 def set_prefs(**over):
@@ -158,10 +170,15 @@ def set_prefs(**over):
 def start(wait=25):
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
     time.sleep(wait)
-    for _ in range(10):
-        if dock_box(nodes()):
+    for _ in range(40):
+        ns = nodes()
+        # the first start downloads a year of results for the predictions, which keeps the app busy for a while
+        if dock_box(ns) and not any(n[0].startswith("Building predictions") for n in ns):
             return
         time.sleep(3)
+    if dock_box(ns):
+        print("still building predictions; going on", flush=True)
+        return
     shot("no-dock")
     raise RuntimeError("the app never showed the dock")
 
@@ -169,6 +186,7 @@ def start(wait=25):
 def nav_mode(mode):
     sh(f"cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.{mode}")
     time.sleep(4)
+    nav_top.cache_clear()
 
 
 def part(name, run, *args):
@@ -181,20 +199,31 @@ def part(name, run, *args):
         shot(f"{name}-stopped")
 
 
-def check_dock(where, full=None):
-    ns = nodes()
-    box = dock_box(ns)
+def width_now(full, want):
+    """The dock's width against its full width, waiting up to about 15 seconds for `want` (the emulator is slow)."""
+    ratio = None
+    for _ in range(6):
+        box = dock_box(nodes())
+        ratio = (box[2] - box[0]) / (full[2] - full[0]) if box else None
+        if ratio is not None and want(ratio):
+            break
+        time.sleep(1.5)
+    return ratio
+
+
+def check_dock(where):
+    box = dock_box(nodes())
     if not box:
         check(False, f"{where}: the dock isn't on screen")
         return None
     l, t, r, b = box
     gap = dp(nav_top() - b)
     check(gap >= 0, f"{where}: dock {dp(r - l)} x {dp(b - t)}, {gap} above the system bar")
-    if full:
-        ratio = (r - l) / (full[2] - full[0])
-        report.append(f"  - {round(ratio * 100)}% of its full width")
-        return ratio
     return box
+
+
+def percent(ratio):
+    return "nothing" if ratio is None else f"{round(ratio * 100)}%"
 
 
 def check_end(where):
@@ -217,12 +246,12 @@ def tabs(name):
         shot(f"{name}-{screen.lower()}-1-full")
         scroll(1700, 700)
         scroll(1700, 700)
-        ratio = check_dock(f"{name} {screen}, scrolled down", full)
-        check(ratio is not None and 0.8 < ratio < 0.9, f"{name} {screen}: the dock shrank")
+        ratio = width_now(full, lambda x: 0.8 < x < 0.9)
+        check(ratio is not None and 0.8 < ratio < 0.9, f"{name} {screen}, scrolled down: dock at {percent(ratio)} of its width")
         shot(f"{name}-{screen.lower()}-2-shrunk")
         scroll(1000, 1400)
-        ratio = check_dock(f"{name} {screen}, scrolled up a little", full)
-        check(ratio is not None and ratio > 0.98, f"{name} {screen}: the dock came back")
+        ratio = width_now(full, lambda x: x > 0.98)
+        check(ratio is not None and ratio > 0.98, f"{name} {screen}, scrolled up a little: dock at {percent(ratio)} of its width")
         shot(f"{name}-{screen.lower()}-3-back")
     for screen in ("Home", "Scores", "News", "Stats"):
         tab(screen)
@@ -235,7 +264,8 @@ def tabs(name):
 
 
 def settings(name):
-    tab("Home")
+    sh(f"am force-stop {PKG}")
+    start()
     sh(f'am start -a android.intent.action.VIEW -d "mksports://settings" {PKG}')
     time.sleep(4)
     seen, last = set(), None
@@ -276,10 +306,14 @@ def large_text():
     """A narrow screen (360 dp)."""
     set_prefs(theme="dark")
     sh("wm density 480; settings put system font_scale 1.3")
+    density.cache_clear()
+    nav_top.cache_clear()
     start()
     check_dock("360 dp wide, text 1.3x")
     shot("large-text-home")
     sh("wm density reset; settings put system font_scale 1.0")
+    density.cache_clear()
+    nav_top.cache_clear()
 
 
 def reduced_motion():
@@ -291,8 +325,9 @@ def reduced_motion():
     full = check_dock("Reduced motion, top of Home")
     scroll(1700, 700)
     scroll(1700, 700)
-    ratio = check_dock("Reduced motion, scrolled down", full)
-    check(ratio is not None and ratio > 0.98, "Reduced motion: the dock keeps its size")
+    time.sleep(3)
+    ratio = width_now(full, lambda x: True)
+    check(ratio is not None and ratio > 0.98, f"Reduced motion, scrolled down: dock at {percent(ratio)} of its width")
     shot("reduced-motion-scrolled")
 
 
@@ -305,27 +340,28 @@ def main():
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")  # makes the app's storage
     time.sleep(25)
     shot("first-start")
-    for mode in ("gestural", "threebutton"):
-        for theme in ("dark", "light"):
-            on = theme == "light"  # alerts on in light mode; in dark mode off, with notifications not allowed
-            nav_mode(mode)
-            set_prefs(theme=theme, notify={"matchAlerts": on, "reminders": on, "pickResults": on})
-            sh(f"pm {'grant' if on else 'revoke'} {PKG} android.permission.POST_NOTIFICATIONS")
-            start(60 if (mode, theme) == ("gestural", "dark") else 25)
-            name = f"{'gesture' if mode == 'gestural' else 'buttons'}-{theme}"
-            report.append(f"\n## {name} (system bar {dp(H - nav_top())} high)\n")
-            part(f"{name}-tabs", tabs, name)
-            part(f"{name}-settings", settings, name)
-    report.append("\n## Other\n")
-    part("rows", android_rows)
-    part("large-text", large_text)
-    part("reduced-motion", reduced_motion)
+    if PART == "other":
+        set_prefs(theme="dark")
+        start(60)
+        part("rows", android_rows)
+        part("large-text", large_text)
+        part("reduced-motion", reduced_motion)
+        return
+    mode, theme = PART.split("-")
+    on = theme == "light"  # alerts on in light mode; in dark mode off, with notifications not allowed
+    nav_mode("gestural" if mode == "gesture" else "threebutton")
+    set_prefs(theme=theme, notify={"matchAlerts": on, "reminders": on, "pickResults": on})
+    sh(f"pm {'grant' if on else 'revoke'} {PKG} android.permission.POST_NOTIFICATIONS")
+    start(60)
+    report.append(f"System bar {dp(H - nav_top())} high\n")
+    part(f"{PART}-tabs", tabs, PART)
+    part(f"{PART}-settings", settings, PART)
 
 
 try:
     main()
 finally:
-    title = f"# Android screens\n\n{len(failures)} problem(s)\n"
-    (OUT / "report.md").write_text(title + "\n".join(report) + "\n")
-    (OUT / "logcat.txt").write_text(sh("logcat -d | grep -E 'ReactNativeJS|AndroidRuntime|FATAL' | tail -200"))
+    title = f"# Android screens: {PART}\n\n{len(failures)} problem(s)\n\n"
+    (OUT / f"report-{PART}.md").write_text(title + "\n".join(report) + "\n")
+    (OUT / f"logcat-{PART}.txt").write_text(sh("logcat -d | grep -E 'ReactNativeJS|AndroidRuntime|FATAL' | tail -200"))
 sys.exit(1 if failures else 0)

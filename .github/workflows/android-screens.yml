@@ -11,28 +11,25 @@ on:
     branches: [claude/project-thread-x6dzbo]
 
 permissions:
-  contents: write # TEMPORARY, with the last step
+  contents: read
 
 concurrency:
   group: android-screens-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  APK: mobile/android/app/build/outputs/apk/release/app-release.apk
+
 jobs:
-  screens:
-    name: Android screens on an emulator (${{ matrix.gpu }})
+  build:
+    name: Build a test APK
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy: # TEMPORARY: the emulator itself stopped twice on Home; which renderer survives?
-      fail-fast: false
-      matrix:
-        gpu: ["swiftshader_indirect", "swiftshader_indirect -feature -Vulkan", "swangle_indirect", "lavapipe"]
-    env:
-      APK: mobile/android/app/build/outputs/apk/release/app-release.apk
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
 
       # the same app code gives the same APK: a change to the script alone doesn't build it again
-      - uses: actions/cache/restore@v5
+      - uses: actions/cache@v5
         id: apk
         with:
           path: ${{ env.APK }}
@@ -65,11 +62,28 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > android/local.properties
           cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
 
-      - uses: actions/cache/save@v5
-        if: steps.apk.outputs.cache-hit != 'true'
+      - uses: actions/upload-artifact@v7
         with:
+          name: screens-apk
           path: ${{ env.APK }}
-          key: ${{ steps.apk.outputs.cache-primary-key }}
+          retention-days: 1
+
+  screens:
+    name: Android screens (${{ matrix.part }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [gesture-dark, gesture-light, buttons-dark, buttons-light, other]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: screens-apk
+          path: apk
 
       - name: Enable KVM
         run: |
@@ -80,7 +94,8 @@ jobs:
       - name: Install the screen reader (uiautomator2)
         run: python3 -m venv "$RUNNER_TEMP/u2" && "$RUNNER_TEMP/u2/bin/pip" install --quiet uiautomator2==3.17.0
 
-      # animations stay on: with them off Android reports "reduce motion" and the dock keeps its full size
+      # animations stay on: with them off Android reports "reduce motion" and the dock keeps its full size.
+      # lavapipe: the emulator's SwiftShader renderer crashed while drawing Home at this screen size (Jan 2027)
       - name: Take the screenshots (Android 14 emulator, Pixel 6 screen)
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -91,41 +106,42 @@ jobs:
           cores: 4
           ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot
-          script: $RUNNER_TEMP/u2/bin/python .github/scripts/android_screens.py "$APK" screens-android
-
-      - name: Why the emulator stopped # TEMPORARY
-        if: failure()
-        run: |
-          sudo dmesg | grep -iE "oom|killed|segfault|qemu|trap" | tail -20
-          "$ANDROID_HOME/emulator/emulator" -version | head -2
-          "$ANDROID_HOME/emulator/emulator" -help-gpu | head -60
-          find /tmp "$HOME/.android" -iname "*crash*" -o -iname "*.dmp" 2>/dev/null | head; free -m
+          emulator-options: -no-window -gpu lavapipe -noaudio -no-boot-anim -no-snapshot
+          script: $RUNNER_TEMP/u2/bin/python .github/scripts/android_screens.py apk/app-release.apk screens-android ${{ matrix.part }}
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: android-screens-${{ strategy.job-index }}
+          name: android-screens-${{ matrix.part }}
           path: screens-android
           retention-days: 14
 
-      # TEMPORARY: small copies for the pull request, on this branch only
-      - name: Commit the screenshots to the pull request's branch
-        if: always() && github.ref == 'refs/heads/claude/project-thread-x6dzbo'
-        run: |
-          "$RUNNER_TEMP/u2/bin/python" - <<'PY'
+  # TEMPORARY: small copies for the pull request, on this branch only
+  commit:
+    name: Commit the screenshots to the pull request's branch
+    needs: screens
+    if: always() && github.ref == 'refs/heads/claude/project-thread-x6dzbo'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: android-screens-*
+          path: shots
+          merge-multiple: true
+      - run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet pillow
+          /tmp/v/bin/python - <<'PY'
           from pathlib import Path
           from PIL import Image
           out = Path("docs/android-screens"); out.mkdir(parents=True, exist_ok=True)
           for old in out.glob("*"): old.unlink()
-          for f in Path("screens-android").glob("*.png"):
+          for f in Path("shots").glob("*.png"):
               im = Image.open(f).convert("RGB"); im.resize((540, im.height * 540 // im.width), Image.LANCZOS).save(out / f"{f.stem}.webp", quality=72, method=6)
-          for f in ("report.md", "logcat.txt"): (out / f).write_text((Path("screens-android") / f).read_text())
+          for f in [*Path("shots").glob("*.md"), *Path("shots").glob("*.txt")]: (out / f.name).write_text(f.read_text())
           PY
-          git fetch -q origin "$GITHUB_REF_NAME"
-          [ "$(git show FETCH_HEAD:docs/android-screens/from.txt 2>/dev/null)" = "$GITHUB_SHA" ] && exit 0
-          [ "$(ls docs/android-screens | wc -l)" -gt 40 ] || exit 0
-          echo "$GITHUB_SHA" > docs/android-screens/from.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add docs/android-screens
