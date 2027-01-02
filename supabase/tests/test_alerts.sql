@@ -8,7 +8,8 @@ insert into auth.users (id) values (:'a'), (:'b'), (:'c'), (:'d');
 insert into public.cards (user_id, card_id, name, avatar, points, correct, at) values
   (:'a', 'cardaaaa01', 'Alice', '🦁', 30, 6, 1), (:'b', 'cardbbbb01', 'Bob', '🐐', 20, 4, 1), (:'c', 'cardcccc01', 'Cleo', '⚽', 10, 2, 1);
 insert into public.leagues (code, name, owner) values ('XYZ789', 'Office League', :'a');
-insert into public.league_members (code, user_id) values ('XYZ789', :'a'), ('XYZ789', :'b'), ('XYZ789', :'c');
+-- joined well before the fixed dates used below, whenever this test runs
+insert into public.league_members (code, user_id, joined_at) values ('XYZ789', :'a', '2026-12-01'), ('XYZ789', :'b', '2026-12-01'), ('XYZ789', :'c', '2026-12-01');
 insert into public.devices (user_id, platform, token, subscription, kinds) values
   (:'a', 'web', 'https://push.example/a', '{"endpoint":"https://push.example/a","keys":{"p256dh":"K","auth":"A"}}', '{"kickoff":true,"results":true,"league":true}'),
   (:'b', 'android', 'fcm-token-bbbbbb', null, '{"kickoff":false,"results":false,"league":true}'),

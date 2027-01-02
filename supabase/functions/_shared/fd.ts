@@ -24,7 +24,7 @@ export type Final = { home: number; away: number; extraTime: boolean; fd: FdMatc
 
 // words that say nothing about which club it is
 const NOISE = new Set(['fc', 'afc', 'cf', 'sc', 'ac', 'as', 'ss', 'ssc', 'us', 'cd', 'ud', 'sd', 'rc', 'rcd', 'sv', 'vfb', 'vfl', 'tsg', 'bv', 'fk', 'sk', 'nk', 'club', 'de', 'del', 'la', 'le', 'the', 'and', 'of', 'calcio', 'football', 'futebol', 'clube', '1', '04', '05', '1899', '1900', '1907', '1909', '1910', '1913']);
-const SAME: Record<string, string> = { munich: 'munchen', milan: 'milano', utd: 'united', internazionale: 'inter', wolves: 'wolverhampton', spurs: 'tottenham', psg: 'paris', man: 'manchester' };
+const SAME: Record<string, string> = { munich: 'munchen', milan: 'milano', utd: 'united', internazionale: 'inter', wolves: 'wolverhampton', spurs: 'tottenham', psg: 'paris', man: 'manchester', prague: 'praha' };
 
 export function tokens(name: string | null | undefined): string[] {
   if (!name) return [];
@@ -49,6 +49,16 @@ export function nameScore(espn: string, team: FdMatch['homeTeam']): number {
   return n;
 }
 
+/** Two clubs that only share a word: each has a word the other lacks (Manchester City, Manchester United). */
+function differs(espn: string, team: FdMatch['homeTeam']): boolean {
+  const mine = tokens(espn);
+  const other = (name: string | null | undefined) => {
+    const theirs = tokens(name);
+    return mine.some((t) => !theirs.some((u) => close(t, u))) && theirs.some((u) => !mine.some((t) => close(t, u)));
+  };
+  return [team.name, team.shortName].filter(Boolean).every(other);
+}
+
 /** The football-data.org match for one of ours, or null when none is a clear match. */
 export function findMatch(w: Watched, matches: FdMatch[]): FdMatch | null {
   const code = FD_CODES[w.league];
@@ -58,6 +68,8 @@ export function findMatch(w: Watched, matches: FdMatch[]): FdMatch | null {
   const scored = near
     .map((m) => ({ m, h: nameScore(w.home, m.homeTeam), a: nameScore(w.away, m.awayTeam) }))
     .filter((x) => x.h > 0 && x.a > 0)
+    // Manchester City v West Ham was moved, and Manchester United v Leeds United is on at its old time: not ours
+    .filter((x) => !(differs(w.home, x.m.homeTeam) && differs(w.away, x.m.awayTeam)))
     .sort((x, y) => y.h + y.a - (x.h + x.a));
   if (!scored.length) return null;
   if (scored.length > 1 && scored[0].h + scored[0].a === scored[1].h + scored[1].a) return null; // can't tell them apart

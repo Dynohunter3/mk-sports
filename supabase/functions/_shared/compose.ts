@@ -13,7 +13,7 @@ export type Reminder = { user_id: string; code: string; league: string; names: s
 const pickName = (w: Watched) => (w.pick === 'draw' ? 'Draw' : w.pick === 'home' ? w.home : w.pick === 'away' ? w.away : null);
 const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
 export const listNames = (names: string[], max = 2) =>
-  names.length <= max ? names.join(' and ').replace(/ and (?=.* and )/g, ', ') : `${names.slice(0, max).join(', ')} and ${names.length - max} other${names.length - max === 1 ? '' : 's'}`;
+  names.length <= 1 ? names.join('') : names.length <= max ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : `${names.slice(0, max).join(', ')} and ${names.length - max} other${names.length - max === 1 ? '' : 's'}`;
 
 export function kickoffAlert(w: Watched, now: number): Alert {
   const min = Math.max(1, Math.round((Date.parse(w.kickoff) - now) / 60_000));
@@ -37,7 +37,8 @@ export function resultAlert(w: Watched, f: Final): Alert {
   };
 }
 
-/** One alert per person and league, naming everyone who passed them in this run. Once per 6 hours per league. */
+/** One alert per person and league, naming everyone who passed them in this run. At most once in 6 hours per league: alert_work
+ * leaves out anyone told in the last 6 hours, and the key (a 6-hour block) stops two overlapping runs both sending. */
 export function overtakeAlerts(list: Overtake[], now: number): Alert[] {
   const by = new Map<string, Overtake[]>();
   for (const o of list) by.set(`${o.victim}|${o.code}`, [...(by.get(`${o.victim}|${o.code}`) ?? []), o]);

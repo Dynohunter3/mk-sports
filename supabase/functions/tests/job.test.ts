@@ -53,7 +53,7 @@ const fdDoc: { matches: FdMatch[] } = {
 function harness(w: Work, opts: { claimNothing?: boolean; webStatus?: number; tests?: { tests: { user_id: string; key: string }[]; devices: Device[] } | 'error' } = {}) {
   const rpcs: { fn: string; args: Record<string, unknown> }[] = [];
   const web: { title: string; tag: string; ttl: number; urgent: boolean }[] = [];
-  const fcm: Alert[] = [];
+  const fcm: (Alert & { ttl: number })[] = [];
   const urls: string[] = [];
   return {
     rpcs, web, fcm, urls,
@@ -77,8 +77,8 @@ function harness(w: Work, opts: { claimNothing?: boolean; webStatus?: number; te
         web.push({ title: m.title, tag: m.tag, ttl, urgent });
         return { ok: (opts.webStatus ?? 201) < 300, gone: opts.webStatus === 410, status: opts.webStatus ?? 201 };
       },
-      sendAndroid: async (_token: string, a: Alert) => {
-        fcm.push(a);
+      sendAndroid: async (_token: string, a: Alert, ttl: number) => {
+        fcm.push({ ...a, ttl });
         return { ok: true, gone: false, status: 200 };
       },
     },
@@ -92,6 +92,7 @@ test('a run: kick-off reminder and result on the web, overtake on Android; unfin
   assert.deepEqual(h.web.map((x) => x.title).sort(), ['Full time: Arsenal 2–1 Chelsea', 'Kick-off in 20 min ⏱️']);
   assert.deepEqual(h.web.find((x) => x.tag === 'ko:740009'), { title: 'Kick-off in 20 min ⏱️', tag: 'ko:740009', ttl: 1800, urgent: true });
   assert.equal(h.fcm[0].title, 'Ann 🦁 overtook you');
+  assert.equal(h.fcm[0].ttl, 12 * 3600, 'league alerts wait 12 hours for an Android phone that is off, as on the web');
   assert.equal(h.urls.length, 1);
   // results timing is noted for the README's delay figure
   const done = h.rpcs.find((r) => r.fn === 'alert_done')!;

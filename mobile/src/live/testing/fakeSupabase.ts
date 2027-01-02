@@ -75,6 +75,9 @@ export function fakeSupabase() {
       case 'register_device':
         devices.set(body.p_token, { user, kinds: body.p_kinds });
         return ok(undefined);
+      case 'unregister_device':
+        if (devices.get(body.p_token)?.user === user) devices.delete(body.p_token);
+        return ok(undefined);
       case 'request_test_alert': {
         const n = [...devices.values()].filter((d) => d.user === user).length;
         if (!n) return err(400, 'no_device', 'P0001');

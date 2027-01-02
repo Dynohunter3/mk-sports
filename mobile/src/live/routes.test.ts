@@ -10,7 +10,7 @@ import { handleLocal } from '../data/localApi';
 import * as pl from '../data/pleagues';
 import * as live from './sync';
 import { CFG, fakeSupabase } from './testing/fakeSupabase';
-import { watchItems } from './watch';
+import { uploadAfterPicks, watchItems } from './watch';
 
 let server = fakeSupabase();
 const phones = new Map<string, KV>();
@@ -103,4 +103,26 @@ test('the watch list: open picks and watched fixtures in the next 8 days, at mos
   assert.equal(items[0].pick, null);
   const many = watchItems(Array.from({ length: 100 }, (_, i) => pick(`eng.1~${i}`, new Date(now + (i + 1) * 3600_000).toISOString())), [], () => false, now);
   assert.equal(many.length, 80);
+});
+
+test('a pick goes to the server moments later, not at the next 5-minute pass (a round of picks is one upload)', async () => {
+  await phone('ann');
+  await game.updateProfile({ consented_at: new Date().toISOString() });
+  let uploads = 0;
+  const stop = uploadAfterPicks(() => (uploads += 1), 20);
+  const wait = () => new Promise((r) => setTimeout(r, 60));
+  const team = (n: string) => ({ id: `football:${n}`, espnId: n, name: n, short: n, abbr: n, color: '#000', logo: null });
+  const ev = (id: string) => ({ id, espnId: id, league: 'eng.1', sport: 'football', start: '2035-06-05T12:00:00Z', status: 'scheduled', home: team('A'), away: team('B') }) as unknown as SEvent;
+  await game.makePick(ev('eng.1~1'), { pick: 'home' }, null);
+  await game.makePick(ev('eng.1~2'), { pick: 'away' }, null);
+  assert.equal(uploads, 0);
+  await wait();
+  assert.equal(uploads, 1);
+  await game.deletePick(ev('eng.1~1'));
+  await wait();
+  assert.equal(uploads, 2, 'taking a pick back counts too');
+  stop();
+  await game.deletePick(ev('eng.1~2'));
+  await wait();
+  assert.equal(uploads, 2);
 });

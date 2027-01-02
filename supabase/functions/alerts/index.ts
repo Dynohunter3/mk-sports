@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
     fetchFd,
     now: () => Date.now(),
     log: (s) => console.log(s),
-    sendAndroid: sa ? (token, a) => sendFcm(sa, token, { title: a.title, body: a.body, url: a.url, tag: a.key, channel: a.channel }) : null,
+    sendAndroid: sa ? (token, a, ttl) => sendFcm(sa, token, { title: a.title, body: a.body, url: a.url, tag: a.key, channel: a.channel, ttl }) : null,
     sendWeb: vapid ? (sub, m, ttl, urgent) => sendWebPush(sub, m, vapid, { ttl, urgency: urgent ? 'high' : 'normal', topic: m.tag }) : null,
   });
   console.log(JSON.stringify(summary));
