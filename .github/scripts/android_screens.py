@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Screenshots and layout checks of the real app on an Android emulator (.github/workflows/android-screens.yml).
+
+Usage: android_screens.py APK OUT_DIR    (an emulator with root, such as a google_apis image, must be running)
+
+For gesture and three-button navigation, in dark and light mode: Home and Scores with the dock at full size, shrunk
+after scrolling down and back after scrolling up; the end of each tab's list with the dock at full size; and every
+part of Settings, including the rows only Android has. Then larger text on a narrow screen, and reduced motion.
+
+The settings (team, competitions, theme) are written straight into the app's storage, so onboarding isn't shown.
+Positions are read from Android's accessibility tree, in points (dp). Exits 1 when a check fails; report.md lists
+every check.
+"""
+import json
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+PKG = "app.predictpro.mobile"
+APK, OUT = sys.argv[1], Path(sys.argv[2])
+OUT.mkdir(parents=True, exist_ok=True)
+DB = f"/data/data/{PKG}/databases/RKStorage"
+TEAM = {"id": "359", "name": "Arsenal", "short_name": "Arsenal", "code": "ARS", "color": "#e20520",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png", "sport": "football", "leagues": ["eng.1"]}
+ANDROID_ROWS = ["Live tracking during your matches", "New version of MK Sports", "Add the My team widget",
+                "Preview the widget", "Alerts late or missing?", "Vibration", "App version"]
+W, H = 1080, 2400
+report, failures = [], []
+
+
+def adb(*args, check=False, binary=False):
+    r = subprocess.run(["adb", *args], capture_output=True, timeout=180)
+    if check and r.returncode:
+        raise SystemExit(f"adb {' '.join(args)} failed: {r.stdout.decode()} {r.stderr.decode()}")
+    return r.stdout if binary else r.stdout.decode(errors="replace").strip()
+
+
+def sh(cmd):
+    return adb("shell", cmd)
+
+
+def check(ok, what):
+    report.append(f"- {'ok' if ok else '**PROBLEM**'}: {what}")
+    print(("ok       " if ok else "PROBLEM  ") + what, flush=True)
+    if not ok:
+        failures.append(what)
+
+
+def shot(name):
+    (OUT / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
+    print(f"shot     {name}", flush=True)
+
+
+def nodes():
+    """(label, left, top, right, bottom) in pixels for everything on screen with text or a label."""
+    for _ in range(6):
+        sh("rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml")
+        xml = adb("exec-out", "cat", "/sdcard/ui.xml")
+        if "<hierarchy" in xml:
+            out = []
+            for n in ET.fromstring(xml).iter("node"):
+                label = n.get("text") or n.get("content-desc")
+                b = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", ""))]
+                if label and len(b) == 4 and b[3] > b[1] and n.get("package") == PKG:
+                    out.append((label, *b))
+            return out
+        time.sleep(2)
+    raise SystemExit("could not read the screen")
+
+
+def dp(px):
+    return round(px * 160 / density(), 1)
+
+
+def density():
+    return int(re.findall(r"\d+", sh("wm density"))[-1])
+
+
+def nav_top():
+    """The top of the system navigation bar in pixels."""
+    m = re.findall(r"type=navigationBars frame=\[\d+,(\d+)\]\[\d+,\d+\]", sh("dumpsys window"))
+    return int(m[-1]) if m else H
+
+
+def dock(ns):
+    """The dock's buttons by name."""
+    found = {}
+    for label, l, t, r, b in ns:
+        name = "My Team" if label.startswith("My team:") else label
+        if name in ("Home", "Scores", "News", "Stats", "My Team") and t > H * 0.8 and dp(b - t) > 30:
+            found[name] = (l, t, r, b)
+    return found
+
+
+def dock_box(ns):
+    d = dock(ns)
+    if len(d) != 5:
+        return None
+    return min(x[0] for x in d.values()), min(x[1] for x in d.values()), max(x[2] for x in d.values()), max(x[3] for x in d.values())
+
+
+def tap(label, ns=None):
+    for n, l, t, r, b in ns or nodes():
+        if n == label:
+            sh(f"input tap {(l + r) // 2} {(t + b) // 2}")
+            time.sleep(2)
+            return True
+    return False
+
+
+def tab(name):
+    l, t, r, b = dock(nodes())[name]
+    sh(f"input tap {(l + r) // 2} {(t + b) // 2}")
+    time.sleep(3)
+
+
+def scroll(frm, to, ms=500, wait=1.5):
+    sh(f"input swipe {W // 2} {frm} {W // 2} {to} {ms}")
+    time.sleep(wait)
+
+
+def to_end():
+    for _ in range(3):
+        for _ in range(12):
+            scroll(1700, 300, 120, 0.3)
+        time.sleep(2)
+
+
+def set_prefs(**over):
+    prefs = {"onboarded": True, "favoriteTeam": TEAM, "sports": ["football"], "leagues": ["eng.1", "esp.1", "ita.1"],
+             "teams": ["359"], "theme": "dark", **over}
+    sh(f"am force-stop {PKG}")
+    sql = OUT / "prefs.sql"
+    value = json.dumps(prefs).replace("'", "''")
+    sql.write_text(f"INSERT OR REPLACE INTO catalystLocalStorage(key, value) VALUES('prefs:v2', '{value}');\n")
+    adb("push", str(sql), "/data/local/tmp/prefs.sql", check=True)
+    sql.unlink()
+    err = sh(f"sqlite3 {DB} < /data/local/tmp/prefs.sql 2>&1; chown $(stat -c %u:%g /data/data/{PKG}) {DB}*; restorecon {DB}*")
+    if err:
+        print("sqlite:", err, flush=True)
+
+
+def start(wait=25):
+    sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+    time.sleep(wait)
+    for _ in range(10):
+        if dock_box(nodes()):
+            return
+        time.sleep(3)
+    shot("no-dock")
+    raise SystemExit("the app never showed the dock")
+
+
+def nav_mode(mode):
+    sh(f"cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.{mode}")
+    time.sleep(4)
+
+
+def check_dock(where, full=None):
+    ns = nodes()
+    box = dock_box(ns)
+    if not box:
+        check(False, f"{where}: the dock isn't on screen")
+        return None
+    l, t, r, b = box
+    gap = dp(nav_top() - b)
+    check(gap >= 0, f"{where}: dock {dp(r - l)} x {dp(b - t)}, {gap} above the system bar")
+    if full:
+        ratio = (r - l) / (full[2] - full[0])
+        report.append(f"  - {round(ratio * 100)}% of its full width")
+        return ratio
+    return box
+
+
+def check_end(where):
+    """Nothing at the end of a list may stay behind the full-size dock."""
+    ns = nodes()
+    box = dock_box(ns)
+    inside = [n for n in ns if n[2] >= box[1] - 2 and n[1] >= box[0] - 2 and n[3] <= box[2] + 2]
+    below = [n for n in ns if n not in inside and n[4] > box[1] and n[2] < box[3]]
+    dock_labels = {"Home", "Scores", "News", "Stats", "ARS"}
+    hidden = [n for n in inside + below if n[0] not in dock_labels and not n[0].startswith("My team:") and dp(n[4] - n[2]) < 300]
+    last = max((n[4] for n in ns if n[4] <= box[1]), default=0)
+    check(not hidden, f"{where}: end of the list clear of the dock" + (f", hidden: {[n[0][:60] for n in hidden]}" if hidden else ""))
+    check(dp(box[1] - last) >= 8, f"{where}: {dp(box[1] - last)} between the last line and the dock")
+
+
+def tabs(name):
+    for screen in ("Home", "Scores"):
+        tab(screen)
+        full = check_dock(f"{name} {screen}, full size")
+        shot(f"{name}-{screen.lower()}-1-full")
+        scroll(1700, 700)
+        scroll(1700, 700)
+        ratio = check_dock(f"{name} {screen}, scrolled down", full)
+        check(ratio is not None and 0.8 < ratio < 0.9, f"{name} {screen}: the dock shrank")
+        shot(f"{name}-{screen.lower()}-2-shrunk")
+        scroll(1000, 1400)
+        ratio = check_dock(f"{name} {screen}, scrolled up a little", full)
+        check(ratio is not None and ratio > 0.98, f"{name} {screen}: the dock came back")
+        shot(f"{name}-{screen.lower()}-3-back")
+    for screen in ("Home", "Scores", "News", "Stats"):
+        tab(screen)
+        to_end()
+        # switching away and back brings the dock to full size over the same place in the list
+        tab("My Team")
+        tab(screen)
+        check_end(f"{name} {screen}")
+        shot(f"{name}-{screen.lower()}-4-end")
+
+
+def settings(name):
+    tab("Home")
+    sh(f'am start -a android.intent.action.VIEW -d "mksports://settings" {PKG}')
+    time.sleep(4)
+    seen, last = set(), None
+    for i in range(1, 12):
+        ns = nodes()
+        seen |= {n[0] for n in ns}
+        shot(f"{name}-settings-{i}")
+        if last == ns:
+            (OUT / f"{name}-settings-{i}.png").unlink()
+            break
+        last = ns
+        scroll(1900, 700, 900, 2)
+    missing = [r for r in ANDROID_ROWS if not any(s.startswith(r) for s in seen)]
+    check(not missing, f"{name} Settings: every Android-only row is there" + (f", missing {missing}" if missing else ""))
+    bar, low = nav_top(), max(n[4] for n in last if dp(n[4] - n[2]) < 300)
+    check(low <= bar, f"{name} Settings: end of the page is {dp(bar - low)} above the system bar")
+    sh("input keyevent KEYCODE_BACK")
+    time.sleep(2)
+
+
+def android_rows():
+    """What the Android-only rows open."""
+    sh(f'am start -a android.intent.action.VIEW -d "mksports://settings" {PKG}')
+    time.sleep(4)
+    for row, file in (("Preview the widget", "row-widget-preview"), ("Alerts late or missing?", "row-alerts-check"), ("Add the My team widget", "row-add-widget")):
+        for _ in range(4):
+            if any(n[0] == row and n[4] < H * 0.85 for n in nodes()):
+                break
+            scroll(1700, 1200, 800)
+        check(tap(row), f"Settings: '{row}' can be tapped")
+        time.sleep(3)
+        shot(file)
+        sh("input keyevent KEYCODE_BACK")
+        time.sleep(2)
+
+
+def main():
+    print("Android", sh("getprop ro.build.version.release"), sh("wm size"), sh("wm density"), flush=True)
+    adb("root")
+    time.sleep(4)
+    adb("wait-for-device")
+    adb("install", "-r", "-g", APK, check=True)
+    sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")  # makes the app's storage
+    time.sleep(25)
+    shot("first-start")
+    for mode in ("gestural", "threebutton"):
+        for theme in ("dark", "light"):
+            on = theme == "light"  # alerts on in light mode; in dark mode off, with notifications not allowed
+            nav_mode(mode)
+            set_prefs(theme=theme, notify={"matchAlerts": on, "reminders": on, "pickResults": on})
+            sh(f"pm {'grant' if on else 'revoke'} {PKG} android.permission.POST_NOTIFICATIONS")
+            start(60 if (mode, theme) == ("gestural", "dark") else 25)
+            name = f"{'gesture' if mode == 'gestural' else 'buttons'}-{theme}"
+            report.append(f"\n## {name} (system bar {dp(H - nav_top())} high)\n")
+            tabs(name)
+            settings(name)
+    report.append("\n## Other\n")
+    android_rows()
+    # a narrow screen (360 dp) with large text
+    set_prefs(theme="dark")
+    sh("wm density 480; settings put system font_scale 1.3")
+    start()
+    check_dock("360 dp wide, text 1.3x")
+    shot("large-text-home")
+    sh("wm density reset; settings put system font_scale 1.0")
+    # reduced motion: the dock keeps its size
+    for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        sh(f"settings put global {k} 0")
+    sh(f"am force-stop {PKG}")
+    start()
+    full = check_dock("Reduced motion, top of Home")
+    scroll(1700, 700)
+    scroll(1700, 700)
+    ratio = check_dock("Reduced motion, scrolled down", full)
+    check(ratio is not None and ratio > 0.98, "Reduced motion: the dock keeps its size")
+    shot("reduced-motion-scrolled")
+
+
+try:
+    main()
+finally:
+    (OUT / "logcat.txt").write_text(sh("logcat -d | grep -E 'ReactNativeJS|AndroidRuntime|FATAL' | tail -200"))
+    title = f"# Android screens\n\n{len(failures)} problem(s)\n"
+    (OUT / "report.md").write_text(title + "\n".join(report) + "\n")
+sys.exit(1 if failures else 0)

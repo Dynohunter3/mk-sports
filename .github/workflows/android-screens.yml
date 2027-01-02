@@ -1,0 +1,87 @@
+# Screenshots of the real Android app on an emulator: Home, Scores and Settings in dark and light mode, with the dock
+# at full size, shrunk after scrolling down and back after scrolling up, with gesture and three-button navigation.
+# The screen checks in app-ci.yml only see the web build. .github/scripts/android_screens.py drives the app, and the
+# run fails when the end of a list stays under the dock or anything reaches under the system navigation bar.
+# The app shows that day's live data, so two runs don't show the same matches.
+name: android-screens
+
+on:
+  workflow_dispatch:
+  push: # TEMPORARY while this workflow isn't on main yet
+    branches: [claude/project-thread-x6dzbo]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-screens-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    name: Android screens on an emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      APK: mobile/android/app/build/outputs/apk/release/app-release.apk
+    steps:
+      - uses: actions/checkout@v7
+
+      # the same app code gives the same APK: a change to the script alone doesn't build it again
+      - uses: actions/cache@v5
+        id: apk
+        with:
+          path: ${{ env.APK }}
+          key: screens-apk-${{ hashFiles('mobile/**') }}
+
+      - uses: actions/setup-java@v6
+        if: steps.apk.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v7
+        if: steps.apk.outputs.cache-hit != 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Build a test APK (x86_64, debug key)
+        if: steps.apk.outputs.cache-hit != 'true'
+        working-directory: mobile
+        env:
+          EXPO_NO_TELEMETRY: "1"
+          CI: "1"
+        run: |
+          npm ci --no-audit --no-fund
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
+          npx expo prebuild --platform android --no-install
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # animations stay on: with them off Android reports "reduce motion" and the dock keeps its full size
+      - name: Take the screenshots (Android 14 emulator, Pixel 6 screen)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: python3 .github/scripts/android_screens.py "$APK" screens-android
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-screens
+          path: screens-android
+          retention-days: 14
