@@ -197,7 +197,7 @@ def start(wait=25, again=2):
         # the first start downloads a year of results for the predictions, which keeps the app busy for a while
         if dock_box(ns) and not any(n[0].startswith("Building predictions") for n in ns):
             if again and window_top() > 0:
-                # seen once in ten starts, right after changing the navigation mode: the opening animation never ended
+                # seen once, right after the navigation mode changed: everything was 20 dp too low until a restart
                 print(f"the emulator left the app's window {window_top()} px down: starting it again", flush=True)
                 sh(f"am force-stop {PKG}")
                 time.sleep(3)
@@ -327,7 +327,11 @@ def tabs(name):
         ratio = width_now(full, lambda x: 0.8 < x < 0.9)
         check(ratio is not None and 0.8 < ratio < 0.9, f"{name} {screen}, scrolled down: dock at {percent(ratio)} of its width")
         shot(f"{name}-{screen.lower()}-2-shrunk")
-        scroll(1000, 1400)
+        before = nodes()
+        for _ in range(3):  # the slow emulator sometimes drops a swipe: the list hasn't moved then
+            scroll(1000, 1400)
+            if nodes() != before:
+                break
         ratio = width_now(full, lambda x: x > 0.98)
         check(ratio is not None and ratio > 0.98, f"{name} {screen}, scrolled up a little: dock at {percent(ratio)} of its width")
         shot(f"{name}-{screen.lower()}-3-back")

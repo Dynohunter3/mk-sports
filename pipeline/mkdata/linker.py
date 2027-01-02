@@ -6,6 +6,8 @@
    unique strong name match. Anything left goes to the review queue.
 2. Rows for the same pair of teams within +-1 day become one canonical match. A source's stale
    'scheduled' row for a game it later reports final on another date is dropped as superseded.
+   A football match that sources list on different days because it was moved is still one match:
+   see _superseded, _join_moved and _current.
    Odds-only sources (ODDS_ONLY) never create a team or a match: their rows only join a fixture
    another source lists, and their names count only for teams listed in that competition.
 3. Fields are decided by mkdata.resolve; every disagreement goes to the conflicts table.
@@ -28,6 +30,9 @@ from .timeutil import result_available_at
 DEMOTE_RATE = 0.02  # a source that disagrees with the chosen score on >2% of shared finals is demoted there
 KICKOFF_ANCHOR_S = 20 * 60  # upcoming fixtures: same competition and kick-off within 20 minutes (exact times only)
 DEMOTE_MIN = 30
+MOVED_DAYS = 30  # football: unfinished listings of one pairing this close together, in different sources, are one moved match
+POSTPONED_DAYS = 120  # the same, when the older date has passed without a result
+STALE_S = 6 * 3600  # an unfinished row this long after its kick-off is out of date
 # Naming authority = first source present for a competition. football-data.co.uk first: its names are
 # stable across seasons and it covers the most seasons; openfootball renames clubs between seasons.
 AUTHORITY = ["footballdata_uk", "football_data_org", "openfootball", "balldontlie", "the_odds_api"]
@@ -63,6 +68,62 @@ class LinkReport:
 
 def _d(s: str) -> date:
     return date.fromisoformat(s)
+
+
+def _span(rows: list[dict]) -> int:
+    """Days between the earliest and the latest date the rows give."""
+    days = [_d(r["local_date"]) for r in rows]
+    return (max(days) - min(days)).days
+
+
+def _superseded(rows: list[dict]) -> list[dict]:
+    """Unfinished rows of a source that has since listed the same pairing on another date. openfootball and
+    football-data.co.uk rows are keyed by date, so a moved match gets a new row and the old one is never fetched again.
+    Two real meetings come in the same download, so neither is dropped."""
+    by: dict[tuple, list[dict]] = defaultdict(list)
+    for r in rows:
+        by[(r["source"], r["season"], r["home_id"], r["away_id"])].append(r)
+    return [r for rs in by.values() if len(rs) > 1 for r in rs if r["status"] != "final"
+            and any(x["fetched_at"] > r["fetched_at"] and x["local_date"] != r["local_date"] and _span([x, r]) <= MOVED_DAYS for x in rs)]
+
+
+def _join_moved(cls: list[list[dict]], now: float) -> None:
+    """Join clusters of one pairing that are the same match on different days (one source has the new date, another
+    still has the old one), nearest dates first. A source that lists both dates means two real meetings (a split
+    season, a play-off), so clusters that share a source are never joined. Two finished matches never are either, and
+    prices alone never join a finished match."""
+    while True:
+        best = None
+        for i, a in enumerate(cls):
+            for b in cls[i + 1:]:
+                sa, sb = {x["source"] for x in a}, {x["source"] for x in b}
+                fa, fb = (any(x["status"] == "final" for x in c) for c in (a, b))
+                if sa & sb or (fa and fb) or (fa and not sb - ODDS_ONLY) or (fb and not sa - ODDS_ONLY):
+                    continue
+                gap = _span(a + b)
+                never_played = not (fa or fb) and sa - ODDS_ONLY and sb - ODDS_ONLY and any(
+                    all(x["kickoff_utc"] < now - STALE_S for x in c) for c in (a, b))
+                if gap <= (POSTPONED_DAYS if never_played else MOVED_DAYS) and (best is None or gap < best[0]):
+                    best = (gap, a, b)
+        if best is None:
+            return
+        _, a, b = best
+        a.extend(b)
+        cls[:] = [c for c in cls if c is not b]
+
+
+def _current(cl: list[dict], now: float) -> list[dict]:
+    """The rows that decide when a match is and its status. All of them, unless they are more than a day apart (it was
+    moved): then the finished rows if there are any, else leave out, as long as something is left, rows that say
+    'postponed', rows whose time has passed, and rows with only a date."""
+    if _span(cl) <= 1:
+        return cl
+    done = [r for r in cl if r["status"] == "final"]
+    if done:
+        return done
+    for keep in (lambda r: r["status"] != "postponed", lambda r: r["kickoff_utc"] >= now - STALE_S, lambda r: r["kickoff_exact"]):
+        cl = [r for r in cl if keep(r)] or cl
+    return cl
 
 
 class Linker:
@@ -346,6 +407,9 @@ class Linker:
             r["home_id"], r["away_id"] = m.get(r["home_raw"]), m.get(r["away_raw"])
             rows.append(r)
         ok = [r for r in rows if r["home_id"] and r["away_id"]]
+        if comp["sport"] == "football":  # other sports play the same pairing again within days
+            old = {(r["source"], r["source_key"]) for r in _superseded(ok)}
+            ok = [r for r in ok if (r["source"], r["source_key"]) not in old]
         # A source's past 'scheduled' row is superseded (the game was moved) when no other source has that
         # pairing within +-1 day of it and the same source reports the pairing final within 120 days.
         finals, seen = defaultdict(list), defaultdict(list)
@@ -356,7 +420,7 @@ class Linker:
                 finals[(r["source"], *pair)].append(_d(r["local_date"]))
         live = []
         for r in ok:
-            if r["status"] != "final" and r["kickoff_utc"] < self.now - 6 * 3600:
+            if r["status"] != "final" and r["kickoff_utc"] < self.now - STALE_S:
                 pair, d0 = (r["season"], r["home_id"], r["away_id"]), _d(r["local_date"])
                 confirmed = any(src != r["source"] and abs((d - d0).days) <= 1 for src, d in seen[pair])
                 moved = any(abs((d - d0).days) <= 120 for d in finals.get((r["source"], *pair), []))
@@ -385,6 +449,9 @@ class Linker:
                         f.extend(c)
                         cls.remove(c)
                         break
+        if comp["sport"] == "football":
+            for cls in groups.values():
+                _join_moved(cls, self.now)
         stats = Counter()
         for (season, h, a), cls in groups.items():
             # prices for a game no fixture source lists are left out (they would be a second, phantom fixture)
@@ -406,7 +473,8 @@ class Linker:
         report.canonical += stats["canonical"]
 
     def _write(self, mid, comp, comp_id, season, h, a, cl, report) -> None:
-        st, ko, sc = pick_status(cl), pick_kickoff(cl), pick_score(cl)
+        now_rows = _current(cl, self.now)
+        st, ko, sc = pick_status(now_rows), pick_kickoff(now_rows), pick_score(cl)
         for dec in (st, ko, sc):
             if dec and dec.severity:
                 self.s.log_conflict(mid, dec.field, dec.severity, dec.rule, dec.source, dec.value, dec.candidates)

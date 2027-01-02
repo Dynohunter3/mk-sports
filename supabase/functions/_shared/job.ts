@@ -23,7 +23,7 @@ export type Deps = {
   /** null when Web Push isn't set up */
   sendWeb: ((sub: Subscription, m: WebMessage, ttl: number, urgent: boolean) => Promise<Sent>) | null;
   /** null when FCM isn't set up */
-  sendAndroid: ((token: string, a: Alert) => Promise<Sent>) | null;
+  sendAndroid: ((token: string, a: Alert, ttl: number) => Promise<Sent>) | null;
   now: () => number;
   log?: (s: string) => void;
 };
@@ -32,6 +32,7 @@ export type Summary = {
   claimed: number; sent: number; failed: number; gone: number; no_device: number; fd: 'not needed' | 'no key' | 'ok' | 'error';
 };
 
+// how long a push service keeps trying a phone that is off or offline, in seconds
 const TTL: Record<AlertKind, number> = { kickoff: 1800, results: 6 * 3600, league: 12 * 3600, test: 1800 };
 
 async function inChunks<T>(items: T[], size: number, fn: (x: T) => Promise<void>) {
@@ -112,7 +113,7 @@ export async function runAlerts(d: Deps): Promise<Summary> {
         // a kick-off reminder is worthless after kick-off (about 30 minutes away), so it expires then
         r = await d.sendWeb!(dev.subscription!, { title: a.title, body: a.body, url: a.url, tag: a.key }, TTL[a.kind], a.kind === 'kickoff');
       } else {
-        r = await d.sendAndroid!(dev.token, a);
+        r = await d.sendAndroid!(dev.token, a, TTL[a.kind]);
       }
     } catch (e) {
       r = { ok: false, gone: false, status: 0, detail: e instanceof Error ? e.message : String(e) };

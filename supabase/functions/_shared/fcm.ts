@@ -3,7 +3,7 @@
 import { b64url, pemToDer, utf8 } from './b64.ts';
 
 export type ServiceAccount = { project_id: string; client_email: string; private_key: string; token_uri?: string };
-export type FcmMessage = { title: string; body: string; url: string; tag: string; channel: 'league' | 'match' | 'reminders' };
+export type FcmMessage = { title: string; body: string; url: string; tag: string; channel: 'league' | 'match' | 'reminders'; /** seconds to keep trying a phone that is off or offline */ ttl: number };
 export type FcmResult = { ok: boolean; gone: boolean; status: number; detail?: string };
 
 const SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
@@ -54,7 +54,7 @@ export function fcmBody(token: string, m: FcmMessage) {
       notification: { title: m.title, body: m.body },
       // the app opens `url` when the alert is tapped
       data: { url: m.url, key: m.tag },
-      android: { priority: 'HIGH', ttl: '3600s', notification: { channel_id: m.channel, tag: m.tag.slice(0, 60), color: '#2CF59A' } },
+      android: { priority: 'HIGH', ttl: `${m.ttl}s`, notification: { channel_id: m.channel, tag: m.tag.slice(0, 60), color: '#2CF59A' } },
     },
   };
 }

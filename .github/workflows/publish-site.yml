@@ -1,0 +1,102 @@
+# Publishes the public site again without running the data pipeline: after the iPhone web app is rebuilt (app-ci.yml)
+# and after a release (release.yml), so the new build and the app's update notice are out in minutes.
+# Until Jan 2027 both started the whole data-pipeline for this, which held the queue the pre-kick-off odds wait in for
+# about 15 minutes each time (docs/audit/LIVE_ACCURACY_2027_01.md).
+#
+# It downloads no match data and makes no predictions: the predictions, accuracy and model files are republished exactly
+# as they are on the predictions branch, and the store is only read (for the player photos), never saved.
+name: publish-site
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write # push the predictions mirror branch
+  pages: write
+  id-token: write
+  actions: write # start data-pipeline when there is no store to read
+
+# One of these at a time; a newer start replaces the one waiting, since it publishes everything the older one would.
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: data-pipeline # never while data-pipeline or prekick-odds publishes: an older site must not land on top
+      queue: max # wait in line; the default drops whoever is already waiting
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # the newest build when its turn comes, not the one at the time it was started
+      - uses: actions/checkout@v7
+        with:
+          ref: predictions
+          path: published
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Restore the store (data-pipeline's cache)
+        id: restore
+        uses: actions/cache/restore@v6
+        with:
+          path: pipeline/var
+          key: mkdata-${{ github.run_id }}
+          restore-keys: mkdata-
+      - name: No store yet - the data pipeline builds one and publishes
+        if: steps.restore.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run data-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+      - name: The predictions exactly as published
+        if: steps.restore.outputs.cache-matched-key != ''
+        run: bash ../.github/scripts/use-published.sh ../published
+      - name: Prepare the public site (shared with data-pipeline.yml)
+        if: steps.restore.outputs.cache-matched-key != ''
+        run: bash ../.github/scripts/build-site.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish mirror (predictions branch, appended, never force-pushed)
+        if: steps.restore.outputs.cache-matched-key != ''
+        working-directory: site
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          GH_TOKEN: ${{ github.token }}
+          WHAT: Site
+        run: bash ../.github/scripts/publish-mirror.sh
+      - name: Is GitHub Pages switched on?
+        id: pages
+        if: steps.restore.outputs.cache-matched-key != ''
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload Pages artifact
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  pages:
+    needs: site
+    if: ${{ !cancelled() && needs.site.outputs.pages == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

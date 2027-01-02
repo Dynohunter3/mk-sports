@@ -26,7 +26,7 @@ on:
 
 permissions:
   contents: write
-  actions: write # start the data pipeline, which republishes the site with the new release
+  actions: write # start publish-site, which republishes the site with the new release
 
 concurrency:
   group: release
@@ -198,4 +198,4 @@ jobs:
             [ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null)" = "v$v" ] && break
             sleep 5
           done
-          gh workflow run data-pipeline.yml --ref main || echo "::warning::Could not start the data pipeline; the site updates at its next run"
+          gh workflow run publish-site.yml --ref main || echo "::warning::Could not start publish-site; the site updates at the data pipeline's next run"

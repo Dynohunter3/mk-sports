@@ -15,7 +15,6 @@ import * as live from './sync';
 
 export type ServerAlertPrefs = { kickoff: boolean; results: boolean; league: boolean };
 export const NO_SERVER_ALERTS: ServerAlertPrefs = { kickoff: false, results: false, league: false };
-const TOKEN_KEY = 'live:push:v1';
 
 type Target = { platform: 'android' | 'web'; token: string; subscription: object | null };
 
@@ -71,18 +70,17 @@ export async function applyServerAlerts(p: ServerAlertPrefs, ask: boolean): Prom
   if (!live.liveAvailable()) return 'Not available in this version.';
   const kinds = serverKinds(p);
   const on = Object.values(kinds).some(Boolean);
-  const prev = await readKV<string>(TOKEN_KEY);
   if (!on) {
-    if (prev) await live.unregisterDevice(prev).catch(() => undefined);
-    await writeKV(TOKEN_KEY, null);
+    await live.turnOffPush(); // offline: useLive tries again
     return null;
   }
+  const prev = await readKV<string>(live.PUSH_KEY);
   try {
     const t = await target(ask);
     if (!t) return Platform.OS === 'web' && pushSupport() === 'add-to-home-screen' ? 'Add MK Sports to your Home Screen first, then open it from there.' : 'Allow notifications for MK Sports, then try again.';
     if (prev && prev !== t.token) await live.unregisterDevice(prev).catch(() => undefined);
     await live.registerDevice(t.platform, t.token, t.subscription, kinds);
-    await writeKV(TOKEN_KEY, t.token);
+    await writeKV(live.PUSH_KEY, t.token);
     return null;
   } catch (e) {
     if (Platform.OS === 'android' && /FirebaseApp|google-services|FCM|Default FirebaseApp/i.test(String(e))) return 'Server alerts are not in this build of the app yet.';

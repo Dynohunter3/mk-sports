@@ -18,7 +18,7 @@ import { usePrefs } from '@/state/prefs';
 
 import { anyServerAlert, applyServerAlerts, NO_SERVER_ALERTS, serverKinds } from './push';
 import * as live from './sync';
-import { watchItems } from './watch';
+import { uploadAfterPicks, watchItems } from './watch';
 
 live.initLive((Constants.expoConfig?.extra as { live?: unknown } | undefined)?.live);
 
@@ -58,16 +58,27 @@ export function useLive(appReady: boolean) {
     let stopped = false;
     const pass = async () => {
       if (stopped || !(await live.liveActive())) return;
-      const { alerts, prefs } = latest.current;
-      // My team, the teams you follow and matches with the bell on
-      const { leagues, watched } = watchList(prefs);
+      const { alerts } = latest.current;
       const alertsOn = anyServerAlert(alerts);
       await liveTick().catch(() => undefined);
       if (alertsOn) {
         // re-register once a day: keeps the server's copy of this device fresh (it forgets devices after 120 days)
         const at = (await readKV<number>(REGISTERED_KEY)) ?? 0;
         if (Date.now() - at > DAY && !(await applyServerAlerts(alerts, false))) await writeKV(REGISTERED_KEY, Date.now());
+      } else {
+        // turned off while offline: tell the server now (does nothing when it already knows)
+        await applyServerAlerts(alerts, false);
       }
+      await upload();
+    };
+    // one at a time, so an older list never lands after a newer one
+    let last: Promise<void> = Promise.resolve();
+    const upload = () => (last = last.then(send, send));
+    const send = async () => {
+      if (stopped || !(await live.liveActive())) return;
+      const { alerts, prefs } = latest.current;
+      // My team, the teams you follow and matches with the bell on
+      const { leagues, watched } = watchList(prefs);
       // open picks go up even without alerts: league-mates' Friday reminder counts who has picked
       const st = await game.loadGame();
       const picks = Object.values(st.picks);
@@ -83,10 +94,12 @@ export function useLive(appReady: boolean) {
     };
     pass();
     const timer = setInterval(() => AppState.currentState === 'active' && pass(), EVERY_MS);
+    const stopUploads = uploadAfterPicks(() => void upload().catch(() => undefined));
     const sub = AppState.addEventListener('change', (s) => s === 'active' && pass());
     return () => {
       stopped = true;
       clearInterval(timer);
+      stopUploads();
       sub.remove();
     };
   }, [appReady, ready, key]);

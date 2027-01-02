@@ -60,6 +60,7 @@ jobs:
           ./tests/run.sh
           node --test tests/deploy.test.mjs
           npm test
+          npm run rehearse
           npx deno check functions/alerts/index.ts
 
       - name: Set up?

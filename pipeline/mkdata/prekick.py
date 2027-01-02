@@ -18,6 +18,7 @@ Budget (docs/audit/STEP13_ODDS_DRAWS_ACCURACY.md, A4):
     python -m mkdata prekick [--github-output FILE]          plan and, if something is due, fetch
     python -m mkdata prekick --plan-only [--github-output F] plan only: is anything due? (no call, no key needed)
     python -m mkdata prekick --due-from FILE [--github-output F]  the workflow's light check: published fixtures only
+                                                             (--within MINUTES: look further ahead than 65)
     python -m mkdata prekick --dry-run --fixtures FILE       simulate the planner over published fixtures
 
 The request URL carries the key, so nothing here prints, logs or stores a URL; errors are redacted
@@ -321,10 +322,11 @@ def fixtures_between(store, start: float, end: float) -> list[Fixture]:
     return [Fixture(r["competition_id"], r["kickoff_utc"], r["match_id"]) for r in rows]
 
 
-def due_competitions(fixtures: list[Fixture], now: float) -> list[str]:
+def due_competitions(fixtures: list[Fixture], now: float, until_s: float = WINDOW_S[1]) -> list[str]:
     """Covered competitions with a kick-off in the window: the workflow's light check, run every 30 minutes on the
-    published fixtures, with no store and no key. The full plan (coverage, budget) runs only when this finds one."""
-    return sorted({f.competition for f in fixtures if f.competition in COMPETITIONS and WINDOW_S[0] <= f.kickoff - now <= WINDOW_S[1]})
+    published fixtures, with no store and no key. The full plan (coverage, budget) runs only when this finds one.
+    `until_s`: look further ahead (data-pipeline asks whether an odds job will want the queue while it does the photos)."""
+    return sorted({f.competition for f in fixtures if f.competition in COMPETITIONS and WINDOW_S[0] <= f.kickoff - now <= until_s})
 
 
 def fixtures_from_published(doc: dict) -> list[Fixture]:

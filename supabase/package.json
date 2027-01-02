@@ -4,6 +4,7 @@
   "description": "Tests for the Supabase alerts function (the function itself runs on Deno with no dependencies).",
   "scripts": {
     "test": "node --import tsx --test functions/tests/*.test.ts",
+    "rehearse": "node --import tsx --test tests/rehearsal.test.ts",
     "check": "deno check functions/alerts/index.ts"
   },
   "devDependencies": {
