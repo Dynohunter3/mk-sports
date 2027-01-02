@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The public site (GitHub Pages and the predictions branch), from the pipeline's published files.
-# Run from pipeline/ by data-pipeline.yml and prekick-odds.yml, so both publish exactly the same site.
+# Run from pipeline/ by data-pipeline.yml, prekick-odds.yml and publish-site.yml, so all publish exactly the same site.
 set -euo pipefail
 rm -rf ../site && mkdir -p ../site
 cp -r ../pages/. ../site/   # the download page, the league-link page and the photo credits page

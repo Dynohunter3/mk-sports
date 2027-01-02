@@ -132,7 +132,7 @@ def cmd_prekick(args) -> int:
         return 0
     outputs: dict[str, str] = {}
     if args.due_from:  # no store, no key, nothing fetched
-        due = prekick.due_competitions(prekick.load_published(args.due_from), time.time())
+        due = prekick.due_competitions(prekick.load_published(args.due_from), time.time(), args.within * 60)
         print(json.dumps({"due": due}))
         outputs = {"due": "true" if due else "false"}
         if args.github_output:
@@ -311,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--github-output", help="append due=, or fetched= and comps=, here (the workflow's $GITHUB_OUTPUT)")
     s.add_argument("--plan-only", action="store_true", help="only say whether a call is due; nothing is fetched")
     s.add_argument("--due-from", help="a published football_predictions.json: is a covered kick-off in the window? (no store)")
+    s.add_argument("--within", type=float, default=65, help="with --due-from: kick-offs up to this many minutes ahead")
     s.add_argument("--dry-run", action="store_true", help="simulate the planner over --fixtures; nothing is fetched")
     s.add_argument("--fixtures", help="with --dry-run: a football_predictions.json (default: the store's matches, for a past period)")
     s.add_argument("--start", help="with --dry-run: ISO start time (default now)")

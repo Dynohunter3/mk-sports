@@ -2,10 +2,11 @@
 #
 # Every 30 minutes a light check reads only the published fixtures (football_predictions.json on the predictions
 # branch): is a match of a covered competition kicking off in the next 20-65 minutes? Usually not, and the run ends
-# there: no store, no key, no credit. When one is, a second job joins data-pipeline's concurrency group (it never
-# runs alongside data-pipeline), restores the same store cache, plans again with the credit ledger and calls The
-# Odds API once per competition with a match in that slot. Nothing else is downloaded. Then it links those
-# competitions, predicts and publishes exactly as data-pipeline does (.github/scripts), and saves the store.
+# there: no store, no key, no credit. When one is, a second job joins data-pipeline's queue: it never runs alongside
+# data-pipeline or publish-site, and waits its turn (about 25 minutes is the most a 15:00 or 15:30 kick-off can spare).
+# It restores the same store cache, plans again with the credit ledger and calls The Odds API once per competition
+# with a match in that slot. Nothing else is downloaded. Then it links those competitions, predicts and publishes
+# exactly as data-pipeline does (.github/scripts), and saves the store.
 #
 # Starts: the pipeline timer (Supabase pg_cron, docs/LIVE_SETUP.md step 7) starts this workflow at :11 and :41, within
 # about a minute; GitHub's own schedule below is the fallback, and in this repository it runs hours late and skips
@@ -31,9 +32,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      actions: read # is a data-pipeline run waiting in the shared concurrency group?
     outputs:
-      go: ${{ steps.guard.outputs.go }}
+      due: ${{ steps.due.outputs.due }}
     env:
       HAS_KEY: ${{ secrets.THE_ODDS_API_KEY != '' }}
     steps:
@@ -67,31 +67,15 @@ jobs:
           else
             echo "due=false" >> "$GITHUB_OUTPUT"
           fi
-      # A concurrency group holds one running and one waiting run; a new arrival replaces the waiting one. So when a
-      # data-pipeline run is waiting, this slot is skipped rather than knock it out (its matches keep Tue/Fri odds).
-      - name: Never displace a waiting data-pipeline run
-        id: guard
-        if: steps.due.outputs.due == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          waiting=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow data-pipeline.yml --limit 10 --json status \
-            --jq '[.[] | select(.status == "pending" or .status == "queued" or .status == "waiting" or .status == "requested")] | length' || echo 0)
-          if [ "${waiting:-0}" = "0" ]; then
-            echo "go=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice title=Pre-kick-off odds skipped::A data-pipeline run is waiting for the shared concurrency group."
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          fi
 
   odds:
     needs: check
-    if: needs.check.outputs.go == 'true'
+    if: needs.check.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
       group: data-pipeline # the same group as data-pipeline.yml: one writer of the store at a time
-      cancel-in-progress: false
+      queue: max # wait in line; the default lets a newer arrival throw out the one waiting (as on 20 Dec 2026)
     permissions:
       contents: write # push the predictions mirror branch
       pages: read # is GitHub Pages switched on?
@@ -102,6 +86,8 @@ jobs:
         working-directory: pipeline
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # the newest web app when its turn comes: it may have waited behind a rebuild
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
