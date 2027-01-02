@@ -236,3 +236,99 @@ def test_a_competition_with_nothing_but_prices_gets_no_teams_and_no_matches(stor
     Linker(store, ids, comps, now=T0 + 150 * DAY).run()
     assert store.q("SELECT COUNT(*) n FROM entities")[0]["n"] == 0
     assert store.q("SELECT COUNT(*) n FROM matches")[0]["n"] == 0
+
+
+# -- a moved match is one match, whatever day each source still lists it on --------------------------------------------
+PAIR = ("Arsenal", "Wolves")  # meets again on day 200 in the tests below
+NOW = T0 + 190 * DAY
+
+
+def moved(store, *rows):
+    league(store)
+    store.upsert_source_matches(rows)
+
+
+def fixtures(store, n=None):
+    out = [dict(r) for r in store.q("SELECT * FROM matches WHERE match_id LIKE '%arsenal~fb-eng-wolverhampton%' AND kickoff_utc > ? ORDER BY kickoff_utc", T0 + 150 * DAY)]
+    assert n is None or len(out) == n, out
+    return out
+
+
+def up(src, d, **kw):
+    full = src in ("openfootball", "football_data_org")
+    r = row(src, d, *(FULL[t] if full else t for t in PAIR), season="2026-27", **{k: v for k, v in kw.items() if k not in ("status", "fetched_at")})
+    return {**r, **{k: v for k, v in kw.items() if k in ("status", "fetched_at")}}
+
+
+def link(store, ids, comps, now=NOW):
+    Linker(store, ids, comps, now=now).run()
+
+
+def test_a_moved_fixture_is_one_match_before_and_after_the_old_date(store, ids, comps):
+    # Chelsea - Aston Villa, Dec 2026: openfootball kept Saturday 15:00, football-data.org had Monday 20:00
+    moved(store, up("openfootball", 200), up("football_data_org", 202), up("the_odds_api", 202))
+    for now in (NOW, T0 + 201 * DAY):
+        link(store, ids, comps, now)
+        (m,) = fixtures(store, 1)
+        assert "#" not in m["match_id"] and m["kickoff_utc"] == T0 + 202 * DAY and m["status"] == "scheduled"
+    assert store.q("SELECT COUNT(DISTINCT match_id) FROM source_matches WHERE season='2026-27'")[0][0] == 1  # the prices join it
+
+
+def test_an_exact_time_beats_a_date_days_away_without_lowering_agreement(store, ids, comps):
+    moved(store, up("openfootball", 208, exact=0), up("footballdata_uk", 200))
+    link(store, ids, comps)
+    (m,) = fixtures(store, 1)
+    assert m["kickoff_utc"] == T0 + 200 * DAY and m["agreement"] == 1.0
+
+
+def test_a_passed_or_postponed_date_gives_way_to_the_new_one(store, ids, comps):
+    moved(store, up("football_data_org", 189), up("footballdata_uk", 200))  # the more reliable source is behind
+    link(store, ids, comps)
+    assert fixtures(store, 1)[0]["kickoff_utc"] == T0 + 200 * DAY
+    store.upsert_source_matches([up("football_data_org", 189, status="postponed")])
+    link(store, ids, comps)
+    (m,) = fixtures(store, 1)
+    assert (m["kickoff_utc"], m["status"]) == (T0 + 200 * DAY, "scheduled")
+
+
+def test_a_result_settles_the_date_while_another_source_still_lists_a_later_one(store, ids, comps):
+    # Frosinone - Lazio: played Friday, still down for Sunday elsewhere
+    moved(store, up("openfootball", 189.5), up("footballdata_uk", 187, hs=2, as_=1))
+    link(store, ids, comps, T0 + 188 * DAY)
+    (m,) = fixtures(store, 1)
+    assert (m["status"], m["kickoff_utc"], m["home_score"]) == ("final", T0 + 187 * DAY, 2)
+
+
+def test_a_game_postponed_for_weeks_is_one_match_once_its_old_date_has_passed(store, ids, comps):
+    # Estoril - Maritimo: openfootball kept 8 November, football-data.org has 4 January
+    moved(store, up("openfootball", 145), up("footballdata_uk", 202))
+    link(store, ids, comps)
+    (m,) = fixtures(store, 1)
+    assert m["kickoff_utc"] == T0 + 202 * DAY and "#" not in m["match_id"]
+
+
+def test_a_source_that_moved_its_own_date_keeps_only_the_new_one(store, ids, comps):
+    later = T0 + 310 * DAY
+    moved(store, up("openfootball", 200), up("openfootball", 207, fetched_at=later), up("footballdata_uk", 207, fetched_at=later))
+    link(store, ids, comps)
+    assert fixtures(store, 1)[0]["kickoff_utc"] == T0 + 207 * DAY
+
+
+def test_two_real_meetings_stay_two_matches(store, ids, comps):
+    # a split season or play-off: one source lists both, and the other's moved date joins the nearer one
+    moved(store, up("openfootball", 200), up("openfootball", 220), up("footballdata_uk", 203))
+    link(store, ids, comps)
+    a, b = fixtures(store, 2)
+    assert json.loads(a["sources"]) == ["footballdata_uk", "openfootball"] and json.loads(b["sources"]) == ["openfootball"]
+    assert b["match_id"] == a["match_id"] + "#2"
+
+
+def test_listings_months_apart_and_prices_after_a_result_are_not_joined(store, ids, comps):
+    moved(store, up("openfootball", 200), up("footballdata_uk", 260))
+    link(store, ids, comps)
+    fixtures(store, 2)
+    store.db.execute("DELETE FROM source_matches WHERE season='2026-27'")
+    store.upsert_source_matches([up("openfootball", 187, hs=1, as_=0), up("the_odds_api", 200)])
+    link(store, ids, comps)
+    (m,) = fixtures(store, 1)
+    assert m["status"] == "final" and "the_odds_api" not in m["sources"]

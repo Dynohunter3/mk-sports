@@ -16,7 +16,7 @@ Odds API's prices, fetched at most 90 minutes before kick-off. The last graded m
 - **Whether accuracy improved can't be told yet.** The hit rate was 51.8% after and 48.2% before, but 197 matches put
   ±7 points of chance on the first figure. The difference, +3.5 points, has a 95% range of −4.2 to +11.6.
 - **Two faults cost 11 of the 15 missed matches.** Rescheduled matches are stored twice and the stale copy is graded (6).
-  Site rebuilds blocked the odds job on one afternoon (5). Neither is fixed here.
+  Site rebuilds blocked the odds job on one afternoon (5). The first is now fixed (see the end); the second is not.
 
 Nothing in the model was changed or recalibrated.
 
@@ -112,8 +112,6 @@ It leans towards fresh prices but doesn't settle it. After the timer, the RPS di
 
 ## What this leaves open
 
-- **The duplicates are worth fixing first.** They send fresh prices to one entry and the grade to the other, and list a
-  match twice in the published file.
 - **Site rebuilds on match days can block the odds job.** It happened on one day in two weeks.
 - **Look at accuracy again when more is graded, using the same-match comparison.** Pinning a half-point gain down to
   ±0.5 points would take roughly 6,000 matches, more than a year at this rate. Freshness can be checked at any time.
@@ -122,3 +120,18 @@ It leans towards fresh prices but doesn't settle it. After the timer, the RPS di
 
 The ranges for differences and RPS come from resampling matches (4,000 draws). They treat matches as independent, so the
 true uncertainty is, if anything, a little wider.
+
+## Fixed afterwards: rescheduled matches stored twice
+
+The sources don't move a match at the same time. openfootball often keeps the weekend date when football-data.org
+already has the real one, and `mkdata/linker.py` only joined listings at most one day apart. It now treats unfinished
+listings of the same pairing as one match when they are up to 30 days apart, or up to 120 once the older date has
+passed. An exact time beats a bare date, and a passed or postponed date gives way to the new one. If one source lists
+both dates, they are two real meetings (Scotland, Belgium, Greece) and stay apart.
+
+Checked on a store rebuilt from openfootball and football-data.co.uk for seven leagues, 2023-24 to now. None of the 8,484
+stored matches changed, including 666 real repeat meetings. football-data.org needs a key, so its fixtures were put back
+from the published file: the old code then made 11 duplicates and the new code none, each at the right kick-off.
+
+The next pipeline run rebuilds the match list, so the copies go then. The results already graded are left as they were
+published.
