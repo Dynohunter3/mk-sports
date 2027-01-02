@@ -280,11 +280,26 @@ def test_on_demand_source_failures_alert_but_silence_does_not(store, monkeypatch
 def test_the_six_hourly_run_never_calls_the_odds_api():
     assert ODDS_SOURCES == ["footballdata_uk"] and "the_odds_api" not in RESULT_SOURCES
     six_hourly = (ROOT / ".github" / "workflows" / "data-pipeline.yml").read_text()
-    assert "THE_ODDS_API_KEY" not in six_hourly and "mkdata prekick" not in six_hourly
+    assert "THE_ODDS_API_KEY" not in six_hourly
+    # it may only ask whether a kick-off is near (published fixtures: no store, no key, no call)
+    assert six_hourly.count("mkdata prekick") == six_hourly.count("mkdata prekick --due-from var/publish/") == 1
     pre = (ROOT / ".github" / "workflows" / "prekick-odds.yml").read_text()
     # the key reaches one step only (plus the is-it-set check), in a job that shares data-pipeline's concurrency group
     assert pre.count("secrets.THE_ODDS_API_KEY") == 2 and "group: data-pipeline" in pre
     assert "mkdata prekick --github-output" in pre and "cache/save" in pre
+
+
+def test_every_publisher_waits_in_one_queue_and_none_is_dropped():
+    # GitHub's default keeps one waiting job and a newer arrival throws it out: that cost odds jobs on 20 Dec 2026
+    flows = {p.name: p.read_text() for p in (ROOT / ".github" / "workflows").glob("*.yml")}
+    sharing = {n: t for n, t in flows.items() if "group: data-pipeline" in t}
+    assert set(sharing) == {"data-pipeline.yml", "prekick-odds.yml", "publish-site.yml"}
+    for name, text in sharing.items():
+        after = text.split("group: data-pipeline", 1)[1].splitlines()[1]
+        assert after.strip().startswith("queue: max"), name
+    # a new web app or release publishes the site only: the whole pipeline would hold the queue for a quarter of an hour
+    for name in ("app-ci.yml", "release.yml"):
+        assert "gh workflow run publish-site.yml" in flows[name] and "gh workflow run data-pipeline.yml" not in flows[name]
 
 
 def test_cli_due_check_reads_published_fixtures_only(tmp_path):
@@ -299,6 +314,17 @@ def test_cli_due_check_reads_published_fixtures_only(tmp_path):
     f.write_text(json.dumps(doc))
     assert main(["--db", str(db), "prekick", "--due-from", str(f), "--github-output", str(out)]) == 0
     assert out.read_text() == "due=false\ndue=true\n" and not db.exists()  # no store, no key, no call
+
+
+def test_cli_within_looks_further_ahead(tmp_path):
+    # data-pipeline leaves the long photo step to another run when an odds job will want the queue soon
+    now, f, out = time.time(), tmp_path / "f.json", tmp_path / "gho"
+    iso = lambda t: datetime.fromtimestamp(t, timezone.utc).isoformat()  # noqa: E731
+    f.write_text(json.dumps({"matches": [{"match_id": "a", "competition": "eng.1", "kickoff": iso(now + 120 * MIN)},
+                                         {"match_id": "b", "competition": "esp.2", "kickoff": iso(now + 40 * MIN)}]}))  # esp.2: not covered
+    for extra in ([], ["--within", "135"], ["--within", "100"]):
+        assert main(["--db", str(tmp_path / "s.sqlite"), "prekick", "--due-from", str(f), *extra, "--github-output", str(out)]) == 0
+    assert out.read_text() == "due=false\ndue=true\ndue=false\n"
 
 
 def test_cli_without_a_key_calls_nothing(tmp_path, monkeypatch, capsys):

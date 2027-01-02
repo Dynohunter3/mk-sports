@@ -1,5 +1,5 @@
 # Checks every change to the app, the data pipeline and the engine, and keeps the iPhone web app (pages/app) in
-# step with the app's code. The data pipeline (data-pipeline.yml) then publishes pages/ with its next run.
+# step with the app's code. publish-site.yml then publishes pages/.
 name: app-checks
 
 on:
@@ -105,7 +105,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
-      actions: write # start the data pipeline, which publishes the rebuilt web app
+      actions: write # start publish-site, which publishes the rebuilt web app
     concurrency:
       group: web-app-build
       cancel-in-progress: false
@@ -152,7 +152,7 @@ jobs:
           for i in 1 2 3 4; do
             if git pull --rebase --quiet origin main && git push --quiet origin HEAD:main; then
               # publish it now: a pipeline run started before this commit would publish the previous build
-              gh workflow run data-pipeline.yml --ref main || echo "::warning::Could not start the data pipeline; the site updates at its next run"
+              gh workflow run publish-site.yml --ref main || echo "::warning::Could not start publish-site; the site updates at the data pipeline's next run"
               exit 0
             fi
             sleep $((i * 5))

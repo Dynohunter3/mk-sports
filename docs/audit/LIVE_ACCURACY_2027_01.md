@@ -16,7 +16,7 @@ Odds API's prices, fetched at most 90 minutes before kick-off. The last graded m
 - **Whether accuracy improved can't be told yet.** The hit rate was 51.8% after and 48.2% before, but 197 matches put
   ±7 points of chance on the first figure. The difference, +3.5 points, has a 95% range of −4.2 to +11.6.
 - **Two faults cost 11 of the 15 missed matches.** Rescheduled matches are stored twice and the stale copy is graded (6).
-  Site rebuilds blocked the odds job on one afternoon (5). The first is now fixed (see the end); the second is not.
+  Site rebuilds blocked the odds job on one afternoon (5). Both are now fixed (see the end).
 
 Nothing in the model was changed or recalibrated.
 
@@ -112,7 +112,6 @@ It leans towards fresh prices but doesn't settle it. After the timer, the RPS di
 
 ## What this leaves open
 
-- **Site rebuilds on match days can block the odds job.** It happened on one day in two weeks.
 - **Look at accuracy again when more is graded, using the same-match comparison.** Pinning a half-point gain down to
   ±0.5 points would take roughly 6,000 matches, more than a year at this rate. Freshness can be checked at any time.
 - **33 matches on 19 December were graded on a version published 7 minutes after their 15:00 kick-off.** It was computed
@@ -135,3 +134,18 @@ from the published file: the old code then made 11 duplicates and the new code n
 
 The next pipeline run rebuilds the match list, so the copies go then. The results already graded are left as they were
 published.
+
+## Fixed afterwards: the odds job held up
+
+One queue keeps the jobs that publish from running at the same time. Timings of all 92 full pipeline runs and 77 odds
+jobs, 19 December to 2 January, showed three causes:
+
+| Cause | Measured | Fix |
+|---|---|---|
+| Only one job could wait, and a newcomer replaced it | 5 odds jobs skipped or thrown out on 20 December | GitHub's `queue: max`: every job waits its turn |
+| Web app rebuilds and releases ran the whole pipeline to publish a page | 35 of the 92 runs; the median run held the queue for 14 minutes | A short job of their own, `publish-site` |
+| The daily photo refresh often fell in the 18:17 run | 12 runs longer than 29 minutes, the longest 47; an odds job waited 19 minutes on 26 December | Photos wait for a run with no covered kick-off in the next 2¼ hours |
+
+An odds job for a 15:00 or 15:30 kick-off can wait about 25 minutes before it is too late. Without photos, the longest of
+the 92 runs took 20. The queue setting was tried on GitHub first: with the default, 2 of 4 waiting jobs were thrown out;
+with `queue: max`, all 5 ran, one at a time, including one from another workflow.

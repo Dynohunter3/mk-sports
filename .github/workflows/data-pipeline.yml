@@ -22,8 +22,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: data-pipeline
-  cancel-in-progress: false
+  group: data-pipeline # shared with prekick-odds.yml and publish-site.yml: one at a time
+  queue: max # wait in line; the default drops whoever is already waiting (here, or an odds job with a kick-off due)
 
 jobs:
   slot:
@@ -133,13 +133,21 @@ jobs:
         run: |
           python -m mkdata crosscheck --out var/crosscheck.json > /dev/null
           python -m mkdata snapshot > var/snapshot.json
+      # The photo step takes up to 30 minutes when the daily Wikidata refresh is due (one request a minute), and an odds
+      # job can wait about 25 minutes before its kick-off is too close. So it is left to a quiet run, with no covered
+      # kick-off in the next 2 hours 15 minutes (the 06:17 run, if no other). The site keeps the photos it has.
+      - name: Will the pre-kick-off odds need the queue soon?
+        id: busy
+        continue-on-error: true
+        run: python -m mkdata prekick --due-from var/publish/football_predictions.json --within 135 --github-output "$GITHUB_OUTPUT"
       - name: Player photos (Wikidata + Wikimedia Commons; a failure here never fails the job)
+        if: steps.busy.outputs.due != 'true'
         continue-on-error: true
         timeout-minutes: 50
         run: |
           python -m pip install --quiet -r requirements-photos.txt
           python -m mkdata photos --budget 4000 --max-minutes 40
-      - name: Prepare the public site (shared with prekick-odds.yml)
+      - name: Prepare the public site (shared with prekick-odds.yml and publish-site.yml)
         run: bash ../.github/scripts/build-site.sh
         env:
           GH_TOKEN: ${{ github.token }}
