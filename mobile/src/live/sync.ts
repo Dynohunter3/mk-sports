@@ -187,6 +187,25 @@ export async function unregisterDevice(token: string) {
   if (await liveActive()) await need().rpc('unregister_device', { p_token: token });
 }
 
+/** Where this phone's push address (as registered with the server) is kept. */
+export const PUSH_KEY = 'live:push:v1';
+
+/**
+ * Take this phone off the server's alert list. Without a connection the address is kept, so the next try can still
+ * remove it: forgetting it would leave the alerts coming. Returns whether the server no longer has it.
+ */
+export async function turnOffPush(): Promise<boolean> {
+  const token = await readKV<string>(PUSH_KEY);
+  if (!token) return true;
+  try {
+    await unregisterDevice(token);
+  } catch {
+    return false;
+  }
+  await writeKV(PUSH_KEY, null);
+  return true;
+}
+
 /** Delete everything the server has for this phone, then forget the account here. Leagues stay as link leagues. */
 export async function deleteServerData() {
   if (await liveActive()) await need().rpc('delete_my_data');

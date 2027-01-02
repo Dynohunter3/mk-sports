@@ -217,7 +217,8 @@ within about 5 minutes, even with the app closed.
 ## For developers
 
 - Database: `supabase/migrations/` (tables, row-level security, the app's functions and the alerts job's
-  functions). Tests: `supabase/tests/run.sh` (needs a PostgreSQL server; see the file).
+  functions). Tests: `supabase/tests/run.sh` and the
+  alerts rehearsal, `npm run rehearse` in `supabase/` (both need a PostgreSQL server; see the files).
 - Alerts function: `supabase/functions/alerts/` and `supabase/functions/_shared/`. Tests:
   `cd supabase && npm ci && npm test`.
 - Deploy: `supabase/deploy/deploy.mjs` (Management API, no database password), tested against a fake API in

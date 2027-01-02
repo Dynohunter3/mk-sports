@@ -51,6 +51,16 @@ test('final scores: league games, extra time, unfinished', () => {
   assert.deepEqual([et.home, et.away, et.extraTime], [1, 1, true]);
 });
 
+test('a match that was moved is not mistaken for another one at its old time', () => {
+  const w1 = w({ home: 'Man City', away: 'West Ham United' });
+  const united = fd(9, 'Manchester United FC', 'Leeds United FC');
+  assert.equal(findMatch(w1, [united]), null);
+  assert.equal(findMatch(w1, [united, fd(10, 'Manchester City FC', 'West Ham United FC')])?.id, 10);
+  // the same clubs under quite different names still match
+  const cl = { competition: { code: 'CL' } };
+  assert.equal(findMatch(w({ league: 'uefa.champions', home: 'Slavia Prague', away: 'RB Salzburg' }), [fd(11, 'SK Slavia Praha', 'FC Red Bull Salzburg', cl)])?.id, 11);
+});
+
 test('one request covers every candidate, from the first kick-off day to the day after the last', () => {
   assert.equal(
     fdRequest([w({}), w({ league: 'uefa.champions', kickoff: '2026-12-09T20:00:00Z' }), w({ league: 'sco.1' })]),
@@ -82,6 +92,7 @@ test('alert words', () => {
   assert.equal(listNames(['A', 'B', 'C']), 'A, B and 1 other');
   assert.equal(listNames(['A', 'B', 'C', 'D']), 'A, B and 2 others');
   assert.equal(listNames(['A', 'B', 'C'], 3), 'A, B and C');
+  assert.equal(listNames(['Tom and Jerry', 'Bob']), 'Tom and Jerry and Bob', 'a name with "and" in it stays whole');
 
   const card = (user_id: string, name: string, pw: number, points: number) => ({ user_id, id: `card${user_id}xx`, name, avatar: '⚽', points, week: 0, wk: '2026-W49', correct: 0, settled: 0, streak: 0, at: 1, pw, pwk: '2026-W48' });
   const aw = awardAlerts({ code: 'ABC123', league: 'Office League', week: '2026-W48', job: 'aw:ABC123:2026-W48', members: [card('u1', 'Ann', 12, 30), card('u2', 'Bob', 3, 28), card('u3', 'Cy', 0, 29)] });

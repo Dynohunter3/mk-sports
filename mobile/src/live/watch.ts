@@ -4,12 +4,29 @@
  * never fetches fixtures from ESPN itself.
  */
 import type { SEvent } from '@/data/espn';
-import type { LocalPick } from '@/data/game';
+import { type LocalPick, onPicksChange } from '@/data/game';
 
 import type { WatchItem } from './sync';
 
 const DAY = 86_400_000;
 export const WATCH_MAX = 80;
+
+/**
+ * Send the list soon after a pick changes, not only every 5 minutes: someone who picks and closes the app would
+ * otherwise get the Friday "you haven't picked" reminder, and no result alert. Waits a moment, so a round of picks is
+ * one upload. Returns a function that stops it.
+ */
+export function uploadAfterPicks(upload: () => void, waitMs = 1500): () => void {
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const off = onPicksChange(() => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(upload, waitMs);
+  });
+  return () => {
+    off();
+    if (timer) clearTimeout(timer);
+  };
+}
 
 /** `events`: upcoming fixtures from the leagues of the favourite team and followed matches (may be empty). */
 export function watchItems(picks: LocalPick[], events: SEvent[], watched: (ev: SEvent) => boolean, now = Date.now()): WatchItem[] {

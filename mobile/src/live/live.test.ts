@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 
-import { memoryKV, readKV, setKV, type KV } from '../data/kv';
+import { memoryKV, readKV, setKV, type KV, writeKV } from '../data/kv';
 import * as pl from '../data/pleagues';
 import { LiveClient, LiveError, validConfig } from './client';
 import * as live from './sync';
@@ -170,6 +170,21 @@ test('alerts: devices and the watch list; delete my data removes everything and 
   assert.equal(await live.hasConsent(), false);
   const kept = (await pl.leagues()).find((x) => x.code === l.code)!;
   assert.equal(kept.live, false, 'the league stays on the phone, as a link league');
+});
+
+test('turning alerts off without a connection is finished later, so they do stop', async () => {
+  phone('ann');
+  await live.registerDevice('android', 'ann-phone-token', null, { kickoff: false, results: false, league: true });
+  await writeKV(live.PUSH_KEY, 'ann-phone-token');
+  server.setDown(true);
+  assert.equal(await live.turnOffPush(), false);
+  assert.equal(server.devices.size, 1, 'the server could not be told');
+  server.setDown(false);
+  assert.equal(await live.turnOffPush(), true, 'the next try removes it');
+  assert.equal(server.devices.size, 0);
+  const n = server.calls.length;
+  assert.equal(await live.turnOffPush(), true);
+  assert.equal(server.calls.length, n, 'and then there is nothing more to send');
 });
 
 test('test alerts: only with a device set up, not twice in a row, and the messages say what to do', async () => {

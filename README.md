@@ -938,15 +938,16 @@ PREDICTPRO_UPLOAD_KEY_PASSWORD=...
 Counts measured on 30 Nov 2026; the pipeline count on 3 Dec, the server function count on 4 Dec, the deploy script count on 6 Dec, the app and screen counts on 20 Dec 2026 (they also run on GitHub with every change):
 
 ```bash
-cd mobile   && npm test && npx tsc --noEmit   # 258 tests
+cd mobile   && npm test && npx tsc --noEmit   # 290 tests
 cd mobile   && npm run lint                   # ESLint (Expo rules): 0 errors
 cd mobile   && npm run screens                # 26 screens (13 screens, dark and light) and the checker's own test
 cd pipeline && python -m pytest -q            # 88 tests
 cd engine   && python -m pytest -q            # 37 tests
 cd backend  && python -m pytest -q            # 71 passed, 2 skipped (Redis tests skip without a local Redis)
-cd supabase && npm ci && npm test             # 19 tests: the alerts function (Web Push encryption, results matching, the job, test alerts)
+cd supabase && npm ci && npm test             # 20 tests: the alerts function (Web Push encryption, results matching, the job, test alerts)
 PGHOST=… PGUSER=… supabase/tests/run.sh       # database rules, alert queries and crash reports on a real PostgreSQL
-PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 4 tests: the deploy script against a fake Supabase
+cd supabase && PGHOST=… PGUSER=… npm run rehearse   # 20 tests: league alerts and results end to end, with made-up leagues and pretend phones
+PGHOST=… PGUSER=… node --test supabase/tests/deploy.test.mjs   # 5 tests: the deploy script against a fake Supabase
 ```
 
 - **App tests:** engine parity with Python, the data layer, the game (including bankers and the season archive), Survivor (the rules, the AI's pick, called-off matches, league cards and backups), the Quick Picks deck, the profile picture, match events (goals and cards from ESPN's two copies of a match), private leagues, player photo matching, notifications, scorelines (including matching the grid to the published chances), published predictions, win probability, player xG, search, backup and restore, colour contrast (and the light-mode pastels and solid fills), fitting long team names, the widget (layouts for every size and font size, a team per widget, what TalkBack reads), crash reports (what's removed before sending, what isn't sent, the daily limits, waiting while offline, the setting), probability picks, F1 and tennis picks, the season recap, matchweek awards, the xG table, the team comparison (which matches count, records at home and away, clean sheets, xG from usable matches only), the season forecast, the update notice and pop-up (when it shows, what puts it off, mobile data, what's new from the release notes), and the ESPN format checks against saved real responses from four sports.
@@ -1028,7 +1029,7 @@ Release notes: [docs/RELEASE_2_12.md](docs/RELEASE_2_12.md), [docs/RELEASE_2_11.
 - **Not on the Play Store.** The app is installed from the download page.
 - **Live data comes from ESPN's unofficial feed.** It is fine for a free app; a commercial launch needs a licensed provider.
 - **Alerts:** goal alerts for matches during which the app was never opened would need a paid live-data feed.
-- **Live leagues and server alerts are new** (2.9): test alerts arrived on an Android phone and an iPhone (4 Dec 2026), but the real alerts (overtakes, Monday awards, Friday nudges, results) haven't been seen in use yet. Points come from each phone, so a determined person could still fake them.
+- **Live leagues and server alerts are new** (2.9): test alerts arrived on an Android phone and an iPhone (4 Dec 2026), but the real alerts (overtakes, Monday awards, Friday nudges, results) haven't been seen in use yet. They were rehearsed with made-up leagues on a real database (January 2027, `supabase/tests/rehearsal.test.ts`): right people, once, at the right time, after fixing the faults it found. Overtakes and Monday awards are only as fresh as members' cards: points reach the server when each phone opens the app, so someone who hasn't opened it since the weekend can be missing points at 07:00 UTC on Monday. An alert whose send fails is not tried again. Points come from each phone, so a determined person could still fake them.
 - **Survivor is new** (2.12): runs settle from the results each phone sees, like the rest of the game, so a run shown in a league table could be faked. The AI makes its week's pick only when you make yours, so it plays only the weeks you play.
 - **Full-time results from the server are delayed** (football-data.org's free tier); how late is not measured yet.
 - **GitHub's schedule runs hours late** in this repository, so without the pipeline timer (section 11) the 6-hourly run is late and most pre-kick-off odds slots are missed.

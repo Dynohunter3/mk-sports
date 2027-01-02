@@ -104,6 +104,15 @@ export async function loadGame(): Promise<State> {
 }
 
 const save = () => writeKV(KEY, state);
+
+/** Told after a match pick is made, changed or removed (live leagues send the new list to the server). */
+const pickListeners = new Set<() => void>();
+export function onPicksChange(f: () => void): () => void {
+  pickListeners.add(f);
+  return () => void pickListeners.delete(f);
+}
+const picksChanged = () => pickListeners.forEach((f) => f());
+
 /** Save the game state after a change made elsewhere (Survivor keeps its runs here). */
 export const persistGame = () => save();
 
@@ -218,6 +227,7 @@ export async function makePick(
   st.picks[ev.id] = p;
   const newBadges = prev ? [] : award(st);
   await save();
+  picksChanged();
   return { pick: p, newBadges };
 }
 
@@ -258,6 +268,7 @@ export async function deletePick(ev: SEvent) {
   if (isLocked(ev)) throw new PickError('locked', 'Picks for this match locked at kick-off', 409);
   delete st.picks[ev.id];
   await save();
+  picksChanged();
 }
 
 /** Settle pending picks from fresh results. Idempotent; corrected scores are re-settled. */

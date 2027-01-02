@@ -118,7 +118,7 @@ test('FCM: one token request, cached; uninstalled apps are reported as gone', as
     assert.equal((init.headers as Record<string, string>).Authorization, 'Bearer ya29.test');
     return new Response(sendText, { status: sendStatus });
   }) as unknown as typeof fetch;
-  const m = { title: 'Bob overtook you', body: 'Office League', url: '/private-leagues', tag: 'ot:ABC123:1', channel: 'league' as const };
+  const m = { title: 'Bob overtook you', body: 'Office League', url: '/private-leagues', tag: 'ot:ABC123:1', channel: 'league' as const, ttl: 43200 };
   assert.equal((await sendFcm(sa, 'tok1', m, fake)).ok, true);
   assert.equal((await sendFcm(sa, 'tok2', m, fake)).ok, true);
   assert.equal(calls.filter((u) => u.includes('oauth2')).length, 1, 'the access token is reused');
@@ -133,6 +133,7 @@ test('FCM: one token request, cached; uninstalled apps are reported as gone', as
   sendText = 'unavailable';
   assert.equal((await sendFcm(sa, 'tok5', m, fake)).gone, false);
   assert.deepEqual(fcmBody('t', m).message.android.notification, { channel_id: 'league', tag: 'ot:ABC123:1', color: '#2CF59A' });
+  assert.equal(fcmBody('t', m).message.android.ttl, '43200s', 'a phone that is off gets it when it is back on');
   assert.deepEqual(fcmBody('t', m).message.data, { url: '/private-leagues', key: 'ot:ABC123:1' });
   await assert.rejects(accessToken({ ...sa, client_email: 'other@x' }, (async () => new Response('no', { status: 401 })) as unknown as typeof fetch));
 });
