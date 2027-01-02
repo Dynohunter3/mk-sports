@@ -62,8 +62,6 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > android/local.properties
           cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
 
-      - run: unzip -p "$APK" 'META-INF/androidx.core_core*.version' || true # TEMPORARY
-
       - uses: actions/upload-artifact@v7
         with:
           name: screens-apk
@@ -78,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [gesture-light, buttons-light] # TEMPORARY
+        part: [gesture-dark, gesture-light, buttons-dark, buttons-light, other]
     steps:
       - uses: actions/checkout@v7
 

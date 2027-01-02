@@ -245,18 +245,19 @@ def percent(ratio):
 ENDINGS = {"Home": "For entertainment only", "News": "Headlines from ESPN", "Stats": "places gained or lost"}
 
 
-def match_cards(ns):
-    """Crests of matches in the list (not the dock's My Team button)."""
-    return [n for n in ns if n[0].endswith("crest") and not n[0].startswith("My team")]
+def under_dock(ns):
+    """What is behind or beside the full-size dock."""
+    box = dock_box(ns)
+    inside = [n for n in ns if n[2] >= box[1] - 2 and n[1] >= box[0] - 2 and n[3] <= box[2] + 2]
+    below = [n for n in ns if n not in inside and n[4] > box[1] and n[2] < box[3]]
+    labels = {"Home", "Scores", "News", "Stats", "ARS"}
+    return [n for n in inside + below if n[0] not in labels and not n[0].startswith("My team:") and dp(n[4] - n[2]) < 300]
 
 
 def at_end(screen):
     """A list can grow while the tabs are switched (Scores adds matches, Home's arrive late): then there is more to scroll."""
     ns = nodes()
-    box = dock_box(ns)
-    if screen in ENDINGS:
-        return any(ENDINGS[screen] in n[0] and n[4] <= box[1] for n in ns)
-    return not any(n[4] > box[1] and n[1] > box[0] for n in match_cards(ns))
+    return not under_dock(ns) and (screen not in ENDINGS or any(ENDINGS[screen] in n[0] for n in ns))
 
 
 def check_bar(where, theme, name):
@@ -293,10 +294,7 @@ def check_end(where):
     """Nothing at the end of a list may stay behind the full-size dock."""
     ns = nodes()
     box = dock_box(ns)
-    inside = [n for n in ns if n[2] >= box[1] - 2 and n[1] >= box[0] - 2 and n[3] <= box[2] + 2]
-    below = [n for n in ns if n not in inside and n[4] > box[1] and n[2] < box[3]]
-    dock_labels = {"Home", "Scores", "News", "Stats", "ARS"}
-    hidden = [n for n in inside + below if n[0] not in dock_labels and not n[0].startswith("My team:") and dp(n[4] - n[2]) < 300]
+    hidden = under_dock(ns)
     last = max((n[4] for n in ns if n[4] <= box[1]), default=0)
     check(not hidden, f"{where}: end of the list clear of the dock" + (f", hidden: {[n[0][:60] for n in hidden]}" if hidden else ""))
     check(dp(box[1] - last) >= 8, f"{where}: {dp(box[1] - last)} between the last line and the dock")
@@ -306,7 +304,7 @@ def tabs(name):
     for screen in ("Home", "Scores"):
         tab(screen)
         for _ in range(20):  # until the matches are there: an empty list has nothing to scroll
-            if screen != "Scores" or match_cards(nodes()):
+            if screen != "Scores" or any(n[0].endswith("crest") and not n[0].startswith("My team") for n in nodes()):
                 break
             time.sleep(2)
         full = check_dock(f"{name} {screen}, full size")
