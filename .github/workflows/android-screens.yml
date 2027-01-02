@@ -76,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [gesture-dark, gesture-light, buttons-dark, buttons-light, other]
+        part: [diag, other] # TEMPORARY
     steps:
       - uses: actions/checkout@v7
 

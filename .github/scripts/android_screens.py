@@ -65,7 +65,15 @@ def shot(name):
 def nodes():
     """(label, left, top, right, bottom) in pixels for everything on screen with text or a label."""
     out = []
-    for n in ET.fromstring(screen().dump_hierarchy(max_depth=200).encode()).iter("node"):
+    tree = ET.fromstring(screen().dump_hierarchy(max_depth=200).encode())
+    texts = {n.get("text"): n for n in tree.iter("node")}
+    if "Wait" in texts and not any("MK Sports" in (x or "") and "responding" in x for x in texts):
+        # the slow emulator's own launcher "isn't responding": wait for it, and read the app again
+        b = [int(x) for x in re.findall(r"\d+", texts["Wait"].get("bounds"))]
+        sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
+        time.sleep(2)
+        tree = ET.fromstring(screen().dump_hierarchy(max_depth=200).encode())
+    for n in tree.iter("node"):
         label = n.get("text") or n.get("content-desc") or ""
         b = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", ""))]
         # icons are text in a font of their own: no letter or digit in them
@@ -264,7 +272,7 @@ def check_page_end(where):
             break
         last = ns
         for _ in range(3):
-            scroll(1800, 500, 250, 0.4)
+            scroll(1900, 700, 700, 0.4)  # not faster: the slow emulator took quick swipes for taps on a row
         time.sleep(1.5)
     bar, low = nav_top(), max(n[4] for n in last if dp(n[4] - n[2]) < 300)
     check(low <= bar - 8, f"{where}: last line {dp(bar - low)} above the system bar")
@@ -374,6 +382,29 @@ def pages():
         shot(f"page-{path}-end")
 
 
+def diag():  # TEMPORARY
+    def bar(when):
+        print("DIAG", when, flush=True)
+        out = sh("dumpsys window windows")
+        i = out.find(f"{PKG}/")
+        print("\n".join("DIAG   " + x.strip()[:300] for x in out[i:i + 6000].splitlines() if re.search(r"apr=|ppearance|navigationBar|Window #|sysui", x))[:3000], flush=True)
+        print("DIAG  sb", sh("dumpsys statusbar | grep -iE 'appearance|mNavbar|lightNav' | head -12").replace("\n", "\nDIAG  sb "), flush=True)
+    bar("started")
+    print(sh("logcat -d | grep -iE 'navigationbar|expomodules|EdgeToEdge|ExpoNav|W ReactNative|E ReactNative|CodedException' | tail -40"), flush=True)
+    page("settings")
+    for _ in range(6):
+        if any(n[0] == "Light" and n[4] < H * 0.7 for n in nodes()):
+            break
+        scroll(1700, 1200, 800)
+    bar("settings")
+    tap("Light")
+    bar("light")
+    shot("diag-light")
+    tap("Dark")
+    bar("dark")
+    shot("diag-dark")
+
+
 def large_text():
     """A narrow screen (360 dp)."""
     set_prefs(theme="dark")
@@ -412,7 +443,6 @@ def main():
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")  # makes the app's storage
     time.sleep(25)
     shot("first-start")
-    sh("settings put global hide_error_dialogs 1")  # the slow emulator's own "Pixel Launcher isn't responding"
     if PART == "other":
         set_prefs(theme="dark")
         start(60)
@@ -422,6 +452,12 @@ def main():
         nav_mode("gestural")
         part("large-text", large_text)
         part("reduced-motion", reduced_motion)
+        return
+    if PART == "diag":
+        nav_mode("threebutton")
+        set_prefs(theme="dark")
+        start(40)
+        part("diag", diag)
         return
     mode, theme = PART.split("-")
     on = theme == "light"  # alerts on in light mode; in dark mode off, with notifications not allowed
