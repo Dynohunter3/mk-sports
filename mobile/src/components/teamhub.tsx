@@ -12,7 +12,7 @@ import { confirm, notify } from '@/lib/dialogs';
 import { NOTIFY_SUPPORTED, requestPermission } from '@/notify/notifications';
 import { toggleTeam } from '@/notify/watching';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
-import { alpha, DarkSurface, forWhiteText, mix, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
+import { alpha, DarkSurface, forWhiteText, mix, radius, space, SPORT_ICONS, TAP, useTheme } from '@/theme/theme';
 
 import { Crest, PlayerShirt } from './crest';
 import { matchTeam, useEloHistory } from '@/data/published';
@@ -20,11 +20,11 @@ import { matchTeam, useEloHistory } from '@/data/published';
 import { EloHistoryCard } from './elochart';
 import { TeamForecastCard } from './forecast';
 import { ArticleRow } from './feed';
-import { useDockScroll } from './dock';
+import { useDockScroll, useDockSpace } from './dock';
 import { Glass } from './glass';
 import { FormPills, MatchRow, StandingsTable, TeamBadge } from './match';
 import { LeadersView } from './sportviews';
-import { Button, Chip, ChipRow, EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from './ui';
+import { Button, Chip, ChipRow, EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text, useEndSpace } from './ui';
 
 const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['st', 'nd', 'rd'][(n % 10) - 1] ?? 'th'}`;
 
@@ -82,6 +82,8 @@ function TeamBell({ team }: { team: FavouriteTeam }) {
 
 export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; leagues?: string[]; onBack?: () => void; tab?: boolean }) {
   const t = useTheme();
+  const dockSpace = useDockSpace();
+  const endSpace = useEndSpace();
   const dockScroll = useDockScroll();
   const { prefs, update } = usePrefs();
   const hub = useApi<TeamHub>(`/teams/${encodeURIComponent(id)}${qs({ leagues })}`, { maxAge: 120, poll: prefs.dataSaver ? 0 : 120 });
@@ -283,7 +285,7 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
     );
   }
   return (
-    <ScrollView {...dockScroll} contentContainerStyle={{ paddingBottom: (tab ? TAB_BAR_SPACE : 0) + space.xxl }} refreshControl={<RefreshControl refreshing={hub.refreshing} onRefresh={hub.refresh} tintColor="#fff" />}>
+    <ScrollView {...dockScroll} contentContainerStyle={{ paddingBottom: tab ? dockSpace : endSpace }} refreshControl={<RefreshControl refreshing={hub.refreshing} onRefresh={hub.refresh} tintColor="#fff" />}>
       {header}
       {content}
     </ScrollView>
@@ -293,6 +295,7 @@ export function TeamHubView({ id, leagues, onBack, tab = false }: { id: string; 
 /** Search any team (all sports) or browse a competition's clubs. */
 export function TeamPicker({ onPick, title = 'Choose your team', sub = 'Their fixtures, results, news and stats come first everywhere in the app.', header }: { onPick: (f: FavouriteTeam) => void; title?: string; sub?: string; header?: ReactNode }) {
   const t = useTheme();
+  const dockSpace = useDockSpace();
   const dockScroll = useDockScroll();
   const [search, setSearch] = useState('');
   const [league, setLeague] = useState('eng.1');
@@ -339,7 +342,7 @@ export function TeamPicker({ onPick, title = 'Choose your team', sub = 'Their fi
         keyExtractor={(x, i) => x?.id ?? `gap-${i}`}
         numColumns={3}
         columnWrapperStyle={{ gap: space.sm }}
-        contentContainerStyle={{ padding: space.lg, gap: space.sm, paddingBottom: TAB_BAR_SPACE + space.lg }}
+        contentContainerStyle={{ padding: space.lg, gap: space.sm, paddingBottom: dockSpace }}
         ListEmptyComponent={teams.loading ? <ActivityIndicator color={t.brand} /> : <EmptyState icon="shield-search" title={teams.error ? "Can't load teams" : 'No teams found'} body={teams.error ?? undefined} />}
         renderItem={({ item }) => {
           if (!item) return <View style={{ flex: 1 }} />;

@@ -7,7 +7,7 @@ import { invalidate, useApi } from '@/api/cache';
 import { api, ApiError } from '@/api/client';
 import type { GameSummary, SpecialPick, TennisBoard } from '@/api/types';
 import { useAuth } from '@/auth/auth';
-import { Button, Disclaimer, EmptyState, Icon, Loading, Row, Text } from '@/components/ui';
+import { Button, Disclaimer, EmptyState, Icon, Loading, Row, Text, useEndSpace } from '@/components/ui';
 import { dayLabel, kickoffTime } from '@/lib/format';
 import { radius, space, useTheme } from '@/theme/theme';
 
@@ -18,6 +18,7 @@ function bestOfFor(tour: 'atp' | 'wta', major: boolean, draw: string): 3 | 5 {
 
 export default function TennisPickScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { tour: tourRaw, id } = useLocalSearchParams<{ tour: string; id: string }>();
   const tour = tourRaw === 'wta' ? 'wta' : 'atp';
   const { me, acceptConsent } = useAuth();
@@ -74,7 +75,7 @@ export default function TennisPickScreen() {
     </Pressable>
   );
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }}>
+    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }}>
       <Text v="label" dim>
         {[m.tournament, m.round].filter(Boolean).join(' · ')}
       </Text>

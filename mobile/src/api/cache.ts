@@ -7,7 +7,7 @@
  */
 import Constants from 'expo-constants';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 
 import { allKeys, readJSON, removeKeys, writeJSON } from '@/lib/storage';
@@ -156,13 +156,21 @@ export function useApi<T>(path: string | null, { maxAge = 60, poll = 0, persist 
     }, [poll, key, path, persist]),
   );
 
-  const refresh = useCallback(() => (key && path ? revalidate(key, path, persist) : Promise.resolve()), [key, path, persist]);
+  // only a refresh someone asked for shows as one: Android draws its pull-to-refresh circle over the page whenever
+  // `refreshing` is true, so the polling every 30 to 120 seconds kept dropping it over what you were reading
+  const [asked, setAsked] = useState(false);
+  const refresh = useCallback(async () => {
+    if (!key || !path) return;
+    setAsked(true);
+    await revalidate(key, path, persist);
+    setAsked(false);
+  }, [key, path, persist]);
   return {
     data: entry.data as T | undefined,
     error: entry.error,
     offline: !!entry.offline,
     loading: entry.data === undefined && (entry.loading ?? !!path),
-    refreshing: !!entry.loading && entry.data !== undefined,
+    refreshing: asked && !!entry.loading && entry.data !== undefined,
     updatedAt: entry.ts,
     refresh,
   };

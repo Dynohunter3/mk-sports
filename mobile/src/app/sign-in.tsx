@@ -4,7 +4,7 @@ import { Pressable, ScrollView, TextInput, TextInputProps, View } from 'react-na
 
 import { useAuth } from '@/auth/auth';
 import { supabaseConfigured } from '@/auth/supabase';
-import { Button, Card, Disclaimer, Icon, Row, Segmented, Text } from '@/components/ui';
+import { Button, Card, Disclaimer, Icon, Row, Segmented, Text, useEndSpace } from '@/components/ui';
 import { radius, space, TAP, useTheme } from '@/theme/theme';
 
 type Mode = 'signin' | 'register' | 'phone';
@@ -39,6 +39,7 @@ function Check({ on, onChange, children }: { on: boolean; onChange: (v: boolean)
 
 export default function SignIn() {
   const t = useTheme();
+  const endSpace = useEndSpace(space.lg);
   const auth = useAuth();
   const [mode, setMode] = useState<Mode>('signin');
   const [email, setEmail] = useState('');
@@ -70,7 +71,7 @@ export default function SignIn() {
   // Signed in via Google/phone but hasn't accepted the terms yet
   if (auth.me && !auth.me.consented) {
     return (
-      <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, gap: space.md }}>
+      <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace, gap: space.md }}>
         <Text v="h2">Before you play</Text>
         <Text dim>MK Sports is free to play. We store your picks and profile to run the game; you can export or delete your data at any time in Settings.</Text>
         <Check on={terms} onChange={setTerms}>
@@ -86,7 +87,7 @@ export default function SignIn() {
   }
 
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, gap: space.md }} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace, gap: space.md }} keyboardShouldPersistTaps="handled">
       <Segmented<Mode>
         options={[{ value: 'signin', label: 'Sign in' }, { value: 'register', label: 'Create account' }, ...(supa ? [{ value: 'phone' as Mode, label: 'Phone' }] : [])]}
         value={mode}

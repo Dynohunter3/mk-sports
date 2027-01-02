@@ -7,7 +7,7 @@ import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import { usePaged } from '@/api/paged';
 import type { F1Board, F1Standing, Leaders, MatchCard, RankRow, StandingRow } from '@/api/types';
-import { useDockScroll } from '@/components/dock';
+import { useDockScroll, useDockSpace } from '@/components/dock';
 import { Backdrop } from '@/components/glass';
 import { FixtureList } from '@/components/fixtures';
 import { CompetitionBanner, competitionSeason, LeagueTableView } from '@/components/leaguetable';
@@ -18,7 +18,7 @@ import { XgTableView } from '@/components/xgtable';
 import { Chip, ChipRow, EmptyState, Row, Segmented, StatusBanner, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG, LEAGUES } from '@/data/leagues';
 import { usePrefs } from '@/state/prefs';
-import { LeagueTheme, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
+import { LeagueTheme, space, useTheme } from '@/theme/theme';
 
 type Tab = 'table' | 'forecast' | 'xg' | 'fixtures' | 'results' | 'players' | 'drivers' | 'constructors' | 'races' | 'rankings';
 
@@ -91,6 +91,7 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
   const loading = table.loading || list.loading || leaders.loading || f1s.loading || f1b.loading || ranks.loading;
   const err = table.error ?? list.error ?? leaders.error ?? f1s.error ?? f1b.error ?? ranks.error;
   // the dock shrinks as you scroll; near the end of fixtures or results, the next page loads
+  const dockSpace = useDockSpace();
   const dockScroll = useDockScroll(({ nativeEvent: e }) => {
     if ((tab === 'fixtures' || tab === 'results') && e.layoutMeasurement.height + e.contentOffset.y >= e.contentSize.height - 400) list.loadMore();
   });
@@ -127,7 +128,7 @@ function Stats({ league, setLeague }: { league: string; setLeague: (l: string) =
       <Backdrop />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <ScrollView
-          contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: TAB_BAR_SPACE + space.lg }}
+          contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: dockSpace }}
           refreshControl={<RefreshControl refreshing={false} onRefresh={() => (tab === 'fixtures' || tab === 'results' ? list.refresh() : active.refresh())} tintColor={t.brand} />}
           {...dockScroll}
         >

@@ -7,13 +7,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Crest } from '@/components/crest';
 import { PressableScale } from '@/components/motion';
 import { fieldStyle } from '@/components/profile';
-import { EmptyState, Icon, Row, SectionHeader, Text } from '@/components/ui';
+import { EmptyState, Icon, Row, SectionHeader, Text, useEndSpace } from '@/components/ui';
 import type { LeagueDef } from '@/data/leagues';
 import { searchAll, searchCompetitions, type PlayerHit, type TeamHit } from '@/data/search';
 import { alpha, radius, space, TAP, useTheme } from '@/theme/theme';
 
 export default function SearchScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace(48);
   const [q, setQ] = useState('');
   const [res, setRes] = useState<{ competitions: LeagueDef[]; teams: TeamHit[]; players: PlayerHit[]; error: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,7 +72,7 @@ export default function SearchScreen() {
             style={fieldStyle(t)}
           />
         </Row>
-        <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: endSpace }} keyboardShouldPersistTaps="handled">
           {!res ? (
             <EmptyState icon="magnify" title="Search MK Sports" body="Find a team, a player or a competition." />
           ) : (

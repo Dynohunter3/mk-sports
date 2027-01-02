@@ -1,13 +1,14 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { ComponentProps, memo, ReactNode, useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ActivityIndicator, PixelRatio, Platform, Pressable, ScrollView, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ActivityIndicator, PixelRatio, Platform, Pressable, ScrollView, StyleProp, StyleSheet, Switch, type SwitchProps, Text as RNText, TextProps, TextStyle, View, ViewStyle } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { displayReserve, Face, fitFontSize, joinTextPieces, RESERVE_MAX_CHARS } from '@/lib/textfit';
 import { calmWeight, FONTS, sansFace } from '@/theme/fonts';
-import { alpha, cardShadow, radius, soft, softBorder, space, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, radius, soft, softBorder, space, TAP, useTheme } from '@/theme/theme';
 
+import { useDockSpace } from './dock';
 import { Backdrop, Glass } from './glass';
 import { BouncingBall, Float, haptic, PressableScale } from './motion';
 
@@ -131,6 +132,31 @@ export function FitText({
   );
 }
 
+/**
+ * Bottom padding for a page that scrolls (not a tab: those use useDockSpace). The app draws behind Android's
+ * navigation bar, so without the bar's height a page's last row stays under its buttons.
+ */
+export function useEndSpace(min: number = space.xxl): number {
+  return useSafeAreaInsets().bottom + min;
+}
+
+/**
+ * An on/off switch. Android colours its switches for the phone's theme, not the app's: with the app dark on a phone
+ * in light mode, a switch that is off showed only its knob. So Android gets the app's colours; the web keeps its own.
+ */
+export function Toggle(props: Pick<SwitchProps, 'value' | 'disabled' | 'onValueChange' | 'accessibilityLabel'>) {
+  const t = useTheme();
+  if (Platform.OS !== 'android') return <Switch {...props} />;
+  return (
+    <Switch
+      {...props}
+      trackColor={{ false: alpha(t.text, 0.28), true: alpha(t.brand, 0.45) }}
+      thumbColor={props.value ? t.brand : t.mode === 'dark' ? '#C9D1E0' : '#FFFFFF'}
+      style={props.disabled ? { opacity: 0.45 } : undefined}
+    />
+  );
+}
+
 export function Screen({
   children,
   scroll = false,
@@ -150,13 +176,15 @@ export function Screen({
   backdrop?: boolean;
 }) {
   const t = useTheme();
+  const dockSpace = useDockSpace();
+  const endSpace = useEndSpace();
   const inner = padded ? { paddingHorizontal: space.lg } : null;
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       {backdrop ? <Backdrop /> : null}
       <SafeAreaView edges={edges} style={{ flex: 1 }}>
         {scroll ? (
-          <ScrollView contentContainerStyle={[inner, { paddingBottom: tab ? TAB_BAR_SPACE + space.lg : space.xxl }]} refreshControl={refreshControl} keyboardShouldPersistTaps="handled">
+          <ScrollView contentContainerStyle={[inner, { paddingBottom: tab ? dockSpace : endSpace }]} refreshControl={refreshControl} keyboardShouldPersistTaps="handled">
             {children}
           </ScrollView>
         ) : (

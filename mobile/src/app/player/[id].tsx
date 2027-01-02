@@ -11,7 +11,7 @@ import type { LineupPlayer, PlayerMatchExtra, PlayerPage, ShotOutcome } from '@/
 import { Crest, PlayerShirt } from '@/components/crest';
 import { Glass } from '@/components/glass';
 import { PlayerShotMap, shotMarker } from '@/components/pitch';
-import { EmptyState, Icon, Loading, Row, SectionHeader, StatTile, Text } from '@/components/ui';
+import { EmptyState, Icon, Loading, Row, SectionHeader, StatTile, Text, useEndSpace } from '@/components/ui';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { type PlayerFacts, spellYears, usePlayerFacts, type Who } from '@/data/photos';
 import { usePlayerSeasonXg } from '@/data/playerxg';
@@ -147,6 +147,7 @@ function ThisMatch({ tm, extra }: { tm: LineupPlayer; extra: PlayerMatchExtra | 
 
 function Player({ id, league, match }: { id: string; league: string; match?: string }) {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const ht = useDarkPalette(); // the header's palette (deep in both modes)
   const page = useApi<PlayerPage>(`/players/${id}${qs({ league, match })}`, { maxAge: 600, poll: match ? 30 : 0 });
   const p = page.data;
@@ -172,7 +173,7 @@ function Player({ id, league, match }: { id: string; league: string; match?: str
   };
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: space.xxl }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: endSpace }}>
         {/* a deep header in both modes, with light text, so the status bar icons are light too */}
         <StatusBar style="light" />
         <LinearGradient colors={[t.heroFrom, t.heroTo]} start={{ x: 0, y: 0 }} end={{ x: 0.3, y: 1 }}>

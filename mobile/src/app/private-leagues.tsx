@@ -6,7 +6,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, RefreshControl, ScrollView, Switch, TextInput, View } from 'react-native';
+import { Platform, RefreshControl, ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { invalidate, useApi } from '@/api/cache';
@@ -18,7 +18,7 @@ import { Backdrop, Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
 import { FadeIn, haptic, Pop, PressableScale } from '@/components/motion';
 import { fieldStyle, ProfileEditor } from '@/components/profile';
-import { Button, Disclaimer, Icon, Loading, Row, SectionHeader, Segmented, Text } from '@/components/ui';
+import { Button, Disclaimer, Icon, Loading, Row, SectionHeader, Segmented, Text, Toggle, useEndSpace } from '@/components/ui';
 import { askLiveConsent } from '@/live/consent';
 import { confirm, notify } from '@/lib/dialogs';
 import { relative } from '@/lib/format';
@@ -201,6 +201,7 @@ function Awards({ l }: { l: PrivateLeague }) {
 
 export default function PrivateLeaguesScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { me } = useAuth();
   const params = useLocalSearchParams<{ joined?: string; code?: string; members?: string; live?: string; live_offer?: string }>();
   const data = useApi<PrivateLeagues>('/pleagues', { maxAge: 5 });
@@ -289,7 +290,7 @@ export default function PrivateLeaguesScreen() {
           </PressableScale>
           <Text v="title">Private leagues</Text>
         </Row>
-        <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xxl }} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={data.refreshing} onRefresh={refresh} tintColor={t.brand} />}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: endSpace }} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={data.refreshing} onRefresh={refresh} tintColor={t.brand} />}>
           {params.code ? (
             <Pop>
               <Glass tint={t.brand} style={{ marginBottom: space.md }}>
@@ -394,7 +395,7 @@ export default function PrivateLeaguesScreen() {
                     Points update by themselves
                   </Text>
                 </View>
-                <Switch value={liveTable} onValueChange={setLiveTable} accessibilityLabel="Live table" />
+                <Toggle value={liveTable} onValueChange={setLiveTable} accessibilityLabel="Live table" />
               </Row>
             ) : null}
             {needsProfile ? (

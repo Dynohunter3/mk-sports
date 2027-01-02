@@ -9,14 +9,14 @@ import { usePaged } from '@/api/paged';
 import type { CricketMatch, F1Board, League, MatchCard, Sport, Team, TennisBoard } from '@/api/types';
 import { Backdrop } from '@/components/glass';
 import { MatchRow } from '@/components/match';
-import { useDockScroll } from '@/components/dock';
+import { useDockScroll, useDockSpace } from '@/components/dock';
 import { PressableScale } from '@/components/motion';
 import { CricketView, F1View, TennisView } from '@/components/sportviews';
 import { FeedHealthBanner } from '@/components/feedhealth';
 import { Chip, ChipRow, EmptyState, Icon, Loading, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
 import { addDays, dateKey, dayLabel, deviceTimeZone } from '@/lib/format';
 import { usePrefs } from '@/state/prefs';
-import { LeagueTheme, radius, space, SPORT_ICONS, TAB_BAR_SPACE, TAP, useTheme } from '@/theme/theme';
+import { LeagueTheme, radius, space, SPORT_ICONS, TAP, useTheme } from '@/theme/theme';
 
 const DAYS = [-2, -1, 0, 1, 2, 3, 4, 5, 6];
 
@@ -94,6 +94,7 @@ function DateStrip({ offset, onChange }: { offset: number; onChange: (d: number)
 
 function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueId: (l: string | null) => void }) {
   const t = useTheme();
+  const dockSpace = useDockSpace();
   const dockScroll = useDockScroll();
   const { prefs } = usePrefs();
   const sports = useApi<Sport[]>('/sports?include_inactive=true', { maxAge: 3600 });
@@ -229,7 +230,7 @@ function Scores({ leagueId, setLeagueId }: { leagueId: string | null; setLeagueI
         ListFooterComponent={matches.loadingMore ? <ActivityIndicator color={t.brand} style={{ margin: space.lg }} /> : undefined}
         onEndReached={matches.loadMore}
         onEndReachedThreshold={0.5}
-        contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: TAB_BAR_SPACE + space.lg }}
+        contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: dockSpace }}
         initialNumToRender={8}
         windowSize={7}
         removeClippedSubviews

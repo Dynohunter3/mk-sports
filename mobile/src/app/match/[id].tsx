@@ -22,7 +22,7 @@ import { commitUrl, proofFor, RECORD_PAGE, useProof } from '@/data/published';
 import { LINEUP_WATCH_MIN, LINEUPS_BEFORE_MIN, msUntilWatch, watchingForLineups } from '@/data/lineuptimes';
 import { WinProbabilityCard } from '@/components/winprob';
 import { TeamCompare } from '@/components/comparecard';
-import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, IconCircle, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { Chip, Button, Disclaimer, EmptyState, FitText, Icon, IconCircle, Row, SectionHeader, Segmented, StatusBanner, Text, useEndSpace } from '@/components/ui';
 import { MatchSkeleton } from '@/components/skeletons';
 import { confirm, notify } from '@/lib/dialogs';
 import { dayLabel, kickoffTime, matchProgress, outcomeLabel, relative, rulesText } from '@/lib/format';
@@ -46,6 +46,7 @@ export default function MatchScreen() {
 
 function Match({ id }: { id: string }) {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { prefs } = usePrefs();
   const [poll, setPoll] = useState(0);
   const [centrePoll, setCentrePoll] = useState(0);
@@ -105,7 +106,7 @@ function Match({ id }: { id: string }) {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Animated.ScrollView
-        contentContainerStyle={{ paddingBottom: space.xxl }}
+        contentContainerStyle={{ paddingBottom: endSpace }}
         refreshControl={<RefreshControl refreshing={detail.refreshing} onRefresh={refresh} tintColor="#fff" />}
         stickyHeaderIndices={[1]}
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })}

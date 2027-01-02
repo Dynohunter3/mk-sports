@@ -3,7 +3,7 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { useApi } from '@/api/cache';
 import type { Accuracy, AccuracyRow, FootballGroups, LeagueVsBookmakers, OddsSplit, SportVsBookmakers } from '@/api/types';
-import { Card, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
+import { Card, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, Segmented, StatusBanner, Text, useEndSpace } from '@/components/ui';
 import { pct } from '@/lib/format';
 import { radius, space, SPORT_COLORS, useTheme } from '@/theme/theme';
 import { ProbabilityQuality, RecordBand } from '@/components/quality';
@@ -195,12 +195,13 @@ function FreshOdds({ s }: { s: OddsSplit }) {
 export default function AccuracyScreen() {
   const sims = useSimulations();
   const t = useTheme();
+  const endSpace = useEndSpace();
   const [source, setSource] = useState<Source>('all');
   const acc = useApi<Accuracy>(`/accuracy?source=${source}`, { maxAge: 300 });
   const d = acc.data;
 
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }} refreshControl={<RefreshControl refreshing={acc.refreshing} onRefresh={acc.refresh} tintColor={t.brand} />}>
+    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }} refreshControl={<RefreshControl refreshing={acc.refreshing} onRefresh={acc.refresh} tintColor={t.brand} />}>
       <Text dim>Every prediction is scored automatically once the final whistle blows. Nothing is hidden: misses count too.</Text>
       {d?.vs_bookmakers?.length && source !== 'live' ? (
         <>

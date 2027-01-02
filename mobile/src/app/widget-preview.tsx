@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { PixelRatio, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { getWidgetInfo, WidgetPreview } from 'react-native-android-widget';
 
-import { Card, Chip, ChipRow, EmptyState, Loading, SectionHeader, Text } from '@/components/ui';
+import { Card, Chip, ChipRow, EmptyState, Loading, SectionHeader, Text, useEndSpace } from '@/components/ui';
 import { usePrefs } from '@/state/prefs';
 import { space, useTheme } from '@/theme/theme';
 import { readJSON } from '@/lib/storage';
@@ -53,6 +53,7 @@ function Preview({ s, width, height, max }: { s: WidgetState; width: number; hei
 
 export default function WidgetPreviewScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { prefs } = usePrefs();
   const { width: screen } = useWindowDimensions();
   const [source, setSource] = useState<Source>('live');
@@ -86,7 +87,7 @@ export default function WidgetPreviewScreen() {
   const s = source === 'live' ? live : samples[source];
   const max = screen - space.lg * 2;
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }}>
+    <ScrollView style={{ flex: 1, backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }}>
       <Text dim>
         The real widget, drawn by Android at each layout. Resize a widget on your home screen to switch between them: under one row tall it becomes a strip, under about two columns wide a small square.
       </Text>

@@ -5,8 +5,9 @@
  */
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import { Animated, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { DOCK_START, dockAfterScroll, type DockScroll } from '@/lib/dock';
+import { DOCK_START, dockAfterScroll, type DockScroll, dockSpaceFor } from '@/lib/dock';
 
 import { motionEnabled } from './motion';
 
@@ -49,6 +50,9 @@ export function DockProvider({ children }: { children: ReactNode }) {
 }
 
 export const useDock = () => useContext(DockContext);
+
+/** Bottom padding for a tab screen's list: room for the dock and the phone's own bar under it. */
+export const useDockSpace = () => dockSpaceFor(useSafeAreaInsets().bottom);
 
 type ScrollEvent = NativeSyntheticEvent<NativeScrollEvent>;
 

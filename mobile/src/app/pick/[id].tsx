@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, Switch, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, TextInput, View } from 'react-native';
 
 import { invalidate, useApi } from '@/api/cache';
 import { api, ApiError, OfflineError } from '@/api/client';
@@ -8,7 +8,7 @@ import type { MatchDetail, Outcome, PickResult } from '@/api/types';
 import { useAuth } from '@/auth/auth';
 import { sportOf } from '@/data/leagues';
 import { ProbabilityBar, TeamBadge } from '@/components/match';
-import { Button, Card, Disclaimer, EmptyState, Icon, Loading, Row, Segmented, Text } from '@/components/ui';
+import { Button, Card, Disclaimer, EmptyState, Icon, Loading, Row, Segmented, Text, Toggle, useEndSpace } from '@/components/ui';
 import { adjustPct, callOf, normalisePct, type Pct } from '@/lib/probs';
 import { notify } from '@/lib/dialogs';
 import { clampScore, outcomeLabel, relative, rulesText } from '@/lib/format';
@@ -26,6 +26,7 @@ const BADGE_NAMES: Record<string, string> = {
 export default function PickScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { me, signedIn, mode, acceptConsent } = useAuth();
   const { prefs, update } = usePrefs();
   const { data: m, loading } = useApi<MatchDetail>(`/matches/${id}`, { maxAge: 60 });
@@ -160,7 +161,7 @@ export default function PickScreen() {
   }
 
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }} keyboardShouldPersistTaps="handled">
       <Row style={{ justifyContent: 'center', gap: space.lg }}>
         <TeamBadge team={m.home} size={40} />
         <Text v="h3" dim>
@@ -246,7 +247,7 @@ export default function PickScreen() {
               Optional bonus: {rulesText(m.scoring, m.has_draws).split(', ').slice(1).join(', ') || 'no bonus for this sport'}
             </Text>
           </View>
-          <Switch
+          <Toggle
             value={withScore}
             onValueChange={(on) => {
               setWithScore(on);
@@ -284,7 +285,7 @@ export default function PickScreen() {
                 Double points. One a week.
               </Text>
             </View>
-            <Switch value={banker} onValueChange={setBanker} disabled={locked} accessibilityLabel="Make this my banker: double points" />
+            <Toggle value={banker} onValueChange={setBanker} disabled={locked} accessibilityLabel="Make this my banker: double points" />
           </Row>
         </Card>
       ) : null}
