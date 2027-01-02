@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T19:15:33+00:00",
+ "generated_at": "2027-01-02T00:21:18+00:00",
  "model_version": "fb-2027-01-c7ff0f53",
  "data_version": "4e393c41021e",
  "attribution": "Data: football-data.co.uk, openfootball (public domain).",
@@ -29,107 +29,6 @@
  ],
  "notice": "Predictions are for information and entertainment only, not betting advice.",
  "matches": [
-  {
-   "match_id": "eng.1/2026-27/fb-eng-leeds~fb-eng-everton",
-   "competition": "eng.1",
-   "kickoff": "2027-01-01T20:00:00+00:00",
-   "home_id": "fb-eng-leeds",
-   "away_id": "fb-eng-everton",
-   "p": {
-    "home": 0.4971,
-    "draw": 0.3023,
-    "away": 0.2006
-   },
-   "expected_goals": [
-    1.3345,
-    0.8276
-   ],
-   "elo": [
-    1712.4969,
-    1598.0366
-   ],
-   "components": {
-    "elo": [
-     0.5875,
-     0.2366,
-     0.1759
-    ],
-    "dc": [
-     0.4733,
-     0.3073,
-     0.2194
-    ],
-    "dcx": [
-     0.4267,
-     0.2947,
-     0.2785
-    ],
-    "gbm_nomkt": [
-     0.3901,
-     0.4042,
-     0.2057
-    ],
-    "market": [
-     0.5254,
-     0.2746,
-     0.2
-    ]
-   },
-   "call": {
-    "pick": "home",
-    "pick_probability": 0.4971,
-    "tier": "lean",
-    "draw_call": false,
-    "double_chance": {
-     "call": "home or draw",
-     "probability": 0.7994
-    }
-   },
-   "goals": {
-    "over25": 0.4641,
-    "btts": null
-   },
-   "variant": "with odds",
-   "confidence": 1.0,
-   "confidence_label": "high",
-   "confidence_reasons": [],
-   "made_at": "2027-01-01T19:15:33+00:00",
-   "last_change": "bookmaker odds updated just before kick-off",
-   "odds": {
-    "source": "the_odds_api",
-    "label": "The Odds API (just before kick-off)",
-    "bookmaker": "pinnacle",
-    "quoted_at": "2027-01-01T19:15:17+00:00",
-    "fetched_at": "2027-01-01T19:15:17+00:00"
-   },
-   "versions": 22,
-   "previous": {
-    "p": {
-     "home": 0.4949,
-     "draw": 0.2965,
-     "away": 0.2086
-    },
-    "pick": "home",
-    "made_at": "2027-01-01T00:27:21+00:00"
-   },
-   "home": {
-    "id": "fb-eng-leeds",
-    "name": "Leeds",
-    "aliases": [
-     "Leeds",
-     "Leeds United",
-     "Leeds United FC"
-    ]
-   },
-   "away": {
-    "id": "fb-eng-everton",
-    "name": "Everton",
-    "aliases": [
-     "Everton",
-     "Everton FC"
-    ]
-   }
-  },
   {
    "match_id": "ita.1/2026-27/fb-ita-cagliari~fb-ita-genoa",
    "competition": "ita.1",
@@ -24976,6 +24875,363 @@
      "Fortuna Sittard"
     ]
    }
+  },
+  {
+   "match_id": "ger.1/2026-27/fb-ger-werder-bremen~fb-ger-freiburg",
+   "competition": "ger.1",
+   "kickoff": "2027-01-22T19:30:00+00:00",
+   "home_id": "fb-ger-werder-bremen",
+   "away_id": "fb-ger-freiburg",
+   "p": {
+    "home": 0.3072,
+    "draw": 0.2868,
+    "away": 0.406
+   },
+   "expected_goals": [
+    1.4215,
+    1.4866
+   ],
+   "elo": [
+    1451.1722,
+    1570.4257
+   ],
+   "components": {
+    "elo": [
+     0.2822,
+     0.2817,
+     0.4361
+    ],
+    "dc": [
+     0.3532,
+     0.2645,
+     0.3823
+    ],
+    "dcx": [
+     0.4145,
+     0.2723,
+     0.3133
+    ],
+    "gbm_nomkt": [
+     0.3329,
+     0.265,
+     0.4021
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.406,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7132
+    }
+   },
+   "goals": {
+    "over25": 0.5595,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2027-01-02T00:21:18+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ger-werder-bremen",
+    "name": "Werder Bremen",
+    "aliases": [
+     "SV Werder Bremen",
+     "Werder Bremen"
+    ]
+   },
+   "away": {
+    "id": "fb-ger-freiburg",
+    "name": "Freiburg",
+    "aliases": [
+     "Freiburg",
+     "SC Freiburg"
+    ]
+   }
+  },
+  {
+   "match_id": "fra.1/2026-27/fb-fra-troyes~fb-fra-monaco",
+   "competition": "fra.1",
+   "kickoff": "2027-01-22T19:45:00+00:00",
+   "home_id": "fb-fra-troyes",
+   "away_id": "fb-fra-monaco",
+   "p": {
+    "home": 0.2019,
+    "draw": 0.26,
+    "away": 0.538
+   },
+   "expected_goals": [
+    1.0513,
+    1.8227
+   ],
+   "elo": [
+    1429.2438,
+    1602.2482
+   ],
+   "components": {
+    "elo": [
+     0.2262,
+     0.264,
+     0.5097
+    ],
+    "dc": [
+     0.2166,
+     0.229,
+     0.5544
+    ],
+    "dcx": [
+     0.3356,
+     0.2653,
+     0.3991
+    ],
+    "gbm_nomkt": [
+     0.2722,
+     0.2706,
+     0.4571
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.538,
+    "tier": "likely",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.7981
+    }
+   },
+   "goals": {
+    "over25": 0.5366,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2027-01-02T00:21:18+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-fra-troyes",
+    "name": "Troyes",
+    "aliases": [
+     "ES Troyes AC",
+     "ESTAC Troyes",
+     "Troyes"
+    ]
+   },
+   "away": {
+    "id": "fb-fra-monaco",
+    "name": "Monaco",
+    "aliases": [
+     "AS Monaco",
+     "AS Monaco (FRA)",
+     "AS Monaco FC",
+     "Monaco"
+    ]
+   }
+  },
+  {
+   "match_id": "ita.1/2026-27/fb-ita-bologna~fb-ita-atalanta",
+   "competition": "ita.1",
+   "kickoff": "2027-01-22T19:45:00+00:00",
+   "home_id": "fb-ita-bologna",
+   "away_id": "fb-ita-atalanta",
+   "p": {
+    "home": 0.368,
+    "draw": 0.2898,
+    "away": 0.3421
+   },
+   "expected_goals": [
+    1.3609,
+    1.4075
+   ],
+   "elo": [
+    1547.9245,
+    1549.5431
+   ],
+   "components": {
+    "elo": [
+     0.429,
+     0.2829,
+     0.288
+    ],
+    "dc": [
+     0.3622,
+     0.2544,
+     0.3834
+    ],
+    "dcx": [
+     0.4508,
+     0.2433,
+     0.3058
+    ],
+    "gbm_nomkt": [
+     0.498,
+     0.2595,
+     0.2425
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.368,
+    "tier": "toss-up",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or away",
+     "probability": 0.7102
+    }
+   },
+   "goals": {
+    "over25": 0.5352,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2027-01-02T00:21:18+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-ita-bologna",
+    "name": "Bologna",
+    "aliases": [
+     "Bologna",
+     "Bologna FC",
+     "Bologna FC 1909",
+     "Bologna FC 1909 (ITA)"
+    ]
+   },
+   "away": {
+    "id": "fb-ita-atalanta",
+    "name": "Atalanta",
+    "aliases": [
+     "Atalanta",
+     "Atalanta (ITA)",
+     "Atalanta BC",
+     "Atalanta BC (ITA)"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.2/2026-27/fb-eng-preston~fb-eng-stoke",
+   "competition": "eng.2",
+   "kickoff": "2027-01-22T20:00:00+00:00",
+   "home_id": "fb-eng-preston",
+   "away_id": "fb-eng-stoke",
+   "p": {
+    "home": 0.2606,
+    "draw": 0.2795,
+    "away": 0.4599
+   },
+   "expected_goals": [
+    1.2249,
+    1.1734
+   ],
+   "elo": [
+    1387.3379,
+    1470.1176
+   ],
+   "components": {
+    "elo": [
+     0.3246,
+     0.2879,
+     0.3875
+    ],
+    "dc": [
+     0.3709,
+     0.2832,
+     0.3459
+    ],
+    "dcx": [
+     0.3411,
+     0.2843,
+     0.3747
+    ],
+    "gbm_nomkt": [
+     0.3244,
+     0.2647,
+     0.4109
+    ],
+    "market": [
+     null,
+     null,
+     null
+    ]
+   },
+   "call": {
+    "pick": "away",
+    "pick_probability": 0.4599,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "away or draw",
+     "probability": 0.7394
+    }
+   },
+   "goals": {
+    "over25": 0.4643,
+    "btts": null
+   },
+   "variant": "no odds yet",
+   "confidence": 0.8,
+   "confidence_label": "medium",
+   "confidence_reasons": [
+    "no bookmaker odds yet"
+   ],
+   "made_at": "2027-01-02T00:21:18+00:00",
+   "last_change": "first prediction",
+   "odds": null,
+   "versions": 1,
+   "home": {
+    "id": "fb-eng-preston",
+    "name": "Preston",
+    "aliases": [
+     "Preston",
+     "Preston North End",
+     "Preston North End FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-stoke",
+    "name": "Stoke",
+    "aliases": [
+     "Stoke",
+     "Stoke City",
+     "Stoke City FC"
+    ]
+   }
   }
  ],
  "recent": [
@@ -34898,6 +35154,65 @@
      "Sheffield United",
      "Sheffield United FC",
      "Sheffield Utd"
+    ]
+   }
+  },
+  {
+   "match_id": "eng.1/2026-27/fb-eng-leeds~fb-eng-everton",
+   "competition": "eng.1",
+   "kickoff": "2027-01-01T20:00:00+00:00",
+   "home_id": "fb-eng-leeds",
+   "away_id": "fb-eng-everton",
+   "p": {
+    "home": 0.4971,
+    "draw": 0.3023,
+    "away": 0.2006
+   },
+   "variant": "with odds",
+   "confidence": 1.0,
+   "confidence_label": "high",
+   "confidence_reasons": [],
+   "model_version": "fb-2027-01-c7ff0f53",
+   "made_at": "2027-01-01T19:15:33+00:00",
+   "last_change": "bookmaker odds updated just before kick-off",
+   "result": null,
+   "log_loss": null,
+   "call": {
+    "pick": "home",
+    "pick_probability": 0.4971,
+    "tier": "lean",
+    "draw_call": false,
+    "double_chance": {
+     "call": "home or draw",
+     "probability": 0.7994
+    }
+   },
+   "goals": {
+    "over25": 0.4641,
+    "btts": null
+   },
+   "odds": {
+    "source": "the_odds_api",
+    "label": "The Odds API (just before kick-off)",
+    "bookmaker": "pinnacle",
+    "quoted_at": "2027-01-01T19:15:17+00:00",
+    "fetched_at": "2027-01-01T19:15:17+00:00"
+   },
+   "home": {
+    "id": "fb-eng-leeds",
+    "name": "Leeds",
+    "aliases": [
+     "Leeds",
+     "Leeds United",
+     "Leeds United FC"
+    ]
+   },
+   "away": {
+    "id": "fb-eng-everton",
+    "name": "Everton",
+    "aliases": [
+     "Everton",
+     "Everton FC"
     ]
    }
   }
