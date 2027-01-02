@@ -149,3 +149,25 @@ jobs, 19 December to 2 January, showed three causes:
 An odds job for a 15:00 or 15:30 kick-off can wait about 25 minutes before it is too late. Without photos, the longest of
 the 92 runs took 20. The queue setting was tried on GitHub first: with the default, 2 of 4 waiting jobs were thrown out;
 with `queue: max`, all 5 ran, one at a time, including one from another workflow.
+
+## Update, 2 January 2027, 10:24 UTC
+
+The two-week check planned on 19 December. Rebuilt separately from the `predictions` branch, with 13 more matches graded
+(kick-offs on 1 January). "Before" comes out the same as above.
+
+| | Before (649) | After (210) | Difference (95% range) |
+|---|---|---|---|
+| Hit rate, the call shown | 48.2% (±3.8) | 52.9% (±6.8) | +4.6 points (−3.1 to +12.4) |
+| RPS | 0.2054 | 0.1889 | −0.017 |
+| Fresh prices, all leagues | 29 (4%) | 172 (82%) | |
+| Fresh prices, the 15 covered leagues | 29 of 508 (6%) | 172 of 187 (92%) | |
+
+- **Accuracy is still not settled.** The range includes no change, and these are different matches.
+- **Same matches, fresh against Tuesday/Friday prices** (183): 53.6% against 51.4% right, RPS 0.1874 against 0.1882. Also
+  too close to call.
+- **Against the bookmakers' favourite** (821 matches, all since November): 50.2% against 49.2%, RPS 0.1996 against 0.1998.
+- **Timer:** all 656 half-hourly slots started on time, at most 3 seconds late. None of the 122 data-pipeline runs failed or
+  warned that the timer had stopped.
+- **The Odds API credits:** 6 used in January, 444 left under the cap of 450.
+
+All 13 new matches had fresh prices. They were played before the fixes described above, so they say nothing about those.
