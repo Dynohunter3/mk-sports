@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { DOCK_START, DOCK_TOP, DOCK_TRAVEL, dockAfterScroll, type DockScroll } from './dock';
+import { DOCK_H, DOCK_START, DOCK_TOP, DOCK_TRAVEL, dockAfterScroll, dockBottom, type DockScroll, dockSpaceFor } from './dock';
 
 const scroll = (ys: number[], from: DockScroll = DOCK_START) => ys.reduce(dockAfterScroll, from);
 
@@ -49,4 +49,15 @@ test('after a tab switch the first position of the new list moves nothing', () =
 test('bad positions are ignored', () => {
   const s = scroll([0, 100, 200]);
   assert.deepEqual(dockAfterScroll(s, Number.NaN), s);
+});
+
+test('the dock rests on a gesture handle and keeps clear of the three-button bar', () => {
+  assert.equal(dockBottom(0), 10); // no bar (the web app in a browser)
+  assert.equal(dockBottom(24), 24); // Android's gesture handle
+  assert.equal(dockBottom(34), 34); // iPhone's home bar
+  assert.equal(dockBottom(48), 56); // Android's three buttons
+});
+
+test('a list can scroll its last line clear of the dock with every kind of bar', () => {
+  for (const bar of [0, 24, 34, 48]) assert.ok(dockSpaceFor(bar) - dockBottom(bar) - DOCK_H >= 20, `bar of ${bar}`);
 });

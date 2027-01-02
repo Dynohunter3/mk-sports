@@ -8,7 +8,7 @@ import { api, ApiError } from '@/api/client';
 import type { F1Board, F1Standing, GameSummary, SpecialPick } from '@/api/types';
 import { useAuth } from '@/auth/auth';
 import { aiPodium, chanceFor, type F1Model, forRace } from '@/data/f1model';
-import { Button, Card, Disclaimer, EmptyState, Icon, Loading, Row, Text } from '@/components/ui';
+import { Button, Card, Disclaimer, EmptyState, Icon, Loading, Row, Text, useEndSpace } from '@/components/ui';
 import { dayLabel, kickoffTime } from '@/lib/format';
 import { radius, space, TAP, useTheme } from '@/theme/theme';
 
@@ -16,6 +16,7 @@ const PLACES = ['1st', '2nd', '3rd'];
 
 export default function F1PickScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { me, acceptConsent } = useAuth();
   const board = useApi<F1Board>('/f1', { maxAge: 120 });
   const standings = useApi<{ drivers: F1Standing[]; constructors: F1Standing[] }>('/f1/standings', { maxAge: 3600 });
@@ -70,7 +71,7 @@ export default function F1PickScreen() {
   };
 
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }}>
+    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }}>
       <Text v="h2">{target.w.name}</Text>
       <Row gap={4} style={{ marginTop: 2 }}>
         <Icon name="lock-clock" size={14} color={t.pending} />

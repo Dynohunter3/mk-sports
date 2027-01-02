@@ -20,9 +20,9 @@ import { MatchRow, StatusChip, TeamBadge } from '@/components/match';
 import { Chip, ChipRow, Disclaimer, EmptyState, Icon, IconCircle, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG, MATCH_LEAGUES } from '@/data/leagues';
 import { dayLabel, deviceTimeZone, kickoffTime, pct } from '@/lib/format';
-import { useDockScroll } from '@/components/dock';
+import { useDockScroll, useDockSpace } from '@/components/dock';
 import { FavouriteTeam, usePrefs } from '@/state/prefs';
-import { alpha, cardShadow, LeagueTheme, type Palette, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
+import { alpha, cardShadow, LeagueTheme, type Palette, space, useTheme } from '@/theme/theme';
 
 /** The round header buttons: white with a soft shadow in light mode (a grey disc looked dull), see-through in dark mode. */
 function roundButton(t: Palette): ViewStyle[] {
@@ -164,6 +164,7 @@ function MyTeamCard({ fav, items }: { fav: FavouriteTeam | null; items: MatchCar
 
 function Home() {
   const t = useTheme();
+  const dockSpace = useDockSpace();
   const dockScroll = useDockScroll();
   const { prefs } = usePrefs();
   const { me } = useAuth();
@@ -346,7 +347,7 @@ function Home() {
             )
           }
           ListFooterComponent={<Disclaimer />}
-          contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: TAB_BAR_SPACE + space.lg }}
+          contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: dockSpace }}
           refreshControl={<RefreshControl refreshing={feed.refreshing} onRefresh={feed.refresh} tintColor={t.brand} />}
           initialNumToRender={8}
           maxToRenderPerBatch={8}

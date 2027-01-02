@@ -11,7 +11,7 @@ import { Backdrop, Glass } from '@/components/glass';
 import { TeamBadge } from '@/components/match';
 import { ShareSheet } from '@/components/sharecard';
 import { TopBar } from '@/components/topbar';
-import { Button, EmptyState, Loading, Row, StatTile, Text } from '@/components/ui';
+import { Button, EmptyState, Loading, Row, StatTile, Text, useEndSpace } from '@/components/ui';
 import { outcomeLabel } from '@/lib/format';
 import { space, useTheme } from '@/theme/theme';
 
@@ -19,6 +19,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 export default function RecapScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { me } = useAuth();
   const g = useApi<GameSummary>('/me/game', { maxAge: 10 });
   const [share, setShare] = useState(false);
@@ -33,7 +34,7 @@ export default function RecapScreen() {
         {!r || !r.picks ? (
           <EmptyState icon="movie-open-star-outline" title="Nothing to recap yet" body="Your recap fills in as your picks settle this season." />
         ) : (
-          <ScrollView contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }}>
+          <ScrollView contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }}>
             <Text v="label" dim>
               {r.season} · {r.picks} picks settled
             </Text>

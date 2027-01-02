@@ -1,0 +1,149 @@
+# Screenshots of the real Android app on an emulator: Home, Scores and Settings in dark and light mode, with the dock
+# at full size, shrunk after scrolling down and back after scrolling up, with gesture and three-button navigation.
+# The screen checks in app-ci.yml only see the web build. .github/scripts/android_screens.py drives the app, and the
+# run fails when the end of a list stays under the dock or anything reaches under the system navigation bar.
+# The app shows that day's live data, so two runs don't show the same matches.
+name: android-screens
+
+on:
+  workflow_dispatch:
+  push: # TEMPORARY while this workflow isn't on main yet
+    branches: [claude/project-thread-x6dzbo]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-screens-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APK: mobile/android/app/build/outputs/apk/release/app-release.apk
+
+jobs:
+  build:
+    name: Build a test APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      # the same app code gives the same APK: a change to the script alone doesn't build it again
+      - uses: actions/cache@v5
+        id: apk
+        with:
+          path: ${{ env.APK }}
+          key: screens-apk-${{ hashFiles('mobile/**') }}
+
+      - uses: actions/setup-java@v6
+        if: steps.apk.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v7
+        if: steps.apk.outputs.cache-hit != 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Build a test APK (x86_64, debug key)
+        if: steps.apk.outputs.cache-hit != 'true'
+        working-directory: mobile
+        env:
+          EXPO_NO_TELEMETRY: "1"
+          CI: "1"
+        run: |
+          npm ci --no-audit --no-fund
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
+          npx expo prebuild --platform android --no-install
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screens-apk
+          path: ${{ env.APK }}
+          retention-days: 1
+
+  screens:
+    name: Android screens (${{ matrix.part }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [gesture-dark, gesture-light, buttons-dark, buttons-light, other]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: screens-apk
+          path: apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install the screen reader (uiautomator2)
+        run: python3 -m venv "$RUNNER_TEMP/u2" && "$RUNNER_TEMP/u2/bin/pip" install --quiet uiautomator2==3.17.0
+
+      # animations stay on: with them off Android reports "reduce motion" and the dock keeps its full size.
+      # lavapipe: the emulator's SwiftShader renderer crashed while drawing Home at this screen size (Jan 2027)
+      - name: Take the screenshots (Android 14 emulator, Pixel 6 screen)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu lavapipe -noaudio -no-boot-anim -no-snapshot
+          script: $RUNNER_TEMP/u2/bin/python .github/scripts/android_screens.py apk/app-release.apk screens-android ${{ matrix.part }}
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-screens-${{ matrix.part }}
+          path: screens-android
+          retention-days: 14
+
+  # TEMPORARY: small copies for the pull request, on this branch only
+  commit:
+    name: Commit the screenshots to the pull request's branch
+    needs: screens
+    if: always() && github.ref == 'refs/heads/claude/project-thread-x6dzbo'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: android-screens-*
+          path: shots
+          merge-multiple: true
+      - run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet pillow
+          /tmp/v/bin/python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          out = Path("docs/android-screens"); out.mkdir(parents=True, exist_ok=True)
+          for old in out.glob("*"): old.unlink()
+          for f in Path("shots").glob("*.png"):
+              im = Image.open(f).convert("RGB"); im.resize((540, im.height * 540 // im.width), Image.LANCZOS).save(out / f"{f.stem}.webp", quality=72, method=6)
+          for f in [*Path("shots").glob("*.md"), *Path("shots").glob("*.txt")]: (out / f.name).write_text(f.read_text())
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add docs/android-screens
+          git commit -qm "Android screenshots of ${GITHUB_SHA::7}"
+          git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push --quiet origin "HEAD:$GITHUB_REF_NAME"

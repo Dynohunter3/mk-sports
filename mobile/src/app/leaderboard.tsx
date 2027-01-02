@@ -15,7 +15,7 @@ import { Backdrop, Glass } from '@/components/glass';
 import { ShareSheet } from '@/components/sharecard';
 import { TopBar } from '@/components/topbar';
 import { CountUp, FadeIn, Pop, PressableScale, useGrow } from '@/components/motion';
-import { Button, Card, Chip, ChipRow, Disclaimer, EmptyState, Icon, IconCircle, Loading, Row, SectionHeader, Segmented, StatTile, StatusBanner, Text } from '@/components/ui';
+import { Button, Card, Chip, ChipRow, Disclaimer, EmptyState, Icon, IconCircle, Loading, Row, SectionHeader, Segmented, StatTile, StatusBanner, Text, useEndSpace } from '@/components/ui';
 import { ListSkeleton } from '@/components/skeletons';
 import { flag, initials } from '@/lib/format';
 import { alpha, HERO, radius, soft, space, TAP, useTheme } from '@/theme/theme';
@@ -61,6 +61,7 @@ const RankRow = memo(function RankRow({ r }: { r: LeaderboardRow }) {
 
 function GlobalLeaderboard() {
   const t = useTheme();
+  const endSpace = useEndSpace(space.xl);
   const { signedIn } = useAuth();
   const [period, setPeriod] = useState<Period>('week');
   const lb = useApi<Leaderboard>(`/leaderboards/global?period=${period}&limit=100`, { maxAge: 60 });
@@ -97,7 +98,7 @@ function GlobalLeaderboard() {
         ListHeaderComponent={<View style={{ marginBottom: space.md }}>{header}</View>}
         ListEmptyComponent={<EmptyState icon="podium" title="No scores yet" body="Points appear as soon as the first matches of the period finish." />}
         ListFooterComponent={<Disclaimer compact />}
-        contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xl }}
+        contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: endSpace }}
         refreshControl={<RefreshControl refreshing={lb.refreshing} onRefresh={lb.refresh} tintColor={t.brand} />}
         initialNumToRender={15}
         windowSize={9}
@@ -147,6 +148,7 @@ function LevelRing({ level, progress, size = 108, color }: { level: number; prog
 /** Device mode: the player's own game: level, you vs the AI, streaks, badges, results. */
 function MyGame() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { me } = useAuth();
   const [shareWeek, setShareWeek] = useState(false);
   const g = useApi<GameSummary>('/me/game', { maxAge: 10 });
@@ -176,7 +178,7 @@ function MyGame() {
       <Backdrop height={460} />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <TopBar title="My game" />
-        <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xxl }} refreshControl={<RefreshControl refreshing={g.refreshing} onRefresh={g.refresh} tintColor={t.brand} />}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: endSpace }} refreshControl={<RefreshControl refreshing={g.refreshing} onRefresh={g.refresh} tintColor={t.brand} />}>
           {/* level */}
           <FadeIn>
             <LinearGradient colors={[...HERO]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.lg, overflow: 'hidden' }}>

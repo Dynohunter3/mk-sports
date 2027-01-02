@@ -11,7 +11,7 @@ import { Backdrop } from '@/components/glass';
 import { CompetitionBanner, competitionSeason, LeagueTableView } from '@/components/leaguetable';
 import { useSeasonChoice } from '@/components/seasons';
 import { LeadersView } from '@/components/sportviews';
-import { EmptyState, Loading, Segmented, StatusBanner } from '@/components/ui';
+import { EmptyState, Loading, Segmented, StatusBanner, useEndSpace } from '@/components/ui';
 import { LEAGUE_BY_SLUG } from '@/data/leagues';
 import { usePrefs } from '@/state/prefs';
 import { LeagueTheme, space, useTheme } from '@/theme/theme';
@@ -29,6 +29,7 @@ export default function LeagueScreen() {
 
 function LeagueView({ id }: { id: string }) {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { prefs } = usePrefs();
   const def = LEAGUE_BY_SLUG[id];
   const [tabRaw, setTab] = useState<Tab>(def?.kind === 'cup' ? 'fixtures' : 'table');
@@ -84,7 +85,7 @@ function LeagueView({ id }: { id: string }) {
     return (
       <View style={{ flex: 1, backgroundColor: t.bg }}>
         <Backdrop />
-        <ScrollView contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }}>
+        <ScrollView contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }}>
           {header}
           {tab === 'players' ? (
             leaders.loading ? <ActivityIndicator color={t.brand} /> : leaders.data ? <LeadersView categories={leaders.data.categories} league={id} /> : null
@@ -111,7 +112,7 @@ function LeagueView({ id }: { id: string }) {
         ListFooterComponent={matches.loadingMore ? <ActivityIndicator color={t.brand} style={{ margin: space.md }} /> : undefined}
         onEndReached={matches.loadMore}
         onEndReachedThreshold={0.5}
-        contentContainerStyle={{ padding: space.lg }}
+        contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }}
         initialNumToRender={8}
         windowSize={7}
         removeClippedSubviews

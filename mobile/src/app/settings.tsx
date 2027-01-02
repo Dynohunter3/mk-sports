@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { ReactNode, useEffect, useState } from 'react';
-import { Linking, Platform, Pressable, ScrollView, Share, Switch, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, Share, View } from 'react-native';
 
 import { ProfileEditor } from '@/components/profile';
 import { BackupError, makeBackup, parseBackup, restoreBackup, summary as backupSummary } from '@/data/backup';
@@ -13,7 +13,7 @@ import { invalidate } from '@/api/cache';
 import { api, API_URL } from '@/api/client';
 import type { Me } from '@/api/types';
 import { useAuth } from '@/auth/auth';
-import { Button, Card, Icon, Row, SectionHeader, Segmented, Text } from '@/components/ui';
+import { Button, Card, Icon, Row, SectionHeader, Segmented, Text, Toggle, useEndSpace } from '@/components/ui';
 import { clearCrashReports, crashReportsAvailable } from '@/lib/crashReports';
 import { confirm, notify } from '@/lib/dialogs';
 import { askLiveConsent, LIVE_EXPLAINED } from '@/live/consent';
@@ -200,7 +200,7 @@ function LiveSection() {
       setBusy(false);
     }
   };
-  const sw = (key: keyof ServerAlertPrefs, label: string) => <Switch value={cur[key]} disabled={busy} onValueChange={(v) => set({ [key]: v })} accessibilityLabel={label} />;
+  const sw = (key: keyof ServerAlertPrefs, label: string) => <Toggle value={cur[key]} disabled={busy} onValueChange={(v) => set({ [key]: v })} accessibilityLabel={label} />;
 
   return (
     <>
@@ -291,6 +291,7 @@ export default function Settings() {
     if (UPDATE_ALERTS_SUPPORTED) notificationsAllowed().then(setAllowed);
   }, [p0.notify]);
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { prefs, update } = usePrefs();
   const auth = useAuth();
   const me = auth.me;
@@ -382,34 +383,34 @@ export default function Settings() {
   }
 
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }}>
+    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: space.lg, paddingBottom: endSpace }}>
       <SectionHeader title="Personalisation" />
       <Card style={{ paddingVertical: 4 }}>
         <Item icon="shield-star-outline" title="My team" sub={prefs.favoriteTeam ? prefs.favoriteTeam.name : 'Not chosen yet'} onPress={() => router.navigate('/team')} />
-        <Item icon="star-outline" title="Favourite sports & competitions" sub={`${prefs.sports.length} sports · ${prefs.leagues.length} competitions`} onPress={() => router.push('/onboarding')} />
+        <Item icon="star-outline" title="Favourite sports & competitions" sub={`${prefs.sports.length} ${prefs.sports.length === 1 ? 'sport' : 'sports'} · ${prefs.leagues.length} ${prefs.leagues.length === 1 ? 'competition' : 'competitions'}`} onPress={() => router.push('/onboarding')} />
       </Card>
 
       <SectionHeader title="Notifications" />
       <Card style={{ gap: space.sm }}>
         {NOTIFY_SUPPORTED ? (
           <>
-            <Item icon="soccer" title="Goals, kick-off & full time" right={<Switch value={prefs.notify.matchAlerts} onValueChange={(v) => setNotify({ matchAlerts: v })} accessibilityLabel="Goal and result alerts" />} />
+            <Item icon="soccer" title="Goals, kick-off & full time" right={<Toggle value={prefs.notify.matchAlerts} onValueChange={(v) => setNotify({ matchAlerts: v })} accessibilityLabel="Goal and result alerts" />} />
             {Platform.OS === 'android' ? (
               <Item
                 icon="access-point"
                 title="Live tracking during your matches"
-                right={<Switch value={prefs.notify.matchAlerts && prefs.notify.liveTracking !== false} disabled={!prefs.notify.matchAlerts} onValueChange={(v) => setNotify({ liveTracking: v })} accessibilityLabel="Live tracking" />}
+                right={<Toggle value={prefs.notify.matchAlerts && prefs.notify.liveTracking !== false} disabled={!prefs.notify.matchAlerts} onValueChange={(v) => setNotify({ liveTracking: v })} accessibilityLabel="Live tracking" />}
               />
             ) : null}
             <FollowedTeams />
-            <Item icon="alarm" title="Kick-off reminders (30 min before)" right={<Switch value={prefs.notify.reminders} onValueChange={(v) => setNotify({ reminders: v })} accessibilityLabel="Kick-off reminders" />} />
-            <Item icon="hand-pointing-right" title="Pick results & points" right={<Switch value={prefs.notify.pickResults} onValueChange={(v) => setNotify({ pickResults: v })} accessibilityLabel="Pick results" />} />
+            <Item icon="alarm" title="Kick-off reminders (30 min before)" right={<Toggle value={prefs.notify.reminders} onValueChange={(v) => setNotify({ reminders: v })} accessibilityLabel="Kick-off reminders" />} />
+            <Item icon="hand-pointing-right" title="Pick results & points" right={<Toggle value={prefs.notify.pickResults} onValueChange={(v) => setNotify({ pickResults: v })} accessibilityLabel="Pick results" />} />
             {UPDATE_ALERTS_SUPPORTED ? (
               <Item
                 icon="download-circle-outline"
                 title="New version of MK Sports"
                 sub={allowed === false && updatesOn(prefs.notify) ? 'Notifications are off for MK Sports' : undefined}
-                right={<Switch value={updatesOn(prefs.notify) && allowed !== false} onValueChange={(v) => setNotify({ updates: v })} accessibilityLabel="New version alerts" />}
+                right={<Toggle value={updatesOn(prefs.notify) && allowed !== false} onValueChange={(v) => setNotify({ updates: v })} accessibilityLabel="New version alerts" />}
               />
             ) : null}
             {Platform.OS === 'android' ? (
@@ -467,11 +468,11 @@ export default function Settings() {
           value={prefs.theme}
           onChange={(v) => update({ theme: v })}
         />
-        <Item icon="signal-cellular-1" title="Data saver" right={<Switch value={prefs.dataSaver} onValueChange={(v) => update({ dataSaver: v })} accessibilityLabel="Data saver" />} />
-        <Item icon="robot-outline" title="Show AI prediction when picking" right={<Switch value={prefs.showAiOnPickScreen} onValueChange={(v) => update({ showAiOnPickScreen: v })} accessibilityLabel="Show AI prediction when picking" />} />
-        <Item icon="animation-play-outline" title="Animations" right={<Switch value={prefs.motion !== false} onValueChange={(v) => update({ motion: v })} accessibilityLabel="Animations" />} />
+        <Item icon="signal-cellular-1" title="Data saver" right={<Toggle value={prefs.dataSaver} onValueChange={(v) => update({ dataSaver: v })} accessibilityLabel="Data saver" />} />
+        <Item icon="robot-outline" title="Show AI prediction when picking" right={<Toggle value={prefs.showAiOnPickScreen} onValueChange={(v) => update({ showAiOnPickScreen: v })} accessibilityLabel="Show AI prediction when picking" />} />
+        <Item icon="animation-play-outline" title="Animations" right={<Toggle value={prefs.motion !== false} onValueChange={(v) => update({ motion: v })} accessibilityLabel="Animations" />} />
         {Platform.OS !== 'web' ? (
-          <Item icon="vibrate" title="Vibration" right={<Switch value={prefs.haptics !== false} onValueChange={(v) => update({ haptics: v })} accessibilityLabel="Vibration" />} />
+          <Item icon="vibrate" title="Vibration" right={<Toggle value={prefs.haptics !== false} onValueChange={(v) => update({ haptics: v })} accessibilityLabel="Vibration" />} />
         ) : null}
       </Card>
 
@@ -483,7 +484,7 @@ export default function Settings() {
           title="Include betting-market consensus"
           sub="Odds are never shown"
           right={
-            <Switch
+            <Toggle
               value={prefs.useMarket}
               onValueChange={(v) => {
                 update({ useMarket: v });
@@ -506,7 +507,7 @@ export default function Settings() {
               Saved to your account on this server, which doesn't send these alerts itself. Match alerts on this phone are under Notifications above.
             </Text>
             {NOTIFS.map((n) => (
-              <Item key={n.key} icon="bell-outline" title={n.title} sub={n.sub} right={<Switch value={!!me.notification_prefs[n.key]} onValueChange={(v) => setNotif(n.key, v)} accessibilityLabel={n.title} />} />
+              <Item key={n.key} icon="bell-outline" title={n.title} sub={n.sub} right={<Toggle value={!!me.notification_prefs[n.key]} onValueChange={(v) => setNotif(n.key, v)} accessibilityLabel={n.title} />} />
             ))}
           </Card>
           </>
@@ -534,7 +535,7 @@ export default function Settings() {
                 title="Send crash reports"
                 sub="Anonymous"
                 right={
-                  <Switch
+                  <Toggle
                     value={prefs.crashReports !== false}
                     onValueChange={(v) => {
                       update({ crashReports: v });

@@ -6,12 +6,12 @@ import { useApi } from '@/api/cache';
 import { qs } from '@/api/client';
 import type { Article, MatchCard, NewsFeed } from '@/api/types';
 import { ArticleRow, MatchStrip } from '@/components/feed';
-import { useDockScroll } from '@/components/dock';
+import { useDockScroll, useDockSpace } from '@/components/dock';
 import { Backdrop } from '@/components/glass';
 import { EmptyState, Icon, Row, SectionHeader, Segmented, StatusBanner, Text } from '@/components/ui';
 import { LEAGUE_BY_SLUG, LEAGUES } from '@/data/leagues';
 import { usePrefs } from '@/state/prefs';
-import { LeagueTheme, space, TAB_BAR_SPACE, useTheme } from '@/theme/theme';
+import { LeagueTheme, space, useTheme } from '@/theme/theme';
 
 export default function NewsScreen() {
   const { prefs } = usePrefs();
@@ -25,6 +25,7 @@ export default function NewsScreen() {
 
 function News({ tab, setTab }: { tab: string; setTab: (t: string) => void }) {
   const t = useTheme();
+  const dockSpace = useDockSpace();
   const dockScroll = useDockScroll();
   const { prefs } = usePrefs();
   const fav = prefs.favoriteTeam;
@@ -91,7 +92,7 @@ function News({ tab, setTab }: { tab: string; setTab: (t: string) => void }) {
               </Text>
             ) : undefined
           }
-          contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: TAB_BAR_SPACE + space.lg }}
+          contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: dockSpace }}
           refreshControl={<RefreshControl refreshing={news.refreshing} onRefresh={news.refresh} tintColor={t.brand} />}
           initialNumToRender={8}
           windowSize={7}

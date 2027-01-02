@@ -16,7 +16,7 @@ import { Backdrop, Glass } from '@/components/glass';
 import { TeamBadge } from '@/components/match';
 import { Confetti, FadeIn, haptic, Pop, PressableScale } from '@/components/motion';
 import { TopBar } from '@/components/topbar';
-import { Button, Chip, ChipRow, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, StatusBanner, Text } from '@/components/ui';
+import { Button, Chip, ChipRow, Disclaimer, EmptyState, Icon, Loading, Row, SectionHeader, StatusBanner, Text, useEndSpace } from '@/components/ui';
 import { ListSkeleton } from '@/components/skeletons';
 import { dayLabel, kickoffTime, pct } from '@/lib/format';
 import { type ChainCell, runChain } from '@/lib/runchain';
@@ -233,6 +233,7 @@ function RunLine({ r }: { r: SvRunSummary }) {
 
 export default function SurvivorScreen() {
   const t = useTheme();
+  const endSpace = useEndSpace();
   const { me, acceptConsent } = useAuth();
   const s = useApi<SurvivorSummary>('/survivor', { maxAge: 15 });
   const [picking, setPicking] = useState(false);
@@ -554,7 +555,7 @@ export default function SurvivorScreen() {
       <Backdrop height={420} />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <TopBar title="Survivor" />
-        <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xxl }} refreshControl={<RefreshControl refreshing={s.refreshing} onRefresh={() => (s.refresh(), opts.refresh())} tintColor={t.brand} />}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: endSpace }} refreshControl={<RefreshControl refreshing={s.refreshing} onRefresh={() => (s.refresh(), opts.refresh())} tintColor={t.brand} />}>
           {hero}
           <StatusBanner error={s.error} offline={s.offline} updatedAt={s.updatedAt} onRetry={s.refresh} />
           {body}
