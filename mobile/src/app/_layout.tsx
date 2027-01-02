@@ -1,5 +1,4 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavThemeProvider, useSegments } from 'expo-router';
-import { NavigationBar } from 'expo-navigation-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
@@ -12,6 +11,7 @@ import { DialogHost } from '@/components/dialog-host';
 import { hideSplash, IntroSplash } from '@/components/intro';
 import { setFeedback } from '@/components/motion';
 import { setCrashScreen } from '@/lib/crashReports';
+import { setNavigationBar } from '@/lib/systemBars';
 import { StackTopBar } from '@/components/topbar';
 import { UpdatePrompt } from '@/components/update-prompt';
 import { useLive } from '@/live/useLive';
@@ -43,6 +43,8 @@ function Navigator() {
   }, [ready]);
   const [introDone, setIntroDone] = useState(false);
   const endIntro = useCallback(() => setIntroDone(true), []);
+  // Android's three-button bar goes by the phone's theme unless told: a white bar under the dark app
+  useEffect(() => setNavigationBar(introDone && t.mode === 'light'), [introDone, t.mode]);
   // web app: the iPhone status bar and the page behind the app follow the theme (navy during the intro)
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
@@ -61,8 +63,6 @@ function Navigator() {
       {ready ? (
         <NavThemeProvider value={navTheme}>
           <StatusBar style={!introDone || t.mode === 'dark' ? 'light' : 'dark'} />
-          {/* Android's three-button bar: it followed the phone's theme, a white bar under the dark app */}
-          <NavigationBar style={!introDone || t.mode === 'dark' ? 'light' : 'dark'} />
           <Stack
         screenOptions={{
           headerStyle: { backgroundColor: t.bg },

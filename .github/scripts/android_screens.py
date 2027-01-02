@@ -67,9 +67,10 @@ def nodes():
     out = []
     tree = ET.fromstring(screen().dump_hierarchy(max_depth=200).encode())
     texts = {n.get("text"): n for n in tree.iter("node")}
-    if "Wait" in texts and not any("MK Sports" in (x or "") and "responding" in x for x in texts):
-        # the slow emulator's own launcher "isn't responding": wait for it, and read the app again
-        b = [int(x) for x in re.findall(r"\d+", texts["Wait"].get("bounds"))]
+    if "Close app" in texts and not any("MK Sports" in (x or "") and "responding" in x for x in texts):
+        # the slow emulator's own launcher "isn't responding": close it, and read the app again
+        print("closing:", [x for x in texts if x and "responding" in x], flush=True)
+        b = [int(x) for x in re.findall(r"\d+", texts["Close app"].get("bounds"))]
         sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
         time.sleep(2)
         tree = ET.fromstring(screen().dump_hierarchy(max_depth=200).encode())
@@ -336,6 +337,11 @@ def settings(name):
     shot(f"{name}-settings-end")
     if name.startswith("buttons"):
         check_bar(f"{name} Settings", name.split("-")[1], f"{name}-settings-end")
+        # a question is drawn in a window of its own; Back answers Cancel
+        check(tap("Delete my data"), f"{name} Settings: the delete question opens")
+        shot(f"{name}-question")
+        check_bar(f"{name} question", name.split("-")[1], f"{name}-question")
+        sh("input keyevent KEYCODE_BACK")
 
 
 def android_rows():
@@ -382,29 +388,6 @@ def pages():
         shot(f"page-{path}-end")
 
 
-def diag():  # TEMPORARY
-    def bar(when):
-        print("DIAG", when, flush=True)
-        out = sh("dumpsys window windows")
-        i = out.find(f"{PKG}/")
-        print("\n".join("DIAG   " + x.strip()[:300] for x in out[i:i + 6000].splitlines() if re.search(r"apr=|ppearance|navigationBar|Window #|sysui", x))[:3000], flush=True)
-        print("DIAG  sb", sh("dumpsys statusbar | grep -iE 'appearance|mNavbar|lightNav' | head -12").replace("\n", "\nDIAG  sb "), flush=True)
-    bar("started")
-    print(sh("logcat -d | grep -iE 'navigationbar|expomodules|EdgeToEdge|ExpoNav|W ReactNative|E ReactNative|CodedException' | tail -40"), flush=True)
-    page("settings")
-    for _ in range(6):
-        if any(n[0] == "Light" and n[4] < H * 0.7 for n in nodes()):
-            break
-        scroll(1700, 1200, 800)
-    bar("settings")
-    tap("Light")
-    bar("light")
-    shot("diag-light")
-    tap("Dark")
-    bar("dark")
-    shot("diag-dark")
-
-
 def large_text():
     """A narrow screen (360 dp)."""
     set_prefs(theme="dark")
@@ -420,7 +403,8 @@ def large_text():
 
 
 def reduced_motion():
-    """The dock keeps its size."""
+    """The dock keeps its size; the intro is at its shortest, so the system bar's colour is set at another moment."""
+    nav_mode("threebutton")
     for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
         sh(f"settings put global {k} 0")
     sh(f"am force-stop {PKG}")
@@ -432,6 +416,7 @@ def reduced_motion():
     ratio = width_now(full, lambda x: True)
     check(ratio is not None and ratio > 0.98, f"Reduced motion, scrolled down: dock at {percent(ratio)} of its width")
     shot("reduced-motion-scrolled")
+    check_bar("Reduced motion", "dark", "reduced-motion-scrolled")
 
 
 def main():
@@ -452,12 +437,6 @@ def main():
         nav_mode("gestural")
         part("large-text", large_text)
         part("reduced-motion", reduced_motion)
-        return
-    if PART == "diag":
-        nav_mode("threebutton")
-        set_prefs(theme="dark")
-        start(40)
-        part("diag", diag)
         return
     mode, theme = PART.split("-")
     on = theme == "light"  # alerts on in light mode; in dark mode off, with notifications not allowed
